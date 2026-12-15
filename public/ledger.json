@@ -3,6 +3,15 @@
 	"entries": [
 		{
 			"date": "2026-12-15",
+			"repo": "tracel-ai/burn",
+			"task": "self-found",
+			"title": "fix(autodiff): avoid NaN powf gradients at a zero base",
+			"status": "pr-open",
+			"url": "https://github.com/tracel-ai/burn/pull/6895",
+			"note": "Found by comparing Burn's gradients with PyTorch's on ~150 ops: powf gave NaN or -inf gradients whenever the base was exactly 0. New tests fail before, autodiff suite passes after."
+		},
+		{
+			"date": "2026-12-15",
 			"repo": "apache/kvrocks",
 			"task": "self-found",
 			"title": "fix(string): return empty string instead of nil from GETRANGE and SUBSTR",
