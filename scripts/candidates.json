@@ -322,7 +322,8 @@
 			"repo": "pytest-dev/pytest",
 			"area": "Python",
 			"oracle": "pytest self-test suite (tox), mypy",
-			"oracle_strength": 2
+			"oracle_strength": 2,
+			"skip_reason": "Saturated: every concrete open bug already had PRs or needed a maintainer decision (checked 2026-12-15), and a maintainer reported an 'assault' of AI-agent PRs on 2026-12-09."
 		},
 		{
 			"repo": "kornia/kornia",

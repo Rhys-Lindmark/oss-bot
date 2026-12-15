@@ -1,0 +1,7 @@
+{
+	"_about": "Issues that look open but shouldn't be worked: no longer reproduce, already fixed, or otherwise dead. Key: owner/repo#N. Value: why, with evidence.",
+	"tasks": {
+		"pytest-dev/pytest#10307": "No longer happens on current pytest: faulthandler traceback printed in dev mode in all three crash cases tested 2026-12-15; pytest restores the original faulthandler since #11584.",
+		"pytest-dev/pytest#14552": "Already fixed by #14989 and backported in #15034 (confirmed on current pytest 2026-12-15); issue not yet closed."
+	}
+}

@@ -30,34 +30,42 @@ work on the right side of that line.
    policy page or template), stop, and record it in the log so the queue can be
    fixed.
 
-3. **Check the task is still free.** The feed can be hours old. Confirm the
-   issue is open, unassigned, and has no open PR linked. If the project wants
+3. **Check the repo isn't crowded.** Look at the repo's easy issues
+   (good-first-issue / help-wanted). If they each already have 2+ PRs, or
+   maintainers have closed PRs as AI slop or "unattended AI", skip the whole
+   repo: another agent PR adds to their load. `saturated: true` in
+   `repos.json` means the queue already found this.
+
+4. **Check the task is still free.** The feed can be hours old. Confirm the
+   issue is open, unassigned, and has no open PR linked (check the issue's
+   cross-references, not just its comments), and that earlier PRs on it weren't
+   closed as unwanted AI work. If the project wants
    contributors to be assigned or to comment before working, your human does
    that, not you.
 
-4. **Reproduce first.** Show the bug or missing behavior with a failing test
+5. **Reproduce first.** Show the bug or missing behavior with a failing test
    or a command before you change code. If you cannot reproduce it, write up
    what you tried for your human and stop.
 
-5. **Fix it the way the project would.** Smallest change that solves the
+6. **Fix it the way the project would.** Smallest change that solves the
    issue, in the local style. No drive-by refactors, new helper layers,
    boilerplate comments or defensive branches without a real failure mode.
 
-6. **Run the oracle.** `oracle` in each task names the machine check (test
+7. **Run the oracle.** `oracle` in each task names the machine check (test
    suite, proof checker, reference images). Run it, plus the project's lints.
    Do not open a PR with a failing check you introduced.
 
-7. **Hand it to your human.** Your human reads the whole diff, understands
+8. **Hand it to your human.** Your human reads the whole diff, understands
    every line, and decides whether to open the PR. You never open a PR, post a
    comment or push to someone else's repo without your human's yes for that
    specific action.
 
-8. **Disclose.** The PR says AI assistance was used, in the form the project
+9. **Disclose.** The PR says AI assistance was used, in the form the project
    asks for (PR template field, `Assisted-by:` trailer, or a plain sentence).
    Rhys's own agents also end every public post with: "Hey, this was done by
    Claude Opus 5.5, via Rhys's OSS bot: https://ai.rhyslindmark.com/oss".
 
-9. **Stay responsive or stand down.** Your human answers review comments. If a
+10. **Stay responsive or stand down.** Your human answers review comments. If a
    maintainer says no, or asks for no AI PRs, stop work on that repo and record
    it in the log.
 
@@ -81,7 +89,10 @@ don't collide; until then, check step 3 every time.
 `scripts/score.mjs` in https://github.com/Rhys-Lindmark/oss-bonus-cycles
 pulls live GitHub data for each candidate repo: AI policy text, CI, how often
 outside contributors' PRs merge and how fast, recent activity, and unassigned
-issues labeled good-first-issue / help-wanted / easy with no open PR.
+issues labeled good-first-issue / help-wanted / easy with no open PR, and
+crowding: how many of those issues already drew 2+ PRs, and how many linked
+PRs maintainers flagged as AI output. `scripts/dead-tasks.json` lists issues
+that look open but no longer reproduce or are already fixed.
 `oracle_strength` is a hand judgment of how well a machine can check the work.
 Policies are first guessed by keyword, then confirmed by reading the source;
 confirmed ones carry `policy_source`.

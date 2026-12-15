@@ -17,8 +17,12 @@ const root = join(here, '..');
 const { repos: candidates } = JSON.parse(readFileSync(join(here, 'candidates.json'), 'utf8'));
 const overrides = JSON.parse(readFileSync(join(here, 'policy-overrides.json'), 'utf8')).repos;
 
-const POLICY_FILES = ['CONTRIBUTING.md', '.github/CONTRIBUTING.md', 'docs/CONTRIBUTING.md', 'CONTRIBUTING.rst', 'AI_POLICY.md', 'AI-POLICY.md', '.github/AI_POLICY.md', 'CODE_OF_CONDUCT.md'];
-const AGENT_FILES = ['AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md', '.cursorrules'];
+// Every contributing page we can reach in the repo, not just the AI policy: projects often say it
+// more strictly in the PR guide or template (Bevy did). Website pages are read by hand into
+// policy-overrides.json.
+const POLICY_FILES = ['CONTRIBUTING.md', '.github/CONTRIBUTING.md', 'docs/CONTRIBUTING.md', 'CONTRIBUTING.rst', 'docs/CONTRIBUTING.rst', 'CONTRIBUTING.adoc', 'docs/contributing/README.md', 'AI_POLICY.md', 'AI-POLICY.md', '.github/AI_POLICY.md', '.github/pull_request_template.md', '.github/PULL_REQUEST_TEMPLATE.md', 'CODE_OF_CONDUCT.md'];
+const AGENT_FILES = ['AGENTS.md', '.github/AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md', '.cursorrules'];
+const dead = JSON.parse(readFileSync(join(here, 'dead-tasks.json'), 'utf8')).tasks;
 const DAY = 86400000;
 
 function gql(query, variables, tries = 3) {
@@ -61,17 +65,20 @@ const TASK_LABEL = /(good[ -]?first|help[ -]?wanted|\beasy\b|beginner|first[ -]?
 
 const ISSUES_QUERY = `query($owner: String!, $name: String!, $labels: [String!]) {
   repository(owner: $owner, name: $name) {
-    issues(states: OPEN, labels: $labels, first: 40, orderBy: { field: UPDATED_AT, direction: DESC }) {
+    issues(states: OPEN, labels: $labels, first: 25, orderBy: { field: UPDATED_AT, direction: DESC }) {
       nodes {
         number title url createdAt updatedAt
         comments { totalCount }
         assignees { totalCount }
         labels(first: 10) { nodes { name } }
-        timelineItems(itemTypes: [CROSS_REFERENCED_EVENT, CONNECTED_EVENT], last: 20) {
+        timelineItems(itemTypes: [CROSS_REFERENCED_EVENT, CONNECTED_EVENT], last: 30) {
           nodes {
-            ... on CrossReferencedEvent { source { ... on PullRequest { state } } }
-            ... on ConnectedEvent { subject { ... on PullRequest { state } } }
+            ... on CrossReferencedEvent { source { ... on PullRequest { number state title labels(first: 5) { nodes { name } } } } }
+            ... on ConnectedEvent { subject { ... on PullRequest { number state title labels(first: 5) { nodes { name } } } } }
           }
+        }
+        closedByPullRequestsReferences(first: 10, includeClosedPrs: true) {
+          nodes { number state title labels(first: 5) { nodes { name } } }
         }
       }
     }
@@ -104,6 +111,22 @@ function classifyPolicy(texts, agentFiles) {
 	return { policy, excerpt };
 }
 
+// A linked PR whose title or labels show maintainers treated it as unwanted AI output.
+const AI_FLAG = /unattended|\bslop\b|ai[- ]?generated|\bspam\b|\bllm\b|low[- ]effort/i;
+
+function linkedPRs(issue) {
+	const prs = new Map();
+	for (const n of issue.timelineItems.nodes) {
+		const pr = n.source ?? n.subject;
+		if (pr?.number) prs.set(pr.number, pr);
+	}
+	for (const pr of issue.closedByPullRequestsReferences.nodes) prs.set(pr.number, pr);
+	return [...prs.values()].map(pr => ({
+		state: pr.state,
+		aiFlag: AI_FLAG.test(pr.title ?? '') || pr.labels.nodes.some(l => AI_FLAG.test(l.name)),
+	}));
+}
+
 function median(xs) {
 	if (!xs.length) return null;
 	const s = [...xs].sort((a, b) => a - b);
@@ -122,8 +145,12 @@ function score(r) {
 	const outside = Math.min(r.outside_merged_share * 25, 20); // up to 20
 	const speed = r.median_merge_days == null ? 0 : r.median_merge_days <= 3 ? 10 : r.median_merge_days <= 14 ? 6 : 2;
 	const tasks = Math.min(r.open_tasks, 10) * 1; // up to 10
-	const reach = Math.min(Math.log10(Math.max(r.stars, 1)) * 2, 10); // up to 10
-	return Math.round(POLICY_POINTS[r.policy] + recent + oracle + outside + speed + tasks + reach);
+	// Reach is capped low (10k stars earns the most) so quieter repos aren't buried under famous
+	// ones, whose easy issues are swarmed by other agents. Crowding is measured, then subtracted.
+	const reach = Math.min(Math.log10(Math.max(r.stars, 1)) * 1.5, 6); // up to 6
+	const crowd = Math.round(r.crowding.share_2plus_prs * 30) + r.crowding.ai_flagged_prs * 5;
+	if (r.saturated) return Math.max(0, Math.round(POLICY_POINTS[r.policy] + oracle - crowd));
+	return Math.max(0, Math.round(POLICY_POINTS[r.policy] + recent + oracle + outside + speed + tasks + reach - crowd));
 }
 
 const repos = [];
@@ -163,18 +190,41 @@ for (const c of candidates) {
 	const excluded = new Set((c.exclude_labels ?? []).map(x => x.toLowerCase()));
 	const taskLabels = c.queue_tasks === false ? [] : allLabels.filter(l => (TASK_LABEL.test(l.name) || extra.has(l.name)) && !excluded.has(l.name.toLowerCase()) && l.issues.totalCount > 0);
 
-	// Unclaimed tasks: labeled, no assignee, no open PR linked. (A merged PR on a still-open issue is partial progress, so the issue stays.)
+	// Crowding: across every labeled issue we look at, how many already drew 2+ PRs, and how many
+	// linked PRs maintainers flagged as unwanted AI output. A repo whose easy issues mostly have
+	// 2+ PRs, or that flags AI PRs, is saturated: no tasks from it.
+	// Unclaimed tasks: labeled, no assignee, no open PR, fewer than 2 closed PRs, no flagged PR,
+	// not in dead-tasks.json. (A merged PR on a still-open issue is partial progress, so it stays.)
 	let open = [];
+	const checked = new Map();
 	for (const label of taskLabels.slice(0, 3)) {
-		const issues = gql(ISSUES_QUERY, { owner, name, labels: label.name }).repository.issues.nodes;
+		let issues;
+		try {
+			issues = gql(ISSUES_QUERY, { owner, name, labels: label.name }).repository.issues.nodes;
+		} catch (e) {
+			console.error(`  ${c.repo} label ${label.name}: ${e.message.split('\n')[0]}`);
+			continue;
+		}
 		for (const i of issues) {
-			const prStates = i.timelineItems.nodes.map(n => n.source?.state || n.subject?.state).filter(Boolean);
-			if (i.assignees.totalCount || prStates.includes('OPEN')) continue;
+			if (checked.has(i.number)) continue;
+			const prs = linkedPRs(i);
+			checked.set(i.number, prs);
+			if (i.assignees.totalCount || prs.some(p => p.state === 'OPEN')) continue;
+			if (prs.filter(p => p.state === 'CLOSED').length >= 2 || prs.some(p => p.aiFlag)) continue;
 			if (i.labels.nodes.some(l => excluded.has(l.name.toLowerCase()))) continue;
-			if (open.some(o => o.number === i.number)) continue;
+			if (dead[`${d.nameWithOwner}#${i.number}`]) continue;
 			open.push(i);
 		}
 	}
+	const counts = [...checked.values()];
+	const crowding = {
+		issues_checked: counts.length,
+		with_2plus_prs: counts.filter(prs => prs.length >= 2).length,
+		share_2plus_prs: counts.length ? +(counts.filter(prs => prs.length >= 2).length / counts.length).toFixed(2) : 0,
+		ai_flagged_prs: counts.flat().filter(p => p.aiFlag).length,
+	};
+	const saturated = Boolean(c.skip_reason) || (crowding.issues_checked >= 5 && crowding.share_2plus_prs >= 0.5) || crowding.ai_flagged_prs >= 2;
+	if (saturated) open = [];
 
 	const r = {
 		repo: d.nameWithOwner,
@@ -199,6 +249,9 @@ for (const c of candidates) {
 		median_merge_days: mergeDays.length ? +median(mergeDays).toFixed(1) : null,
 		task_labels: taskLabels.map(l => l.name),
 		open_tasks: open.length,
+		crowding,
+		saturated,
+		saturated_reason: c.skip_reason ?? (saturated ? `${crowding.with_2plus_prs} of ${crowding.issues_checked} labeled issues already have 2+ PRs; ${crowding.ai_flagged_prs} linked PRs flagged as AI output` : null),
 	};
 	r.score = score(r);
 	repos.push(r);
@@ -222,7 +275,7 @@ for (const c of candidates) {
 			fit: Math.round(fit),
 		});
 	}
-	console.error(`${r.repo}: score ${r.score}, policy ${r.policy}, ${open.length} open tasks`);
+	console.error(`${r.repo}: score ${r.score}, policy ${r.policy}, ${open.length} open tasks, crowding ${crowding.with_2plus_prs}/${crowding.issues_checked} flagged ${crowding.ai_flagged_prs}${saturated ? ' SATURATED' : ''}`);
 }
 
 repos.sort((a, b) => b.score - a.score);

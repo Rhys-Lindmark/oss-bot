@@ -19,13 +19,14 @@ const ledger = read('ledger.json').entries;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const POLICY = {
-	'accepts-ai-prs': 'accepts AI PRs',
+	'accepts-ai-prs': 'accepts AI-generated PRs, with its disclosure',
 	unconfirmed: 'not yet read',
 	unstated: 'no policy found',
-	'human-owned': 'AI may assist; code and PR text must be yours',
+	'human-owned': 'human-authored only (AI may assist)',
 	banned: 'banned',
 };
-const accepting = (r) => r.policy === 'accepts-ai-prs';
+const accepting = (r) => r.policy === 'accepts-ai-prs' && !r.saturated;
+const crowded = (r) => r.policy === 'accepts-ai-prs' && r.saturated;
 const blockedPolicy = (r) => ['banned', 'human-owned'].includes(r.policy);
 const pending = (r) => !accepting(r) && !blockedPolicy(r);
 const policyCell = (r) => {
@@ -80,7 +81,7 @@ p.muted { font-size: 0.95rem; }
 ${ledgerHtml}
 
 <h2>Top tasks</h2>
-<p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, in repos whose rules accept AI-written PRs. Sorted by repo score, then fresher and quieter issues first.</p>
+<p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, fewer than two closed PRs and none flagged as AI output, in repos whose rules accept AI-generated PRs and that aren't crowded. Sorted by repo score, then fresher and quieter issues first.</p>
 <table>
 <thead><tr><th>Issue</th><th>Repo</th><th>Machine check</th><th>Opened</th></tr></thead>
 <tbody>
@@ -89,11 +90,20 @@ ${tasks.map((t) => `<tr><td><a href="${esc(t.url)}">${esc(t.title)}</a></td><td>
 </table>
 
 <h2>Repos that accept AI PRs</h2>
-<p class="muted">Confirmed by reading each project's contributing pages, AI policy, PR guide and template; the strictest wins. Score adds up: how well a machine can check the work, how often outside PRs merge and how fast, open tasks, activity and reach.</p>
+<p class="muted">Confirmed by reading each project's contributing pages, AI policy, PR guide and template; the strictest wins. Score adds up how well a machine can check the work, how often outside PRs merge and how fast, open tasks and activity, minus crowding (issues that already drew 2+ PRs). Reach counts only a little, so quieter projects rank above famous, swarmed ones.</p>
 <table>
-<thead><tr><th>Score</th><th>Repo</th><th>AI policy</th><th>Machine check</th><th>Outside PRs merged</th><th>Median days to merge</th><th>Open tasks</th></tr></thead>
+<thead><tr><th>Score</th><th>Repo</th><th>AI policy</th><th>Machine check</th><th>Outside PRs merged</th><th>Median days to merge</th><th>Issues with 2+ PRs</th><th>Open tasks</th></tr></thead>
 <tbody>
-${repos.filter(accepting).map((r) => `<tr><td>${r.score}</td><td><a href="${esc(r.url)}">${esc(r.repo)}</a><div class="muted">${esc(r.area)}</div></td><td>${policyCell(r)}</td><td>${esc(r.oracle)}</td><td>${pct(r.outside_merged_share)}</td><td>${r.median_merge_days ?? '–'}</td><td>${r.open_tasks}</td></tr>`).join('\n')}
+${repos.filter(accepting).sort((a, b) => (b.open_tasks > 0) - (a.open_tasks > 0) || b.score - a.score).map((r) => `<tr><td>${r.score}</td><td><a href="${esc(r.url)}">${esc(r.repo)}</a><div class="muted">${esc(r.area)}</div></td><td>${policyCell(r)}</td><td>${esc(r.oracle)}</td><td>${pct(r.outside_merged_share)}</td><td>${r.median_merge_days ?? '–'}</td><td>${r.crowding.issues_checked ? `${r.crowding.with_2plus_prs} of ${r.crowding.issues_checked}` : '–'}</td><td>${r.open_tasks}</td></tr>`).join('\n')}
+</tbody>
+</table>
+
+<h2>Crowded with AI PRs</h2>
+<p class="muted">These accept AI PRs on paper, but their easy issues already draw 2+ PRs each, or maintainers have flagged AI PRs as unwanted. One more agent PR costs them more than it helps, so no tasks are taken from them.</p>
+<table>
+<thead><tr><th>Repo</th><th>Why</th></tr></thead>
+<tbody>
+${repos.filter(crowded).map((r) => `<tr><td><a href="${esc(r.url)}">${esc(r.repo)}</a></td><td>${esc(r.saturated_reason)}</td></tr>`).join('\n')}
 </tbody>
 </table>
 

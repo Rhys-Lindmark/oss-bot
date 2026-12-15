@@ -2,8 +2,8 @@
 	"_about": "Policies confirmed by reading the project's pages (CONTRIBUTING, AI policy, PR guide, PR template, AGENTS.md; strictest wins). accepts-ai-prs | human-owned | banned | unstated. Overrides the keyword guess in score.mjs.",
 	"repos": {
 		"bevyengine/bevy": {
-			"policy": "human-owned",
-			"note": "AI use tolerated with disclosure, but the PR guide says \"Do not use AI to generate code\"; no AI-written PR text.",
+			"policy": "banned",
+			"note": "For agent-written code, effectively banned: the PR guide says \"Do not use AI to generate code\". The AI policy tolerates limited human-driven AI help with disclosure.",
 			"source": "https://github.com/bevyengine/bevy-website/blob/main/content/learn/contribute/helping-out/opening-pull-requests.md"
 		},
 		"astral-sh/ruff": {
