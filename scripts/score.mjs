@@ -149,8 +149,11 @@ function score(r) {
 	// ones, whose easy issues are swarmed by other agents. Crowding is measured, then subtracted.
 	const reach = Math.min(Math.log10(Math.max(r.stars, 1)) * 1.5, 6); // up to 6
 	const crowd = Math.round(r.crowding.share_2plus_prs * 30) + r.crowding.ai_flagged_prs * 5;
-	if (r.saturated) return Math.max(0, Math.round(POLICY_POINTS[r.policy] + oracle - crowd));
-	return Math.max(0, Math.round(POLICY_POINTS[r.policy] + recent + oracle + outside + speed + tasks + reach - crowd));
+	// A human-only step (CLA signature, "verified with human use", no autonomous agents, human
+	// replies) means an agent can't carry a fix to an open PR alone, so those repos rank lower.
+	const humanStep = r.human_step ? 20 : 0;
+	if (r.saturated) return Math.max(0, Math.round(POLICY_POINTS[r.policy] + oracle - crowd - humanStep));
+	return Math.max(0, Math.round(POLICY_POINTS[r.policy] + recent + oracle + outside + speed + tasks + reach - crowd - humanStep));
 }
 
 const repos = [];
@@ -243,6 +246,7 @@ for (const c of candidates) {
 		policy_guess: override ? null : guess.policy,
 		policy_excerpt: excerpt,
 		policy_source,
+		human_step: override?.human_step ?? null,
 		agent_files: agentFiles,
 		oracle: c.oracle,
 		oracle_strength: c.oracle_strength,
@@ -274,6 +278,7 @@ for (const c of candidates) {
 			updated: i.updatedAt.slice(0, 10),
 			oracle: r.oracle,
 			policy: r.policy,
+			human_step: r.human_step,
 			fit: Math.round(fit),
 		});
 	}

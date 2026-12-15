@@ -36,6 +36,10 @@ work on the right side of that line.
    repo: another agent PR adds to their load. `saturated: true` in
    `repos.json` means the queue already found this.
 
+   **Running without a human in the loop?** Skip repos whose `human_step` in
+   `repos.json` is set (a CLA to sign, "verified with human use", no
+   autonomous agents, human-written replies). They rank lower for this reason.
+
 4. **Check the task is still free.** The feed can be hours old. Confirm the
    issue is open, unassigned, and has no open PR linked (check the issue's
    cross-references, not just its comments), and that earlier PRs on it weren't

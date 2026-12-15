@@ -49,12 +49,16 @@
 		"modelcontextprotocol/python-sdk": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose AI in the PR (checkbox + one line); PR must link an issue assigned to you or labeled help wanted, else auto-closed. No autonomous agents.",
-			"source": "https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions"
+			"source": "https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md#ai-assisted-contributions",
+			"human_step": "No autonomous agents; issue must be assigned to you or labeled help wanted",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"modelcontextprotocol/typescript-sdk": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose any AI use and its extent. Comment on the issue to get assigned first. Small focused PRs.",
-			"source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md"
+			"source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md",
+			"human_step": "Get assigned to the issue first",
+			"human_step_kind": "issue-gating"
 		},
 		"openstreetmap/iD": {
 			"policy": "human-owned",
@@ -99,17 +103,23 @@
 		"ggml-org/llama.cpp": {
 			"policy": "accepts-ai-prs",
 			"note": "AI code allowed, user 100% responsible. PR template AI disclosure; Assisted-by trailer; posted text ends with 'Written with <tool>'. No autonomous agents, batch PRs, busywork or duplicates.",
-			"source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md"
+			"source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"vllm-project/vllm": {
 			"policy": "accepts-ai-prs",
 			"note": "Pure agent PRs not allowed; human reviews every line and runs tests. Say AI was used in the PR description, add an Assisted-by trailer, run the /pr-checklist skill, no busywork PRs.",
-			"source": "https://github.com/vllm-project/vllm/blob/main/docs/contributing/README.md#ai-assisted-contributions"
+			"source": "https://github.com/vllm-project/vllm/blob/main/docs/contributing/README.md#ai-assisted-contributions",
+			"human_step": "Human reviews every line and runs the tests; no pure agent PRs",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"huggingface/transformers": {
 			"policy": "accepts-ai-prs",
 			"note": "No AI ban, but PRs only for issues you opened that a maintainer labeled triaged, or contributions-welcome / New model. No AI bug-hunting, no tiny PRs, one open PR at a time. Not queued: PRs only for issues you opened that maintainers triaged.",
-			"source": "https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md"
+			"source": "https://github.com/huggingface/transformers/blob/main/CONTRIBUTING.md",
+			"human_step": "Only issues you opened that a maintainer triaged",
+			"human_step_kind": "issue-gating"
 		},
 		"ollama/ollama": {
 			"policy": "unstated",
@@ -169,17 +179,23 @@
 		"pytorch/pytorch": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose AI content in the PR template's 'Agent details' section or a quote block with human commentary. PR needs an issue labeled actionable. No autonomous agents.",
-			"source": "https://github.com/pytorch/pytorch/blob/main/AI_POLICY.md"
+			"source": "https://github.com/pytorch/pytorch/blob/main/AI_POLICY.md",
+			"human_step": "No autonomous agents; issue must be labeled actionable",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"python/cpython": {
 			"policy": "accepts-ai-prs",
 			"note": "Human must review and explain in their own words; disclosure appreciated, not required. AI PRs on issues labeled 'easy' are closed. Never alter tests to pass. Queue skips 'easy' issues.",
-			"source": "https://devguide.python.org/getting-started/ai-tools/index.html"
+			"source": "https://devguide.python.org/getting-started/ai-tools/index.html",
+			"human_step": "Human must review and explain in their own words",
+			"human_step_kind": "human-replies"
 		},
 		"ghostty-org/ghostty": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose all AI use (tool and extent) and understand all code. First-time contributors need a human-written vouch request approved first. No AI media.",
-			"source": "https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md"
+			"source": "https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md",
+			"human_step": "First-time contributors need a human-written vouch request approved",
+			"human_step_kind": "issue-gating"
 		},
 		"go-gitea/gitea": {
 			"policy": "accepts-ai-prs",
@@ -189,12 +205,16 @@
 		"aaif-goose/goose": {
 			"policy": "accepts-ai-prs",
 			"note": "Use AI any way you want; unreviewed vibe-coded PRs closed. PR must implement an issue at Ready status on the project board. Issues must be human-written. Not queued: tasks come from its project board, not labels.",
-			"source": "https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING.md"
+			"source": "https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING.md",
+			"human_step": "Issues must be human-written; only Ready issues on the project board",
+			"human_step_kind": "issue-gating"
 		},
 		"psf/requests": {
 			"policy": "accepts-ai-prs",
 			"note": "LLM tools OK; human owns copyright and every line. No AI Co-authored-by trailers. No unsupervised agents; no AI review comments.",
-			"source": "https://github.com/psf/requests/blob/main/.github/AI_POLICY.md"
+			"source": "https://github.com/psf/requests/blob/main/.github/AI_POLICY.md",
+			"human_step": "No unsupervised agents",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"flutter/flutter": {
 			"policy": "accepts-ai-prs",
@@ -204,12 +224,16 @@
 		"kubernetes/kubernetes": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose AI in the PR template. No AI co-author or Assisted-by trailers; AI-written commit messages and large AI PRs not allowed. Answer reviewers yourself.",
-			"source": "https://github.com/kubernetes/community/blob/master/contributors/guide/contributing.md#ai-guidance"
+			"source": "https://github.com/kubernetes/community/blob/master/contributors/guide/contributing.md#ai-guidance",
+			"human_step": "Answer reviewers yourself; no AI-written commit messages",
+			"human_step_kind": "human-replies"
 		},
 		"Homebrew/brew": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose AI use and tool in the PR; review all AI content first. Commits need a human author. Answer maintainers yourself. Non-maintainers: one AI PR open at a time.",
-			"source": "https://docs.brew.sh/Responsible-AI-Usage"
+			"source": "https://docs.brew.sh/Responsible-AI-Usage",
+			"human_step": "Commits need a human author; answer maintainers yourself",
+			"human_step_kind": "human-replies"
 		},
 		"apache/airflow": {
 			"policy": "accepts-ai-prs",
@@ -219,32 +243,44 @@
 		"zulip/zulip": {
 			"policy": "accepts-ai-prs",
 			"note": "AI code OK if you understand and test it. LLM-written PR description allowed only if you read and own it. Don't point an LLM at code to find bugs.",
-			"source": "https://github.com/zulip/zulip/blob/main/CONTRIBUTING.md#ai-use-policy-and-guidelines"
+			"source": "https://github.com/zulip/zulip/blob/main/CONTRIBUTING.md#ai-use-policy-and-guidelines",
+			"human_step": "Don't point an LLM at code to find bugs; the human must own the PR text",
+			"human_step_kind": "human-replies"
 		},
 		"RustPython/RustPython": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose all AI use in the PR description and an Assisted-by trailer (no Co-authored-by for AI). Human-verified; AI PRs may be closed at maintainer discretion.",
-			"source": "https://github.com/RustPython/.github/blob/main/AI_POLICY.md"
+			"source": "https://github.com/RustPython/.github/blob/main/AI_POLICY.md",
+			"human_step": "A human must verify the change by using it (\"fully verified with human use\")",
+			"human_step_kind": "human-verification"
 		},
 		"apache/arrow": {
 			"policy": "accepts-ai-prs",
 			"note": "AI PRs OK with real human engagement; PR template asks how AI was used. Keep PRs small; agents must not ping maintainers.",
-			"source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code"
+			"source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
+			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"apache/datafusion": {
 			"policy": "accepts-ai-prs",
 			"note": "AI-assisted PRs welcome with task-specific human supervision; no autonomous agents or unreviewed dumps. Understand the PR end to end.",
-			"source": "https://github.com/apache/datafusion/blob/main/docs/source/contributor-guide/ai-policy.md"
+			"source": "https://github.com/apache/datafusion/blob/main/docs/source/contributor-guide/ai-policy.md",
+			"human_step": "Task-specific human supervision; no autonomous agents",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"influxdata/telegraf": {
 			"policy": "accepts-ai-prs",
 			"note": "AI code accepted if you review, understand and test it; no license conflicts. PR template has AI-use checkboxes.",
-			"source": "https://www.influxdata.com/ai-generated-code-contributions-policy/"
+			"source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
+			"human_step": "Sign the InfluxData CLA",
+			"human_step_kind": "cla"
 		},
 		"pytest-dev/pytest": {
 			"policy": "accepts-ai-prs",
 			"note": "AI tools welcome; human understands and owns it. Unsupervised agentic PRs closed and banned. Credit AI in an Assisted-by trailer (PR template checkbox). Changelog file needed.",
-			"source": "https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy"
+			"source": "https://github.com/pytest-dev/pytest/blob/main/CONTRIBUTING.rst#aillm-assisted-contributions-policy",
+			"human_step": "Unsupervised agentic PRs are closed and their authors banned",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"kornia/kornia": {
 			"policy": "accepts-ai-prs",
@@ -259,17 +295,23 @@
 		"pypa/pip": {
 			"policy": "accepts-ai-prs",
 			"note": "Human owns copyright and every line; no AI Co-authored-by trailers; no unsupervised agents. PR template asks which AI tools were used.",
-			"source": "https://github.com/pypa/pip/blob/main/AI_POLICY.md"
+			"source": "https://github.com/pypa/pip/blob/main/AI_POLICY.md",
+			"human_step": "No unsupervised agents",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"dlt-hub/dlt": {
 			"policy": "accepts-ai-prs",
 			"note": "AI-assisted allowed; no AI co-author or tool footers. No autonomous agents; PR description written or carefully reviewed by a human. Approved issue required.",
-			"source": "https://github.com/dlt-hub/dlt/blob/devel/CONTRIBUTING.md#ai-assisted-contributions"
+			"source": "https://github.com/dlt-hub/dlt/blob/devel/CONTRIBUTING.md#ai-assisted-contributions",
+			"human_step": "No autonomous agents; PR text written or carefully reviewed by a human; approved issue required",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"netbox-community/netbox": {
 			"policy": "accepts-ai-prs",
 			"note": "AI code and AI-drafted PR descriptions OK if reviewed. Gates: issue must be assigned to you; only vouched contributors may open PRs (Rhys writes the vouch request himself). Issues/comments in your own words; agents never open issues.",
-			"source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md"
+			"source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"human_step_kind": "issue-gating"
 		},
 		"biomejs/biome": {
 			"policy": "human-owned",
@@ -279,7 +321,9 @@
 		"lima-vm/lima": {
 			"policy": "accepts-ai-prs",
 			"note": "AI welcome; human reviews/edits all content, adds own DCO Signed-off-by, discloses with Assisted-by. Reply to review comments yourself, not via AI.",
-			"source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md"
+			"source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
+			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"human_step_kind": "human-replies"
 		},
 		"libgit2/pygit2": {
 			"policy": "accepts-ai-prs",
@@ -294,7 +338,9 @@
 		"n0-computer/iroh": {
 			"policy": "accepts-ai-prs",
 			"note": "AI code allowed. PR must link an issue labelled ready-for-pr or it is auto-closed. Keep prose short and human; extra AI content inside <details>.",
-			"source": "https://github.com/n0-computer/iroh/blob/main/AI_POLICY.md"
+			"source": "https://github.com/n0-computer/iroh/blob/main/AI_POLICY.md",
+			"human_step": "A maintainer must label the issue ready-for-pr first",
+			"human_step_kind": "issue-gating"
 		},
 		"apache/kvrocks": {
 			"policy": "accepts-ai-prs",
@@ -304,7 +350,9 @@
 		"go-delve/delve": {
 			"policy": "accepts-ai-prs",
 			"note": "Ghostty-style: disclose all AI use; AI PRs only for accepted issues; code must be verified by real use.",
-			"source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md"
+			"source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"human_step_kind": "human-verification"
 		},
 		"xarray-contrib/xarray-spatial": {
 			"policy": "accepts-ai-prs",
@@ -314,7 +362,9 @@
 		"secdev/scapy": {
 			"policy": "accepts-ai-prs",
 			"note": "Every commit needs the AI-Assisted tag; >90% test coverage; no AI-written docs in doc/; don't answer maintainers with AI. GPL-2.0.",
-			"source": "https://github.com/secdev/scapy/blob/master/CONTRIBUTING.md#ai-assisted-reports-and-prs"
+			"source": "https://github.com/secdev/scapy/blob/master/CONTRIBUTING.md#ai-assisted-reports-and-prs",
+			"human_step": "Replies to maintainers must be the human's own",
+			"human_step_kind": "human-replies"
 		},
 		"rubocop/rubocop": {
 			"policy": "accepts-ai-prs",
@@ -334,7 +384,9 @@
 		"JuliaLang/julia": {
 			"policy": "accepts-ai-prs",
 			"note": "Disclose substantive AI contributions; Assisted-by: <tool> (<model>) trailer; the human opens the PR after reviewing it.",
-			"source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md"
+			"source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"human_step_kind": "no-autonomous-agents"
 		},
 		"cybertec-postgresql/pgwatch": {
 			"policy": "accepts-ai-prs",

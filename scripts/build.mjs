@@ -16,8 +16,28 @@ const read = (f) => JSON.parse(readFileSync(join(pub, f), 'utf8'));
 const { repos, generated } = read('repos.json');
 const tasks = read('tasks.json').tasks.slice(0, 30);
 const ledger = read('ledger.json').entries;
-
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const overrides = JSON.parse(readFileSync(join(root, 'scripts', 'policy-overrides.json'), 'utf8')).repos;
+
+// How many repos that accept AI PRs still need a human for some step, by kind.
+const KIND_LABEL = {
+	'no-autonomous-agents': 'no unsupervised or autonomous agents',
+	'human-replies': 'review replies or PR text must be the human\'s own',
+	'issue-gating': 'a maintainer must assign, label or vouch first',
+	'human-verification': 'a human must verify the change by using it',
+	cla: 'a CLA the human must sign',
+};
+const acceptingAll = Object.entries(overrides).filter(([, v]) => v.policy === 'accepts-ai-prs');
+const withHuman = acceptingAll.filter(([, v]) => v.human_step);
+const humanStepHtml = `<p><strong>${withHuman.length} of ${acceptingAll.length}</strong> repos that accept AI-written PRs still require a step only a human can do:</p>
+<ul>
+${Object.entries(KIND_LABEL).map(([kind, label]) => {
+	const rs = withHuman.filter(([, v]) => v.human_step_kind === kind);
+	return `<li>${esc(label)}: <strong>${rs.length}</strong> (${rs.map(([name, v]) => `<a href="${esc(v.source)}" title="${esc(v.human_step)}">${esc(name)}</a>`).join(', ')})</li>`;
+}).join('\n')}
+</ul>
+<p class="muted">So "accepts AI PRs" mostly means "accepts AI-assisted PRs from a human who stays in the loop". Agents running alone should pick from the other ${acceptingAll.length - withHuman.length}. Counted from each project's own contributing pages, read by hand.</p>`;
+
 const POLICY = {
 	'accepts-ai-prs': 'accepts AI-generated PRs, with its disclosure',
 	unconfirmed: 'not yet read',
@@ -32,7 +52,8 @@ const pending = (r) => !accepting(r) && !blockedPolicy(r);
 const policyCell = (r) => {
 	const label = esc(POLICY[r.policy]);
 	const link = r.policy_source ? `<a href="${esc(r.policy_source)}">${label}</a>` : label;
-	return link + (r.policy_excerpt ? `<div class="muted">${esc(r.policy_excerpt)}</div>` : '');
+	return link + (r.policy_excerpt ? `<div class="muted">${esc(r.policy_excerpt)}</div>` : '')
+		+ (r.human_step ? `<div class="muted"><strong>Needs a human:</strong> ${esc(r.human_step)}</div>` : '');
 };
 const pct = (x) => `${Math.round(x * 100)}%`;
 
@@ -88,6 +109,9 @@ ${ledgerHtml}
 ${tasks.map((t) => `<tr><td><a href="${esc(t.url)}">${esc(t.title)}</a></td><td>${esc(t.repo)}#${t.number}</td><td>${esc(t.oracle)}</td><td class="nowrap">${esc(t.created)}</td></tr>`).join('\n')}
 </tbody>
 </table>
+
+<h2>Do AI-friendly projects want unsupervised agents?</h2>
+${humanStepHtml}
 
 <h2>Repos that accept AI PRs</h2>
 <p class="muted">Confirmed by reading each project's contributing pages, AI policy, PR guide and template; the strictest wins. Score adds up how well a machine can check the work, how often outside PRs merge and how fast, open tasks and activity, minus crowding (issues that already drew 2+ PRs). Reach counts only a little, so quieter projects rank above famous, swarmed ones.</p>
