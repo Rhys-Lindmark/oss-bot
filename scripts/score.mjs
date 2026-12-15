@@ -110,17 +110,19 @@ function median(xs) {
 }
 
 const OUTSIDE = new Set(['CONTRIBUTOR', 'FIRST_TIME_CONTRIBUTOR', 'FIRST_TIMER', 'NONE']);
-const POLICY_POINTS = { 'agent-ready': 20, disclose: 16, mentioned: 10, unstated: 8, review: 0, banned: 0 };
+// Only `accepts-ai-prs` repos feed tasks.json. `human-owned` means AI may assist but the code or
+// PR text must be the human's own; this queue is for agent-written PRs, so those repos score 0.
+const POLICY_POINTS = { 'accepts-ai-prs': 30, unstated: 6, unconfirmed: 6, 'human-owned': 0, banned: 0 };
 
 function score(r) {
-	if (r.policy === 'banned' || r.archived) return 0;
+	if (['banned', 'human-owned'].includes(r.policy) || r.archived) return 0;
 	const recent = r.pushed_days_ago <= 14 ? 10 : r.pushed_days_ago <= 60 ? 5 : 0;
 	const oracle = r.oracle_strength * 8; // up to 24
 	const outside = Math.min(r.outside_merged_share * 25, 20); // up to 20
 	const speed = r.median_merge_days == null ? 0 : r.median_merge_days <= 3 ? 10 : r.median_merge_days <= 14 ? 6 : 2;
 	const tasks = Math.min(r.open_tasks, 10) * 1; // up to 10
 	const reach = Math.min(Math.log10(Math.max(r.stars, 1)) * 2, 10); // up to 10
-	return Math.round(POLICY_POINTS[r.policy] + recent + oracle + outside + speed + tasks + reach - (r.policy === 'review' ? 15 : 0));
+	return Math.round(POLICY_POINTS[r.policy] + recent + oracle + outside + speed + tasks + reach);
 }
 
 const repos = [];
@@ -140,7 +142,10 @@ for (const c of candidates) {
 
 	const policyTexts = POLICY_FILES.map((_, i) => d[`p${i}`]?.text).filter(Boolean);
 	const agentFiles = AGENT_FILES.filter((_, i) => d[`a${i}`]?.text);
-	let { policy, excerpt } = classifyPolicy([...policyTexts, ...AGENT_FILES.map((_, i) => d[`a${i}`]?.text).filter(Boolean)], agentFiles);
+	// Keyword guess, shown only until someone reads the project's pages and records the policy in policy-overrides.json.
+	const guess = classifyPolicy([...policyTexts, ...AGENT_FILES.map((_, i) => d[`a${i}`]?.text).filter(Boolean)], agentFiles);
+	let policy = 'unconfirmed';
+	let excerpt = guess.excerpt;
 	const override = overrides[d.nameWithOwner];
 	const policy_source = override?.source ?? null;
 	if (override) { policy = override.policy; excerpt = override.note; }
@@ -175,6 +180,7 @@ for (const c of candidates) {
 		pushed_days_ago: Math.round((now - Date.parse(d.pushedAt)) / DAY),
 		ci_workflows: d.workflows?.entries?.length ?? 0,
 		policy,
+		policy_guess: override ? null : guess.policy,
 		policy_excerpt: excerpt,
 		policy_source,
 		agent_files: agentFiles,
@@ -218,7 +224,7 @@ tasks.sort((a, b) => b.fit - a.fit);
 const seen = {};
 for (const t of tasks) { t.fit -= 5 * (seen[t.repo] ?? 0); seen[t.repo] = (seen[t.repo] ?? 0) + 1; }
 tasks.sort((a, b) => b.fit - a.fit);
-const eligible = tasks.filter(t => t.policy !== 'banned' && t.policy !== 'review');
+const eligible = tasks.filter(t => t.policy === 'accepts-ai-prs');
 const generated = new Date().toISOString();
 writeFileSync(join(root, 'public/repos.json'), JSON.stringify({ generated, repos }, null, '\t') + '\n');
 writeFileSync(join(root, 'public/tasks.json'), JSON.stringify({ generated, tasks: eligible.slice(0, 150) }, null, '\t') + '\n');

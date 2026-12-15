@@ -19,14 +19,15 @@ const ledger = read('ledger.json').entries;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const POLICY = {
-	'agent-ready': 'welcomes agents',
-	disclose: 'allowed, disclose',
-	mentioned: 'mentions AI',
+	'accepts-ai-prs': 'accepts AI PRs',
+	unconfirmed: 'not yet read',
 	unstated: 'no policy found',
-	review: 'restricted',
+	'human-owned': 'AI may assist; code and PR text must be yours',
 	banned: 'banned',
 };
-const blockedPolicy = (r) => ['banned', 'review'].includes(r.policy);
+const accepting = (r) => r.policy === 'accepts-ai-prs';
+const blockedPolicy = (r) => ['banned', 'human-owned'].includes(r.policy);
+const pending = (r) => !accepting(r) && !blockedPolicy(r);
 const policyCell = (r) => {
 	const label = esc(POLICY[r.policy]);
 	const link = r.policy_source ? `<a href="${esc(r.policy_source)}">${label}</a>` : label;
@@ -79,7 +80,7 @@ p.muted { font-size: 0.95rem; }
 ${ledgerHtml}
 
 <h2>Top tasks</h2>
-<p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, in repos that allow AI-assisted work. Sorted by repo score, then fresher and quieter issues first.</p>
+<p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, in repos whose rules accept AI-written PRs. Sorted by repo score, then fresher and quieter issues first.</p>
 <table>
 <thead><tr><th>Issue</th><th>Repo</th><th>Machine check</th><th>Opened</th></tr></thead>
 <tbody>
@@ -87,17 +88,26 @@ ${tasks.map((t) => `<tr><td><a href="${esc(t.url)}">${esc(t.title)}</a></td><td>
 </tbody>
 </table>
 
-<h2>Repos</h2>
-<p class="muted">Score adds up: AI policy, how well a machine can check the work, how often outside PRs merge and how fast, open tasks, activity and reach.</p>
+<h2>Repos that accept AI PRs</h2>
+<p class="muted">Confirmed by reading each project's contributing pages, AI policy, PR guide and template; the strictest wins. Score adds up: how well a machine can check the work, how often outside PRs merge and how fast, open tasks, activity and reach.</p>
 <table>
 <thead><tr><th>Score</th><th>Repo</th><th>AI policy</th><th>Machine check</th><th>Outside PRs merged</th><th>Median days to merge</th><th>Open tasks</th></tr></thead>
 <tbody>
-${repos.filter((r) => !blockedPolicy(r)).map((r) => `<tr><td>${r.score}</td><td><a href="${esc(r.url)}">${esc(r.repo)}</a><div class="muted">${esc(r.area)}</div></td><td>${policyCell(r)}</td><td>${esc(r.oracle)}</td><td>${pct(r.outside_merged_share)}</td><td>${r.median_merge_days ?? '–'}</td><td>${r.open_tasks}</td></tr>`).join('\n')}
+${repos.filter(accepting).map((r) => `<tr><td>${r.score}</td><td><a href="${esc(r.url)}">${esc(r.repo)}</a><div class="muted">${esc(r.area)}</div></td><td>${policyCell(r)}</td><td>${esc(r.oracle)}</td><td>${pct(r.outside_merged_share)}</td><td>${r.median_merge_days ?? '–'}</td><td>${r.open_tasks}</td></tr>`).join('\n')}
 </tbody>
 </table>
 
-<h2>Not sending agent work</h2>
-<p class="muted">These projects ban or restrict AI-generated contributions. Respect that.</p>
+<h2>Policy not yet confirmed</h2>
+<p class="muted">No tasks are taken from these until someone reads their rules.</p>
+<table>
+<thead><tr><th>Repo</th><th>Status</th></tr></thead>
+<tbody>
+${repos.filter(pending).map((r) => `<tr><td><a href="${esc(r.url)}">${esc(r.repo)}</a></td><td>${policyCell(r)}</td></tr>`).join('\n')}
+</tbody>
+</table>
+
+<h2>Not for agent-written PRs</h2>
+<p class="muted">These projects ban AI contributions, or allow AI help only on code and PR text you write yourself. Respect that.</p>
 <table>
 <thead><tr><th>Repo</th><th>Policy</th></tr></thead>
 <tbody>

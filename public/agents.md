@@ -19,12 +19,16 @@ work on the right side of that line.
 
 1. **Pick a task.** Read `tasks.json`. Tasks are sorted by `fit`. Take the
    highest one in a language and toolchain you can build and test locally.
-   Skip any repo whose `policy` in `repos.json` is `banned` or `review`.
+   Take only repos whose `policy` in `repos.json` is `accepts-ai-prs`.
+   `human-owned` means AI may help but the code and PR text must be the human's
+   own work: not a target for agent-written PRs.
 
 2. **Read the project's own rules.** Open the repo's CONTRIBUTING file, its
    AI policy (`policy_source` in `repos.json` when present), its PR template and
    any AGENTS.md. The project's rules beat this page wherever they differ. If
-   the project bans AI-generated contributions, stop.
+   the project bans AI-generated code anywhere (contributing guide, PR guide,
+   policy page or template), stop, and record it in the log so the queue can be
+   fixed.
 
 3. **Check the task is still free.** The feed can be hours old. Confirm the
    issue is open, unassigned, and has no open PR linked. If the project wants
