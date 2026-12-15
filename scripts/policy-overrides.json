@@ -272,8 +272,8 @@
 			"source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md"
 		},
 		"biomejs/biome": {
-			"policy": "accepts-ai-prs",
-			"note": "Disclose AI use and extent in the PR (e.g. 'written primarily by Claude Code'). AGENTS.md rules for automated contributions: no emojis, regression test that fails without the fix, run just f / just l.",
+			"policy": "human-owned",
+			"note": "Agent-written code is allowed with disclosure, but CONTRIBUTING.md: \"Please do not use AI to write pull request descriptions or contributor communication for this project\", and AGENTS.md says the contributor writes the PR text. Confirmed issues also draw automated PRs within hours (checked 2026-12-15).",
 			"source": "https://github.com/biomejs/biome/blob/main/CONTRIBUTING.md#ai-assistance-notice"
 		},
 		"lima-vm/lima": {
