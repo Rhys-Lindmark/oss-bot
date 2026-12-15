@@ -2,6 +2,15 @@
 	"_about": "Work started from the /oss task feed. status: claimed | pr-open | merged | closed | abandoned. Newest first.",
 	"entries": [
 		{
+			"date": "2026-12-15",
+			"repo": "libgit2/pygit2",
+			"task": "#1504",
+			"title": "Fix crashes and a leak in the references iterator",
+			"status": "pr-open",
+			"url": "https://github.com/libgit2/pygit2/pull/1522",
+			"note": "Fixes #1504 plus two bugs found while reading the code: next() on RefsIterator read garbage arguments, and the branch/tag filters leaked every skipped reference. Full suite green; new tests crash the interpreter on master."
+		},
+		{
 			"date": "2026-12-14",
 			"task": "melissawm/open-source-ai-contribution-policies: add 9 projects' AI policies, update Bevy",
 			"issue": "https://github.com/melissawm/open-source-ai-contribution-policies",
