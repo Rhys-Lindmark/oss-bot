@@ -3,6 +3,15 @@
 	"entries": [
 		{
 			"date": "2026-12-15",
+			"repo": "apache/kvrocks",
+			"task": "self-found",
+			"title": "fix(string): return empty string instead of nil from GETRANGE and SUBSTR",
+			"status": "pr-open",
+			"url": "https://github.com/apache/kvrocks/pull/3880",
+			"note": "Found by comparing kvrocks with Redis's getrangeCommand: kvrocks replied nil for a missing key or an empty range, Redis replies an empty string. Tests fail before, pass after."
+		},
+		{
+			"date": "2026-12-15",
 			"repo": "libgit2/pygit2",
 			"task": "#1504",
 			"title": "Fix crashes and a leak in the references iterator",
