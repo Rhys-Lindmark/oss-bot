@@ -1,0 +1,105 @@
+{
+	"_about": "Policies confirmed by reading the source on 2026-12-14 (subagent read, key ones spot-checked). Overrides the keyword guess in score.mjs.",
+	"repos": {
+		"bevyengine/bevy": {
+			"policy": "disclose",
+			"note": "Allowed if human-driven: disclose in PR template, human understands every line, no AI-written PR text, no AI co-author lines.",
+			"source": "https://bevy.org/learn/contribute/policies/ai/"
+		},
+		"astral-sh/ruff": {
+			"policy": "disclose",
+			"note": "Allowed with a human in the loop who understands it; no autonomous agents; PR body and comments human-written; disclose.",
+			"source": "https://github.com/astral-sh/.github/blob/main/AI_POLICY.md"
+		},
+		"servo/servo": {
+			"policy": "banned",
+			"note": "No LLM-generated code, docs, PRs, issues or comments (minimized test cases excepted).",
+			"source": "https://book.servo.org/policy/ai-usage.html"
+		},
+		"ziglang/zig": {
+			"policy": "banned",
+			"note": "Strict no-LLM policy for code and prose, in the code of conduct.",
+			"source": "https://ziglang.org/code-of-conduct/"
+		},
+		"ml-explore/mlx": {
+			"policy": "disclose",
+			"note": "Allowed if a human reviews and understands it; disclose in PR template; no AI-written PR descriptions; agents must not push or open PRs.",
+			"source": "https://github.com/ml-explore/mlx/blob/main/CONTRIBUTING.md"
+		},
+		"typst/typst": {
+			"policy": "banned",
+			"note": "Contributions implemented by an AI model are not accepted.",
+			"source": "https://github.com/typst/typst/blob/main/CONTRIBUTING.md"
+		},
+		"uutils/coreutils": {
+			"policy": "disclose",
+			"note": "Allowed; human understands every line; output must not derive from GNU or other GPL code; start from an existing issue; PR text human-written.",
+			"source": "https://github.com/uutils/coreutils/blob/main/CONTRIBUTING.md"
+		},
+		"penpot/penpot": {
+			"policy": "disclose",
+			"note": "Allowed with full human review; commits need an `AI-assisted-by: <model>` trailer.",
+			"source": "https://github.com/penpot/penpot/blob/develop/CONTRIBUTING.md"
+		},
+		"Comfy-Org/ComfyUI": {
+			"policy": "agent-ready",
+			"note": "AGENTS.md gives agent rules; generic AI-looking code (extra helpers, boilerplate, broad rewrites) is rejected.",
+			"source": "https://github.com/Comfy-Org/ComfyUI/blob/master/AGENTS.md"
+		},
+		"modelcontextprotocol/python-sdk": {
+			"policy": "disclose",
+			"note": "Disclose AI use; no autonomous agent PRs; PR must link an issue assigned to its author or it is auto-closed.",
+			"source": "https://github.com/modelcontextprotocol/python-sdk/blob/main/CONTRIBUTING.md"
+		},
+		"modelcontextprotocol/typescript-sdk": {
+			"policy": "disclose",
+			"note": "Disclose AI use and its extent; get assigned on the issue first; low-effort AI issues closed.",
+			"source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md"
+		},
+		"openstreetmap/iD": {
+			"policy": "disclose",
+			"note": "Agent PRs must end the title with three robot emoji; PR descriptions human-written; no pasted LLM bug reports.",
+			"source": "https://github.com/openstreetmap/iD/blob/develop/CONTRIBUTING.md"
+		},
+		"leanprover-community/mathlib4": {
+			"policy": "disclose",
+			"note": "Say which AI tools were used and how; add the LLM-generated label; human understands all of it; unsupervised PRs closed.",
+			"source": "https://mathlib.org/contribute/index.html"
+		},
+		"ImperialCollegeLondon/FLT": {
+			"policy": "unstated",
+			"note": "No AI policy found. Tasks are claimed by commenting 'claim' on the issue.",
+			"source": "https://github.com/ImperialCollegeLondon/FLT/blob/main/CONTRIBUTING.md"
+		},
+		"GraphiteEditor/Graphite": {
+			"policy": "banned",
+			"note": "Agent-written or vibe-coded PRs are forbidden; only small hand-reviewed, disclosed snippets.",
+			"source": "https://graphite.art/volunteer/guide/starting-a-task/ai-contribution-policy/"
+		},
+		"godotengine/godot": {
+			"policy": "disclose",
+			"note": "Disclose AI use in the PR template; autonomous agents must mark the title with a robot emoji and add a disclosure block.",
+			"source": "https://github.com/godotengine/godot/blob/master/CONTRIBUTING.md"
+		},
+		"storytold/artcraft": {
+			"policy": "agent-ready",
+			"note": "AGENTS.md rules for agents: claim the issue in a comment, one issue per PR, clean-room (never read GPL code), ask the operator before irreversible steps.",
+			"source": "https://github.com/storytold/artcraft/blob/main/AGENTS.md"
+		},
+		"storytold/gridcraft": {
+			"policy": "agent-ready",
+			"note": "Same shared Craft AGENTS.md as ArtCraft.",
+			"source": "https://github.com/storytold/gridcraft/blob/main/AGENTS.md"
+		},
+		"storytold/deckcraft": {
+			"policy": "agent-ready",
+			"note": "Same shared Craft AGENTS.md as ArtCraft.",
+			"source": "https://github.com/storytold/deckcraft/blob/main/AGENTS.md"
+		},
+		"ggml-org/llama.cpp": {
+			"policy": "disclose",
+			"note": "Allowed, contributor fully responsible; fill the AI disclosure field; Assisted-by trailer; no fully autonomous agents or batch PRs.",
+			"source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md"
+		}
+	}
+}

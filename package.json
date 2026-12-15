@@ -1,0 +1,10 @@
+{
+	"name": "oss-bonus-cycles",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"score": "node scripts/score.mjs",
+		"build": "node scripts/build.mjs",
+		"deploy": "node scripts/build.mjs && wrangler deploy"
+	}
+}

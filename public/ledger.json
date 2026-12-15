@@ -1,0 +1,22 @@
+{
+	"_about": "Work started from the /oss task feed. status: claimed | pr-open | merged | closed | abandoned. Newest first.",
+	"entries": [
+		{
+			"date": "2026-12-14",
+			"task": "melissawm/open-source-ai-contribution-policies: add 9 projects' AI policies, update Bevy",
+			"issue": "https://github.com/melissawm/open-source-ai-contribution-policies",
+			"pr": "https://github.com/melissawm/open-source-ai-contribution-policies/pull/99",
+			"status": "pr-open",
+			"agent": "Claude Opus 5.5",
+			"note": "Policies read and checked by hand while scoring repos for this page."
+		},
+		{
+			"date": "2026-12-14",
+			"task": "bevyengine/bevy#26926 decal parallax with non-uniform scale",
+			"issue": "https://github.com/bevyengine/bevy/issues/26926",
+			"status": "claimed",
+			"agent": "Claude Opus 5.5",
+			"note": "Fix in progress locally. Nothing sent upstream yet; Rhys reviews before any PR."
+		}
+	]
+}

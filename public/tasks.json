@@ -1,0 +1,1909 @@
+{
+	"generated": "2026-12-15T00:28:59.552Z",
+	"tasks": [
+		{
+			"id": "bevyengine/bevy#26949",
+			"repo": "bevyengine/bevy",
+			"number": 26949,
+			"title": "Volumetric fog volumes are composited in ECS order, not back to front: a far `FogVolume` is drawn over a nearer one",
+			"url": "https://github.com/bevyengine/bevy/issues/26949",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-11",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 91
+		},
+		{
+			"id": "bevyengine/bevy#26978",
+			"repo": "bevyengine/bevy",
+			"number": 26978,
+			"title": "Feathers Testbed: Color Controls",
+			"url": "https://github.com/bevyengine/bevy/issues/26978",
+			"labels": [
+				"A-UI",
+				"C-Testing",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-13",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 86
+		},
+		{
+			"id": "leanprover-community/mathlib4#42275",
+			"repo": "leanprover-community/mathlib4",
+			"number": 42275,
+			"title": "Define a typeclass for GO-space",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/42275",
+			"labels": [
+				"good first issue",
+				"t-topology"
+			],
+			"comments": 5,
+			"created": "2026-07-30",
+			"updated": "2026-08-11",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 85
+		},
+		{
+			"id": "bevyengine/bevy#26977",
+			"repo": "bevyengine/bevy",
+			"number": 26977,
+			"title": "Feathers Testbed: Workspace & Navigation",
+			"url": "https://github.com/bevyengine/bevy/issues/26977",
+			"labels": [
+				"A-UI",
+				"C-Testing",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-13",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 81
+		},
+		{
+			"id": "leanprover-community/mathlib4#34960",
+			"repo": "leanprover-community/mathlib4",
+			"number": 34960,
+			"title": "Graph theory def: Vertex connectivity",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/34960",
+			"labels": [
+				"help-wanted",
+				"t-combinatorics"
+			],
+			"comments": 1,
+			"created": "2026-02-07",
+			"updated": "2026-04-24",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 79
+		},
+		{
+			"id": "bevyengine/bevy#26926",
+			"repo": "bevyengine/bevy",
+			"number": 26926,
+			"title": "Forward decal parallax is wrong for decals with non-uniform scale: the tangent is divided by the sum of the matrix columns instead of the per-axis scale",
+			"url": "https://github.com/bevyengine/bevy/issues/26926",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-11",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 76
+		},
+		{
+			"id": "ggml-org/llama.cpp#7559",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7559,
+			"title": "Refactor: Existing examples refactoring opportunities",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
+			"labels": [
+				"help wanted",
+				"refactoring"
+			],
+			"comments": 0,
+			"created": "2024-05-27",
+			"updated": "2024-05-27",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 73
+		},
+		{
+			"id": "leanprover-community/mathlib4#33238",
+			"repo": "leanprover-community/mathlib4",
+			"number": 33238,
+			"title": "Add delaborator checking canonicity of instances",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/33238",
+			"labels": [
+				"good first issue"
+			],
+			"comments": 1,
+			"created": "2025-12-23",
+			"updated": "2026-08-31",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 72
+		},
+		{
+			"id": "bevyengine/bevy#26753",
+			"repo": "bevyengine/bevy",
+			"number": 26753,
+			"title": "Feathers Testbed Scenes",
+			"url": "https://github.com/bevyengine/bevy/issues/26753",
+			"labels": [
+				"A-UI",
+				"C-Testing",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-02",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 71
+		},
+		{
+			"id": "leanprover-community/mathlib4#5617",
+			"repo": "leanprover-community/mathlib4",
+			"number": 5617,
+			"title": "Add typeclasses for smooth `(· • ·)`",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/5617",
+			"labels": [
+				"good first issue",
+				"t-differential-geometry"
+			],
+			"comments": 1,
+			"created": "2023-06-30",
+			"updated": "2026-05-06",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 67
+		},
+		{
+			"id": "ggml-org/llama.cpp#1865",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1865,
+			"title": "[IDEA] Global token enhancement/depression",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
+			"labels": [
+				"help wanted",
+				"research 🔬"
+			],
+			"comments": 1,
+			"created": "2023-06-15",
+			"updated": "2023-06-17",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 67
+		},
+		{
+			"id": "modelcontextprotocol/python-sdk#1335",
+			"repo": "modelcontextprotocol/python-sdk",
+			"number": 1335,
+			"title": "Using /.well-known/ OAuth endpoints behind custom path on GKE",
+			"url": "https://github.com/modelcontextprotocol/python-sdk/issues/1335",
+			"labels": [
+				"good first issue",
+				"question",
+				"auth",
+				"enhancement",
+				"P2",
+				"needs decision"
+			],
+			"comments": 5,
+			"created": "2025-09-02",
+			"updated": "2026-11-20",
+			"oracle": "pytest + spec conformance",
+			"policy": "disclose",
+			"fit": 67
+		},
+		{
+			"id": "bevyengine/bevy#26850",
+			"repo": "bevyengine/bevy",
+			"number": 26850,
+			"title": "Feathers Testbed: Collections & Scrolling",
+			"url": "https://github.com/bevyengine/bevy/issues/26850",
+			"labels": [
+				"C-Feature",
+				"A-UI",
+				"C-Testing",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-06",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 66
+		},
+		{
+			"id": "uutils/coreutils#8594",
+			"repo": "uutils/coreutils",
+			"number": 8594,
+			"title": "\"cargo install\" only build in English",
+			"url": "https://github.com/uutils/coreutils/issues/8594",
+			"labels": [
+				"good first issue",
+				"J - Locale"
+			],
+			"comments": 8,
+			"created": "2025-09-09",
+			"updated": "2026-11-27",
+			"oracle": "GNU coreutils test suite: share of tests passing",
+			"policy": "disclose",
+			"fit": 66
+		},
+		{
+			"id": "pyodide/pyodide#1824",
+			"repo": "pyodide/pyodide",
+			"number": 1824,
+			"title": "Re-use selenium browser cache for tests",
+			"url": "https://github.com/pyodide/pyodide/issues/1824",
+			"labels": [
+				"help wanted",
+				"testing",
+				"CI"
+			],
+			"comments": 0,
+			"created": "2021-09-09",
+			"updated": "2021-09-09",
+			"oracle": "Package build + test suite",
+			"policy": "agent-ready",
+			"fit": 66
+		},
+		{
+			"id": "modelcontextprotocol/typescript-sdk#1160",
+			"repo": "modelcontextprotocol/typescript-sdk",
+			"number": 1160,
+			"title": "Call schema on inputSchema validation failure",
+			"url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/1160",
+			"labels": [
+				"enhancement",
+				"P3",
+				"v2",
+				"help wanted",
+				"needs decision"
+			],
+			"comments": 6,
+			"created": "2025-11-24",
+			"updated": "2026-12-01",
+			"oracle": "Test suite + spec conformance",
+			"policy": "disclose",
+			"fit": 65
+		},
+		{
+			"id": "decidim/decidim#6544",
+			"repo": "decidim/decidim",
+			"number": 6544,
+			"title": "Debug for SMTP on system's tenants",
+			"url": "https://github.com/decidim/decidim/issues/6544",
+			"labels": [
+				"good first issue"
+			],
+			"comments": 3,
+			"created": "2020-09-18",
+			"updated": "2026-11-04",
+			"oracle": "RSpec suite",
+			"policy": "agent-ready",
+			"fit": 64
+		},
+		{
+			"id": "leanprover-community/mathlib4#34957",
+			"repo": "leanprover-community/mathlib4",
+			"number": 34957,
+			"title": "Graph theory def: Maximal/maximum matchings",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/34957",
+			"labels": [
+				"help-wanted",
+				"t-combinatorics"
+			],
+			"comments": 3,
+			"created": "2026-02-07",
+			"updated": "2026-11-25",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 62
+		},
+		{
+			"id": "bevyengine/bevy#26849",
+			"repo": "bevyengine/bevy",
+			"number": 26849,
+			"title": "Feathers Testbed: Remaining Inputs & Value Entry",
+			"url": "https://github.com/bevyengine/bevy/issues/26849",
+			"labels": [
+				"A-UI",
+				"C-Testing",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-06",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 61
+		},
+		{
+			"id": "ggml-org/llama.cpp#17861",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17861,
+			"title": "Feature Request: support the  multi-modal Bagel model",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17861",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"model",
+				"Review Complexity : High",
+				"mtmd"
+			],
+			"comments": 3,
+			"created": "2025-12-08",
+			"updated": "2026-10-25",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 60
+		},
+		{
+			"id": "pyodide/pyodide#5759",
+			"repo": "pyodide/pyodide",
+			"number": 5759,
+			"title": "Use GNU/BSD compatible syntax for sed and patch",
+			"url": "https://github.com/pyodide/pyodide/issues/5759",
+			"labels": [
+				"good first issue",
+				"OSSCA2025"
+			],
+			"comments": 1,
+			"created": "2025-07-12",
+			"updated": "2026-03-03",
+			"oracle": "Package build + test suite",
+			"policy": "agent-ready",
+			"fit": 60
+		},
+		{
+			"id": "modelcontextprotocol/typescript-sdk#1512",
+			"repo": "modelcontextprotocol/typescript-sdk",
+			"number": 1512,
+			"title": "[TRACKING] non compliance with SEP-986 / tool name validation",
+			"url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/1512",
+			"labels": [
+				"question",
+				"P2",
+				"improves spec compliance",
+				"needs maintainer",
+				"help wanted"
+			],
+			"comments": 8,
+			"created": "2026-02-10",
+			"updated": "2026-09-10",
+			"oracle": "Test suite + spec conformance",
+			"policy": "disclose",
+			"fit": 60
+		},
+		{
+			"id": "openstreetmap/iD#8154",
+			"repo": "openstreetmap/iD",
+			"number": 8154,
+			"title": "Cancel button on custom background doesn't revert background list option",
+			"url": "https://github.com/openstreetmap/iD/issues/8154",
+			"labels": [
+				"usability",
+				"help wanted",
+				"low priority"
+			],
+			"comments": 1,
+			"created": "2020-11-02",
+			"updated": "2026-11-10",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 58
+		},
+		{
+			"id": "leanprover-community/mathlib4#34958",
+			"repo": "leanprover-community/mathlib4",
+			"number": 34958,
+			"title": "Graph theory def: Minimal/minimum vertex covers",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/34958",
+			"labels": [
+				"help-wanted",
+				"t-combinatorics"
+			],
+			"comments": 3,
+			"created": "2026-02-07",
+			"updated": "2026-04-24",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 57
+		},
+		{
+			"id": "modelcontextprotocol/python-sdk#156",
+			"repo": "modelcontextprotocol/python-sdk",
+			"number": 156,
+			"title": "support logging to stderr in Jupyter Notebook Environments.",
+			"url": "https://github.com/modelcontextprotocol/python-sdk/issues/156",
+			"labels": [
+				"bug",
+				"good first issue",
+				"ready for work",
+				"P3"
+			],
+			"comments": 25,
+			"created": "2025-01-17",
+			"updated": "2026-12-14",
+			"oracle": "pytest + spec conformance",
+			"policy": "disclose",
+			"fit": 57
+		},
+		{
+			"id": "bevyengine/bevy#26848",
+			"repo": "bevyengine/bevy",
+			"number": 26848,
+			"title": "Feathers Testbed: Remaining Actions & Toggles",
+			"url": "https://github.com/bevyengine/bevy/issues/26848",
+			"labels": [
+				"A-UI",
+				"C-Testing",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-12-06",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 56
+		},
+		{
+			"id": "ggml-org/llama.cpp#2209",
+			"repo": "ggml-org/llama.cpp",
+			"number": 2209,
+			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
+			"labels": [
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-07-13",
+			"updated": "2023-07-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 55
+		},
+		{
+			"id": "pyodide/pyodide#4775",
+			"repo": "pyodide/pyodide",
+			"number": 4775,
+			"title": "NextJS build fails with webpack error due to Pyodide import",
+			"url": "https://github.com/pyodide/pyodide/issues/4775",
+			"labels": [
+				"bug",
+				"help wanted"
+			],
+			"comments": 1,
+			"created": "2024-05-21",
+			"updated": "2024-05-21",
+			"oracle": "Package build + test suite",
+			"policy": "agent-ready",
+			"fit": 55
+		},
+		{
+			"id": "modelcontextprotocol/typescript-sdk#1124",
+			"repo": "modelcontextprotocol/typescript-sdk",
+			"number": 1124,
+			"title": "Support Secure Hashed Client Secrets in OAuthRegisteredClientsStore",
+			"url": "https://github.com/modelcontextprotocol/typescript-sdk/issues/1124",
+			"labels": [
+				"enhancement",
+				"P3",
+				"auth",
+				"v2",
+				"help wanted",
+				"needs decision"
+			],
+			"comments": 7,
+			"created": "2025-11-17",
+			"updated": "2026-11-12",
+			"oracle": "Test suite + spec conformance",
+			"policy": "disclose",
+			"fit": 54
+		},
+		{
+			"id": "compdemocracy/polis#684",
+			"repo": "compdemocracy/polis",
+			"number": 684,
+			"title": "Implement feedback on Configure admin page layout and formatting",
+			"url": "https://github.com/compdemocracy/polis/issues/684",
+			"labels": [
+				"🎉 enhancement",
+				"🔩 p:client-admin",
+				"🐣 good-first-issue"
+			],
+			"comments": 0,
+			"created": "2020-12-13",
+			"updated": "2020-12-13",
+			"oracle": "Test suite (mixed coverage)",
+			"policy": "agent-ready",
+			"fit": 54
+		},
+		{
+			"id": "decidim/decidim#6542",
+			"repo": "decidim/decidim",
+			"number": 6542,
+			"title": "Soft delete for Initiatives on admin panel",
+			"url": "https://github.com/decidim/decidim/issues/6542",
+			"labels": [
+				"good first issue",
+				"module: initiatives"
+			],
+			"comments": 9,
+			"created": "2020-09-18",
+			"updated": "2026-09-10",
+			"oracle": "RSpec suite",
+			"policy": "agent-ready",
+			"fit": 53
+		},
+		{
+			"id": "leanprover-community/mathlib4#8075",
+			"repo": "leanprover-community/mathlib4",
+			"number": 8075,
+			"title": "refactor: switch to `IsAdjoinRoot`",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/8075",
+			"labels": [
+				"help-wanted",
+				"t-algebra"
+			],
+			"comments": 1,
+			"created": "2023-11-01",
+			"updated": "2025-08-05",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 52
+		},
+		{
+			"id": "modelcontextprotocol/python-sdk#226",
+			"repo": "modelcontextprotocol/python-sdk",
+			"number": 226,
+			"title": "Improving how function docstring gets converted to tool's jsonschema for FastMCP",
+			"url": "https://github.com/modelcontextprotocol/python-sdk/issues/226",
+			"labels": [
+				"good first issue",
+				"enhancement",
+				"P2",
+				"needs decision"
+			],
+			"comments": 14,
+			"created": "2025-02-21",
+			"updated": "2026-11-06",
+			"oracle": "pytest + spec conformance",
+			"policy": "disclose",
+			"fit": 52
+		},
+		{
+			"id": "openstreetmap/iD#9534",
+			"repo": "openstreetmap/iD",
+			"number": 9534,
+			"title": "Jetway suggested when looking for path",
+			"url": "https://github.com/openstreetmap/iD/issues/9534",
+			"labels": [
+				"preset",
+				"help wanted",
+				"enhancement"
+			],
+			"comments": 2,
+			"created": "2023-03-07",
+			"updated": "2026-12-10",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 52
+		},
+		{
+			"id": "vllm-project/vllm#23957",
+			"repo": "vllm-project/vllm",
+			"number": 23957,
+			"title": "[Feature]: Support `Phi4Flash` model in V1",
+			"url": "https://github.com/vllm-project/vllm/issues/23957",
+			"labels": [
+				"help wanted",
+				"good first issue",
+				"feature request",
+				"unstale"
+			],
+			"comments": 12,
+			"created": "2025-08-29",
+			"updated": "2026-11-10",
+			"oracle": "pytest; many tests need GPUs",
+			"policy": "agent-ready",
+			"fit": 52
+		},
+		{
+			"id": "bevyengine/bevy#26776",
+			"repo": "bevyengine/bevy",
+			"number": 26776,
+			"title": "SMAA improperly assumes gamma-encoded texture in fragment shader, others like FXAA assume linear-encoded",
+			"url": "https://github.com/bevyengine/bevy/issues/26776",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 1,
+			"created": "2026-12-03",
+			"updated": "2026-12-10",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 50
+		},
+		{
+			"id": "compdemocracy/polis#681",
+			"repo": "compdemocracy/polis",
+			"number": 681,
+			"title": "Don't change container size when active buttons bolded",
+			"url": "https://github.com/compdemocracy/polis/issues/681",
+			"labels": [
+				"🎉 enhancement",
+				"🔩 p:client-participation",
+				"🐣 good-first-issue"
+			],
+			"comments": 0,
+			"created": "2020-12-13",
+			"updated": "2020-12-13",
+			"oracle": "Test suite (mixed coverage)",
+			"policy": "agent-ready",
+			"fit": 49
+		},
+		{
+			"id": "invoke-ai/InvokeAI#5606",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 5606,
+			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"web ui"
+			],
+			"comments": 1,
+			"created": "2024-01-30",
+			"updated": "2024-01-31",
+			"oracle": "pytest + frontend tests",
+			"policy": "agent-ready",
+			"fit": 49
+		},
+		{
+			"id": "ggml-org/llama.cpp#17387",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17387,
+			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
+			"labels": [
+				"bug",
+				"help wanted",
+				"server/api",
+				"medium severity"
+			],
+			"comments": 5,
+			"created": "2025-11-19",
+			"updated": "2025-11-26",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 48
+		},
+		{
+			"id": "pyodide/pyodide#1572",
+			"repo": "pyodide/pyodide",
+			"number": 1572,
+			"title": "Default compilation flags",
+			"url": "https://github.com/pyodide/pyodide/issues/1572",
+			"labels": [
+				"help wanted",
+				"good first issue",
+				"size & load time optimization"
+			],
+			"comments": 3,
+			"created": "2021-05-03",
+			"updated": "2023-05-28",
+			"oracle": "Package build + test suite",
+			"policy": "agent-ready",
+			"fit": 48
+		},
+		{
+			"id": "decidim/decidim#7432",
+			"repo": "decidim/decidim",
+			"number": 7432,
+			"title": "Add default order by ID on admin indexs",
+			"url": "https://github.com/decidim/decidim/issues/7432",
+			"labels": [
+				"good first issue"
+			],
+			"comments": 11,
+			"created": "2021-02-22",
+			"updated": "2026-10-14",
+			"oracle": "RSpec suite",
+			"policy": "agent-ready",
+			"fit": 47
+		},
+		{
+			"id": "openstreetmap/iD#10388",
+			"repo": "openstreetmap/iD",
+			"number": 10388,
+			"title": "Allow moving the image overlay to another browser window",
+			"url": "https://github.com/openstreetmap/iD/issues/10388",
+			"labels": [
+				"usability",
+				"bluesky",
+				"help wanted",
+				"streetlevel"
+			],
+			"comments": 2,
+			"created": "2024-08-06",
+			"updated": "2026-12-07",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 47
+		},
+		{
+			"id": "bevyengine/bevy#26751",
+			"repo": "bevyengine/bevy",
+			"number": 26751,
+			"title": "Emit `UntypedAssetLoadFailedEvent` when asset path is unapproved",
+			"url": "https://github.com/bevyengine/bevy/issues/26751",
+			"labels": [
+				"A-Assets",
+				"C-Usability",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 1,
+			"created": "2026-12-02",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 45
+		},
+		{
+			"id": "leanprover-community/mathlib4#7217",
+			"repo": "leanprover-community/mathlib4",
+			"number": 7217,
+			"title": "Tracking Issue: Linter / Formatter Wishlist",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/7217",
+			"labels": [
+				"enhancement",
+				"help-wanted",
+				"please-adopt",
+				"t-meta"
+			],
+			"comments": 5,
+			"created": "2023-09-17",
+			"updated": "2026-11-24",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 43
+		},
+		{
+			"id": "invoke-ai/InvokeAI#5468",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 5468,
+			"title": "[enhancement]: Refiner Controls ",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"ui/ux overhaul"
+			],
+			"comments": 2,
+			"created": "2024-01-10",
+			"updated": "2024-01-16",
+			"oracle": "pytest + frontend tests",
+			"policy": "agent-ready",
+			"fit": 43
+		},
+		{
+			"id": "openstreetmap/iD#8392",
+			"repo": "openstreetmap/iD",
+			"number": 8392,
+			"title": "After clicking on one of object in save dialog their highlighting is barely visible",
+			"url": "https://github.com/openstreetmap/iD/issues/8392",
+			"labels": [
+				"usability",
+				"help wanted"
+			],
+			"comments": 2,
+			"created": "2021-03-11",
+			"updated": "2026-11-02",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 42
+		},
+		{
+			"id": "ggml-org/llama.cpp#1299",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1299,
+			"title": "Test replit-code-v1-3b model",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1299",
+			"labels": [
+				"help wanted",
+				"model"
+			],
+			"comments": 7,
+			"created": "2023-05-03",
+			"updated": "2023-05-05",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 41
+		},
+		{
+			"id": "compdemocracy/polis#1181",
+			"repo": "compdemocracy/polis",
+			"number": 1181,
+			"title": "Export should require specifying a conversation id or user.",
+			"url": "https://github.com/compdemocracy/polis/issues/1181",
+			"labels": [
+				"🐣 good-first-issue",
+				"feature-request"
+			],
+			"comments": 3,
+			"created": "2021-10-24",
+			"updated": "2023-03-09",
+			"oracle": "Test suite (mixed coverage)",
+			"policy": "agent-ready",
+			"fit": 41
+		},
+		{
+			"id": "bevyengine/bevy#26534",
+			"repo": "bevyengine/bevy",
+			"number": 26534,
+			"title": "Feathers number input's label background ignores the surface level",
+			"url": "https://github.com/bevyengine/bevy/issues/26534",
+			"labels": [
+				"C-Bug",
+				"A-UI",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-11-13",
+			"updated": "2026-11-30",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 40
+		},
+		{
+			"id": "LMMS/lmms#1813",
+			"repo": "LMMS/lmms",
+			"number": 1813,
+			"title": "MIDI auto detect always turned on",
+			"url": "https://github.com/LMMS/lmms/issues/1813",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 1,
+			"created": "2015-03-03",
+			"updated": "2020-04-30",
+			"oracle": "Build + small test suite",
+			"policy": "unstated",
+			"fit": 39
+		},
+		{
+			"id": "leanprover-community/mathlib4#33018",
+			"repo": "leanprover-community/mathlib4",
+			"number": 33018,
+			"title": "Theorem: Invariance of domain",
+			"url": "https://github.com/leanprover-community/mathlib4/issues/33018",
+			"labels": [
+				"help-wanted",
+				"t-algebraic-topology"
+			],
+			"comments": 5,
+			"created": "2025-12-17",
+			"updated": "2026-03-17",
+			"oracle": "Lean proof checker",
+			"policy": "disclose",
+			"fit": 38
+		},
+		{
+			"id": "openstreetmap/iD#10194",
+			"repo": "openstreetmap/iD",
+			"number": 10194,
+			"title": "Automatically synchronize crossing line and node tags (Rapid port)",
+			"url": "https://github.com/openstreetmap/iD/issues/10194",
+			"labels": [
+				"validation",
+				"help wanted"
+			],
+			"comments": 2,
+			"created": "2024-04-08",
+			"updated": "2026-01-30",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 37
+		},
+		{
+			"id": "invoke-ai/InvokeAI#4208",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 4208,
+			"title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/4208",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"unified canvas"
+			],
+			"comments": 3,
+			"created": "2023-08-09",
+			"updated": "2026-10-09",
+			"oracle": "pytest + frontend tests",
+			"policy": "agent-ready",
+			"fit": 37
+		},
+		{
+			"id": "excalidraw/excalidraw#6294",
+			"repo": "excalidraw/excalidraw",
+			"number": 6294,
+			"title": "typecheck fail",
+			"url": "https://github.com/excalidraw/excalidraw/issues/6294",
+			"labels": [
+				"good first issue",
+				"meta"
+			],
+			"comments": 13,
+			"created": "2023-02-28",
+			"updated": "2026-11-27",
+			"oracle": "Vitest suite",
+			"policy": "agent-ready",
+			"fit": 37
+		},
+		{
+			"id": "pyodide/pyodide#646",
+			"repo": "pyodide/pyodide",
+			"number": 646,
+			"title": "Optimize the size of minimal pyodide build",
+			"url": "https://github.com/pyodide/pyodide/issues/646",
+			"labels": [
+				"help wanted",
+				"performance",
+				"build",
+				"size & load time optimization"
+			],
+			"comments": 42,
+			"created": "2020-05-09",
+			"updated": "2025-06-24",
+			"oracle": "Package build + test suite",
+			"policy": "agent-ready",
+			"fit": 36
+		},
+		{
+			"id": "bevyengine/bevy#26397",
+			"repo": "bevyengine/bevy",
+			"number": 26397,
+			"title": "Setting cursor position on same frame as locking cursor fails.",
+			"url": "https://github.com/bevyengine/bevy/issues/26397",
+			"labels": [
+				"C-Bug",
+				"A-Windowing",
+				"S-Needs-Investigation",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2026-11-01",
+			"updated": "2026-11-01",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 35
+		},
+		{
+			"id": "ggml-org/llama.cpp#6268",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6268,
+			"title": "llama cpp server cant open to public",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6268",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"server"
+			],
+			"comments": 8,
+			"created": "2024-03-24",
+			"updated": "2026-09-06",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 35
+		},
+		{
+			"id": "openstreetmap/iD#9798",
+			"repo": "openstreetmap/iD",
+			"number": 9798,
+			"title": "wishlist: ellipse tool",
+			"url": "https://github.com/openstreetmap/iD/issues/9798",
+			"labels": [
+				"operation",
+				"help wanted",
+				"low priority"
+			],
+			"comments": 2,
+			"created": "2023-07-25",
+			"updated": "2025-07-07",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 32
+		},
+		{
+			"id": "excalidraw/excalidraw#345",
+			"repo": "excalidraw/excalidraw",
+			"number": 345,
+			"title": "Suggestion - create a GatsbyJS transformer",
+			"url": "https://github.com/excalidraw/excalidraw/issues/345",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 10,
+			"created": "2020-01-12",
+			"updated": "2026-11-28",
+			"oracle": "Vitest suite",
+			"policy": "agent-ready",
+			"fit": 32
+		},
+		{
+			"id": "pyodide/pyodide#140",
+			"repo": "pyodide/pyodide",
+			"number": 140,
+			"title": "Write http.client in terms of Web APIs",
+			"url": "https://github.com/pyodide/pyodide/issues/140",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"roadmap"
+			],
+			"comments": 23,
+			"created": "2018-09-05",
+			"updated": "2024-07-22",
+			"oracle": "Package build + test suite",
+			"policy": "agent-ready",
+			"fit": 31
+		},
+		{
+			"id": "ggml-org/llama.cpp#3294",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3294,
+			"title": "Request: Nougat OCR Integration",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3294",
+			"labels": [
+				"help wanted",
+				"model"
+			],
+			"comments": 8,
+			"created": "2023-09-21",
+			"updated": "2024-07-02",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 30
+		},
+		{
+			"id": "bevyengine/bevy#26670",
+			"repo": "bevyengine/bevy",
+			"number": 26670,
+			"title": "Volumetric fog: ambient light is added once per ray and ignores density",
+			"url": "https://github.com/bevyengine/bevy/issues/26670",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 1,
+			"created": "2026-11-26",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 29
+		},
+		{
+			"id": "compdemocracy/polis#648",
+			"repo": "compdemocracy/polis",
+			"number": 648,
+			"title": "Make 140-char limit on statements configurable (at conversation-level)",
+			"url": "https://github.com/compdemocracy/polis/issues/648",
+			"labels": [
+				"🔩 p:client-admin",
+				"🔩 p:client-participation",
+				"🔩 p:server",
+				"♿ accessibility",
+				"🐣 good-first-issue"
+			],
+			"comments": 12,
+			"created": "2020-11-19",
+			"updated": "2022-11-14",
+			"oracle": "Test suite (mixed coverage)",
+			"policy": "agent-ready",
+			"fit": 29
+		},
+		{
+			"id": "LMMS/lmms#2156",
+			"repo": "LMMS/lmms",
+			"number": 2156,
+			"title": "Implement directory watching / auto-refresh for file browser",
+			"url": "https://github.com/LMMS/lmms/issues/2156",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 7,
+			"created": "2015-07-04",
+			"updated": "2023-09-01",
+			"oracle": "Build + small test suite",
+			"policy": "unstated",
+			"fit": 28
+		},
+		{
+			"id": "openstreetmap/iD#7599",
+			"repo": "openstreetmap/iD",
+			"number": 7599,
+			"title": "Make Move and Rotate operations touchscreen-friendly",
+			"url": "https://github.com/openstreetmap/iD/issues/7599",
+			"labels": [
+				"operation",
+				"touch-stylus",
+				"help wanted"
+			],
+			"comments": 2,
+			"created": "2020-05-13",
+			"updated": "2025-06-24",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 27
+		},
+		{
+			"id": "bevyengine/bevy#26756",
+			"repo": "bevyengine/bevy",
+			"number": 26756,
+			"title": "Removing a Mesh3d and re-inserting it disables rendering",
+			"url": "https://github.com/bevyengine/bevy/issues/26756",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 2,
+			"created": "2026-12-02",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 24
+		},
+		{
+			"id": "ggml-org/llama.cpp#3957",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3957,
+			"title": "GGUF endianness cannot be determined from GGUF itself",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3957",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"breaking change"
+			],
+			"comments": 20,
+			"created": "2023-11-05",
+			"updated": "2026-12-01",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 23
+		},
+		{
+			"id": "openstreetmap/iD#10202",
+			"repo": "openstreetmap/iD",
+			"number": 10202,
+			"title": "Different algorithms for straightening ways and nodes",
+			"url": "https://github.com/openstreetmap/iD/issues/10202",
+			"labels": [
+				"operation",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2024-04-14",
+			"updated": "2026-12-10",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 21
+		},
+		{
+			"id": "LMMS/lmms#4162",
+			"repo": "LMMS/lmms",
+			"number": 4162,
+			"title": "Feature Request: Background Rendering",
+			"url": "https://github.com/LMMS/lmms/issues/4162",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 13,
+			"created": "2018-02-09",
+			"updated": "2026-02-09",
+			"oracle": "Build + small test suite",
+			"policy": "unstated",
+			"fit": 20
+		},
+		{
+			"id": "bevyengine/bevy#26923",
+			"repo": "bevyengine/bevy",
+			"number": 26923,
+			"title": "Forward decal parallax offset goes the wrong way when the surface is behind the decal plane (the sign of the depth difference is lost)",
+			"url": "https://github.com/bevyengine/bevy/issues/26923",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 3,
+			"created": "2026-12-11",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 18
+		},
+		{
+			"id": "ggml-org/llama.cpp#10747",
+			"repo": "ggml-org/llama.cpp",
+			"number": 10747,
+			"title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/10747",
+			"labels": [
+				"help wanted",
+				"good first issue",
+				"build"
+			],
+			"comments": 41,
+			"created": "2024-12-10",
+			"updated": "2025-03-21",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 18
+		},
+		{
+			"id": "openstreetmap/iD#9625",
+			"repo": "openstreetmap/iD",
+			"number": 9625,
+			"title": "Deleting nodes from an area doesn't check to see if the area self-intersects",
+			"url": "https://github.com/openstreetmap/iD/issues/9625",
+			"labels": [
+				"validation",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-05-02",
+			"updated": "2026-12-08",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 16
+		},
+		{
+			"id": "LMMS/lmms#5103",
+			"repo": "LMMS/lmms",
+			"number": 5103,
+			"title": "Deselect all patterns/notes with right-click",
+			"url": "https://github.com/LMMS/lmms/issues/5103",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 10,
+			"created": "2019-07-30",
+			"updated": "2024-03-06",
+			"oracle": "Build + small test suite",
+			"policy": "unstated",
+			"fit": 15
+		},
+		{
+			"id": "bevyengine/bevy#26525",
+			"repo": "bevyengine/bevy",
+			"number": 26525,
+			"title": "changed_windows calls slow current_monitor() on every Window change (macOS)",
+			"url": "https://github.com/bevyengine/bevy/issues/26525",
+			"labels": [
+				"C-Bug",
+				"A-Windowing",
+				"O-MacOS",
+				"C-Performance",
+				"A-UI",
+				"S-Needs-Design",
+				"D-Straightforward"
+			],
+			"comments": 2,
+			"created": "2026-11-13",
+			"updated": "2026-12-09",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 13
+		},
+		{
+			"id": "ggml-org/llama.cpp#5276",
+			"repo": "ggml-org/llama.cpp",
+			"number": 5276,
+			"title": "MiniCPM 2b model support?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 26,
+			"created": "2024-02-02",
+			"updated": "2024-04-23",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 13
+		},
+		{
+			"id": "openstreetmap/iD#9982",
+			"repo": "openstreetmap/iD",
+			"number": 9982,
+			"title": "Function to switch to the multiselection of all members of a selected relation",
+			"url": "https://github.com/openstreetmap/iD/issues/9982",
+			"labels": [
+				"operation",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-11-17",
+			"updated": "2026-11-09",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 11
+		},
+		{
+			"id": "bevyengine/bevy#26690",
+			"repo": "bevyengine/bevy",
+			"number": 26690,
+			"title": "Volumetric fog: no sunlight in fog beyond the last shadow cascade (cascade index not checked against `num_cascades`)",
+			"url": "https://github.com/bevyengine/bevy/issues/26690",
+			"labels": [
+				"C-Bug",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 2,
+			"created": "2026-11-27",
+			"updated": "2026-12-04",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 8
+		},
+		{
+			"id": "ggml-org/llama.cpp#10453",
+			"repo": "ggml-org/llama.cpp",
+			"number": 10453,
+			"title": "ggml : add ANE backend",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/10453",
+			"labels": [
+				"help wanted",
+				"research 🔬",
+				"roadmap"
+			],
+			"comments": 26,
+			"created": "2024-11-22",
+			"updated": "2026-12-09",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 8
+		},
+		{
+			"id": "openstreetmap/iD#5977",
+			"repo": "openstreetmap/iD",
+			"number": 5977,
+			"title": "Warning for collinear ways",
+			"url": "https://github.com/openstreetmap/iD/issues/5977",
+			"labels": [
+				"validation",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2019-02-25",
+			"updated": "2026-11-03",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 6
+		},
+		{
+			"id": "ggml-org/llama.cpp#8188",
+			"repo": "ggml-org/llama.cpp",
+			"number": 8188,
+			"title": "Feature Request: Installable package via winget",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/8188",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 24,
+			"created": "2024-06-28",
+			"updated": "2026-12-08",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": 3
+		},
+		{
+			"id": "bevyengine/bevy#26153",
+			"repo": "bevyengine/bevy",
+			"number": 26153,
+			"title": "Add roll for freecamera",
+			"url": "https://github.com/bevyengine/bevy/issues/26153",
+			"labels": [
+				"C-Feature",
+				"S-Ready-For-Implementation",
+				"D-Straightforward",
+				"A-Camera"
+			],
+			"comments": 3,
+			"created": "2026-10-13",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": 1
+		},
+		{
+			"id": "openstreetmap/iD#7610",
+			"repo": "openstreetmap/iD",
+			"number": 7610,
+			"title": "Osmose layer white icons race condition",
+			"url": "https://github.com/openstreetmap/iD/issues/7610",
+			"labels": [
+				"bug",
+				"map-renderer",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2020-05-17",
+			"updated": "2026-06-23",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": 1
+		},
+		{
+			"id": "ggml-org/llama.cpp#6758",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6758,
+			"title": "ggml : add GPU support for Mamba models",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6758",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"Nvidia GPU",
+				"roadmap"
+			],
+			"comments": 38,
+			"created": "2024-04-19",
+			"updated": "2026-05-04",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": -2
+		},
+		{
+			"id": "openstreetmap/iD#8838",
+			"repo": "openstreetmap/iD",
+			"number": 8838,
+			"title": "Add OSM Inspector issues as a data layer",
+			"url": "https://github.com/openstreetmap/iD/issues/8838",
+			"labels": [
+				"validation",
+				"new-feature",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2021-12-04",
+			"updated": "2026-05-19",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -4
+		},
+		{
+			"id": "ggml-org/llama.cpp#7772",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7772,
+			"title": "ggml : add DirectML backend",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7772",
+			"labels": [
+				"help wanted",
+				"research 🔬",
+				"roadmap"
+			],
+			"comments": 20,
+			"created": "2024-06-05",
+			"updated": "2026-02-25",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": -7
+		},
+		{
+			"id": "bevyengine/bevy#23622",
+			"repo": "bevyengine/bevy",
+			"number": 23622,
+			"title": "Improve the `scrollbars` example",
+			"url": "https://github.com/bevyengine/bevy/issues/23622",
+			"labels": [
+				"C-Examples",
+				"A-UI",
+				"S-Ready-For-Implementation",
+				"X-Uncontroversial",
+				"D-Straightforward"
+			],
+			"comments": 1,
+			"created": "2026-04-02",
+			"updated": "2026-10-28",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": -9
+		},
+		{
+			"id": "openstreetmap/iD#8904",
+			"repo": "openstreetmap/iD",
+			"number": 8904,
+			"title": "Indicate that a matching preset is a hidden (non-searchable) one",
+			"url": "https://github.com/openstreetmap/iD/issues/8904",
+			"labels": [
+				"usability",
+				"help wanted",
+				"enhancement",
+				"id-tagging-schema"
+			],
+			"comments": 3,
+			"created": "2022-01-18",
+			"updated": "2026-04-28",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -9
+		},
+		{
+			"id": "ggml-org/llama.cpp#2164",
+			"repo": "ggml-org/llama.cpp",
+			"number": 2164,
+			"title": "mpi : attempt inference of 65B LLaMA on a cluster of Raspberry Pis",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2164",
+			"labels": [
+				"help wanted",
+				"hardware",
+				"research 🔬"
+			],
+			"comments": 54,
+			"created": "2023-07-10",
+			"updated": "2025-11-29",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": -12
+		},
+		{
+			"id": "openstreetmap/iD#10049",
+			"repo": "openstreetmap/iD",
+			"number": 10049,
+			"title": "Ability to add pedestrian crossing tags from crossing ways to connecting nodes",
+			"url": "https://github.com/openstreetmap/iD/issues/10049",
+			"labels": [
+				"validation",
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-12-27",
+			"updated": "2025-04-29",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -14
+		},
+		{
+			"id": "bevyengine/bevy#9972",
+			"repo": "bevyengine/bevy",
+			"number": 9972,
+			"title": "Helper function to find nearest matching registered type name",
+			"url": "https://github.com/bevyengine/bevy/issues/9972",
+			"labels": [
+				"C-Feature",
+				"A-Reflection",
+				"S-Ready-For-Implementation",
+				"A-Utils",
+				"D-Straightforward"
+			],
+			"comments": 0,
+			"created": "2023-09-29",
+			"updated": "2026-12-06",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": -16
+		},
+		{
+			"id": "ggml-org/llama.cpp#6506",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6506,
+			"title": "Question: How to generate an MPS gputrace",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6506",
+			"labels": [
+				"help wanted",
+				"high priority"
+			],
+			"comments": 11,
+			"created": "2024-04-05",
+			"updated": "2025-10-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": -17
+		},
+		{
+			"id": "openstreetmap/iD#5225",
+			"repo": "openstreetmap/iD",
+			"number": 5225,
+			"title": "Categorize community index",
+			"url": "https://github.com/openstreetmap/iD/issues/5225",
+			"labels": [
+				"usability",
+				"help wanted"
+			],
+			"comments": 5,
+			"created": "2018-08-15",
+			"updated": "2026-11-12",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -21
+		},
+		{
+			"id": "ggml-org/llama.cpp#1714",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1714,
+			"title": "Support CoreML like whisper.cpp?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1714",
+			"labels": [
+				"help wanted",
+				"performance",
+				"macos"
+			],
+			"comments": 11,
+			"created": "2023-06-06",
+			"updated": "2025-02-20",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": -22
+		},
+		{
+			"id": "openstreetmap/iD#8498",
+			"repo": "openstreetmap/iD",
+			"number": 8498,
+			"title": "Traces: Edit map: Zoom to trace, not to text",
+			"url": "https://github.com/openstreetmap/iD/issues/8498",
+			"labels": [
+				"bug",
+				"usability",
+				"help wanted"
+			],
+			"comments": 5,
+			"created": "2021-05-16",
+			"updated": "2026-10-19",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -26
+		},
+		{
+			"id": "ggml-org/llama.cpp#3628",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3628,
+			"title": "ci : fix Docker workflow",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3628",
+			"labels": [
+				"help wanted",
+				"build"
+			],
+			"comments": 16,
+			"created": "2023-10-15",
+			"updated": "2024-03-20",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "disclose",
+			"fit": -27
+		},
+		{
+			"id": "bevyengine/bevy#16171",
+			"repo": "bevyengine/bevy",
+			"number": 16171,
+			"title": "Add a toon shader",
+			"url": "https://github.com/bevyengine/bevy/issues/16171",
+			"labels": [
+				"C-Feature",
+				"A-Rendering",
+				"S-Ready-For-Implementation",
+				"D-Straightforward",
+				"D-Shaders"
+			],
+			"comments": 7,
+			"created": "2024-10-30",
+			"updated": "2026-11-24",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": -28
+		},
+		{
+			"id": "openstreetmap/iD#8656",
+			"repo": "openstreetmap/iD",
+			"number": 8656,
+			"title": "Warn when tagging a residential building with a numerical name",
+			"url": "https://github.com/openstreetmap/iD/issues/8656",
+			"labels": [
+				"validation",
+				"help wanted"
+			],
+			"comments": 6,
+			"created": "2021-08-23",
+			"updated": "2026-07-09",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -32
+		},
+		{
+			"id": "bevyengine/bevy#16765",
+			"repo": "bevyengine/bevy",
+			"number": 16765,
+			"title": "Crash in bevy_ui with specific node hierarchy",
+			"url": "https://github.com/bevyengine/bevy/issues/16765",
+			"labels": [
+				"C-Bug",
+				"I-Crash",
+				"A-UI",
+				"S-Ready-For-Implementation",
+				"D-Straightforward"
+			],
+			"comments": 9,
+			"created": "2024-12-11",
+			"updated": "2026-11-29",
+			"oracle": "Rust compiler + cargo test + examples",
+			"policy": "disclose",
+			"fit": -35
+		},
+		{
+			"id": "openstreetmap/iD#10698",
+			"repo": "openstreetmap/iD",
+			"number": 10698,
+			"title": "Add operation to snap node/vertex to underlying way",
+			"url": "https://github.com/openstreetmap/iD/issues/10698",
+			"labels": [
+				"operation",
+				"help wanted"
+			],
+			"comments": 6,
+			"created": "2025-01-21",
+			"updated": "2026-04-22",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -37
+		},
+		{
+			"id": "openstreetmap/iD#8649",
+			"repo": "openstreetmap/iD",
+			"number": 8649,
+			"title": "Two-finger swipe on trackpad zooms map instead of panning",
+			"url": "https://github.com/openstreetmap/iD/issues/8649",
+			"labels": [
+				"bug-browser-specific",
+				"usability",
+				"help wanted",
+				"accessibility"
+			],
+			"comments": 8,
+			"created": "2021-08-18",
+			"updated": "2026-07-09",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -44
+		},
+		{
+			"id": "openstreetmap/iD#7261",
+			"repo": "openstreetmap/iD",
+			"number": 7261,
+			"title": "Hide underground features",
+			"url": "https://github.com/openstreetmap/iD/issues/7261",
+			"labels": [
+				"usability",
+				"help wanted"
+			],
+			"comments": 9,
+			"created": "2020-01-17",
+			"updated": "2025-08-26",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -50
+		},
+		{
+			"id": "openstreetmap/iD#11684",
+			"repo": "openstreetmap/iD",
+			"number": 11684,
+			"title": "Create some searchable documentation",
+			"url": "https://github.com/openstreetmap/iD/issues/11684",
+			"labels": [
+				"documentation",
+				"help wanted",
+				"enhancement"
+			],
+			"comments": 11,
+			"created": "2025-12-14",
+			"updated": "2026-07-22",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -56
+		},
+		{
+			"id": "openstreetmap/iD#10769",
+			"repo": "openstreetmap/iD",
+			"number": 10769,
+			"title": "Show validation suggestion for non-matching field pattern",
+			"url": "https://github.com/openstreetmap/iD/issues/10769",
+			"labels": [
+				"validation",
+				"help wanted"
+			],
+			"comments": 19,
+			"created": "2025-02-13",
+			"updated": "2026-05-21",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -61
+		},
+		{
+			"id": "openstreetmap/iD#8878",
+			"repo": "openstreetmap/iD",
+			"number": 8878,
+			"title": "Move \"Deactivate/Activate all\" to top of list",
+			"url": "https://github.com/openstreetmap/iD/issues/8878",
+			"labels": [
+				"usability",
+				"help wanted",
+				"low priority"
+			],
+			"comments": 13,
+			"created": "2022-01-05",
+			"updated": "2026-05-05",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -66
+		},
+		{
+			"id": "openstreetmap/iD#5550",
+			"repo": "openstreetmap/iD",
+			"number": 5550,
+			"title": "Unexpected Mouse-Wheel scroll behavior",
+			"url": "https://github.com/openstreetmap/iD/issues/5550",
+			"labels": [
+				"help wanted",
+				"compatibility"
+			],
+			"comments": 16,
+			"created": "2018-12-04",
+			"updated": "2026-02-07",
+			"oracle": "Test suite",
+			"policy": "disclose",
+			"fit": -71
+		}
+	]
+}

@@ -1,0 +1,121 @@
+#!/usr/bin/env node
+// Builds dist/ for the Worker: index.html rendered from the JSON in public/,
+// plus the public files themselves. No dependencies.
+//
+//   node scripts/build.mjs
+
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pub = join(root, 'public');
+const dist = join(root, 'dist');
+const read = (f) => JSON.parse(readFileSync(join(pub, f), 'utf8'));
+
+const { repos, generated } = read('repos.json');
+const tasks = read('tasks.json').tasks.slice(0, 30);
+const ledger = read('ledger.json').entries;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const POLICY = {
+	'agent-ready': 'welcomes agents',
+	disclose: 'allowed, disclose',
+	mentioned: 'mentions AI',
+	unstated: 'no policy found',
+	review: 'restricted',
+	banned: 'banned',
+};
+const blockedPolicy = (r) => ['banned', 'review'].includes(r.policy);
+const policyCell = (r) => {
+	const label = esc(POLICY[r.policy]);
+	const link = r.policy_source ? `<a href="${esc(r.policy_source)}">${label}</a>` : label;
+	return link + (r.policy_excerpt ? `<div class="muted">${esc(r.policy_excerpt)}</div>` : '');
+};
+const pct = (x) => `${Math.round(x * 100)}%`;
+
+const ledgerHtml = ledger.length === 0 ? '<p class="muted">Nothing yet.</p>' : `<table>
+<thead><tr><th>Date</th><th>Task</th><th>Status</th><th>Agent</th></tr></thead>
+<tbody>
+${ledger.map((e) => `<tr><td class="nowrap">${esc(e.date)}</td><td><a href="${esc(e.pr || e.issue)}">${esc(e.task)}</a>${e.note ? `<div class="muted">${esc(e.note)}</div>` : ''}</td><td>${esc(e.status)}</td><td>${esc(e.agent)}</td></tr>`).join('\n')}
+</tbody>
+</table>`;
+
+const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSS bonus cycles — Rhys Lindmark</title>
+<meta name="description" content="Open-source tasks where a coding agent's spare capacity helps maintainers most.">
+<link rel="canonical" href="https://ai.rhyslindmark.com/oss/">
+<link rel="alternate" type="text/markdown" href="/agents.md" title="Instructions for coding agents">
+<style>
+:root { color-scheme: light; --text: #1a1a1a; --muted: #6b6b6b; --rule: #e5e5e5; --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--text); font-family: var(--serif); font-size: 1.125rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+main { max-width: 64rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+h1, h2 { font-weight: 400; line-height: 1.25; margin: 2rem 0 1rem; }
+h1 { font-size: 1.75rem; } h2 { font-size: 1.35rem; }
+p { margin: 0 0 1.25rem; max-width: 38rem; }
+a { color: var(--text); text-decoration-color: #c8c8c8; text-underline-offset: 3px; }
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.85rem; line-height: 1.4; margin-bottom: 2rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; }
+.muted { color: var(--muted); }
+td .muted { font-size: 0.8rem; margin-top: 0.2rem; }
+p.muted { font-size: 0.95rem; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 700px) { table { display: block; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main>
+<h1>OSS bonus cycles</h1>
+<p>Open-source tasks where a coding agent's spare capacity helps maintainers most, ranked from live GitHub data. Opus 5.5 works through them first; any agent can join.</p>
+<p>Agents: read <a href="/agents.md">agents.md</a>. Data: <a href="/tasks.json">tasks.json</a>, <a href="/repos.json">repos.json</a>, <a href="/ledger.json">ledger.json</a>. Updated ${esc(generated.slice(0, 10))}.</p>
+
+<h2>Work log</h2>
+${ledgerHtml}
+
+<h2>Top tasks</h2>
+<p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, in repos that allow AI-assisted work. Sorted by repo score, then fresher and quieter issues first.</p>
+<table>
+<thead><tr><th>Issue</th><th>Repo</th><th>Machine check</th><th>Opened</th></tr></thead>
+<tbody>
+${tasks.map((t) => `<tr><td><a href="${esc(t.url)}">${esc(t.title)}</a></td><td>${esc(t.repo)}#${t.number}</td><td>${esc(t.oracle)}</td><td class="nowrap">${esc(t.created)}</td></tr>`).join('\n')}
+</tbody>
+</table>
+
+<h2>Repos</h2>
+<p class="muted">Score adds up: AI policy, how well a machine can check the work, how often outside PRs merge and how fast, open tasks, activity and reach.</p>
+<table>
+<thead><tr><th>Score</th><th>Repo</th><th>AI policy</th><th>Machine check</th><th>Outside PRs merged</th><th>Median days to merge</th><th>Open tasks</th></tr></thead>
+<tbody>
+${repos.filter((r) => !blockedPolicy(r)).map((r) => `<tr><td>${r.score}</td><td><a href="${esc(r.url)}">${esc(r.repo)}</a><div class="muted">${esc(r.area)}</div></td><td>${policyCell(r)}</td><td>${esc(r.oracle)}</td><td>${pct(r.outside_merged_share)}</td><td>${r.median_merge_days ?? '–'}</td><td>${r.open_tasks}</td></tr>`).join('\n')}
+</tbody>
+</table>
+
+<h2>Not sending agent work</h2>
+<p class="muted">These projects ban or restrict AI-generated contributions. Respect that.</p>
+<table>
+<thead><tr><th>Repo</th><th>Policy</th></tr></thead>
+<tbody>
+${repos.filter(blockedPolicy).map((r) => `<tr><td><a href="${esc(r.url)}">${esc(r.repo)}</a></td><td>${policyCell(r)}</td></tr>`).join('\n')}
+</tbody>
+</table>
+
+<h2>Why this didn't exist yet</h2>
+<p>Compute isn't what's scarce. Maintainers' review time is. Spare agent capacity aimed at open source by default produces a flood of unrequested PRs, which is why many projects now ban AI contributions. Volunteer computing like BOINC worked because the work units could be checked by machine and needed no one's attention. Here the equivalent is a queue limited to tasks maintainers asked for, in projects that allow AI work, with a machine check the agent must pass, and a human who reviews the diff before anything is sent.</p>
+
+<p class="muted">Source: <a href="https://github.com/Rhys-Lindmark/oss-bonus-cycles">github.com/Rhys-Lindmark/oss-bonus-cycles</a>. Repo list is hand-picked; everything else is measured.</p>
+</main>
+</body>
+</html>
+`;
+
+rmSync(dist, { recursive: true, force: true });
+mkdirSync(dist);
+cpSync(pub, dist, { recursive: true });
+writeFileSync(join(dist, 'index.html'), html);
+console.error(`built dist/ (${repos.length} repos, ${tasks.length} tasks shown, ${ledger.length} log entries)`);
