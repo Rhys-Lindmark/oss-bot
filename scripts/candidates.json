@@ -9,7 +9,8 @@
 			"extra_labels": [
 				"bug",
 				"bugfix"
-			]
+			],
+			"skip_reason": "Saturated in practice: it's the issue tracker for the whole Craft suite, and every in-repo bug checked on 2026-12-15 already had an open PR (often same-day), a live claim, or 2+ closed PRs."
 		},
 		{
 			"repo": "storytold/gridcraft",
@@ -351,6 +352,109 @@
 			"area": "Data",
 			"oracle": "pytest (local destinations), mypy, ruff",
 			"oracle_strength": 2
+		},
+		{
+			"repo": "netbox-community/netbox",
+			"area": "Infrastructure",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"type: bug",
+				"status: needs owner"
+			]
+		},
+		{
+			"repo": "biomejs/biome",
+			"area": "Dev tools",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"oracle_strength": 3,
+			"extra_labels": [
+				"S-Bug-confirmed"
+			]
+		},
+		{
+			"repo": "lima-vm/lima",
+			"area": "Dev tools",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"oracle_strength": 1
+		},
+		{
+			"repo": "libgit2/pygit2",
+			"area": "Python",
+			"oracle": "pytest suite against bundled libgit2",
+			"oracle_strength": 2
+		},
+		{
+			"repo": "pyinfra-dev/pyinfra",
+			"area": "Infrastructure",
+			"oracle": "pytest + mypy",
+			"oracle_strength": 2
+		},
+		{
+			"repo": "n0-computer/iroh",
+			"area": "Rust",
+			"oracle": "cargo nextest",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"ready-for-pr"
+			]
+		},
+		{
+			"repo": "apache/kvrocks",
+			"area": "Data",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
+			"oracle_strength": 3
+		},
+		{
+			"repo": "go-delve/delve",
+			"area": "Dev tools",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"kind/bug"
+			]
+		},
+		{
+			"repo": "xarray-contrib/xarray-spatial",
+			"area": "Data",
+			"oracle": "pytest + notebook execution",
+			"oracle_strength": 1
+		},
+		{
+			"repo": "secdev/scapy",
+			"area": "Python",
+			"oracle": "UTscapy regression campaigns (test/run_tests)",
+			"oracle_strength": 2
+		},
+		{
+			"repo": "rubocop/rubocop",
+			"area": "Dev tools",
+			"oracle": "rspec + internal_investigation (bundle exec rake)",
+			"oracle_strength": 3
+		},
+		{
+			"repo": "Kludex/starlette",
+			"area": "Python",
+			"oracle": "pytest with 100% coverage gate",
+			"oracle_strength": 2
+		},
+		{
+			"repo": "tracel-ai/burn",
+			"area": "AI infrastructure",
+			"oracle": "cargo run-checks (xtask)",
+			"oracle_strength": 2
+		},
+		{
+			"repo": "JuliaLang/julia",
+			"area": "Measurable",
+			"oracle": "make test-<suite> (heavy build)",
+			"oracle_strength": 2
+		},
+		{
+			"repo": "cybertec-postgresql/pgwatch",
+			"area": "Data",
+			"oracle": "go test ./... (testcontainers Postgres)",
+			"oracle_strength": 1
 		}
 	]
 }

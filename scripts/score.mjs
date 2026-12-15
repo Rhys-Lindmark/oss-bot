@@ -216,7 +216,9 @@ for (const c of candidates) {
 			open.push(i);
 		}
 	}
-	const counts = [...checked.values()];
+	// Merged PRs on a still-open issue are partial progress, not competition, so crowding counts
+	// only open and closed-unmerged PRs.
+	const counts = [...checked.values()].map(prs => prs.filter(p => p.state !== 'MERGED'));
 	const crowding = {
 		issues_checked: counts.length,
 		with_2plus_prs: counts.filter(prs => prs.length >= 2).length,

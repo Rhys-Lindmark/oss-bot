@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-15T20:13:04.889Z",
+	"generated": "2026-12-15T21:46:06.087Z",
 	"tasks": [
 		{
 			"id": "storytold/gridcraft#5313",
@@ -15,7 +15,23 @@
 			"updated": "2026-12-10",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
-			"fit": 99
+			"fit": 103
+		},
+		{
+			"id": "storytold/gridcraft#5238",
+			"repo": "storytold/gridcraft",
+			"number": 5238,
+			"title": "Ctrl+S on an Excel file opens the Windows save dialog instead of saving to the existing path",
+			"url": "https://github.com/storytold/gridcraft/issues/5238",
+			"labels": [
+				"bug"
+			],
+			"comments": 0,
+			"created": "2026-12-08",
+			"updated": "2026-12-08",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 98
 		},
 		{
 			"id": "storytold/deckcraft#3038",
@@ -35,22 +51,6 @@
 			"fit": 97
 		},
 		{
-			"id": "storytold/gridcraft#5238",
-			"repo": "storytold/gridcraft",
-			"number": 5238,
-			"title": "Ctrl+S on an Excel file opens the Windows save dialog instead of saving to the existing path",
-			"url": "https://github.com/storytold/gridcraft/issues/5238",
-			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-12-08",
-			"updated": "2026-12-08",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
-			"policy": "accepts-ai-prs",
-			"fit": 94
-		},
-		{
 			"id": "storytold/deckcraft#3051",
 			"repo": "storytold/deckcraft",
 			"number": 3051,
@@ -65,6 +65,63 @@
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"fit": 92
+		},
+		{
+			"id": "storytold/gridcraft#3779",
+			"repo": "storytold/gridcraft",
+			"number": 3779,
+			"title": "[Bug Report] [GridCraft] Closing the window on macOS leaves GridCraft running, and it can't be reopened without quitting",
+			"url": "https://github.com/storytold/gridcraft/issues/3779",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"ui",
+				"macos"
+			],
+			"comments": 2,
+			"created": "2026-11-11",
+			"updated": "2026-12-15",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 90
+		},
+		{
+			"id": "apache/kvrocks#3128",
+			"repo": "apache/kvrocks",
+			"number": 3128,
+			"title": "Support to build and run Kvrocks on FreeBSD",
+			"url": "https://github.com/apache/kvrocks/issues/3128",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"good first issue"
+			],
+			"comments": 2,
+			"created": "2025-08-19",
+			"updated": "2026-11-08",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
+			"policy": "accepts-ai-prs",
+			"fit": 90
+		},
+		{
+			"id": "netbox-community/netbox#24018",
+			"repo": "netbox-community/netbox",
+			"number": 24018,
+			"title": "GraphQL FHRP group assignment device/VM filters return assignments from both Interface and VMInterface sharing an ID",
+			"url": "https://github.com/netbox-community/netbox/issues/24018",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 0,
+			"created": "2026-12-14",
+			"updated": "2026-12-14",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"fit": 88
 		},
 		{
 			"id": "storytold/deckcraft#3048",
@@ -84,39 +141,76 @@
 			"fit": 87
 		},
 		{
-			"id": "storytold/gridcraft#3779",
-			"repo": "storytold/gridcraft",
-			"number": 3779,
-			"title": "[Bug Report] [GridCraft] Closing the window on macOS leaves GridCraft running, and it can't be reopened without quitting",
-			"url": "https://github.com/storytold/gridcraft/issues/3779",
+			"id": "biomejs/biome#13662",
+			"repo": "biomejs/biome",
+			"number": 13662,
+			"title": "🐛 No way to silence `fs/dereferencedSymlink`",
+			"url": "https://github.com/biomejs/biome/issues/13662",
 			"labels": [
-				"bug",
-				"priority: medium",
-				"ui",
-				"macos"
+				"A-CLI",
+				"S-Bug-confirmed"
 			],
-			"comments": 2,
-			"created": "2026-11-11",
-			"updated": "2026-12-15",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"comments": 6,
+			"created": "2026-12-06",
+			"updated": "2026-12-07",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
 			"policy": "accepts-ai-prs",
-			"fit": 86
+			"fit": 87
 		},
 		{
-			"id": "storytold/artcraft#3123",
-			"repo": "storytold/artcraft",
-			"number": 3123,
-			"title": "Opening a very large image (about 32000 x 39000 px) shows a pixel limit error that seems higher than the image size",
-			"url": "https://github.com/storytold/artcraft/issues/3123",
+			"id": "storytold/gridcraft#3429",
+			"repo": "storytold/gridcraft",
+			"number": 3429,
+			"title": "Windows: numpad minus loses leading zero and enters 966 in a cell",
+			"url": "https://github.com/storytold/gridcraft/issues/3429",
 			"labels": [
-				"bug"
+				"bug",
+				"priority: high",
+				"windows"
+			],
+			"comments": 2,
+			"created": "2026-11-05",
+			"updated": "2026-12-12",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 85
+		},
+		{
+			"id": "netbox-community/netbox#23989",
+			"repo": "netbox-community/netbox",
+			"number": 23989,
+			"title": "Many template aria-label strings are not marked for translation",
+			"url": "https://github.com/netbox-community/netbox/issues/23989",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox"
 			],
 			"comments": 0,
-			"created": "2026-12-14",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
+			"created": "2026-12-10",
+			"updated": "2026-12-10",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
-			"fit": 86
+			"fit": 83
+		},
+		{
+			"id": "lima-vm/lima#5286",
+			"repo": "lima-vm/lima",
+			"number": 5286,
+			"title": "Help wanted issues (but NOT `good first issue`)",
+			"url": "https://github.com/lima-vm/lima/issues/5286",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"roadmap"
+			],
+			"comments": 2,
+			"created": "2026-07-19",
+			"updated": "2026-09-11",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 83
 		},
 		{
 			"id": "storytold/deckcraft#3039",
@@ -135,38 +229,40 @@
 			"fit": 82
 		},
 		{
-			"id": "storytold/gridcraft#3429",
-			"repo": "storytold/gridcraft",
-			"number": 3429,
-			"title": "Windows: numpad minus loses leading zero and enters 966 in a cell",
-			"url": "https://github.com/storytold/gridcraft/issues/3429",
+			"id": "biomejs/biome#13627",
+			"repo": "biomejs/biome",
+			"number": 13627,
+			"title": "💅 Tailwind nursery rules report parse error on `cc.join(\", \")` (member call matched as class helper)",
+			"url": "https://github.com/biomejs/biome/issues/13627",
 			"labels": [
-				"bug",
-				"priority: high",
-				"windows"
+				"A-Linter",
+				"S-Bug-confirmed",
+				"S-Needs discussion",
+				"L-Tailwind"
 			],
-			"comments": 2,
-			"created": "2026-11-05",
-			"updated": "2026-12-12",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"comments": 6,
+			"created": "2026-12-03",
+			"updated": "2026-12-03",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
 			"policy": "accepts-ai-prs",
-			"fit": 81
+			"fit": 82
 		},
 		{
-			"id": "storytold/artcraft#3114",
-			"repo": "storytold/artcraft",
-			"number": 3114,
-			"title": "Paid for yearly Basic plan in November but did not receive December credits",
-			"url": "https://github.com/storytold/artcraft/issues/3114",
+			"id": "apache/kvrocks#884",
+			"repo": "apache/kvrocks",
+			"number": 884,
+			"title": "Add redis-benchmark to CI",
+			"url": "https://github.com/apache/kvrocks/issues/884",
 			"labels": [
-				"bug"
+				"enhancement",
+				"help wanted"
 			],
-			"comments": 0,
-			"created": "2026-12-14",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 5,
+			"created": "2022-09-18",
+			"updated": "2026-12-07",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
-			"fit": 81
+			"fit": 82
 		},
 		{
 			"id": "influxdata/telegraf#16744",
@@ -183,6 +279,45 @@
 			"created": "2025-04-09",
 			"updated": "2026-11-21",
 			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 80
+		},
+		{
+			"id": "storytold/gridcraft#3848",
+			"repo": "storytold/gridcraft",
+			"number": 3848,
+			"title": "[Bug Report] [GridCraft] Window Problem",
+			"url": "https://github.com/storytold/gridcraft/issues/3848",
+			"labels": [
+				"bug",
+				"multiple issues",
+				"priority: low",
+				"ui"
+			],
+			"comments": 3,
+			"created": "2026-11-12",
+			"updated": "2026-12-14",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 79
+		},
+		{
+			"id": "netbox-community/netbox#23934",
+			"repo": "netbox-community/netbox",
+			"number": 23934,
+			"title": "Invalid input to several forms returns a 500 instead of a field error",
+			"url": "https://github.com/netbox-community/netbox/issues/23934",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 0,
+			"created": "2026-12-08",
+			"updated": "2026-12-08",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 78
 		},
@@ -203,37 +338,54 @@
 			"fit": 77
 		},
 		{
-			"id": "storytold/artcraft#3110",
-			"repo": "storytold/artcraft",
-			"number": 3110,
-			"title": "Monthly credits not refilled on annual Max plan since December 11 renewal",
-			"url": "https://github.com/storytold/artcraft/issues/3110",
+			"id": "apache/kvrocks#2370",
+			"repo": "apache/kvrocks",
+			"number": 2370,
+			"title": "Feature request: improve password hygeine / security ",
+			"url": "https://github.com/apache/kvrocks/issues/2370",
 			"labels": [
-				"bug"
+				"enhancement",
+				"help wanted",
+				"good first issue"
 			],
-			"comments": 0,
-			"created": "2026-12-13",
-			"updated": "2026-12-13",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 6,
+			"created": "2024-06-18",
+			"updated": "2024-07-07",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
 			"fit": 76
 		},
 		{
-			"id": "storytold/gridcraft#3848",
-			"repo": "storytold/gridcraft",
-			"number": 3848,
-			"title": "[Bug Report] [GridCraft] Window Problem",
-			"url": "https://github.com/storytold/gridcraft/issues/3848",
+			"id": "ggml-org/llama.cpp#7559",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7559,
+			"title": "Refactor: Existing examples refactoring opportunities",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
 			"labels": [
-				"bug",
-				"multiple issues",
-				"priority: low",
-				"ui"
+				"help wanted",
+				"refactoring"
 			],
-			"comments": 3,
-			"created": "2026-11-12",
-			"updated": "2026-12-14",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"comments": 0,
+			"created": "2024-05-27",
+			"updated": "2024-05-27",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 76
+		},
+		{
+			"id": "biomejs/biome#13736",
+			"repo": "biomejs/biome",
+			"number": 13736,
+			"title": "Uppercase filename can lose content",
+			"url": "https://github.com/biomejs/biome/issues/13736",
+			"labels": [
+				"A-Core",
+				"S-Bug-confirmed"
+			],
+			"comments": 8,
+			"created": "2026-12-13",
+			"updated": "2026-12-13",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
 			"policy": "accepts-ai-prs",
 			"fit": 75
 		},
@@ -252,6 +404,80 @@
 			"created": "2025-07-16",
 			"updated": "2026-10-27",
 			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 75
+		},
+		{
+			"id": "storytold/gridcraft#1897",
+			"repo": "storytold/gridcraft",
+			"number": 1897,
+			"title": "[Bug Report] [GridCraft] Copy paste",
+			"url": "https://github.com/storytold/gridcraft/issues/1897",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"shared"
+			],
+			"comments": 2,
+			"created": "2026-10-19",
+			"updated": "2026-12-14",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 74
+		},
+		{
+			"id": "netbox-community/netbox#23927",
+			"repo": "netbox-community/netbox",
+			"number": 23927,
+			"title": "Virtual circuit termination import returns a server error when the interface is not found",
+			"url": "https://github.com/netbox-community/netbox/issues/23927",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 0,
+			"created": "2026-12-07",
+			"updated": "2026-12-08",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"fit": 73
+		},
+		{
+			"id": "lima-vm/lima#3678",
+			"repo": "lima-vm/lima",
+			"number": 3678,
+			"title": "Integration testing framework for tests that do not relate to templates",
+			"url": "https://github.com/lima-vm/lima/issues/3678",
+			"labels": [
+				"help wanted",
+				"area/test"
+			],
+			"comments": 0,
+			"created": "2025-07-03",
+			"updated": "2025-07-03",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 73
+		},
+		{
+			"id": "go-delve/delve#2768",
+			"repo": "go-delve/delve",
+			"number": 2768,
+			"title": "pkg/proc/native: intermittent test failures in TestWatchpointsBasic",
+			"url": "https://github.com/go-delve/delve/issues/2768",
+			"labels": [
+				"kind/bug",
+				"help wanted",
+				"os/windows",
+				"area/proc/native"
+			],
+			"comments": 0,
+			"created": "2021-10-29",
+			"updated": "2021-10-29",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
 			"fit": 73
 		},
@@ -272,55 +498,21 @@
 			"fit": 72
 		},
 		{
-			"id": "storytold/artcraft#3109",
-			"repo": "storytold/artcraft",
-			"number": 3109,
-			"title": "Happywan does not follow prompts; seems to have filters that Wan 3 no longer has",
-			"url": "https://github.com/storytold/artcraft/issues/3109",
+			"id": "apache/kvrocks#2558",
+			"repo": "apache/kvrocks",
+			"number": 2558,
+			"title": "Tracking Issues: support t-digest data structure and commands",
+			"url": "https://github.com/apache/kvrocks/issues/2558",
 			"labels": [
-				"bug"
+				"enhancement",
+				"help wanted"
 			],
-			"comments": 0,
-			"created": "2026-12-13",
-			"updated": "2026-12-13",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 6,
+			"created": "2024-09-27",
+			"updated": "2026-08-18",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
 			"fit": 71
-		},
-		{
-			"id": "storytold/gridcraft#1897",
-			"repo": "storytold/gridcraft",
-			"number": 1897,
-			"title": "[Bug Report] [GridCraft] Copy paste",
-			"url": "https://github.com/storytold/gridcraft/issues/1897",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"shared"
-			],
-			"comments": 2,
-			"created": "2026-10-19",
-			"updated": "2026-12-14",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
-			"policy": "accepts-ai-prs",
-			"fit": 70
-		},
-		{
-			"id": "ggml-org/llama.cpp#7559",
-			"repo": "ggml-org/llama.cpp",
-			"number": 7559,
-			"title": "Refactor: Existing examples refactoring opportunities",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
-			"labels": [
-				"help wanted",
-				"refactoring"
-			],
-			"comments": 0,
-			"created": "2024-05-27",
-			"updated": "2024-05-27",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"fit": 69
 		},
 		{
 			"id": "influxdata/telegraf#9621",
@@ -339,6 +531,114 @@
 			"updated": "2025-08-06",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"fit": 70
+		},
+		{
+			"id": "ggml-org/llama.cpp#1865",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1865,
+			"title": "[IDEA] Global token enhancement/depression",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
+			"labels": [
+				"help wanted",
+				"research 🔬"
+			],
+			"comments": 1,
+			"created": "2023-06-15",
+			"updated": "2023-06-17",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 70
+		},
+		{
+			"id": "storytold/gridcraft#4083",
+			"repo": "storytold/gridcraft",
+			"number": 4083,
+			"title": "Formula-heavy .xlsx takes ~45 min to open with no window; repeat launches pile up hidden processes",
+			"url": "https://github.com/storytold/gridcraft/issues/4083",
+			"labels": [
+				"bug",
+				"multiple issues",
+				"priority: high",
+				"performance",
+				"install"
+			],
+			"comments": 3,
+			"created": "2026-11-13",
+			"updated": "2026-12-12",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 69
+		},
+		{
+			"id": "secdev/scapy#3871",
+			"repo": "secdev/scapy",
+			"number": 3871,
+			"title": "doc/scapy is not reproducibly built",
+			"url": "https://github.com/secdev/scapy/issues/3871",
+			"labels": [
+				"bug",
+				"help wanted",
+				"doc"
+			],
+			"comments": 6,
+			"created": "2023-01-26",
+			"updated": "2023-06-01",
+			"oracle": "UTscapy regression campaigns (test/run_tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 69
+		},
+		{
+			"id": "lima-vm/lima#3656",
+			"repo": "lima-vm/lima",
+			"number": 3656,
+			"title": "Add official support for AUR",
+			"url": "https://github.com/lima-vm/lima/issues/3656",
+			"labels": [
+				"help wanted",
+				"kind/external"
+			],
+			"comments": 0,
+			"created": "2025-06-25",
+			"updated": "2025-06-25",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 68
+		},
+		{
+			"id": "go-delve/delve#3158",
+			"repo": "go-delve/delve",
+			"number": 3158,
+			"title": "TestCGONext fails occasionally on darwin/amd64",
+			"url": "https://github.com/go-delve/delve/issues/3158",
+			"labels": [
+				"kind/bug",
+				"os/macOS",
+				"area/proc",
+				"arch/amd64"
+			],
+			"comments": 0,
+			"created": "2022-10-05",
+			"updated": "2022-10-05",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 68
+		},
+		{
+			"id": "tracel-ai/burn#3571",
+			"repo": "tracel-ai/burn",
+			"number": 3571,
+			"title": "train: hot reloading for faster prototyping",
+			"url": "https://github.com/tracel-ai/burn/issues/3571",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 2,
+			"created": "2025-08-18",
+			"updated": "2026-09-25",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
 			"fit": 68
 		},
 		{
@@ -354,6 +654,27 @@
 			"created": "2026-12-13",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"fit": 67
+		},
+		{
+			"id": "netbox-community/netbox#23998",
+			"repo": "netbox-community/netbox",
+			"number": 23998,
+			"title": "Upgrade from v3.7.8 directly to v4.7.6 fails at users.0005_alter_user_table (column core_configrevision.active does not exist)",
+			"url": "https://github.com/netbox-community/netbox/issues/23998",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"topic: migrations",
+				"Bucket: KTLO"
+			],
+			"comments": 1,
+			"created": "2026-12-11",
+			"updated": "2026-12-14",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 67
 		},
@@ -375,55 +696,149 @@
 			"fit": 67
 		},
 		{
-			"id": "storytold/artcraft#3099",
-			"repo": "storytold/artcraft",
-			"number": 3099,
-			"title": "Credits not refunded after HappyWan Prime rejects a video prompt",
-			"url": "https://github.com/storytold/artcraft/issues/3099",
+			"id": "pyodide/pyodide#1824",
+			"repo": "pyodide/pyodide",
+			"number": 1824,
+			"title": "Re-use selenium browser cache for tests",
+			"url": "https://github.com/pyodide/pyodide/issues/1824",
 			"labels": [
-				"bug"
+				"help wanted",
+				"testing",
+				"CI"
 			],
 			"comments": 0,
-			"created": "2026-12-12",
-			"updated": "2026-12-12",
-			"oracle": "Rust compiler + cargo test",
+			"created": "2021-09-09",
+			"updated": "2021-09-09",
+			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
 			"fit": 66
 		},
 		{
-			"id": "storytold/gridcraft#4083",
-			"repo": "storytold/gridcraft",
-			"number": 4083,
-			"title": "Formula-heavy .xlsx takes ~45 min to open with no window; repeat launches pile up hidden processes",
-			"url": "https://github.com/storytold/gridcraft/issues/4083",
+			"id": "JuliaLang/julia#33599",
+			"repo": "JuliaLang/julia",
+			"number": 33599,
+			"title": "single-argument accumulate!, cumsum!, cumprod!, etc.?",
+			"url": "https://github.com/JuliaLang/julia/issues/33599",
 			"labels": [
-				"bug",
-				"multiple issues",
-				"priority: high",
-				"performance",
-				"install"
+				"good first issue",
+				"feature"
 			],
-			"comments": 3,
-			"created": "2026-11-13",
-			"updated": "2026-12-12",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"comments": 0,
+			"created": "2019-10-17",
+			"updated": "2025-05-05",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"fit": 65
+			"fit": 66
 		},
 		{
-			"id": "ggml-org/llama.cpp#1865",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1865,
-			"title": "[IDEA] Global token enhancement/depression",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
+			"id": "apache/kvrocks#595",
+			"repo": "apache/kvrocks",
+			"number": 595,
+			"title": "You can help Kvrocks to support more Redis commands",
+			"url": "https://github.com/apache/kvrocks/issues/595",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"good first issue"
+			],
+			"comments": 8,
+			"created": "2022-05-19",
+			"updated": "2026-03-04",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
+			"policy": "accepts-ai-prs",
+			"fit": 64
+		},
+		{
+			"id": "influxdata/telegraf#17243",
+			"repo": "influxdata/telegraf",
+			"number": 17243,
+			"title": "[inputs.whois] Support RDAP lookup",
+			"url": "https://github.com/influxdata/telegraf/issues/17243",
 			"labels": [
 				"help wanted",
-				"research 🔬"
+				"feature request",
+				"size/m"
 			],
-			"comments": 1,
-			"created": "2023-06-15",
-			"updated": "2023-06-17",
+			"comments": 3,
+			"created": "2025-06-25",
+			"updated": "2026-07-13",
+			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 64
+		},
+		{
+			"id": "biomejs/biome#9132",
+			"repo": "biomejs/biome",
+			"number": 9132,
+			"title": "💅 `useExpect` should respect functions",
+			"url": "https://github.com/biomejs/biome/issues/9132",
+			"labels": [
+				"S-Help-wanted",
+				"A-Linter",
+				"S-Enhancement"
+			],
+			"comments": 4,
+			"created": "2026-02-18",
+			"updated": "2026-05-09",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"policy": "accepts-ai-prs",
+			"fit": 64
+		},
+		{
+			"id": "storytold/gridcraft#2898",
+			"repo": "storytold/gridcraft",
+			"number": 2898,
+			"title": "different row height",
+			"url": "https://github.com/storytold/gridcraft/issues/2898",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"needs info",
+				"file-compat"
+			],
+			"comments": 3,
+			"created": "2026-10-29",
+			"updated": "2026-12-13",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"fit": 63
+		},
+		{
+			"id": "ggml-org/llama.cpp#17861",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17861,
+			"title": "Feature Request: support the  multi-modal Bagel model",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17861",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"model",
+				"Review Complexity : High",
+				"mtmd"
+			],
+			"comments": 3,
+			"created": "2025-12-08",
+			"updated": "2026-10-25",
 			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 63
+		},
+		{
+			"id": "go-delve/delve#2231",
+			"repo": "go-delve/delve",
+			"number": 2231,
+			"title": "Intermittent failure of TestClientServer_FullStacktrace on linux/arm64 in CI",
+			"url": "https://github.com/go-delve/delve/issues/2231",
+			"labels": [
+				"kind/bug",
+				"os/linux",
+				"area/proc",
+				"arch/arm64"
+			],
+			"comments": 0,
+			"created": "2020-11-19",
+			"updated": "2020-11-19",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
 			"fit": 63
 		},
@@ -444,57 +859,181 @@
 			"fit": 62
 		},
 		{
-			"id": "influxdata/telegraf#17243",
-			"repo": "influxdata/telegraf",
-			"number": 17243,
-			"title": "[inputs.whois] Support RDAP lookup",
-			"url": "https://github.com/influxdata/telegraf/issues/17243",
+			"id": "netbox-community/netbox#23995",
+			"repo": "netbox-community/netbox",
+			"number": 23995,
+			"title": "Site map URL removes line breaks without inserting whitespace",
+			"url": "https://github.com/netbox-community/netbox/issues/23995",
 			"labels": [
-				"help wanted",
-				"feature request",
-				"size/m"
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
 			],
-			"comments": 3,
-			"created": "2025-06-25",
-			"updated": "2026-07-13",
-			"oracle": "go test per plugin, golangci-lint",
+			"comments": 1,
+			"created": "2026-12-11",
+			"updated": "2026-12-11",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 62
 		},
 		{
-			"id": "storytold/artcraft#3084",
-			"repo": "storytold/artcraft",
-			"number": 3084,
-			"title": "Credits not renewed on annual subscription",
-			"url": "https://github.com/storytold/artcraft/issues/3084",
+			"id": "lima-vm/lima#3996",
+			"repo": "lima-vm/lima",
+			"number": 3996,
+			"title": "Lima docs should be generated from the release, not from `master`",
+			"url": "https://github.com/lima-vm/lima/issues/3996",
 			"labels": [
-				"bug"
+				"documentation",
+				"help wanted",
+				"expert"
 			],
-			"comments": 0,
-			"created": "2026-12-10",
-			"updated": "2026-12-10",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 1,
+			"created": "2025-09-07",
+			"updated": "2025-09-08",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
-			"fit": 61
+			"fit": 62
 		},
 		{
-			"id": "storytold/gridcraft#2898",
-			"repo": "storytold/gridcraft",
-			"number": 2898,
-			"title": "different row height",
-			"url": "https://github.com/storytold/gridcraft/issues/2898",
+			"id": "secdev/scapy#2581",
+			"repo": "secdev/scapy",
+			"number": 2581,
+			"title": "Bluetooth packets - Missing HCI events",
+			"url": "https://github.com/secdev/scapy/issues/2581",
 			"labels": [
-				"bug",
-				"priority: medium",
-				"needs info",
-				"file-compat"
+				"help wanted",
+				"discussion"
 			],
-			"comments": 3,
-			"created": "2026-10-29",
-			"updated": "2026-12-13",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"comments": 8,
+			"created": "2020-04-09",
+			"updated": "2021-08-14",
+			"oracle": "UTscapy regression campaigns (test/run_tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 62
+		},
+		{
+			"id": "pyodide/pyodide#5759",
+			"repo": "pyodide/pyodide",
+			"number": 5759,
+			"title": "Use GNU/BSD compatible syntax for sed and patch",
+			"url": "https://github.com/pyodide/pyodide/issues/5759",
+			"labels": [
+				"good first issue",
+				"OSSCA2025"
+			],
+			"comments": 1,
+			"created": "2025-07-12",
+			"updated": "2026-03-03",
+			"oracle": "Package build + test suite",
+			"policy": "accepts-ai-prs",
+			"fit": 60
+		},
+		{
+			"id": "JuliaLang/julia#21038",
+			"repo": "JuliaLang/julia",
+			"number": 21038,
+			"title": "Feature request: deprecate across modules",
+			"url": "https://github.com/JuliaLang/julia/issues/21038",
+			"labels": [
+				"help wanted",
+				"macros"
+			],
+			"comments": 1,
+			"created": "2017-03-15",
+			"updated": "2025-06-22",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"fit": 60
+		},
+		{
+			"id": "apache/kvrocks#2293",
+			"repo": "apache/kvrocks",
+			"number": 2293,
+			"title": "Make the default namepace name changable",
+			"url": "https://github.com/apache/kvrocks/issues/2293",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"good first issue"
+			],
+			"comments": 8,
+			"created": "2024-05-05",
+			"updated": "2024-05-06",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
 			"fit": 59
+		},
+		{
+			"id": "influxdata/telegraf#18045",
+			"repo": "influxdata/telegraf",
+			"number": 18045,
+			"title": "Support Timestream for InfluxDB Endpoints in Telegraf Timestream Output Plugin",
+			"url": "https://github.com/influxdata/telegraf/issues/18045",
+			"labels": [
+				"help wanted",
+				"feature request",
+				"size/l"
+			],
+			"comments": 3,
+			"created": "2025-11-21",
+			"updated": "2026-06-10",
+			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 59
+		},
+		{
+			"id": "biomejs/biome#5572",
+			"repo": "biomejs/biome",
+			"number": 5572,
+			"title": "📎 Implement `useCharacterClassShortcut` - `unicorn/better-regex`",
+			"url": "https://github.com/biomejs/biome/issues/5572",
+			"labels": [
+				"S-Help-wanted",
+				"A-Linter",
+				"L-JavaScript"
+			],
+			"comments": 2,
+			"created": "2025-04-03",
+			"updated": "2025-04-22",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"policy": "accepts-ai-prs",
+			"fit": 59
+		},
+		{
+			"id": "apache/arrow#32207",
+			"repo": "apache/arrow",
+			"number": 32207,
+			"title": "[R] Bindings for GcsFileSystem FromImpersonatedServiceAccount",
+			"url": "https://github.com/apache/arrow/issues/32207",
+			"labels": [
+				"Type: enhancement",
+				"Component: R",
+				"good-first-issue"
+			],
+			"comments": 1,
+			"created": "2022-06-22",
+			"updated": "2026-12-03",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"fit": 59
+		},
+		{
+			"id": "ggml-org/llama.cpp#2209",
+			"repo": "ggml-org/llama.cpp",
+			"number": 2209,
+			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
+			"labels": [
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-07-13",
+			"updated": "2023-07-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 58
 		},
 		{
 			"id": "storytold/deckcraft#2967",
@@ -514,56 +1053,100 @@
 			"fit": 57
 		},
 		{
-			"id": "influxdata/telegraf#18045",
-			"repo": "influxdata/telegraf",
-			"number": 18045,
-			"title": "Support Timestream for InfluxDB Endpoints in Telegraf Timestream Output Plugin",
-			"url": "https://github.com/influxdata/telegraf/issues/18045",
+			"id": "lima-vm/lima#2578",
+			"repo": "lima-vm/lima",
+			"number": 2578,
+			"title": "Improve logging of essential and optional requirements in hostagent logs",
+			"url": "https://github.com/lima-vm/lima/issues/2578",
 			"labels": [
+				"enhancement",
 				"help wanted",
-				"feature request",
-				"size/l"
+				"area/cli"
 			],
-			"comments": 3,
-			"created": "2025-11-21",
-			"updated": "2026-06-10",
-			"oracle": "go test per plugin, golangci-lint",
+			"comments": 1,
+			"created": "2024-09-01",
+			"updated": "2024-09-02",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
 			"fit": 57
 		},
 		{
-			"id": "storytold/artcraft#3058",
-			"repo": "storytold/artcraft",
-			"number": 3058,
-			"title": "Brush tip is not visible on canvas when zoomed in with pixel art",
-			"url": "https://github.com/storytold/artcraft/issues/3058",
+			"id": "go-delve/delve#2883",
+			"repo": "go-delve/delve",
+			"number": 2883,
+			"title": "s390x support?",
+			"url": "https://github.com/go-delve/delve/issues/2883",
 			"labels": [
-				"bug"
+				"help wanted",
+				"kind/enhancement",
+				"area/proc/native",
+				"kind/port"
 			],
-			"comments": 0,
-			"created": "2026-12-08",
+			"comments": 1,
+			"created": "2022-01-27",
+			"updated": "2023-04-17",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 57
+		},
+		{
+			"id": "tracel-ai/burn#282",
+			"repo": "tracel-ai/burn",
+			"number": 282,
+			"title": "docs: provide a cargo-generate starter template",
+			"url": "https://github.com/tracel-ai/burn/issues/282",
+			"labels": [
+				"help wanted",
+				"good first issue",
+				"example",
+				"accessibility"
+			],
+			"comments": 8,
+			"created": "2023-04-09",
+			"updated": "2026-09-28",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
+			"fit": 57
+		},
+		{
+			"id": "storytold/gridcraft#3090",
+			"repo": "storytold/gridcraft",
+			"number": 3090,
+			"title": "Linux AppImage under XWayland on a fractionally-scaled HiDPI Wayland desktop renders at 1x (UI too small); pdfcraft's Wayland-native build shows the fix",
+			"url": "https://github.com/storytold/gridcraft/issues/3090",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"shared",
+				"in progress",
+				"ui",
+				"install",
+				"linux"
+			],
+			"comments": 6,
+			"created": "2026-11-01",
 			"updated": "2026-12-08",
-			"oracle": "Rust compiler + cargo test",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
 			"fit": 56
 		},
 		{
-			"id": "ggml-org/llama.cpp#17861",
-			"repo": "ggml-org/llama.cpp",
-			"number": 17861,
-			"title": "Feature Request: support the  multi-modal Bagel model",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/17861",
+			"id": "netbox-community/netbox#23950",
+			"repo": "netbox-community/netbox",
+			"number": 23950,
+			"title": "ImportError exceptions in `local_settings.py` are silently ignored",
+			"url": "https://github.com/netbox-community/netbox/issues/23950",
 			"labels": [
-				"enhancement",
-				"help wanted",
-				"model",
-				"Review Complexity : High",
-				"mtmd"
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
 			],
-			"comments": 3,
-			"created": "2025-12-08",
-			"updated": "2026-10-25",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 2,
+			"created": "2026-12-09",
+			"updated": "2026-12-15",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 56
 		},
@@ -586,42 +1169,21 @@
 			"fit": 56
 		},
 		{
-			"id": "storytold/deckcraft#2947",
-			"repo": "storytold/deckcraft",
-			"number": 2947,
-			"title": "Edit Chart Design not working",
-			"url": "https://github.com/storytold/deckcraft/issues/2947",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-12",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": 52
-		},
-		{
-			"id": "storytold/gridcraft#3090",
-			"repo": "storytold/gridcraft",
-			"number": 3090,
-			"title": "Linux AppImage under XWayland on a fractionally-scaled HiDPI Wayland desktop renders at 1x (UI too small); pdfcraft's Wayland-native build shows the fix",
-			"url": "https://github.com/storytold/gridcraft/issues/3090",
+			"id": "pyodide/pyodide#4775",
+			"repo": "pyodide/pyodide",
+			"number": 4775,
+			"title": "NextJS build fails with webpack error due to Pyodide import",
+			"url": "https://github.com/pyodide/pyodide/issues/4775",
 			"labels": [
 				"bug",
-				"priority: medium",
-				"shared",
-				"in progress",
-				"ui",
-				"install",
-				"linux"
+				"help wanted"
 			],
-			"comments": 6,
-			"created": "2026-11-01",
-			"updated": "2026-12-08",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"comments": 1,
+			"created": "2024-05-21",
+			"updated": "2024-05-21",
+			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
-			"fit": 52
+			"fit": 55
 		},
 		{
 			"id": "influxdata/telegraf#16099",
@@ -639,39 +1201,186 @@
 			"updated": "2025-07-01",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"fit": 54
+		},
+		{
+			"id": "biomejs/biome#6037",
+			"repo": "biomejs/biome",
+			"number": 6037,
+			"title": "📎 Support `tsconfig.<custom>.json` files in module graph",
+			"url": "https://github.com/biomejs/biome/issues/6037",
+			"labels": [
+				"S-Help-wanted",
+				"A-Project",
+				"S-Enhancement"
+			],
+			"comments": 3,
+			"created": "2025-05-16",
+			"updated": "2025-06-28",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"policy": "accepts-ai-prs",
+			"fit": 53
+		},
+		{
+			"id": "JuliaLang/julia#51412",
+			"repo": "JuliaLang/julia",
+			"number": 51412,
+			"title": "Allow ignoring the native cache within a pkgimage. ",
+			"url": "https://github.com/JuliaLang/julia/issues/51412",
+			"labels": [
+				"help wanted",
+				"priority",
+				"compiler:precompilation",
+				"pkgimage"
+			],
+			"comments": 3,
+			"created": "2023-09-20",
+			"updated": "2026-08-09",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"fit": 53
+		},
+		{
+			"id": "storytold/deckcraft#2947",
+			"repo": "storytold/deckcraft",
+			"number": 2947,
+			"title": "Edit Chart Design not working",
+			"url": "https://github.com/storytold/deckcraft/issues/2947",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 0,
+			"created": "2026-12-12",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
 			"fit": 52
 		},
 		{
-			"id": "storytold/artcraft#3056",
-			"repo": "storytold/artcraft",
-			"number": 3056,
-			"title": "Image generation produces no image but still uses tokens",
-			"url": "https://github.com/storytold/artcraft/issues/3056",
+			"id": "apache/kvrocks#1942",
+			"repo": "apache/kvrocks",
+			"number": 1942,
+			"title": "Tracking Issue: Towards a more redis-compatible database",
+			"url": "https://github.com/apache/kvrocks/issues/1942",
 			"labels": [
-				"bug"
+				"help wanted",
+				"good first issue",
+				"A-command",
+				"tracking-issue"
 			],
-			"comments": 0,
-			"created": "2026-12-08",
-			"updated": "2026-12-08",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 13,
+			"created": "2023-12-18",
+			"updated": "2026-12-12",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
+			"policy": "accepts-ai-prs",
+			"fit": 52
+		},
+		{
+			"id": "go-delve/delve#2035",
+			"repo": "go-delve/delve",
+			"number": 2035,
+			"title": "Restart while using --tty fails",
+			"url": "https://github.com/go-delve/delve/issues/2035",
+			"labels": [
+				"kind/bug"
+			],
+			"comments": 1,
+			"created": "2020-05-01",
+			"updated": "2020-06-01",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 52
+		},
+		{
+			"id": "apache/arrow#30923",
+			"repo": "apache/arrow",
+			"number": 30923,
+			"title": "NotImplemented: serializing ExampleFunctionOptionsType to StructScalar",
+			"url": "https://github.com/apache/arrow/issues/30923",
+			"labels": [
+				"Type: enhancement",
+				"Component: C++",
+				"good-first-issue"
+			],
+			"comments": 3,
+			"created": "2022-01-25",
+			"updated": "2026-12-10",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"fit": 52
+		},
+		{
+			"id": "netbox-community/netbox#23996",
+			"repo": "netbox-community/netbox",
+			"number": 23996,
+			"title": "Inconsistent number of VM interfaces",
+			"url": "https://github.com/netbox-community/netbox/issues/23996",
+			"labels": [
+				"type: bug",
+				"status: revisions needed",
+				"netbox",
+				"topic: custom scripts"
+			],
+			"comments": 2,
+			"created": "2026-12-11",
+			"updated": "2026-12-11",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 51
 		},
 		{
-			"id": "ggml-org/llama.cpp#2209",
-			"repo": "ggml-org/llama.cpp",
-			"number": 2209,
-			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
+			"id": "lima-vm/lima#2957",
+			"repo": "lima-vm/lima",
+			"number": 2957,
+			"title": "lima-vm.io/docs should show non-master releases (or should remove the broken `Releases` button)",
+			"url": "https://github.com/lima-vm/lima/issues/2957",
 			"labels": [
+				"documentation",
 				"help wanted"
 			],
-			"comments": 3,
-			"created": "2023-07-13",
-			"updated": "2023-07-16",
+			"comments": 2,
+			"created": "2024-12-02",
+			"updated": "2026-04-28",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 51
+		},
+		{
+			"id": "ggml-org/llama.cpp#17387",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17387,
+			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
+			"labels": [
+				"bug",
+				"help wanted",
+				"server/api",
+				"medium severity"
+			],
+			"comments": 5,
+			"created": "2025-11-19",
+			"updated": "2025-11-26",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"fit": 51
+		},
+		{
+			"id": "tracel-ai/burn#1244",
+			"repo": "tracel-ai/burn",
+			"number": 1244,
+			"title": "docs: add source links to the API docs hosted on burn.dev",
+			"url": "https://github.com/tracel-ai/burn/issues/1244",
+			"labels": [
+				"documentation",
+				"good first issue",
+				"infrastructure"
+			],
+			"comments": 10,
+			"created": "2024-02-03",
+			"updated": "2026-12-11",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
+			"fit": 50
 		},
 		{
 			"id": "invoke-ai/InvokeAI#5468",
@@ -692,6 +1401,42 @@
 			"fit": 50
 		},
 		{
+			"id": "influxdata/telegraf#16718",
+			"repo": "influxdata/telegraf",
+			"number": 16718,
+			"title": "Output to stdout by default",
+			"url": "https://github.com/influxdata/telegraf/issues/16718",
+			"labels": [
+				"help wanted",
+				"feature request",
+				"size/s"
+			],
+			"comments": 4,
+			"created": "2025-04-02",
+			"updated": "2026-06-10",
+			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 48
+		},
+		{
+			"id": "pyodide/pyodide#1572",
+			"repo": "pyodide/pyodide",
+			"number": 1572,
+			"title": "Default compilation flags",
+			"url": "https://github.com/pyodide/pyodide/issues/1572",
+			"labels": [
+				"help wanted",
+				"good first issue",
+				"size & load time optimization"
+			],
+			"comments": 3,
+			"created": "2021-05-03",
+			"updated": "2023-05-28",
+			"oracle": "Package build + test suite",
+			"policy": "accepts-ai-prs",
+			"fit": 48
+		},
+		{
 			"id": "storytold/deckcraft#2936",
 			"repo": "storytold/deckcraft",
 			"number": 2936,
@@ -708,54 +1453,164 @@
 			"fit": 47
 		},
 		{
-			"id": "storytold/artcraft#3051",
-			"repo": "storytold/artcraft",
-			"number": 3051,
-			"title": "Layers disappear from groups and some objects can't be selected after editing a smart object's layer style",
-			"url": "https://github.com/storytold/artcraft/issues/3051",
+			"id": "apache/kvrocks#1478",
+			"repo": "apache/kvrocks",
+			"number": 1478,
+			"title": "Allow using S3 to backup the Kvrocks DB",
+			"url": "https://github.com/apache/kvrocks/issues/1478",
 			"labels": [
-				"bug"
+				"enhancement",
+				"help wanted",
+				"feature"
 			],
-			"comments": 0,
-			"created": "2026-12-07",
-			"updated": "2026-12-07",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 23,
+			"created": "2023-05-29",
+			"updated": "2026-02-22",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
-			"fit": 46
+			"fit": 47
 		},
 		{
-			"id": "influxdata/telegraf#16718",
-			"repo": "influxdata/telegraf",
-			"number": 16718,
-			"title": "Output to stdout by default",
-			"url": "https://github.com/influxdata/telegraf/issues/16718",
+			"id": "JuliaLang/julia#45142",
+			"repo": "JuliaLang/julia",
+			"number": 45142,
+			"title": "Explicitly document the `missing` behavior for all functions that handle `missing` values",
+			"url": "https://github.com/JuliaLang/julia/issues/45142",
 			"labels": [
-				"help wanted",
-				"feature request",
-				"size/s"
+				"docs",
+				"good first issue"
 			],
 			"comments": 4,
-			"created": "2025-04-02",
-			"updated": "2026-06-10",
-			"oracle": "go test per plugin, golangci-lint",
+			"created": "2022-05-01",
+			"updated": "2026-11-13",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"fit": 47
+		},
+		{
+			"id": "apache/arrow#31597",
+			"repo": "apache/arrow",
+			"number": 31597,
+			"title": "[Python] Fix nogil declarations on libarrow_python.pxd",
+			"url": "https://github.com/apache/arrow/issues/31597",
+			"labels": [
+				"Type: enhancement",
+				"Component: Python",
+				"good-first-issue"
+			],
+			"comments": 3,
+			"created": "2022-04-14",
+			"updated": "2026-12-01",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"fit": 47
+		},
+		{
+			"id": "netbox-community/netbox#23815",
+			"repo": "netbox-community/netbox",
+			"number": 23815,
+			"title": "Filtering choice fields by null using non-exact lookups returns HTTP 500",
+			"url": "https://github.com/netbox-community/netbox/issues/23815",
+			"labels": [
+				"type: bug",
+				"severity: low",
+				"status: backlog",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 1,
+			"created": "2026-11-29",
+			"updated": "2026-12-04",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 46
 		},
 		{
-			"id": "ggml-org/llama.cpp#17387",
-			"repo": "ggml-org/llama.cpp",
-			"number": 17387,
-			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
+			"id": "biomejs/biome#7909",
+			"repo": "biomejs/biome",
+			"number": 7909,
+			"title": "🐛 biome(parse): type assertion error on nuxt project",
+			"url": "https://github.com/biomejs/biome/issues/7909",
 			"labels": [
-				"bug",
-				"help wanted",
-				"server/api",
-				"medium severity"
+				"A-Core",
+				"A-LSP",
+				"S-Bug-confirmed",
+				"S-Has workaround"
 			],
 			"comments": 5,
-			"created": "2025-11-19",
-			"updated": "2025-11-26",
+			"created": "2025-10-28",
+			"updated": "2026-12-05",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"policy": "accepts-ai-prs",
+			"fit": 46
+		},
+		{
+			"id": "lima-vm/lima#3635",
+			"repo": "lima-vm/lima",
+			"number": 3635,
+			"title": "Add scheduled CI job to check for link rot in repo and website",
+			"url": "https://github.com/lima-vm/lima/issues/3635",
+			"labels": [
+				"documentation",
+				"good first issue"
+			],
+			"comments": 3,
+			"created": "2025-06-17",
+			"updated": "2026-11-22",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 45
+		},
+		{
+			"id": "go-delve/delve#328",
+			"repo": "go-delve/delve",
+			"number": 328,
+			"title": "Doesn't build on armhf",
+			"url": "https://github.com/go-delve/delve/issues/328",
+			"labels": [
+				"help wanted",
+				"kind/enhancement",
+				"area/proc/native",
+				"arch/arm32",
+				"kind/port"
+			],
+			"comments": 3,
+			"created": "2015-12-25",
+			"updated": "2025-02-17",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 45
+		},
+		{
+			"id": "tracel-ai/burn#544",
+			"repo": "tracel-ai/burn",
+			"number": 544,
+			"title": "train: add GPU utilization and memory metrics for non-NVIDIA GPUs",
+			"url": "https://github.com/tracel-ai/burn/issues/544",
+			"labels": [
+				"good first issue",
+				"feature"
+			],
+			"comments": 21,
+			"created": "2023-07-25",
+			"updated": "2026-12-11",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
+			"fit": 45
+		},
+		{
+			"id": "ggml-org/llama.cpp#1299",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1299,
+			"title": "Test replit-code-v1-3b model",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1299",
+			"labels": [
+				"help wanted",
+				"model"
+			],
+			"comments": 7,
+			"created": "2023-05-03",
+			"updated": "2023-05-05",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"fit": 44
@@ -795,22 +1650,6 @@
 			"fit": 42
 		},
 		{
-			"id": "storytold/artcraft#3049",
-			"repo": "storytold/artcraft",
-			"number": 3049,
-			"title": "Brush strokes worse since 0.24; Magnetic Smoothness leaves a residual dot on closed circles",
-			"url": "https://github.com/storytold/artcraft/issues/3049",
-			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-12-06",
-			"updated": "2026-12-06",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": 41
-		},
-		{
 			"id": "influxdata/telegraf#10032",
 			"repo": "influxdata/telegraf",
 			"number": 10032,
@@ -826,22 +1665,171 @@
 			"updated": "2026-09-15",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"fit": 42
+		},
+		{
+			"id": "JuliaLang/julia#58617",
+			"repo": "JuliaLang/julia",
+			"number": 58617,
+			"title": "Printf for complex numbers",
+			"url": "https://github.com/JuliaLang/julia/issues/58617",
+			"labels": [
+				"help wanted",
+				"complex",
+				"display and printing",
+				"feature"
+			],
+			"comments": 4,
+			"created": "2025-06-03",
+			"updated": "2025-06-05",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"fit": 42
+		},
+		{
+			"id": "netbox-community/netbox#23819",
+			"repo": "netbox-community/netbox",
+			"number": 23819,
+			"title": "Concurrent cable creation can result in incomplete cable paths",
+			"url": "https://github.com/netbox-community/netbox/issues/23819",
+			"labels": [
+				"type: bug",
+				"status: blocked",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 1,
+			"created": "2026-11-30",
+			"updated": "2026-11-30",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"fit": 41
+		},
+		{
+			"id": "biomejs/biome#6498",
+			"repo": "biomejs/biome",
+			"number": 6498,
+			"title": "💅 `useSortedClasses` cannot sort TailwindCSS classname corretly",
+			"url": "https://github.com/biomejs/biome/issues/6498",
+			"labels": [
+				"S-Help-wanted",
+				"A-Linter",
+				"L-JavaScript",
+				"S-Bug-confirmed"
+			],
+			"comments": 6,
+			"created": "2025-06-23",
+			"updated": "2026-07-30",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"policy": "accepts-ai-prs",
 			"fit": 40
 		},
 		{
-			"id": "ggml-org/llama.cpp#1299",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1299,
-			"title": "Test replit-code-v1-3b model",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1299",
+			"id": "tracel-ai/burn#846",
+			"repo": "tracel-ai/burn",
+			"number": 846,
+			"title": "tensor: add sparse tensor support",
+			"url": "https://github.com/tracel-ai/burn/issues/846",
 			"labels": [
 				"help wanted",
-				"model"
+				"feature"
+			],
+			"comments": 12,
+			"created": "2023-10-04",
+			"updated": "2026-09-24",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
+			"fit": 40
+		},
+		{
+			"id": "lima-vm/lima#587",
+			"repo": "lima-vm/lima",
+			"number": 587,
+			"title": "Lima VM doesn't support the existing VPN connections on host (Viscosity VPN)",
+			"url": "https://github.com/lima-vm/lima/issues/587",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 4,
+			"created": "2022-01-24",
+			"updated": "2023-10-13",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 39
+		},
+		{
+			"id": "ggml-org/llama.cpp#6268",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6268,
+			"title": "llama cpp server cant open to public",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6268",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"server"
+			],
+			"comments": 8,
+			"created": "2024-03-24",
+			"updated": "2026-09-06",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 38
+		},
+		{
+			"id": "go-delve/delve#1112",
+			"repo": "go-delve/delve",
+			"number": 1112,
+			"title": "macOS's native backend doesn't work",
+			"url": "https://github.com/go-delve/delve/issues/1112",
+			"labels": [
+				"kind/bug",
+				"help wanted",
+				"area/proc/native"
+			],
+			"comments": 5,
+			"created": "2018-02-01",
+			"updated": "2024-07-11",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 38
+		},
+		{
+			"id": "apache/arrow#27905",
+			"repo": "apache/arrow",
+			"number": 27905,
+			"title": "[Python][Dataset] The first table schema becomes a common schema for the full Dataset",
+			"url": "https://github.com/apache/arrow/issues/27905",
+			"labels": [
+				"Type: enhancement",
+				"Component: Python",
+				"Component: Documentation",
+				"good-first-issue",
+				"Status: needs champion"
 			],
 			"comments": 7,
-			"created": "2023-05-03",
-			"updated": "2023-05-05",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"created": "2021-03-24",
+			"updated": "2026-12-03",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"fit": 38
+		},
+		{
+			"id": "influxdata/telegraf#18348",
+			"repo": "influxdata/telegraf",
+			"number": 18348,
+			"title": "ClickHouse Output plugin",
+			"url": "https://github.com/influxdata/telegraf/issues/18348",
+			"labels": [
+				"help wanted",
+				"feature request",
+				"size/l"
+			],
+			"comments": 7,
+			"created": "2026-02-13",
+			"updated": "2026-05-04",
+			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
 			"fit": 37
 		},
@@ -863,38 +1851,146 @@
 			"fit": 36
 		},
 		{
-			"id": "storytold/artcraft#3022",
-			"repo": "storytold/artcraft",
-			"number": 3022,
-			"title": "When using a brush on layer mask, the wrong shape is displayed, not the brush s…",
-			"url": "https://github.com/storytold/artcraft/issues/3022",
+			"id": "JuliaLang/julia#43266",
+			"repo": "JuliaLang/julia",
+			"number": 43266,
+			"title": "FR: Random sampler for `Iterators.ProductIterator`",
+			"url": "https://github.com/JuliaLang/julia/issues/43266",
 			"labels": [
-				"bug"
+				"randomness",
+				"good first issue",
+				"feature"
 			],
-			"comments": 0,
-			"created": "2026-12-02",
-			"updated": "2026-12-02",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 5,
+			"created": "2021-11-30",
+			"updated": "2026-11-13",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"fit": 36
 		},
 		{
-			"id": "influxdata/telegraf#18348",
-			"repo": "influxdata/telegraf",
-			"number": 18348,
-			"title": "ClickHouse Output plugin",
-			"url": "https://github.com/influxdata/telegraf/issues/18348",
+			"id": "pyodide/pyodide#646",
+			"repo": "pyodide/pyodide",
+			"number": 646,
+			"title": "Optimize the size of minimal pyodide build",
+			"url": "https://github.com/pyodide/pyodide/issues/646",
 			"labels": [
 				"help wanted",
-				"feature request",
-				"size/l"
+				"performance",
+				"build",
+				"size & load time optimization"
 			],
-			"comments": 7,
-			"created": "2026-02-13",
-			"updated": "2026-05-04",
-			"oracle": "go test per plugin, golangci-lint",
+			"comments": 42,
+			"created": "2020-05-09",
+			"updated": "2025-06-24",
+			"oracle": "Package build + test suite",
+			"policy": "accepts-ai-prs",
+			"fit": 36
+		},
+		{
+			"id": "netbox-community/netbox#23813",
+			"repo": "netbox-community/netbox",
+			"number": 23813,
+			"title": "Database connection pooling causes a RecursionError when Prometheus metrics are enabled",
+			"url": "https://github.com/netbox-community/netbox/issues/23813",
+			"labels": [
+				"type: bug",
+				"status: blocked",
+				"severity: low",
+				"netbox"
+			],
+			"comments": 2,
+			"created": "2026-11-29",
+			"updated": "2026-11-30",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"fit": 35
+		},
+		{
+			"id": "biomejs/biome#2962",
+			"repo": "biomejs/biome",
+			"number": 2962,
+			"title": "🐛 `biome-ignore` comments are detached by the formatter",
+			"url": "https://github.com/biomejs/biome/issues/2962",
+			"labels": [
+				"A-Formatter",
+				"L-JavaScript",
+				"S-Bug-confirmed"
+			],
+			"comments": 6,
+			"created": "2024-05-23",
+			"updated": "2026-12-05",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
+			"policy": "accepts-ai-prs",
+			"fit": 35
+		},
+		{
+			"id": "ggml-org/llama.cpp#3294",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3294,
+			"title": "Request: Nougat OCR Integration",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3294",
+			"labels": [
+				"help wanted",
+				"model"
+			],
+			"comments": 8,
+			"created": "2023-09-21",
+			"updated": "2024-07-02",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 33
+		},
+		{
+			"id": "go-delve/delve#1910",
+			"repo": "go-delve/delve",
+			"number": 1910,
+			"title": "could not find symbol value for github.com/hyperledger/fabric/core/chaincode/platforms/util",
+			"url": "https://github.com/go-delve/delve/issues/1910",
+			"labels": [
+				"kind/bug",
+				"area/proc"
+			],
+			"comments": 5,
+			"created": "2020-03-03",
+			"updated": "2020-05-12",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 33
+		},
+		{
+			"id": "influxdata/telegraf#16149",
+			"repo": "influxdata/telegraf",
+			"number": 16149,
+			"title": "BMP Support in Telegraf",
+			"url": "https://github.com/influxdata/telegraf/issues/16149",
+			"labels": [
+				"help wanted",
+				"feature request"
+			],
+			"comments": 5,
+			"created": "2024-11-05",
+			"updated": "2025-06-07",
+			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 32
+		},
+		{
+			"id": "lima-vm/lima#4402",
+			"repo": "lima-vm/lima",
+			"number": 4402,
+			"title": "`limactl create` should ask whether to start the instance",
+			"url": "https://github.com/lima-vm/lima/issues/4402",
+			"labels": [
+				"good first issue",
+				"area/cli"
+			],
+			"comments": 6,
+			"created": "2025-11-24",
+			"updated": "2026-04-12",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 32
 		},
 		{
 			"id": "storytold/deckcraft#2789",
@@ -913,55 +2009,81 @@
 			"fit": 31
 		},
 		{
-			"id": "storytold/artcraft#3010",
-			"repo": "storytold/artcraft",
-			"number": 3010,
-			"title": "Arabic language shows as \"squares\" not as what the language should look, please…",
-			"url": "https://github.com/storytold/artcraft/issues/3010",
+			"id": "JuliaLang/julia#57976",
+			"repo": "JuliaLang/julia",
+			"number": 57976,
+			"title": "converting a `Float` to `String` might over allocate the length of the intermediate string vector.",
+			"url": "https://github.com/JuliaLang/julia/issues/57976",
 			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-12-01",
-			"updated": "2026-12-01",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": 31
-		},
-		{
-			"id": "ggml-org/llama.cpp#6268",
-			"repo": "ggml-org/llama.cpp",
-			"number": 6268,
-			"title": "llama cpp server cant open to public",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/6268",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"server"
-			],
-			"comments": 8,
-			"created": "2024-03-24",
-			"updated": "2026-09-06",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"fit": 31
-		},
-		{
-			"id": "influxdata/telegraf#16149",
-			"repo": "influxdata/telegraf",
-			"number": 16149,
-			"title": "BMP Support in Telegraf",
-			"url": "https://github.com/influxdata/telegraf/issues/16149",
-			"labels": [
+				"performance",
 				"help wanted",
-				"feature request"
+				"io",
+				"strings"
 			],
-			"comments": 5,
-			"created": "2024-11-05",
-			"updated": "2025-06-07",
-			"oracle": "go test per plugin, golangci-lint",
+			"comments": 6,
+			"created": "2025-04-01",
+			"updated": "2026-06-10",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"fit": 30
+		},
+		{
+			"id": "apache/arrow#20472",
+			"repo": "apache/arrow",
+			"number": 20472,
+			"title": "[R] Rename read_ipc_file to read_arrow_file & highlight arrow over feather",
+			"url": "https://github.com/apache/arrow/issues/20472",
+			"labels": [
+				"Type: enhancement",
+				"Component: R",
+				"Component: Documentation",
+				"good-first-issue"
+			],
+			"comments": 11,
+			"created": "2022-10-25",
+			"updated": "2026-10-30",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"fit": 30
+		},
+		{
+			"id": "netbox-community/netbox#23623",
+			"repo": "netbox-community/netbox",
+			"number": 23623,
+			"title": "REST API returns 500 for objects with an object custom field to Dashboard or ConfigRevision",
+			"url": "https://github.com/netbox-community/netbox/issues/23623",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"topic: custom fields",
+				"Bucket: KTLO"
+			],
+			"comments": 3,
+			"created": "2026-11-05",
+			"updated": "2026-12-10",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"fit": 29
+		},
+		{
+			"id": "lima-vm/lima#960",
+			"repo": "lima-vm/lima",
+			"number": 960,
+			"title": "Show `serial.log` (and cloud-init.log maybe) during booting the VM",
+			"url": "https://github.com/lima-vm/lima/issues/960",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"roadmap"
+			],
+			"comments": 6,
+			"created": "2022-07-15",
+			"updated": "2025-04-10",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 27
 		},
 		{
 			"id": "storytold/deckcraft#2814",
@@ -981,34 +2103,38 @@
 			"fit": 26
 		},
 		{
-			"id": "storytold/artcraft#3009",
-			"repo": "storytold/artcraft",
-			"number": 3009,
-			"title": "Wordcraft and Deckcraft: using Dell 42\" monitor and Dell display manager with s…",
-			"url": "https://github.com/storytold/artcraft/issues/3009",
+			"id": "biomejs/biome#5293",
+			"repo": "biomejs/biome",
+			"number": 5293,
+			"title": "📎 Add `reactCompiler` option for `useExhaustiveDependencies`",
+			"url": "https://github.com/biomejs/biome/issues/5293",
 			"labels": [
-				"bug"
+				"S-Help-wanted",
+				"A-Linter",
+				"L-JavaScript",
+				"D-React"
 			],
-			"comments": 0,
-			"created": "2026-11-30",
-			"updated": "2026-11-30",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 31,
+			"created": "2025-03-07",
+			"updated": "2026-08-06",
+			"oracle": "cargo test + insta snapshot tests (fix must fail without it)",
 			"policy": "accepts-ai-prs",
 			"fit": 26
 		},
 		{
-			"id": "ggml-org/llama.cpp#3294",
+			"id": "ggml-org/llama.cpp#10747",
 			"repo": "ggml-org/llama.cpp",
-			"number": 3294,
-			"title": "Request: Nougat OCR Integration",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/3294",
+			"number": 10747,
+			"title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/10747",
 			"labels": [
 				"help wanted",
-				"model"
+				"good first issue",
+				"build"
 			],
-			"comments": 8,
-			"created": "2023-09-21",
-			"updated": "2024-07-02",
+			"comments": 41,
+			"created": "2024-12-10",
+			"updated": "2025-03-21",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"fit": 26
@@ -1028,7 +2154,78 @@
 			"updated": "2026-12-13",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
-			"fit": 23
+			"fit": 25
+		},
+		{
+			"id": "go-delve/delve#2212",
+			"repo": "go-delve/delve",
+			"number": 2212,
+			"title": "Test failed on arm64: TestCgoStacktrace and TestCgoEval",
+			"url": "https://github.com/go-delve/delve/issues/2212",
+			"labels": [
+				"kind/bug",
+				"os/linux",
+				"area/proc/native",
+				"arch/arm64"
+			],
+			"comments": 8,
+			"created": "2020-10-22",
+			"updated": "2021-01-09",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 25
+		},
+		{
+			"id": "JuliaLang/julia#30438",
+			"repo": "JuliaLang/julia",
+			"number": 30438,
+			"title": "Uninformative Broadcast Error Message",
+			"url": "https://github.com/JuliaLang/julia/issues/30438",
+			"labels": [
+				"good first issue",
+				"broadcast",
+				"error messages"
+			],
+			"comments": 7,
+			"created": "2018-12-18",
+			"updated": "2026-06-05",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"fit": 24
+		},
+		{
+			"id": "lima-vm/lima#2597",
+			"repo": "lima-vm/lima",
+			"number": 2597,
+			"title": "Avoid importing multiple YAML libraries",
+			"url": "https://github.com/lima-vm/lima/issues/2597",
+			"labels": [
+				"help wanted",
+				"kind/refactoring"
+			],
+			"comments": 7,
+			"created": "2024-09-08",
+			"updated": "2025-09-12",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"fit": 21
+		},
+		{
+			"id": "ggml-org/llama.cpp#5276",
+			"repo": "ggml-org/llama.cpp",
+			"number": 5276,
+			"title": "MiniCPM 2b model support?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 26,
+			"created": "2024-02-02",
+			"updated": "2024-04-23",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 21
 		},
 		{
 			"id": "storytold/deckcraft#2169",
@@ -1050,38 +2247,43 @@
 			"fit": 20
 		},
 		{
-			"id": "storytold/artcraft#3072",
-			"repo": "storytold/artcraft",
-			"number": 3072,
-			"title": "Cannot paste copied text within or into deskcraft pages on Debian Wayland",
-			"url": "https://github.com/storytold/artcraft/issues/3072",
-			"labels": [
-				"bug"
-			],
-			"comments": 1,
-			"created": "2026-12-08",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": 20
-		},
-		{
-			"id": "ggml-org/llama.cpp#10747",
-			"repo": "ggml-org/llama.cpp",
-			"number": 10747,
-			"title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/10747",
+			"id": "JuliaLang/julia#36718",
+			"repo": "JuliaLang/julia",
+			"number": 36718,
+			"title": "re-evaluate/remove `Random.UnsafeView`",
+			"url": "https://github.com/JuliaLang/julia/issues/36718",
 			"labels": [
 				"help wanted",
+				"randomness",
 				"good first issue",
-				"build"
+				"stdlib"
 			],
-			"comments": 41,
-			"created": "2024-12-10",
-			"updated": "2025-03-21",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 7,
+			"created": "2020-07-17",
+			"updated": "2025-07-26",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"fit": 19
+		},
+		{
+			"id": "netbox-community/netbox#23621",
+			"repo": "netbox-community/netbox",
+			"number": 23621,
+			"title": "Cable terminations do not respect selection order",
+			"url": "https://github.com/netbox-community/netbox/issues/23621",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: medium",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 9,
+			"created": "2026-11-05",
+			"updated": "2026-12-11",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"fit": 18
 		},
 		{
 			"id": "influxdata/telegraf#6539",
@@ -1101,6 +2303,43 @@
 			"created": "2019-10-17",
 			"updated": "2026-08-20",
 			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 18
+		},
+		{
+			"id": "go-delve/delve#3873",
+			"repo": "go-delve/delve",
+			"number": 3873,
+			"title": "[delve/pkg/dwarf] panic: runtime error: slice bounds out of range",
+			"url": "https://github.com/go-delve/delve/issues/3873",
+			"labels": [
+				"kind/bug",
+				"os/macOS",
+				"area/proc",
+				"kind/needs more info"
+			],
+			"comments": 21,
+			"created": "2024-12-04",
+			"updated": "2026-04-27",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"fit": 18
+		},
+		{
+			"id": "ggml-org/llama.cpp#10453",
+			"repo": "ggml-org/llama.cpp",
+			"number": 10453,
+			"title": "ggml : add ANE backend",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/10453",
+			"labels": [
+				"help wanted",
+				"research 🔬",
+				"roadmap"
+			],
+			"comments": 26,
+			"created": "2024-11-22",
+			"updated": "2026-12-09",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"fit": 16
 		},
@@ -1122,35 +2361,37 @@
 			"fit": 15
 		},
 		{
-			"id": "storytold/artcraft#3083",
-			"repo": "storytold/artcraft",
-			"number": 3083,
-			"title": "Launcher reports SolidCraft is running when it is closed, so updates fail",
-			"url": "https://github.com/storytold/artcraft/issues/3083",
+			"id": "lima-vm/lima#3447",
+			"repo": "lima-vm/lima",
+			"number": 3447,
+			"title": "Reduce the amount of duplicated code in hack",
+			"url": "https://github.com/lima-vm/lima/issues/3447",
 			"labels": [
-				"bug"
+				"help wanted",
+				"kind/refactoring",
+				"expert"
 			],
-			"comments": 1,
-			"created": "2026-12-10",
-			"updated": "2026-12-11",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 8,
+			"created": "2025-04-20",
+			"updated": "2025-04-21",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
 			"fit": 15
 		},
 		{
-			"id": "ggml-org/llama.cpp#5276",
-			"repo": "ggml-org/llama.cpp",
-			"number": 5276,
-			"title": "MiniCPM 2b model support?",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+			"id": "JuliaLang/julia#58670",
+			"repo": "JuliaLang/julia",
+			"number": 58670,
+			"title": "warn on constant redefinition (in package tests)?",
+			"url": "https://github.com/JuliaLang/julia/issues/58670",
 			"labels": [
-				"enhancement",
-				"good first issue"
+				"help wanted",
+				"minor change"
 			],
-			"comments": 26,
-			"created": "2024-02-02",
-			"updated": "2024-04-23",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 7,
+			"created": "2025-06-08",
+			"updated": "2026-05-20",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"fit": 14
 		},
@@ -1168,6 +2409,23 @@
 			"created": "2024-04-19",
 			"updated": "2026-01-07",
 			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 13
+		},
+		{
+			"id": "ggml-org/llama.cpp#8188",
+			"repo": "ggml-org/llama.cpp",
+			"number": 8188,
+			"title": "Feature Request: Installable package via winget",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/8188",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 24,
+			"created": "2024-06-28",
+			"updated": "2026-12-08",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"fit": 11
 		},
@@ -1192,36 +2450,20 @@
 			"fit": 10
 		},
 		{
-			"id": "storytold/artcraft#2988",
-			"repo": "storytold/artcraft",
-			"number": 2988,
-			"title": "Hello, I purchased the ArtCraft Basic annual subscription on October 26, 2026. …",
-			"url": "https://github.com/storytold/artcraft/issues/2988",
-			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-11-28",
-			"updated": "2026-11-28",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": 10
-		},
-		{
-			"id": "ggml-org/llama.cpp#10453",
-			"repo": "ggml-org/llama.cpp",
-			"number": 10453,
-			"title": "ggml : add ANE backend",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/10453",
+			"id": "JuliaLang/julia#18295",
+			"repo": "JuliaLang/julia",
+			"number": 18295,
+			"title": "Pick a different key binding for \"Insert new line without executing it\" at least on Win",
+			"url": "https://github.com/JuliaLang/julia/issues/18295",
 			"labels": [
 				"help wanted",
-				"research 🔬",
-				"roadmap"
+				"system:windows",
+				"REPL"
 			],
-			"comments": 26,
-			"created": "2024-11-22",
-			"updated": "2026-12-09",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 7,
+			"created": "2016-08-30",
+			"updated": "2025-12-27",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"fit": 9
 		},
@@ -1241,6 +2483,25 @@
 			"created": "2023-01-18",
 			"updated": "2026-01-04",
 			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"fit": 8
+		},
+		{
+			"id": "ggml-org/llama.cpp#6758",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6758,
+			"title": "ggml : add GPU support for Mamba models",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6758",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"Nvidia GPU",
+				"roadmap"
+			],
+			"comments": 38,
+			"created": "2024-04-19",
+			"updated": "2026-05-04",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"fit": 6
 		},
@@ -1262,53 +2523,22 @@
 			"fit": 5
 		},
 		{
-			"id": "storytold/artcraft#2970",
-			"repo": "storytold/artcraft",
-			"number": 2970,
-			"title": "I started video creation with 4 1 sec ref audios: 3 mp3s and 1 oga. I got the e…",
-			"url": "https://github.com/storytold/artcraft/issues/2970",
+			"id": "JuliaLang/julia#49440",
+			"repo": "JuliaLang/julia",
+			"number": 49440,
+			"title": "Showing strings compactifies too aggressively ",
+			"url": "https://github.com/JuliaLang/julia/issues/49440",
 			"labels": [
-				"bug"
+				"good first issue",
+				"strings",
+				"display and printing"
 			],
-			"comments": 0,
-			"created": "2026-11-26",
-			"updated": "2026-11-26",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 8,
+			"created": "2023-04-20",
+			"updated": "2025-10-23",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"fit": 5
-		},
-		{
-			"id": "ggml-org/llama.cpp#8188",
-			"repo": "ggml-org/llama.cpp",
-			"number": 8188,
-			"title": "Feature Request: Installable package via winget",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/8188",
-			"labels": [
-				"enhancement",
-				"help wanted"
-			],
-			"comments": 24,
-			"created": "2024-06-28",
-			"updated": "2026-12-08",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"fit": 4
-		},
-		{
-			"id": "storytold/artcraft#2959",
-			"repo": "storytold/artcraft",
-			"number": 2959,
-			"title": "Monthly 6k credit replenishment did not happen on renewal date",
-			"url": "https://github.com/storytold/artcraft/issues/2959",
-			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-11-24",
-			"updated": "2026-11-24",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": 0
+			"fit": 3
 		},
 		{
 			"id": "influxdata/telegraf#17546",
@@ -1326,7 +2556,25 @@
 			"updated": "2026-10-13",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
-			"fit": 0
+			"fit": 2
+		},
+		{
+			"id": "ggml-org/llama.cpp#7772",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7772,
+			"title": "ggml : add DirectML backend",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7772",
+			"labels": [
+				"help wanted",
+				"research 🔬",
+				"roadmap"
+			],
+			"comments": 20,
+			"created": "2024-06-05",
+			"updated": "2026-02-25",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": 1
 		},
 		{
 			"id": "storytold/deckcraft#1908",
@@ -1349,39 +2597,22 @@
 			"fit": -1
 		},
 		{
-			"id": "ggml-org/llama.cpp#6758",
-			"repo": "ggml-org/llama.cpp",
-			"number": 6758,
-			"title": "ggml : add GPU support for Mamba models",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/6758",
+			"id": "JuliaLang/julia#19529",
+			"repo": "JuliaLang/julia",
+			"number": 19529,
+			"title": "Include all public docstrings in the manual",
+			"url": "https://github.com/JuliaLang/julia/issues/19529",
 			"labels": [
-				"enhancement",
+				"docs",
 				"help wanted",
-				"Nvidia GPU",
-				"roadmap"
+				"docsystem"
 			],
-			"comments": 38,
-			"created": "2024-04-19",
-			"updated": "2026-05-04",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 8,
+			"created": "2016-12-07",
+			"updated": "2026-05-03",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"fit": -1
-		},
-		{
-			"id": "storytold/artcraft#2952",
-			"repo": "storytold/artcraft",
-			"number": 2952,
-			"title": "I paid for an annual subscription on October 14, 2026, but my limits did not up…",
-			"url": "https://github.com/storytold/artcraft/issues/2952",
-			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-11-24",
-			"updated": "2026-11-24",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -5
+			"fit": -2
 		},
 		{
 			"id": "influxdata/telegraf#11258",
@@ -1400,7 +2631,25 @@
 			"updated": "2026-02-05",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
-			"fit": -5
+			"fit": -3
+		},
+		{
+			"id": "ggml-org/llama.cpp#2164",
+			"repo": "ggml-org/llama.cpp",
+			"number": 2164,
+			"title": "mpi : attempt inference of 65B LLaMA on a cluster of Raspberry Pis",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2164",
+			"labels": [
+				"help wanted",
+				"hardware",
+				"research 🔬"
+			],
+			"comments": 54,
+			"created": "2023-07-10",
+			"updated": "2025-11-29",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"fit": -4
 		},
 		{
 			"id": "storytold/deckcraft#1776",
@@ -1422,78 +2671,21 @@
 			"fit": -6
 		},
 		{
-			"id": "ggml-org/llama.cpp#7772",
-			"repo": "ggml-org/llama.cpp",
-			"number": 7772,
-			"title": "ggml : add DirectML backend",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/7772",
+			"id": "JuliaLang/julia#29637",
+			"repo": "JuliaLang/julia",
+			"number": 29637,
+			"title": "Support s390x",
+			"url": "https://github.com/JuliaLang/julia/issues/29637",
 			"labels": [
 				"help wanted",
-				"research 🔬",
-				"roadmap"
+				"feature"
 			],
-			"comments": 20,
-			"created": "2024-06-05",
-			"updated": "2026-02-25",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 8,
+			"created": "2018-10-14",
+			"updated": "2025-02-17",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"fit": -6
-		},
-		{
-			"id": "storytold/deckcraft#1640",
-			"repo": "storytold/deckcraft",
-			"number": 1640,
-			"title": "Problem Hyperlink",
-			"url": "https://github.com/storytold/deckcraft/issues/1640",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"bugfix",
-				"needs decision"
-			],
-			"comments": 2,
-			"created": "2026-11-01",
-			"updated": "2026-12-09",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -11
-		},
-		{
-			"id": "ggml-org/llama.cpp#2164",
-			"repo": "ggml-org/llama.cpp",
-			"number": 2164,
-			"title": "mpi : attempt inference of 65B LLaMA on a cluster of Raspberry Pis",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/2164",
-			"labels": [
-				"help wanted",
-				"hardware",
-				"research 🔬"
-			],
-			"comments": 54,
-			"created": "2023-07-10",
-			"updated": "2025-11-29",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"fit": -11
-		},
-		{
-			"id": "storytold/deckcraft#1652",
-			"repo": "storytold/deckcraft",
-			"number": 1652,
-			"title": "Text appears distorted and unreadable on Fedora Linux",
-			"url": "https://github.com/storytold/deckcraft/issues/1652",
-			"labels": [
-				"bug",
-				"priority: high",
-				"ui",
-				"bugfix"
-			],
-			"comments": 2,
-			"created": "2026-11-01",
-			"updated": "2026-11-30",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -16
+			"fit": -7
 		},
 		{
 			"id": "ggml-org/llama.cpp#6506",
@@ -1510,167 +2702,7 @@
 			"updated": "2025-10-16",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
-			"fit": -16
-		},
-		{
-			"id": "storytold/deckcraft#1995",
-			"repo": "storytold/deckcraft",
-			"number": 1995,
-			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
-			"url": "https://github.com/storytold/deckcraft/issues/1995",
-			"labels": [
-				"bug",
-				"priority: critical",
-				"performance"
-			],
-			"comments": 2,
-			"created": "2026-11-09",
-			"updated": "2026-11-24",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -21
-		},
-		{
-			"id": "ggml-org/llama.cpp#1714",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1714,
-			"title": "Support CoreML like whisper.cpp?",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1714",
-			"labels": [
-				"help wanted",
-				"performance",
-				"macos"
-			],
-			"comments": 11,
-			"created": "2023-06-06",
-			"updated": "2025-02-20",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"fit": -21
-		},
-		{
-			"id": "storytold/deckcraft#2460",
-			"repo": "storytold/deckcraft",
-			"number": 2460,
-			"title": "Ctrl+shift shortcut doesn't work as in powerpoint",
-			"url": "https://github.com/storytold/deckcraft/issues/2460",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 2,
-			"created": "2026-11-29",
-			"updated": "2026-12-13",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -26
-		},
-		{
-			"id": "ggml-org/llama.cpp#3628",
-			"repo": "ggml-org/llama.cpp",
-			"number": 3628,
-			"title": "ci : fix Docker workflow",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/3628",
-			"labels": [
-				"help wanted",
-				"build"
-			],
-			"comments": 16,
-			"created": "2023-10-15",
-			"updated": "2024-03-20",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"fit": -26
-		},
-		{
-			"id": "storytold/deckcraft#2125",
-			"repo": "storytold/deckcraft",
-			"number": 2125,
-			"title": "Slide show: Mouse Over actions are saved but never run",
-			"url": "https://github.com/storytold/deckcraft/issues/2125",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"bugfix"
-			],
-			"comments": 3,
-			"created": "2026-11-14",
-			"updated": "2026-12-02",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -32
-		},
-		{
-			"id": "storytold/deckcraft#1822",
-			"repo": "storytold/deckcraft",
-			"number": 1822,
-			"title": "[BUG] UI text corrupts and drops characters after exiting a .ppsx presentation when running on KDE Plasma with Wayland",
-			"url": "https://github.com/storytold/deckcraft/issues/1822",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"ui",
-				"linux",
-				"bugfix"
-			],
-			"comments": 3,
-			"created": "2026-11-04",
-			"updated": "2026-12-01",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -37
-		},
-		{
-			"id": "storytold/deckcraft#2214",
-			"repo": "storytold/deckcraft",
-			"number": 2214,
-			"title": "SmartArt: regenerating a graphic drops per-run language and hyperlinks",
-			"url": "https://github.com/storytold/deckcraft/issues/2214",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"bugfix"
-			],
-			"comments": 3,
-			"created": "2026-11-18",
-			"updated": "2026-11-24",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -42
-		},
-		{
-			"id": "storytold/deckcraft#2253",
-			"repo": "storytold/deckcraft",
-			"number": 2253,
-			"title": "PPTX import scales SmartArt twice inside a resized group",
-			"url": "https://github.com/storytold/deckcraft/issues/2253",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"file-compat",
-				"bugfix"
-			],
-			"comments": 4,
-			"created": "2026-11-19",
-			"updated": "2026-11-23",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -48
-		},
-		{
-			"id": "storytold/deckcraft#91",
-			"repo": "storytold/deckcraft",
-			"number": 91,
-			"title": "[Bug/Performance] Video Does Not Play in Edit Mode and Plays Very Slowly in Presentation Mode",
-			"url": "https://github.com/storytold/deckcraft/issues/91",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 5,
-			"created": "2026-10-10",
-			"updated": "2026-12-12",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"fit": -55
+			"fit": -9
 		}
 	]
 }
