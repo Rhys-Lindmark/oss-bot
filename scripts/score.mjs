@@ -47,6 +47,7 @@ const REPO_QUERY = `query($owner: String!, $name: String!) {
     lHelp: labels(first: 20, query: "help") { nodes { name issues(states: OPEN) { totalCount } } }
     lEasy: labels(first: 20, query: "easy") { nodes { name issues(states: OPEN) { totalCount } } }
     lStraight: labels(first: 20, query: "straightforward") { nodes { name issues(states: OPEN) { totalCount } } }
+    lBug: labels(first: 20, query: "bug") { nodes { name issues(states: OPEN) { totalCount } } }
     workflows: object(expression: "HEAD:.github/workflows") { ... on Tree { entries { name } } }
     ${fileFields(POLICY_FILES, 'p')}
     ${fileFields(AGENT_FILES, 'a')}
@@ -153,8 +154,14 @@ for (const c of candidates) {
 	const merged = d.pullRequests.nodes.filter(p => p.mergedAt && now - Date.parse(p.mergedAt) < 120 * DAY);
 	const outsideMerged = merged.filter(p => OUTSIDE.has(p.authorAssociation));
 	const mergeDays = outsideMerged.map(p => (Date.parse(p.mergedAt) - Date.parse(p.createdAt)) / DAY);
-	const allLabels = [...d.lFirst.nodes, ...d.lHelp.nodes, ...d.lEasy.nodes, ...d.lStraight.nodes].filter((l, i, a) => a.findIndex(m => m.name === l.name) === i);
-	const taskLabels = allLabels.filter(l => TASK_LABEL.test(l.name) && l.issues.totalCount > 0);
+	const allLabels = [...d.lFirst.nodes, ...d.lHelp.nodes, ...d.lEasy.nodes, ...d.lStraight.nodes, ...d.lBug.nodes].filter((l, i, a) => a.findIndex(m => m.name === l.name) === i);
+	// `extra_labels` in candidates.json opts a repo into more labels (e.g. plain `bug` where
+	// maintainers welcome agent fixes for any reported bug).
+	const extra = new Set(c.extra_labels ?? []);
+	// `exclude_labels` drops labels a project reserves for humans (e.g. CPython's `easy`);
+	// `queue_tasks: false` keeps a repo listed but out of tasks.json.
+	const excluded = new Set((c.exclude_labels ?? []).map(x => x.toLowerCase()));
+	const taskLabels = c.queue_tasks === false ? [] : allLabels.filter(l => (TASK_LABEL.test(l.name) || extra.has(l.name)) && !excluded.has(l.name.toLowerCase()) && l.issues.totalCount > 0);
 
 	// Unclaimed tasks: labeled, no assignee, no open PR linked. (A merged PR on a still-open issue is partial progress, so the issue stays.)
 	let open = [];
@@ -163,6 +170,7 @@ for (const c of candidates) {
 		for (const i of issues) {
 			const prStates = i.timelineItems.nodes.map(n => n.source?.state || n.subject?.state).filter(Boolean);
 			if (i.assignees.totalCount || prStates.includes('OPEN')) continue;
+			if (i.labels.nodes.some(l => excluded.has(l.name.toLowerCase()))) continue;
 			if (open.some(o => o.number === i.number)) continue;
 			open.push(i);
 		}
