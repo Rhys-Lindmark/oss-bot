@@ -1,5 +1,5 @@
 {
-	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first.",
+	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
 			"repo": "OutlineFoundation/outline-apps",
@@ -28,7 +28,9 @@
 				"total": 7551194,
 				"estimate": false,
 				"scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
-			}
+			},
+			"bug_short": "The VPN manager's data-limit warning never appeared in the desktop app.",
+			"found_short": "Picked from the work board; reproduced with headless browser tests."
 		},
 		{
 			"repo": "mistralai/mistral-common",
@@ -57,7 +59,9 @@
 				"total": 40862686,
 				"scope": "The agent and its three sub-agents that fuzzed, fixed and tested it. Main-session review, re-runs and opening the issue and PR are counted under coordination.",
 				"estimate": false
-			}
+			},
+			"bug_short": "Bad token IDs crashed the old tokenizer's decoder, so the API returned 500.",
+			"found_short": "Fuzzed against Hugging Face's tokenizer; compared error handling on bad input."
 		},
 		{
 			"repo": "libgit2/pygit2",
@@ -86,7 +90,9 @@
 				"total": 12010108,
 				"scope": "The agents that found, fixed and tested it (including one attempt cut off by a network error). Main-session review, re-runs and opening the PR are counted under coordination.",
 				"estimate": false
-			}
+			},
+			"bug_short": "Reading git notes for a custom ref used memory that was already freed.",
+			"found_short": "Tests against the git CLI were clean, so it reviewed the C code."
 		},
 		{
 			"repo": "go-gitea/gitea",
@@ -115,7 +121,9 @@
 				"estimate": false
 			},
 			"reviewers": [],
-			"hours_to_merge": null
+			"hours_to_merge": null,
+			"bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
+			"found_short": "Checked the download code against the HTTP spec, then tested a local Gitea."
 		},
 		{
 			"repo": "tracel-ai/burn",
@@ -144,7 +152,9 @@
 				"total": 19493685,
 				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
 				"estimate": false
-			}
+			},
+			"bug_short": "Gradients of x to a power came out NaN when x was exactly 0.",
+			"found_short": "Compared its gradients with PyTorch's on about 150 operations."
 		},
 		{
 			"repo": "apache/kvrocks",
@@ -175,7 +185,9 @@
 				"total": 6961689,
 				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
 				"estimate": false
-			}
+			},
+			"bug_short": "GETRANGE replied nil where Redis replies an empty string.",
+			"found_short": "Compared each command with Redis's own source."
 		},
 		{
 			"repo": "libgit2/pygit2",
@@ -204,7 +216,9 @@
 				"total": 3817488,
 				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
 				"estimate": false
-			}
+			},
+			"bug_short": "Looping over git references could crash Python and leak memory.",
+			"found_short": "An open issue, plus two more bugs in the same C code."
 		},
 		{
 			"repo": "melissawm/open-source-ai-contribution-policies",
@@ -229,7 +243,9 @@
 				"total": null,
 				"scope": "Done in the main session while building the queue; not tracked separately (counted under coordination).",
 				"estimate": true
-			}
+			},
+			"bug_short": "Adds nine projects' AI contribution policies and corrects Bevy's.",
+			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
 	"status_refreshed": "2026-12-16T17:40:48.571Z"
