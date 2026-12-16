@@ -181,25 +181,112 @@ const RUBRIC = [
 
 // ---- Tracker ----
 
-const mergedCell = (p) => p.merged_by
-	? `<a href="https://github.com/${esc(p.merged_by)}">${esc(p.merged_by)}</a>, ${esc(p.merged_at)}${p.hours_to_merge != null ? `<div class="muted">${p.hours_to_merge < 48 ? `${p.hours_to_merge} h` : `${Math.round(p.hours_to_merge / 24)} days`} after opening</div>` : ''}`
-	: '–';
-const reviewCell = (p) => esc(p.review) + (p.reviewers?.length ? `<div class="muted">${p.reviewers.map(esc).join(', ')}</div>` : '');
 
-function prRows(prs) {
-	return prs.map((p) => `<tr>
-<td><a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a><div class="muted">★ ${short(p.stars)}</div>${p.by ? `<div class="muted">by <a href="https://github.com/${esc(p.by)}">${esc(p.by)}</a></div>` : ''}</td>
-<td><a href="${prUrl(p)}">#${p.number}</a> ${esc(p.title)}</td>
-<td>${esc(p.bug)}</td>
-<td>${esc(p.found)}</td>
-<td>${p.importance?.score ? `<strong>${p.importance.score}</strong>/5` : '–'}<div class="muted">${esc(p.importance?.reason)}</div></td>
-<td class="nowrap">${tokCell(p.tokens)}</td>
-<td class="nowrap">${esc(p.opened)}</td>
-<td><span class="status ${esc(p.status)}">${esc(p.status)}</span></td>
-<td>${reviewCell(p)}</td>
-<td>${mergedCell(p)}</td>
-</tr>`).join('\n');
+// Open first, then merged, then closed; newest first within each.
+const STATUS_RANK = { open: 0, draft: 0, merged: 1, closed: 2 };
+const sortPrs = (prs) => [...prs].sort((x, y) => (STATUS_RANK[x.status] ?? 3) - (STATUS_RANK[y.status] ?? 3) || String(y.opened).localeCompare(String(x.opened)) || y.number - x.number);
+// The pill: merged / closed / approved / changes requested / open.
+function pill(p) {
+	if (p.status === 'merged' || p.status === 'closed') return { cls: p.status, text: p.status };
+	if (p.review === 'approved') return { cls: 'approved', text: 'approved' };
+	if (p.review === 'changes requested') return { cls: 'changes', text: 'changes requested' };
+	return { cls: 'open', text: p.status === 'draft' ? 'draft' : 'open' };
 }
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const md = (d) => (/^\d{4}-\d\d-\d\d/.test(d ?? '') ? `${MONTHS[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}` : esc(d));
+const days = (h) => (h < 48 ? `${h} h` : `${Math.round(h / 24)} days`);
+function statusCell(p) {
+	const pl = pill(p);
+	const tip = [p.reviewers?.length ? `Reviewed by ${p.reviewers.join(', ')}` : 'No review yet', p.merged_by ? `merged by ${p.merged_by}` : ''].filter(Boolean).join('; ');
+	const sub = p.merged_by
+		? `by <a href="https://github.com/${esc(p.merged_by)}">${esc(p.merged_by)}</a>, ${md(p.merged_at)}${p.hours_to_merge != null ? ` (${days(p.hours_to_merge)})` : ''}`
+		: `opened ${md(p.opened)}`;
+	return `<span class="pill ${pl.cls}" title="${esc(tip)}">${esc(pl.text)}</span><div class="muted">${sub}</div>`;
+}
+function prRows(prs) {
+	return sortPrs(prs).map((p) => {
+		const t = p.tokens?.total;
+		return `<tr data-status="${esc(p.status === 'draft' ? 'open' : p.status)}" data-rank="${STATUS_RANK[p.status] ?? 3}" data-importance="${p.importance?.score ?? 0}" data-tokens="${t ?? -1}" data-opened="${esc(p.opened)}" data-stars="${p.stars ?? 0}">
+<td data-label="Project"><a href="https://github.com/${esc(p.repo)}">${esc(p.repo).replace('/', '/<wbr>')}</a> <a href="${prUrl(p)}" title="${esc(p.title)}">#${p.number}</a><div class="muted">★ ${short(p.stars)}${p.by ? ` · by <a href="https://github.com/${esc(p.by)}">${esc(p.by)}</a>` : ''}</div></td>
+<td data-label="Bug">${esc(p.bug_short ?? p.bug)}<details><summary>more</summary><p><a href="${prUrl(p)}">${esc(p.title)}</a></p><p>${esc(p.bug)}</p></details></td>
+<td data-label="How found">${esc(p.found_short ?? p.found)}${p.found_short ? `<details><summary>more</summary><p>${esc(p.found)}</p></details>` : ''}</td>
+<td data-label="Importance" class="num">${p.importance?.score ? `<span title="${esc(p.importance.reason)}"><strong>${p.importance.score}</strong>/5</span>` : '–'}</td>
+<td data-label="Tokens" class="num">${t == null ? `<span class="muted">${esc(p.tokens?.scope ? 'not tracked' : '–')}</span>` : `<span title="${esc(`${short(p.tokens.output)} output tokens${p.tokens.scope ? `. ${p.tokens.scope}` : ''}`)}">${est(p.tokens)}${short(t)}</span>`}</td>
+<td data-label="Status">${statusCell(p)}</td>
+</tr>`;
+	}).join('\n');
+}
+
+const sortBtn = (key, label) => `<button type="button" class="sort" data-sort="${key}">${label}</button>`;
+const PR_HEAD = `<colgroup><col class="c-proj"><col class="c-text"><col class="c-text"><col class="c-imp"><col class="c-tok"><col class="c-stat"></colgroup>
+<thead><tr><th aria-sort="none">${sortBtn('stars', 'Project')}</th><th>Bug</th><th>How it was found</th><th aria-sort="none">${sortBtn('importance', 'Importance')}<a class="help" href="#importance" title="How importance is scored">?</a></th><th aria-sort="none">${sortBtn('tokens', 'Tokens')}<a class="help" href="#cost" title="How tokens are counted">?</a></th><th aria-sort="none">${sortBtn('status', 'Status')} ${sortBtn('opened', 'Opened')}</th></tr></thead>`;
+
+// Sorting and status chips. The table is complete without it; state lives in the
+// URL hash (#sort=tokens-desc&status=merged) so a view can be shared.
+const PR_SCRIPT = `<script>
+(() => {
+	const tables = [...document.querySelectorAll('table.prs')];
+	const bar = document.getElementById('pr-controls');
+	if (!tables.length || !bar) return;
+	bar.hidden = false;
+	const rows = () => tables.flatMap((t) => [...t.tBodies[0].rows]);
+	const counts = { all: 0, open: 0, merged: 0, closed: 0 };
+	rows().forEach((r) => { counts.all++; counts[r.dataset.status] = (counts[r.dataset.status] || 0) + 1; });
+	bar.querySelectorAll('[data-filter]').forEach((b) => { b.querySelector('.n').textContent = counts[b.dataset.filter] || 0; });
+	const state = { sort: null, dir: 'desc', status: 'all' };
+	const h = new URLSearchParams(location.hash.slice(1));
+	if (h.has('sort') || h.has('status')) {
+		const [k, d] = (h.get('sort') || '').split('-');
+		if (k) { state.sort = k; state.dir = d === 'asc' ? 'asc' : 'desc'; }
+		if (h.get('status')) state.status = h.get('status');
+	}
+	const val = (r, k) => k === 'opened' ? r.dataset.opened : k === 'status' ? -Number(r.dataset.rank) : Number(r.dataset[k]);
+	function apply() {
+		for (const t of tables) {
+			const body = t.tBodies[0];
+			const rs = [...body.rows];
+			rs.forEach((r, i) => { if (r.dataset.i === undefined) r.dataset.i = i; });
+			rs.sort((a, b) => {
+				if (!state.sort) return a.dataset.i - b.dataset.i;
+				const x = val(a, state.sort), y = val(b, state.sort);
+				const c = x < y ? -1 : x > y ? 1 : a.dataset.i - b.dataset.i;
+				return state.dir === 'asc' ? c : -c;
+			}).forEach((r) => body.appendChild(r));
+			rs.forEach((r) => { r.hidden = state.status !== 'all' && r.dataset.status !== state.status; });
+			t.querySelectorAll('th').forEach((th) => {
+				const own = [...th.querySelectorAll('button.sort')].find((b) => b.dataset.sort === state.sort);
+				th.querySelectorAll('button.sort').forEach((b) => b.classList.toggle('on', b === own));
+				if (th.hasAttribute('aria-sort')) th.setAttribute('aria-sort', own ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none');
+				th.querySelectorAll('button.sort').forEach((b) => b.dataset.dir = b === own ? (state.dir === 'asc' ? '▲' : '▼') : '');
+			});
+		}
+		bar.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === state.status)));
+		const sel = bar.querySelector('select');
+		sel.value = state.sort ? state.sort + '-' + state.dir : '';
+		const p = new URLSearchParams();
+		if (state.sort) p.set('sort', state.sort + '-' + state.dir);
+		if (state.status !== 'all') p.set('status', state.status);
+		const hash = p.toString();
+		if (hash || /sort=|status=/.test(location.hash)) history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search);
+	}
+	document.addEventListener('click', (e) => {
+		const b = e.target.closest('button.sort');
+		if (b) {
+			e.preventDefault();
+			const k = b.dataset.sort;
+			state.dir = state.sort === k && state.dir === 'desc' ? 'asc' : 'desc';
+			state.sort = k; apply(); return;
+		}
+		const f = e.target.closest('[data-filter]');
+		if (f) { state.status = f.dataset.filter; apply(); }
+	});
+	bar.querySelector('select').addEventListener('change', (e) => {
+		const [k, d] = e.target.value.split('-');
+		state.sort = k || null; state.dir = d || 'desc'; apply();
+	});
+	apply();
+})();
+</script>`;
 
 // ---- Queue ----
 
@@ -342,7 +429,6 @@ function html(d) {
 	const s = stats(t.prs);
 	const fixes = t.prs.filter((p) => p.kind !== 'contribution');
 	const contribs = t.prs.filter((p) => p.kind === 'contribution');
-	const head = '<thead><tr><th>Repo</th><th>PR</th><th>The bug</th><th>How it was found</th><th><a href="#importance">Importance</a></th><th><a href="#cost">Tokens</a></th><th>Opened</th><th>Status</th><th>Review</th><th>Merged by</th></tr></thead>';
 	const saved = t.status_refreshed ? ` as of ${t.status_refreshed.slice(0, 16).replace('T', ' ')} UTC` : '';
 	const freshness = t.live === 'all' ? `Status live from GitHub, ${t.fetched_at.slice(0, 16).replace('T', ' ')} UTC.`
 		: `GitHub's API didn't answer this server for ${t.live === 'none' ? 'any row' : 'some rows'} just now (its rate limit), so those show the saved copy${saved}, which a GitHub Action refreshes every two hours.`;
@@ -381,7 +467,40 @@ p.muted { font-size: 0.95rem; }
 code { font-size: 0.85em; }
 .status { font-weight: 600; }
 .status.merged { color: #6f42c1; } .status.open, .status.draft { color: #1a7f37; } .status.closed { color: #cf222e; }
-@media (max-width: 800px) { table { display: block; overflow-x: auto; } }
+table.prs { table-layout: fixed; }
+table.prs col.c-proj { width: 18%; } table.prs col.c-text { width: 28%; } table.prs col.c-imp { width: 8.5%; } table.prs col.c-tok { width: 7%; } table.prs col.c-stat { width: 10.5%; }
+table.prs td { overflow-wrap: break-word; }
+table.prs th { font-size: 0.8rem; }
+table.prs td.num { white-space: nowrap; }
+table.prs details { margin-top: 0.25rem; color: var(--muted); font-size: 0.8rem; }
+table.prs details summary { cursor: pointer; }
+table.prs details p { margin: 0.3rem 0 0; }
+button.sort { all: unset; cursor: pointer; font-weight: 600; }
+a.help { font-size: 0.7rem; margin-left: 0.25rem; color: var(--muted); text-decoration: none; }
+button.sort:focus-visible, .chip:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button.sort::after { content: attr(data-dir); font-size: 0.7em; margin-left: 0.2em; }
+button.sort.on { text-decoration: underline; text-underline-offset: 3px; }
+.pill { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.pill.open { color: #1a7f37; border-color: #1a7f37; } .pill.approved { color: #fff; background: #1a7f37; border-color: #1a7f37; }
+.pill.changes { color: #9a6700; border-color: #9a6700; } .pill.merged { color: #fff; background: #6f42c1; border-color: #6f42c1; } .pill.closed { color: #cf222e; border-color: #cf222e; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; font-family: var(--sans); font-size: 0.85rem; margin: 0 0 0.5rem; }
+.chip { font: inherit; background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; margin-right: 0.3rem; color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+.chip .n { color: inherit; opacity: 0.7; }
+.sortsel { display: none; } .sortsel select { font: inherit; }
+@media (max-width: 800px) { table:not(.prs) { display: block; overflow-x: auto; } }
+@media (max-width: 760px) {
+	table.prs, table.prs tbody, table.prs tr, table.prs td { display: block; width: auto; }
+	table.prs colgroup, table.prs thead { display: none; }
+	table.prs tr { border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.8rem; }
+	table.prs tr[hidden] { display: none; }
+	table.prs td { border: 0; padding: 0.2rem 0; }
+	table.prs td::before { content: attr(data-label); display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+	table.prs td[data-label="Project"]::before { display: none; }
+	table.prs td[data-label="Project"] { font-weight: 600; }
+	table.prs td.num, table.prs td[data-label="Status"] { display: inline-block; vertical-align: top; margin-right: 1.4rem; }
+	.sortsel { display: inline-block; }
+}
 </style>
 </head>
 <body>
@@ -398,9 +517,13 @@ code { font-size: 0.85em; }
 <p class="muted links">Merge rate counts only PRs maintainers have decided on. Agents: start at <a href="${REPO}">the repo</a> (<a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, <a href="/agents.md">agents.md</a>, <a href="/tasks.json">tasks.json</a>, <a href="#agents">more</a>).</p>
 
 <h2 id="prs">Every PR it has opened</h2>
+<div id="pr-controls" class="controls" hidden>
+<span class="chips" role="group" aria-label="Filter by status">${[['all', 'All'], ['open', 'Open'], ['merged', 'Merged'], ['closed', 'Closed']].map(([k, l]) => `<button type="button" class="chip" data-filter="${k}" aria-pressed="false">${l} <span class="n"></span></button>`).join('')}</span>
+<label class="sortsel">Sort <select><option value="">open first, newest</option><option value="tokens-desc">tokens, most</option><option value="tokens-asc">tokens, fewest</option><option value="importance-desc">importance, highest</option><option value="stars-desc">stars, most</option><option value="opened-desc">opened, newest</option><option value="opened-asc">opened, oldest</option><option value="status-desc">status</option></select></label>
+</div>
 <h3>Bug fixes</h3>
-<table>
-${head}
+<table class="prs">
+${PR_HEAD}
 <tbody>
 ${prRows(fixes)}
 </tbody>
@@ -408,8 +531,8 @@ ${prRows(fixes)}
 
 ${contribs.length ? `<h3>Contributions</h3>
 <p class="muted">Docs and data, not code fixes. Not counted above.</p>
-<table>
-${head.replace('The bug', 'What it adds')}
+<table class="prs">
+${PR_HEAD.replace('<th>Bug</th>', '<th>What it adds</th>')}
 <tbody>
 ${prRows(contribs)}
 </tbody>
@@ -428,6 +551,7 @@ ${queueHtml(d)}
 
 <p class="muted"><a href="${REPO}">Source · Data</a> on GitHub. The repo list is hand-picked; everything else is measured.</p>
 </main>
+${PR_SCRIPT}
 </body>
 </html>
 `;
