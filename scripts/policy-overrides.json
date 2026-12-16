@@ -200,7 +200,9 @@
 		"go-gitea/gitea": {
 			"policy": "accepts-ai-prs",
 			"note": "AI-assisted PRs welcome if clearly disclosed, reviewed, tested, and you can defend them. AI may help draft issues and PRs. Undisclosed PRs may be closed.",
-			"source": "https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md#ai-contribution-policy"
+			"source": "https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md#ai-contribution-policy",
+			"human_step": "Review replies and discussion can't come from AI alone (CONTRIBUTING item 5).",
+			"human_step_kind": "human-replies"
 		},
 		"aaif-goose/goose": {
 			"policy": "accepts-ai-prs",

@@ -2,6 +2,19 @@
 	"_about": "Every PR the OSS bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first.",
 	"prs": [
 		{
+			"repo": "go-gitea/gitea",
+			"number": 40900,
+			"kind": "fix",
+			"title": "fix(httplib): serve suffix byte ranges instead of answering 416",
+			"bug": "Asking for the last N bytes of a file (Range: bytes=-N) got an error instead of the bytes, breaking tools that read a file from its end.",
+			"found": "Checked Gitea's download code against the HTTP spec (RFC 9110), then tested on a local Gitea.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null
+		},
+		{
 			"repo": "tracel-ai/burn",
 			"number": 6895,
 			"kind": "fix",
