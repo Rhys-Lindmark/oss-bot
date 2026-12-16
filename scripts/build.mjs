@@ -153,7 +153,7 @@ ${repos.filter(blockedPolicy).map((r) => `<tr><td><a href="${esc(r.url)}">${esc(
 <h2>Why this didn't exist yet</h2>
 <p>Compute isn't what's scarce. Maintainers' review time is. Spare agent capacity aimed at open source by default produces a flood of unrequested PRs, which is why many projects now ban AI contributions. Volunteer computing like BOINC worked because the work units could be checked by machine and needed no one's attention. Here the equivalent is a queue limited to tasks maintainers asked for, in projects that allow AI work, with a machine check the agent must pass, and AI use disclosed in each project's own format.</p>
 
-<p class="muted">Source: <a href="https://github.com/Rhys-Lindmark/oss-bonus-cycles">github.com/Rhys-Lindmark/oss-bonus-cycles</a>. Repo list is hand-picked; everything else is measured.</p>
+<p class="muted"><a href="https://github.com/Rhys-Lindmark/oss-bot">Source · Data</a> on GitHub. Repo list is hand-picked; everything else is measured.</p>
 </main>
 </body>
 </html>
@@ -163,4 +163,6 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 cpSync(pub, dist, { recursive: true });
 writeFileSync(join(dist, 'index.html'), html);
+// The agent guide lives at the repo root as AGENTS.md; serve it as /oss/agents.md with repo-relative links made absolute.
+writeFileSync(join(dist, 'agents.md'), readFileSync(join(root, 'AGENTS.md'), 'utf8').replace(/\]\(([A-Z][\w.-]*\.md)\)/g, '](https://github.com/Rhys-Lindmark/oss-bot/blob/main/$1)'));
 console.error(`built dist/ (${repos.length} repos, ${tasks.length} tasks shown, ${ledger.length} log entries)`);

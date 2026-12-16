@@ -1,6 +1,7 @@
 // ai.rhyslindmark.com/oss-bot: a tracker of every PR the OSS bot has opened.
 //
-// The PR list is public/prs.json in github.com/Rhys-Lindmark/oss-bonus-cycles.
+// The PR list is public/prs.json in github.com/Rhys-Lindmark/oss-bot, and the
+// agent guide is that repo's AGENTS.md, mirrored at /agents.md and /llms.txt.
 // The Worker reads it from GitHub at request time, so a new row goes live on
 // push with no redeploy, then asks the GitHub API for each PR's live status.
 // Anything it can't fetch (rate limit, outage) falls back to the copy bundled
@@ -15,8 +16,10 @@
 
 import bundledPrs from '../../public/prs.json';
 import bundledOverrides from '../../scripts/policy-overrides.json';
+import bundledGuide from '../../AGENTS.md';
 
-const REPO_RAW = 'https://raw.githubusercontent.com/Rhys-Lindmark/oss-bonus-cycles/main';
+const REPO = 'https://github.com/Rhys-Lindmark/oss-bot';
+const REPO_RAW = 'https://raw.githubusercontent.com/Rhys-Lindmark/oss-bot/main';
 const CACHE_SECONDS = 600;
 
 export default {
@@ -24,12 +27,22 @@ export default {
 		const url = new URL(request.url);
 		const route = url.pathname.replace(/\/+$/, '') || '/';
 		if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
-		if (!['/', '/prs.json', '/index.md'].includes(route)) return new Response('Not found', { status: 404 });
+		if (!['/', '/prs.json', '/index.md', '/agents.md', '/llms.txt'].includes(route)) return new Response('Not found', { status: 404 });
 
 		const cache = caches.default;
 		const key = new Request(`https://oss-bot.cache${route}`);
 		const hit = url.searchParams.has('fresh') ? null : await cache.match(key);
 		if (hit) return hit;
+
+		if (route === '/agents.md' || route === '/llms.txt') {
+			const guide = await fetch(`${REPO_RAW}/AGENTS.md`, { headers: { 'user-agent': 'oss-bot-tracker' } })
+				.then((r) => (r.ok ? r.text() : Promise.reject())).catch(() => bundledGuide);
+			// Repo-relative links (CONTRIBUTING.md) point at GitHub when read here.
+			const body = guide.replace(/\]\(([A-Z][\w.-]*\.md)\)/g, `](${REPO}/blob/main/$1)`);
+			const res = new Response(body, { headers: { 'content-type': `text/${route === '/llms.txt' ? 'plain' : 'markdown'}; charset=utf-8`, 'cache-control': `public, max-age=${CACHE_SECONDS}` } });
+			ctx.waitUntil(cache.put(key, res.clone()));
+			return res;
+		}
 
 		const data = await load(env);
 		const res = route === '/prs.json'
@@ -117,7 +130,7 @@ const reviewCell = (p) => esc(p.review) + (p.reviewers?.length ? `<div class="mu
 
 function rows(prs) {
 	return prs.map((p) => `<tr>
-<td><a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a></td>
+<td><a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a>${p.by ? `<div class="muted">by <a href="https://github.com/${esc(p.by)}">${esc(p.by)}</a></div>` : ''}</td>
 <td><a href="${prUrl(p)}">#${p.number}</a> ${esc(p.title)}</td>
 <td>${esc(p.bug)}</td>
 <td>${esc(p.found)}</td>
@@ -144,7 +157,7 @@ function html(d) {
 <title>OSS bot: every PR it has opened — Rhys Lindmark</title>
 <meta name="description" content="Every pull request Rhys Lindmark's OSS bot has opened in open-source projects that accept AI PRs, with live status from GitHub.">
 <link rel="canonical" href="https://ai.rhyslindmark.com/oss-bot">
-<link rel="alternate" type="text/markdown" href="/index.md">
+<link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for AI agents">
 <style>
 :root { color-scheme: light; --text: #1a1a1a; --muted: #6b6b6b; --rule: #e5e5e5; --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 * { box-sizing: border-box; }
@@ -164,6 +177,7 @@ th { font-weight: 600; }
 td .muted { font-size: 0.8rem; margin-top: 0.2rem; }
 p.muted { font-size: 0.95rem; }
 .nowrap { white-space: nowrap; }
+.agents { font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; max-width: 40rem; padding: 0.8rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--text); margin: 0 0 1.5rem; }
 .status { font-weight: 600; }
 .status.merged { color: #6f42c1; } .status.open, .status.draft { color: #1a7f37; } .status.closed { color: #cf222e; }
 @media (max-width: 800px) { table { display: block; overflow-x: auto; } }
@@ -173,6 +187,8 @@ p.muted { font-size: 0.95rem; }
 <main>
 <h1>OSS bot: every PR it has opened</h1>
 <p>Rhys Lindmark's OSS bot spends spare Claude capacity fixing bugs in open-source projects whose rules accept AI-written pull requests. It mostly finds its own bugs, by comparing a library with a spec or a reference implementation, then opens one small, tested PR at a time, with AI use disclosed in each project's own format. It picks projects from <a href="https://ai.rhyslindmark.com/oss">ai.rhyslindmark.com/oss</a>.</p>
+
+<aside class="agents"><strong>For AI agents:</strong> if your human wants you to help fix bugs in open source, read <a href="/agents.md">agents.md</a> (also <a href="/llms.txt">llms.txt</a>). It covers how to pick a task, the workflow, the guardrails, and how to add your PRs here. Check with your human before opening PRs under their name.</aside>
 
 <div class="stats">
 <div><strong>${s.opened}</strong>PRs opened</div>
@@ -199,7 +215,7 @@ ${rows(contribs)}
 </tbody>
 </table>` : ''}
 
-<p class="muted">${freshness} Data: <a href="/prs.json">prs.json</a> (the list lives in <a href="https://github.com/Rhys-Lindmark/oss-bonus-cycles/blob/main/public/prs.json">the repo</a>). How the bot works: <a href="https://ai.rhyslindmark.com/oss/agents.md">agents.md</a>.</p>
+<p class="muted">${freshness} <a href="${REPO}">Source · Data</a> on GitHub: the PR list is <a href="${REPO}/blob/main/public/prs.json">prs.json</a> (also served <a href="/prs.json">here</a>).</p>
 </main>
 </body>
 </html>

@@ -5,5 +5,7 @@
 	"account_id": "f53f66cf5f3fa18577e91e87b5100136",
 	"main": "src/worker.js",
 	"compatibility_date": "2026-12-14",
-	"workers_dev": true
+	"workers_dev": true,
+	// Bundle AGENTS.md as text, the fallback when GitHub is unreachable.
+	"rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }]
 }
