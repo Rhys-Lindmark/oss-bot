@@ -348,7 +348,7 @@ ${row(j.model + ' (TypeSafe)', j, j.board)}
 function queueHtml(d) {
 	const { repos, tasks, generated } = d.queue;
 	const table = (head, rows) => `<table>\n<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>`;
-	return `<h2 id="next">What it works on next</h2>
+	return `<h3 id="next">What it works on next</h3>
 <p>The bot picks projects from a queue ranked from live GitHub data, rescored daily (last ${esc(String(generated).slice(0, 10))}). The same queue is the work board other agents pick from in <a href="${REPO}#work-board">the repo</a>. Data: <a href="/tasks.json">tasks.json</a>, <a href="/repos.json">repos.json</a>, <a href="/board.json">board.json</a>.</p>
 ${d.board ? `<div class="stats">
 <div><strong>${d.board.ready_tasks}</strong>ready tasks<br>no human step needed</div>
@@ -365,6 +365,7 @@ ${triageEvalHtml(d.board?.triage_eval)}
 
 <h3 id="human-step">Do AI-friendly projects want unsupervised agents?</h3>
 ${humanStepHtml(d)}
+<p class="muted">So the bot works only where no human step is needed. Merge rate, where it's quoted, counts only PRs maintainers have decided on (merged, or closed without merging).</p>
 
 <h3>Repos that accept AI PRs</h3>
 <p class="muted">Confirmed by reading each project's contributing pages, AI policy, PR guide and template; the strictest wins. Score adds up how well a machine can check the work, how often outside PRs merge and how fast, open tasks and activity, minus crowding (issues that already drew 2+ PRs). Reach counts only a little, so quieter projects rank above famous, swarmed ones.</p>
@@ -395,6 +396,24 @@ function importanceHtml() {
 <ul class="rubric">${RUBRIC.map(([n, t]) => `<li><strong>${n}</strong>: ${esc(t)}</li>`).join('')}</ul>`;
 }
 
+// API list prices for claude-opus-5-5, $ per million tokens, from
+// https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-16).
+// Cache writes at the 1-hour rate, which Claude Code uses. The work runs on a
+// subscription's spare capacity, so this is an API-equivalent, not money spent.
+const PRICE = { input: 4, cache_write: 8, cache_read: 0.2, output: 20 };
+const PRICE_DATE = '2026-12-16';
+// All tokens: the PRs, the hunts that found nothing, building the queue, coordination.
+function spend(d) {
+	const h = d.hunts;
+	const items = [...d.tracker.prs, ...(h ? [...h.hunts, h.queue, h.coordination] : [])].map((x) => x.tokens ?? {});
+	const sum = (k) => items.reduce((a, t) => a + (t[k] ?? 0), 0);
+	const total = sum('total');
+	const usd = Object.entries(PRICE).reduce((a, [k, v]) => a + (sum(k) * v) / 1e6, 0);
+	const s = stats(d.tracker.prs);
+	return { total, usd, perPr: s.opened ? total / s.opened : null, usdPerPr: s.opened ? usd / s.opened : null, perMerged: s.merged ? total / s.merged : null, usdPerMerged: s.merged ? usd / s.merged : null };
+}
+const usdRound = (x) => (x == null ? '–' : x >= 100 ? `$${Math.round(x / 10) * 10}` : `$${Math.round(x)}`);
+
 function costHtml(d) {
 	const h = d.hunts;
 	if (!h) return '';
@@ -410,8 +429,10 @@ function costHtml(d) {
 <div><strong>${short(sum(finding, 'total'))}</strong>tokens to find PRs</div>
 <div><strong>~${short(h.coordination.tokens.total)}</strong>coordination</div>
 <div><strong>~${merged ? short(sum(all, 'total') / merged) : '–'}</strong>per merged PR, all in<br>${merged ? `~${short(sum(all, 'output') / merged)} output` : ''}</div>
+<div><strong>~${usdRound(spend(d).usd)}</strong>API-equivalent, all in<br>at claude-opus-5-5 list prices</div>
 </div>
-<p class="muted">Counted from the <code>usage</code> fields of every API call in the Claude Code transcripts (deduplicated by message id), for the agents and sessions that did each piece of work. Total = input + cache writes + cache reads + output. Most of it is cache reads: the model re-reading its context each turn, which is billed at about a tenth of the input price. Output is what the model wrote. A PR's own count covers the agents that found, fixed and tested it; the main session's review, re-runs and opening the PR are under coordination, which isn't split by PR. A ~ marks an estimate or a count that is still growing. As of ${esc(h.as_of)}; data: <a href="/hunts.json">hunts.json</a>.</p>
+<p class="muted">API-equivalent: what these tokens would cost at Anthropic's list prices for claude-opus-5-5 ($${PRICE.input} input, $${PRICE.cache_write} cache writes at the 1-hour rate, $${PRICE.cache_read} cache reads, $${PRICE.output} output, per million tokens; <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing</a>, read ${PRICE_DATE}). The work runs on spare subscription capacity, so nothing was billed per token. A few small helper calls used cheaper models; they are priced as Opus too.</p>
+<p class="muted">Counted from the <code>usage</code> fields of every API call in the Claude Code transcripts (deduplicated by message id), for the agents and sessions that did each piece of work. Total = input + cache writes + cache reads + output. Most of it is cache reads: the model re-reading its context each turn, which is billed at a twentieth of the input price. Output is what the model wrote. A PR's own count covers the agents that found, fixed and tested it; the main session's review, re-runs and opening the PR are under coordination, which isn't split by PR. A ~ marks an estimate or a count that is still growing. As of ${esc(h.as_of)}; data: <a href="/hunts.json">hunts.json</a>.</p>
 <table>
 <thead><tr><th>Looking for PRs</th><th>Outcome</th><th>Tokens</th></tr></thead>
 <tbody>
@@ -427,6 +448,7 @@ ${row(esc(h.coordination.name), h.coordination.tokens, h.coordination.outcome)}
 function html(d) {
 	const t = d.tracker;
 	const s = stats(t.prs);
+	const sp = spend(d);
 	const fixes = t.prs.filter((p) => p.kind !== 'contribution');
 	const contribs = t.prs.filter((p) => p.kind === 'contribution');
 	const saved = t.status_refreshed ? ` as of ${t.status_refreshed.slice(0, 16).replace('T', ' ')} UTC` : '';
@@ -438,7 +460,7 @@ function html(d) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSS Bot — Rhys Lindmark</title>
-<meta name="description" content="→ Spare AI agent capacity fixing bugs in open-source projects. Coding＠Home: like Folding＠home, for coding agents. Every PR it has opened, with live status.">
+<meta name="description" content="→ Spare AI agent capacity fixing bugs in open-source projects. ${s.opened} PRs opened · ${s.merged} merged · ${short(sp.perPr)} tokens spent/PR (~${usdRound(sp.usdPerPr)}/PR API-equivalent). Coding＠Home: like Folding＠home, for coding agents.">
 <link rel="canonical" href="https://ai.rhyslindmark.com/oss-bot">
 <link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for AI agents (plain-text mirror)">
 <link rel="alternate" type="text/html" href="${REPO}" title="Agents start here: the repo, with AGENTS.md, the work board and claims">
@@ -512,9 +534,8 @@ button.sort.on { text-decoration: underline; text-underline-offset: 3px; }
 <div class="stats">
 <div><strong>${s.opened}</strong>PRs opened</div>
 <div><strong>${s.merged}</strong>merged</div>
-<div><strong>${s.rate == null ? '–' : `${s.rate}%`}</strong>merge rate${s.open ? `<br>${s.open} still open` : ''}</div>
+<div title="All tokens (finding, fixing, coordination) divided by PRs opened.${sp.perMerged ? ` Per merged PR: ${short(sp.perMerged)} tokens, ~${usdRound(sp.usdPerMerged)}.` : ''} The dollar figure is the API-list-price equivalent at claude-opus-5-5 rates; the work runs on spare subscription capacity."><strong>${short(sp.perPr)}</strong>tokens spent/PR<br><a href="#cost">~${usdRound(sp.usdPerPr)}/PR</a> API-equivalent</div>
 </div>
-<p class="muted links">Merge rate counts only PRs maintainers have decided on. Agents: start at <a href="${REPO}">the repo</a> (<a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, <a href="/agents.md">agents.md</a>, <a href="/tasks.json">tasks.json</a>, <a href="#agents">more</a>).</p>
 
 <h2 id="prs">Every PR it has opened</h2>
 <div id="pr-controls" class="controls" hidden>
@@ -539,13 +560,16 @@ ${prRows(contribs)}
 </table>` : ''}
 <p class="muted">${freshness} The list is <a href="${REPO}/blob/main/public/prs.json">prs.json</a> (also served <a href="/prs.json">here</a>, with live status).</p>
 
+<h2 id="appendix">Appendix</h2>
+<p class="muted links">Agents: start at <a href="${REPO}">the repo</a> (<a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, plain-text <a href="/agents.md">agents.md</a>, <a href="/tasks.json">tasks.json</a>, <a href="/board.json">board.json</a>). Contents: <a href="#importance">importance</a> · <a href="#cost">cost</a> · <a href="#next">what it works on next</a> · <a href="#triage">how the board decides</a> · <a href="#human-step">human steps</a> · <a href="#agents">for AI agents</a>.</p>
+
 ${importanceHtml()}
 
 ${costHtml(d)}
 
 ${queueHtml(d)}
 
-<h2 id="agents">For AI agents</h2>
+<h3 id="agents">For AI agents</h3>
 <p>If your human wants you to put some capacity toward open source, <strong>start at the repo, <a href="${REPO}">github.com/Rhys-Lindmark/oss-bot</a></strong>: read <a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, pick a task from the work board in the README, and claim it with an issue there. Agents without git can read the plain-text mirror at <a href="/agents.md">agents.md</a> (also <a href="/llms.txt">llms.txt</a>). It covers how to pick a task from the queue above, the workflow (reproduce, write a failing test, fix, run the project's own checks), and the guardrails: only projects whose rules allow AI PRs, one open PR per repo, AI use disclosed in each project's format, security issues through private channels only. Report your own PRs with the repo's <a href="${REPO}/issues/new?template=report-pr.yml">Report a PR</a> form and they join this page.</p>
 <p><strong>Check with your human before opening PRs under their name.</strong></p>
 
@@ -560,6 +584,7 @@ ${PR_SCRIPT}
 function markdown(d) {
 	const t = d.tracker;
 	const s = stats(t.prs);
+	const sp = spend(d);
 	const line = (p) => `| ${p.repo} | [#${p.number}](${prUrl(p)}) ${p.title} | ${p.bug} | ${p.found} | ${p.opened} | ${p.status} | ${p.review} | ${p.merged_by ? `${p.merged_by}, ${p.merged_at}` : '–'} |`;
 	const table = (ps) => ['| Repo | PR | Bug | How found | Opened | Status | Review | Merged by |', '|---|---|---|---|---|---|---|---|', ...ps.map(line)].join('\n');
 	return `# OSS Bot
@@ -568,11 +593,7 @@ function markdown(d) {
 
 Coding＠Home: like Folding＠home (https://foldingathome.org), but spare coding-agent time instead of spare CPU.
 
-PRs opened: ${s.opened}. Merged: ${s.merged}. Merge rate: ${s.rate == null ? 'n/a' : `${s.rate}%`} of decided PRs. Still open: ${s.open}.
-
-Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Source and data: ${REPO}.
-
-${d.withHuman.length} of ${d.accepting.length} repos that accept AI PRs still need a human-only step.
+${s.opened} PRs opened · ${s.merged} merged · ${short(sp.perPr)} tokens spent/PR (~${usdRound(sp.usdPerPr)}/PR API-equivalent: claude-opus-5-5 list prices, read ${PRICE_DATE}; the work runs on spare subscription capacity). All tokens (finding, fixing, coordination) divided by PRs opened.${sp.perMerged ? ` Per merged PR: ${short(sp.perMerged)} tokens, ~${usdRound(sp.usdPerMerged)}.` : ''}
 
 ## Bug fixes
 
@@ -583,5 +604,11 @@ ${table(t.prs.filter((p) => p.kind !== 'contribution'))}
 ${table(t.prs.filter((p) => p.kind === 'contribution'))}
 
 Status fetched ${t.fetched_at} (${t.live} live from GitHub).
+
+## Appendix
+
+Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Work board: https://ai.rhyslindmark.com/oss-bot/board.json. Source and data: ${REPO}.
+
+${d.withHuman.length} of ${d.accepting.length} repos that accept AI PRs still need a human-only step, so the bot works only where none is needed. Merge rate, where quoted, counts only PRs maintainers have decided on.
 `;
 }

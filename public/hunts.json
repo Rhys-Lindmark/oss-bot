@@ -201,11 +201,11 @@
 		"name": "Main session",
 		"outcome": "Coordinating agents, re-running each PR's tests before opening it, opening PRs, the policies contribution, and building this page and the queue. Not split by PR.",
 		"tokens": {
-			"input": 977,
-			"cache_write": 1301300,
-			"cache_read": 103432779,
-			"output": 386988,
-			"total": 105122044,
+			"input": 1417,
+			"cache_write": 1697307,
+			"cache_read": 151220325,
+			"output": 537058,
+			"total": 153456107,
 			"estimate": true,
 			"note": "Snapshot; this session is still running."
 		}

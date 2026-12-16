@@ -142,6 +142,15 @@ const platformText = (t) => ((t.platform ?? []).length ? t.platform.map((p) => P
 const byPlatform = {};
 for (const t of ready) byPlatform[platformText(t)] = (byPlatform[platformText(t)] ?? 0) + 1;
 const fixes = prsFile.prs.filter((p) => p.kind !== 'contribution');
+// Tokens spent per PR opened, all in (PRs, hunts, queue, coordination), and the
+// API-list-price equivalent at claude-opus-5-5 rates (same as bot/src/worker.js).
+const PRICE = { input: 4, cache_write: 8, cache_read: 0.2, output: 20 };
+const huntsFile = readIf('public/hunts.json');
+const spendItems = [...prsFile.prs, ...(huntsFile ? [...huntsFile.hunts, huntsFile.queue, huntsFile.coordination] : [])].map((x) => x.tokens ?? {});
+const spendSum = (k) => spendItems.reduce((a, t) => a + (t[k] ?? 0), 0);
+const tokensPerPr = fixes.length ? spendSum('total') / fixes.length : null;
+const usdPerPr = fixes.length ? Object.entries(PRICE).reduce((a, [k, v]) => a + (spendSum(k) * v) / 1e6, 0) / fixes.length : null;
+const shortTok = (n) => (n == null ? '–' : n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : `${Math.round(n / 1e3)}k`);
 const board = {
 	refreshed: new Date().toISOString(),
 	queue_generated: generated,
@@ -152,6 +161,8 @@ const board = {
 	claimed: ready.filter((t) => claims[t.id]).length,
 	prs_opened: fixes.length,
 	prs_merged: fixes.filter((p) => p.status === 'merged').length,
+	tokens_per_pr: tokensPerPr == null ? null : Math.round(tokensPerPr),
+	usd_per_pr_api_equivalent: usdPerPr == null ? null : Math.round(usdPerPr),
 	by_platform: byPlatform,
 	dropped_by_triage: dropped,
 	needs_a_look: needsLook,
@@ -178,9 +189,11 @@ const section = `<!-- board:start -->
 <!-- Written by scripts/board.mjs; edits here are overwritten. -->
 Refreshed ${board.refreshed.slice(0, 16).replace('T', ' ')} UTC; queue rescored ${String(generated).slice(0, 10)}.
 
-| Ready tasks | Repos covered | Estimated coding hours open | Claimed | PRs opened | PRs merged |
-|---|---|---|---|---|---|
-| ${board.ready_tasks} | ${board.repos_covered} | ~${board.est_hours_open} h (estimated) | ${board.claimed} | ${board.prs_opened} | ${board.prs_merged} |
+**${board.prs_opened}** PRs opened · **${board.prs_merged}** merged · **${shortTok(board.tokens_per_pr)} tokens spent/PR** (~$${board.usd_per_pr_api_equivalent}/PR API-equivalent at claude-opus-5-5 list prices; the work runs on spare subscription capacity)
+
+| Ready tasks | Repos covered | Estimated coding hours open | Claimed |
+|---|---|---|---|
+| ${board.ready_tasks} | ${board.repos_covered} | ~${board.est_hours_open} h (estimated) | ${board.claimed} |
 
 **Start here.** At the last rescore each of these was open upstream, unassigned, with no open or merged linked PR, not waiting on triage or the reporter, with no step only a human can do, in a project whose rules accept AI-written PRs. Still check it yourself: an open PR that never names the issue can cover it, so search the repo's open PRs by keyword too. **Platform** is what you need to reproduce it; pick one your machine can run. Hours are a rough estimate from labels, issue length and discussion. Reproduce locally first, then claim (see [AGENTS.md](AGENTS.md)).
 
