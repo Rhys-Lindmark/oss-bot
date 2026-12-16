@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T22:15:44.578Z",
+	"generated": "2026-12-16T22:21:40.722Z",
 	"repos": [
 		{
 			"repo": "storytold/gridcraft",
@@ -702,8 +702,8 @@
 			"oracle": "cargo test + clippy, vitest/tsc for desktop",
 			"oracle_strength": 2,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.72,
-			"median_merge_days": 9.2,
+			"outside_merged_share": 0.7,
+			"median_merge_days": 9.3,
 			"task_labels": [],
 			"open_tasks": 0,
 			"crowding": {
@@ -984,7 +984,7 @@
 			"area": "Infrastructure",
 			"language": "Python",
 			"license": "Apache-2.0",
-			"stars": 22124,
+			"stars": 22125,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 13,
@@ -1878,7 +1878,7 @@
 			"area": "Creative tools",
 			"language": "Clojure",
 			"license": "MPL-2.0",
-			"stars": 63550,
+			"stars": 63551,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 38,
@@ -2045,8 +2045,8 @@
 			"oracle": "cargo test + sqllogictest, clippy",
 			"oracle_strength": 3,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.82,
-			"median_merge_days": 4.4,
+			"outside_merged_share": 0.8,
+			"median_merge_days": 5.8,
 			"task_labels": [
 				"good first issue",
 				"help wanted"
@@ -2261,7 +2261,7 @@
 			"area": "Data",
 			"language": "Python",
 			"license": "Apache-2.0",
-			"stars": 6224,
+			"stars": 6225,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 18,
@@ -2301,7 +2301,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "NOASSERTION",
-			"stars": 106049,
+			"stars": 106050,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 163,
@@ -2927,8 +2927,8 @@
 			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 43,
-				"with_2plus_prs": 16,
-				"share_2plus_prs": 0.37,
+				"with_2plus_prs": 15,
+				"share_2plus_prs": 0.35,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,

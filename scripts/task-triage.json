@@ -792,6 +792,30 @@
 			"wrong_repo": false,
 			"summary": "Black-and-white print setting lost in PDF export and XLSX save.",
 			"updated": "2026-12-07T20:42:11Z"
+		},
+		"OutlineFoundation/outline-apps#1093": {
+			"kind": "bug",
+			"repro": "partial",
+			"needs": "macOS Sierra 10.12.6",
+			"awaiting": false,
+			"taken": false,
+			"resolved": true,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Outline macOS client 1.5.0 on Sierra won't accept access key; duplicate of #1056.",
+			"updated": "2025-12-18T23:50:39Z"
+		},
+		"OutlineFoundation/outline-apps#1056": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "macOS 10.12.6",
+			"awaiting": false,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "No Connect button appears after entering key in Outline Client 1.5.0 on macOS Sierra",
+			"updated": "2025-12-18T23:50:39Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

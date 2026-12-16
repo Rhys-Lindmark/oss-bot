@@ -1319,6 +1319,46 @@
 			},
 			"updated": "2026-11-25T14:34:14Z",
 			"version": "tq-2"
+		},
+		"OutlineFoundation/outline-apps#1093": {
+			"decision": "look",
+			"reason": "unsettled: steps",
+			"kind": "bug",
+			"repro": 1.92,
+			"p": {
+				"defect": 0.96,
+				"steps": 0.32,
+				"awaiting_info": 0.04,
+				"awaiting_decision": 0.13,
+				"blocked_by_other": 0.07,
+				"taken": 0.03,
+				"fixed": 0.21,
+				"external_file": 0.09,
+				"other_repo": 0.28,
+				"special_hardware": 0.11
+			},
+			"updated": "2025-12-18T23:50:39Z",
+			"version": "tq-2"
+		},
+		"OutlineFoundation/outline-apps#1056": {
+			"decision": "look",
+			"reason": "unsettled: awaiting_info, other_repo",
+			"kind": "bug",
+			"repro": 2.32,
+			"p": {
+				"defect": 0.92,
+				"steps": 0.78,
+				"awaiting_info": 0.52,
+				"awaiting_decision": 0.13,
+				"blocked_by_other": 0.01,
+				"taken": 0.03,
+				"fixed": 0.03,
+				"external_file": 0.08,
+				"other_repo": 0.4,
+				"special_hardware": 0.27
+			},
+			"updated": "2025-12-18T23:50:39Z",
+			"version": "tq-2"
 		}
 	},
 	"_about": "Per-task triage by jev-1.14.0: typed questions in scripts/triage-questions.mjs (version tq-2), decision in code. decision: ready | look (an answer is unsettled) | out (reason given). p: each yes/no answer's probability. Written by scripts/triage-jev.mjs.",
