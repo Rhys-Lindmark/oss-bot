@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-15T22:25:05.531Z",
+	"generated": "2026-12-16T06:38:53.017Z",
 	"tasks": [
 		{
 			"id": "storytold/gridcraft#5313",
@@ -110,14 +110,13 @@
 			"fit": 90
 		},
 		{
-			"id": "storytold/deckcraft#3048",
+			"id": "storytold/deckcraft#3039",
 			"repo": "storytold/deckcraft",
-			"number": 3048,
-			"title": "`format.painterApply` with `ids` and `slide` is refused when nothing is selected on the visible slide",
-			"url": "https://github.com/storytold/deckcraft/issues/3048",
+			"number": 3039,
+			"title": "Cameo for presentations",
+			"url": "https://github.com/storytold/deckcraft/issues/3039",
 			"labels": [
-				"bugfix",
-				"autocraft-followup"
+				"bugfix"
 			],
 			"comments": 0,
 			"created": "2026-12-15",
@@ -147,17 +146,17 @@
 			"fit": 85
 		},
 		{
-			"id": "storytold/deckcraft#3039",
+			"id": "storytold/deckcraft#3010",
 			"repo": "storytold/deckcraft",
-			"number": 3039,
-			"title": "Cameo for presentations",
-			"url": "https://github.com/storytold/deckcraft/issues/3039",
+			"number": 3010,
+			"title": "Linux 0.20.0: embedded PPTX video appears not to start in slide show despite autoplay=true (needs triage)",
+			"url": "https://github.com/storytold/deckcraft/issues/3010",
 			"labels": [
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-15",
-			"updated": "2026-12-15",
+			"created": "2026-12-14",
+			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -202,16 +201,16 @@
 			"fit": 79
 		},
 		{
-			"id": "storytold/deckcraft#3010",
+			"id": "storytold/deckcraft#2982",
 			"repo": "storytold/deckcraft",
-			"number": 3010,
-			"title": "Linux 0.20.0: embedded PPTX video appears not to start in slide show despite autoplay=true (needs triage)",
-			"url": "https://github.com/storytold/deckcraft/issues/3010",
+			"number": 2982,
+			"title": "Swedish Home screen shows an English empty recent-files message",
+			"url": "https://github.com/storytold/deckcraft/issues/2982",
 			"labels": [
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-14",
+			"created": "2026-12-13",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
@@ -257,11 +256,11 @@
 			"fit": 74
 		},
 		{
-			"id": "storytold/deckcraft#2982",
+			"id": "storytold/deckcraft#2978",
 			"repo": "storytold/deckcraft",
-			"number": 2982,
-			"title": "Swedish Home screen shows an English empty recent-files message",
-			"url": "https://github.com/storytold/deckcraft/issues/2982",
+			"number": 2978,
+			"title": "Some documents aren't viewed correctly (mainly PPT)",
+			"url": "https://github.com/storytold/deckcraft/issues/2978",
 			"labels": [
 				"bugfix"
 			],
@@ -331,7 +330,24 @@
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 68
+			"fit": 69
+		},
+		{
+			"id": "storytold/deckcraft#2969",
+			"repo": "storytold/deckcraft",
+			"number": 2969,
+			"title": "text.get returns empty text while a table cell is being edited",
+			"url": "https://github.com/storytold/deckcraft/issues/2969",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 0,
+			"created": "2026-12-13",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
+			"fit": 67
 		},
 		{
 			"id": "tracel-ai/burn#3571",
@@ -347,23 +363,6 @@
 			"created": "2025-08-18",
 			"updated": "2026-09-25",
 			"oracle": "cargo run-checks (xtask)",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 68
-		},
-		{
-			"id": "storytold/deckcraft#2978",
-			"repo": "storytold/deckcraft",
-			"number": 2978,
-			"title": "Some documents aren't viewed correctly (mainly PPT)",
-			"url": "https://github.com/storytold/deckcraft/issues/2978",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-13",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
 			"fit": 67
@@ -407,26 +406,6 @@
 			"fit": 64
 		},
 		{
-			"id": "storytold/gridcraft#2898",
-			"repo": "storytold/gridcraft",
-			"number": 2898,
-			"title": "different row height",
-			"url": "https://github.com/storytold/gridcraft/issues/2898",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"needs info",
-				"file-compat"
-			],
-			"comments": 3,
-			"created": "2026-10-29",
-			"updated": "2026-12-13",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 63
-		},
-		{
 			"id": "netbox-community/netbox#23989",
 			"repo": "netbox-community/netbox",
 			"number": 23989,
@@ -444,6 +423,26 @@
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"fit": 64
+		},
+		{
+			"id": "storytold/gridcraft#2898",
+			"repo": "storytold/gridcraft",
+			"number": 2898,
+			"title": "different row height",
+			"url": "https://github.com/storytold/gridcraft/issues/2898",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"needs info",
+				"file-compat"
+			],
+			"comments": 3,
+			"created": "2026-10-29",
+			"updated": "2026-12-13",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
 			"fit": 63
 		},
 		{
@@ -466,13 +465,14 @@
 			"fit": 63
 		},
 		{
-			"id": "storytold/deckcraft#2969",
+			"id": "storytold/deckcraft#2967",
 			"repo": "storytold/deckcraft",
-			"number": 2969,
-			"title": "text.get returns empty text while a table cell is being edited",
-			"url": "https://github.com/storytold/deckcraft/issues/2969",
+			"number": 2967,
+			"title": "PPTX save drops the package thumbnail and revision-info part: keep, regenerate or drop?",
+			"url": "https://github.com/storytold/deckcraft/issues/2967",
 			"labels": [
-				"bugfix"
+				"bugfix",
+				"needs decision"
 			],
 			"comments": 0,
 			"created": "2026-12-13",
@@ -557,20 +557,19 @@
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 58
+			"fit": 59
 		},
 		{
-			"id": "storytold/deckcraft#2967",
+			"id": "storytold/deckcraft#2947",
 			"repo": "storytold/deckcraft",
-			"number": 2967,
-			"title": "PPTX save drops the package thumbnail and revision-info part: keep, regenerate or drop?",
-			"url": "https://github.com/storytold/deckcraft/issues/2967",
+			"number": 2947,
+			"title": "Edit Chart Design not working",
+			"url": "https://github.com/storytold/deckcraft/issues/2947",
 			"labels": [
-				"bugfix",
-				"needs decision"
+				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-13",
+			"created": "2026-12-12",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
@@ -578,23 +577,21 @@
 			"fit": 57
 		},
 		{
-			"id": "tracel-ai/burn#282",
-			"repo": "tracel-ai/burn",
-			"number": 282,
-			"title": "docs: provide a cargo-generate starter template",
-			"url": "https://github.com/tracel-ai/burn/issues/282",
+			"id": "ggml-org/llama.cpp#7559",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7559,
+			"title": "Refactor: Existing examples refactoring opportunities",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
 			"labels": [
 				"help wanted",
-				"good first issue",
-				"example",
-				"accessibility"
+				"refactoring"
 			],
-			"comments": 8,
-			"created": "2023-04-09",
-			"updated": "2026-09-28",
-			"oracle": "cargo run-checks (xtask)",
+			"comments": 0,
+			"created": "2024-05-27",
+			"updated": "2024-05-27",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
+			"human_step": "No autonomous agents",
 			"fit": 57
 		},
 		{
@@ -621,6 +618,26 @@
 			"fit": 56
 		},
 		{
+			"id": "tracel-ai/burn#282",
+			"repo": "tracel-ai/burn",
+			"number": 282,
+			"title": "docs: provide a cargo-generate starter template",
+			"url": "https://github.com/tracel-ai/burn/issues/282",
+			"labels": [
+				"help wanted",
+				"good first issue",
+				"example",
+				"accessibility"
+			],
+			"comments": 8,
+			"created": "2023-04-09",
+			"updated": "2026-09-28",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
+			"fit": 56
+		},
+		{
 			"id": "invoke-ai/InvokeAI#5606",
 			"repo": "invoke-ai/InvokeAI",
 			"number": 5606,
@@ -640,21 +657,23 @@
 			"fit": 56
 		},
 		{
-			"id": "ggml-org/llama.cpp#7559",
-			"repo": "ggml-org/llama.cpp",
-			"number": 7559,
-			"title": "Refactor: Existing examples refactoring opportunities",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
+			"id": "go-delve/delve#2768",
+			"repo": "go-delve/delve",
+			"number": 2768,
+			"title": "pkg/proc/native: intermittent test failures in TestWatchpointsBasic",
+			"url": "https://github.com/go-delve/delve/issues/2768",
 			"labels": [
+				"kind/bug",
 				"help wanted",
-				"refactoring"
+				"os/windows",
+				"area/proc/native"
 			],
 			"comments": 0,
-			"created": "2024-05-27",
-			"updated": "2024-05-27",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"created": "2021-10-29",
+			"updated": "2021-10-29",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"human_step": "Code must be verified by real use; accepted issues only",
 			"fit": 56
 		},
 		{
@@ -713,7 +732,7 @@
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 53
+			"fit": 54
 		},
 		{
 			"id": "lima-vm/lima#3678",
@@ -734,36 +753,16 @@
 			"fit": 53
 		},
 		{
-			"id": "go-delve/delve#2768",
-			"repo": "go-delve/delve",
-			"number": 2768,
-			"title": "pkg/proc/native: intermittent test failures in TestWatchpointsBasic",
-			"url": "https://github.com/go-delve/delve/issues/2768",
-			"labels": [
-				"kind/bug",
-				"help wanted",
-				"os/windows",
-				"area/proc/native"
-			],
-			"comments": 0,
-			"created": "2021-10-29",
-			"updated": "2021-10-29",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 53
-		},
-		{
-			"id": "storytold/deckcraft#2947",
+			"id": "storytold/deckcraft#2936",
 			"repo": "storytold/deckcraft",
-			"number": 2947,
-			"title": "Edit Chart Design not working",
-			"url": "https://github.com/storytold/deckcraft/issues/2947",
+			"number": 2936,
+			"title": "PPTX: picture bullets (a:buBlip) not drawn; rotated chart category labels drawn horizontally",
+			"url": "https://github.com/storytold/deckcraft/issues/2936",
 			"labels": [
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-12",
+			"created": "2026-12-11",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
@@ -791,6 +790,44 @@
 			"fit": 52
 		},
 		{
+			"id": "ggml-org/llama.cpp#1865",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1865,
+			"title": "[IDEA] Global token enhancement/depression",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
+			"labels": [
+				"help wanted",
+				"research 🔬"
+			],
+			"comments": 1,
+			"created": "2023-06-15",
+			"updated": "2023-06-17",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"human_step": "No autonomous agents",
+			"fit": 51
+		},
+		{
+			"id": "go-delve/delve#3158",
+			"repo": "go-delve/delve",
+			"number": 3158,
+			"title": "TestCGONext fails occasionally on darwin/amd64",
+			"url": "https://github.com/go-delve/delve/issues/3158",
+			"labels": [
+				"kind/bug",
+				"os/macOS",
+				"area/proc",
+				"arch/amd64"
+			],
+			"comments": 0,
+			"created": "2022-10-05",
+			"updated": "2022-10-05",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"fit": 51
+		},
+		{
 			"id": "influxdata/telegraf#9621",
 			"repo": "influxdata/telegraf",
 			"number": 9621,
@@ -808,25 +845,6 @@
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
 			"human_step": "Sign the InfluxData CLA",
-			"fit": 50
-		},
-		{
-			"id": "tracel-ai/burn#1244",
-			"repo": "tracel-ai/burn",
-			"number": 1244,
-			"title": "docs: add source links to the API docs hosted on burn.dev",
-			"url": "https://github.com/tracel-ai/burn/issues/1244",
-			"labels": [
-				"documentation",
-				"good first issue",
-				"infrastructure"
-			],
-			"comments": 10,
-			"created": "2024-02-03",
-			"updated": "2026-12-11",
-			"oracle": "cargo run-checks (xtask)",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
 			"fit": 50
 		},
 		{
@@ -849,22 +867,22 @@
 			"fit": 50
 		},
 		{
-			"id": "ggml-org/llama.cpp#1865",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1865,
-			"title": "[IDEA] Global token enhancement/depression",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
+			"id": "tracel-ai/burn#544",
+			"repo": "tracel-ai/burn",
+			"number": 544,
+			"title": "train: add GPU utilization and memory metrics for non-NVIDIA GPUs",
+			"url": "https://github.com/tracel-ai/burn/issues/544",
 			"labels": [
-				"help wanted",
-				"research 🔬"
+				"good first issue",
+				"feature"
 			],
-			"comments": 1,
-			"created": "2023-06-15",
-			"updated": "2023-06-17",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 21,
+			"created": "2023-07-25",
+			"updated": "2026-12-11",
+			"oracle": "cargo run-checks (xtask)",
 			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": 50
+			"human_step": null,
+			"fit": 49
 		},
 		{
 			"id": "secdev/scapy#3871",
@@ -884,6 +902,45 @@
 			"policy": "accepts-ai-prs",
 			"human_step": "Replies to maintainers must be the human's own",
 			"fit": 49
+		},
+		{
+			"id": "JuliaLang/julia#33599",
+			"repo": "JuliaLang/julia",
+			"number": 33599,
+			"title": "single-argument accumulate!, cumsum!, cumprod!, etc.?",
+			"url": "https://github.com/JuliaLang/julia/issues/33599",
+			"labels": [
+				"good first issue",
+				"feature"
+			],
+			"comments": 0,
+			"created": "2019-10-17",
+			"updated": "2025-05-05",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": 49
+		},
+		{
+			"id": "netbox-community/netbox#23995",
+			"repo": "netbox-community/netbox",
+			"number": 23995,
+			"title": "Site map URL removes line breaks without inserting whitespace",
+			"url": "https://github.com/netbox-community/netbox/issues/23995",
+			"labels": [
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 1,
+			"created": "2026-12-11",
+			"updated": "2026-12-11",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"fit": 48
 		},
 		{
 			"id": "pyodide/pyodide#1572",
@@ -923,31 +980,11 @@
 			"fit": 48
 		},
 		{
-			"id": "go-delve/delve#3158",
-			"repo": "go-delve/delve",
-			"number": 3158,
-			"title": "TestCGONext fails occasionally on darwin/amd64",
-			"url": "https://github.com/go-delve/delve/issues/3158",
-			"labels": [
-				"kind/bug",
-				"os/macOS",
-				"area/proc",
-				"arch/amd64"
-			],
-			"comments": 0,
-			"created": "2022-10-05",
-			"updated": "2022-10-05",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 48
-		},
-		{
-			"id": "storytold/deckcraft#2936",
+			"id": "storytold/deckcraft#2934",
 			"repo": "storytold/deckcraft",
-			"number": 2936,
-			"title": "PPTX: picture bullets (a:buBlip) not drawn; rotated chart category labels drawn horizontally",
-			"url": "https://github.com/storytold/deckcraft/issues/2936",
+			"number": 2934,
+			"title": "Web version 0.20 : missing fonts, does not write Arabic, Inserting Diagram: unclear menu , no RTL/LRT button",
+			"url": "https://github.com/storytold/deckcraft/issues/2934",
 			"labels": [
 				"bugfix"
 			],
@@ -979,27 +1016,6 @@
 			"fit": 47
 		},
 		{
-			"id": "netbox-community/netbox#23995",
-			"repo": "netbox-community/netbox",
-			"number": 23995,
-			"title": "Site map URL removes line breaks without inserting whitespace",
-			"url": "https://github.com/netbox-community/netbox/issues/23995",
-			"labels": [
-				"type: bug",
-				"status: needs owner",
-				"severity: low",
-				"netbox",
-				"Bucket: KTLO"
-			],
-			"comments": 1,
-			"created": "2026-12-11",
-			"updated": "2026-12-11",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 47
-		},
-		{
 			"id": "RustPython/RustPython#5387",
 			"repo": "RustPython/RustPython",
 			"number": 5387,
@@ -1018,40 +1034,24 @@
 			"fit": 47
 		},
 		{
-			"id": "JuliaLang/julia#33599",
-			"repo": "JuliaLang/julia",
-			"number": 33599,
-			"title": "single-argument accumulate!, cumsum!, cumprod!, etc.?",
-			"url": "https://github.com/JuliaLang/julia/issues/33599",
+			"id": "go-delve/delve#2231",
+			"repo": "go-delve/delve",
+			"number": 2231,
+			"title": "Intermittent failure of TestClientServer_FullStacktrace on linux/arm64 in CI",
+			"url": "https://github.com/go-delve/delve/issues/2231",
 			"labels": [
-				"good first issue",
-				"feature"
+				"kind/bug",
+				"os/linux",
+				"area/proc",
+				"arch/arm64"
 			],
 			"comments": 0,
-			"created": "2019-10-17",
-			"updated": "2025-05-05",
-			"oracle": "make test-<suite> (heavy build)",
+			"created": "2020-11-19",
+			"updated": "2020-11-19",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 47
-		},
-		{
-			"id": "tracel-ai/burn#544",
-			"repo": "tracel-ai/burn",
-			"number": 544,
-			"title": "train: add GPU utilization and memory metrics for non-NVIDIA GPUs",
-			"url": "https://github.com/tracel-ai/burn/issues/544",
-			"labels": [
-				"good first issue",
-				"feature"
-			],
-			"comments": 21,
-			"created": "2023-07-25",
-			"updated": "2026-12-11",
-			"oracle": "cargo run-checks (xtask)",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 45
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"fit": 46
 		},
 		{
 			"id": "influxdata/telegraf#17243",
@@ -1070,6 +1070,24 @@
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
 			"human_step": "Sign the InfluxData CLA",
+			"fit": 44
+		},
+		{
+			"id": "tracel-ai/burn#846",
+			"repo": "tracel-ai/burn",
+			"number": 846,
+			"title": "tensor: add sparse tensor support",
+			"url": "https://github.com/tracel-ai/burn/issues/846",
+			"labels": [
+				"help wanted",
+				"feature"
+			],
+			"comments": 12,
+			"created": "2023-10-04",
+			"updated": "2026-09-24",
+			"oracle": "cargo run-checks (xtask)",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
 			"fit": 44
 		},
 		{
@@ -1110,43 +1128,46 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": 43
+			"fit": 44
 		},
 		{
-			"id": "go-delve/delve#2231",
-			"repo": "go-delve/delve",
-			"number": 2231,
-			"title": "Intermittent failure of TestClientServer_FullStacktrace on linux/arm64 in CI",
-			"url": "https://github.com/go-delve/delve/issues/2231",
+			"id": "JuliaLang/julia#21038",
+			"repo": "JuliaLang/julia",
+			"number": 21038,
+			"title": "Feature request: deprecate across modules",
+			"url": "https://github.com/JuliaLang/julia/issues/21038",
 			"labels": [
-				"kind/bug",
-				"os/linux",
-				"area/proc",
-				"arch/arm64"
+				"help wanted",
+				"macros"
 			],
-			"comments": 0,
-			"created": "2020-11-19",
-			"updated": "2020-11-19",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"comments": 1,
+			"created": "2017-03-15",
+			"updated": "2025-06-22",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
+			"human_step": "The human opens the PR after reviewing it",
 			"fit": 43
 		},
 		{
-			"id": "storytold/deckcraft#2934",
-			"repo": "storytold/deckcraft",
-			"number": 2934,
-			"title": "Web version 0.20 : missing fonts, does not write Arabic, Inserting Diagram: unclear menu , no RTL/LRT button",
-			"url": "https://github.com/storytold/deckcraft/issues/2934",
+			"id": "netbox-community/netbox#23998",
+			"repo": "netbox-community/netbox",
+			"number": 23998,
+			"title": "Upgrade from v3.7.8 directly to v4.7.6 fails at users.0005_alter_user_table (column core_configrevision.active does not exist)",
+			"url": "https://github.com/netbox-community/netbox/issues/23998",
 			"labels": [
-				"bugfix"
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"topic: migrations",
+				"Bucket: KTLO"
 			],
-			"comments": 0,
+			"comments": 2,
 			"created": "2026-12-11",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
+			"updated": "2026-12-15",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
 			"fit": 42
 		},
 		{
@@ -1187,61 +1208,41 @@
 			"fit": 42
 		},
 		{
-			"id": "netbox-community/netbox#23998",
-			"repo": "netbox-community/netbox",
-			"number": 23998,
-			"title": "Upgrade from v3.7.8 directly to v4.7.6 fails at users.0005_alter_user_table (column core_configrevision.active does not exist)",
-			"url": "https://github.com/netbox-community/netbox/issues/23998",
+			"id": "storytold/deckcraft#2752",
+			"repo": "storytold/deckcraft",
+			"number": 2752,
+			"title": "Save and Save As do nothing in DeckCraft 0.20.0 on Fedora (XFCE and GNOME)",
+			"url": "https://github.com/storytold/deckcraft/issues/2752",
 			"labels": [
-				"type: bug",
-				"status: needs owner",
-				"severity: low",
-				"netbox",
-				"topic: migrations",
-				"Bucket: KTLO"
-			],
-			"comments": 2,
-			"created": "2026-12-11",
-			"updated": "2026-12-15",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 41
-		},
-		{
-			"id": "JuliaLang/julia#21038",
-			"repo": "JuliaLang/julia",
-			"number": 21038,
-			"title": "Feature request: deprecate across modules",
-			"url": "https://github.com/JuliaLang/julia/issues/21038",
-			"labels": [
-				"help wanted",
-				"macros"
+				"bug",
+				"bugfix"
 			],
 			"comments": 1,
-			"created": "2017-03-15",
-			"updated": "2025-06-22",
-			"oracle": "make test-<suite> (heavy build)",
+			"created": "2026-12-06",
+			"updated": "2026-12-07",
+			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
+			"human_step": null,
 			"fit": 41
 		},
 		{
-			"id": "tracel-ai/burn#846",
-			"repo": "tracel-ai/burn",
-			"number": 846,
-			"title": "tensor: add sparse tensor support",
-			"url": "https://github.com/tracel-ai/burn/issues/846",
+			"id": "go-delve/delve#2883",
+			"repo": "go-delve/delve",
+			"number": 2883,
+			"title": "s390x support?",
+			"url": "https://github.com/go-delve/delve/issues/2883",
 			"labels": [
 				"help wanted",
-				"feature"
+				"kind/enhancement",
+				"area/proc/native",
+				"kind/port"
 			],
-			"comments": 12,
-			"created": "2023-10-04",
-			"updated": "2026-09-24",
-			"oracle": "cargo run-checks (xtask)",
+			"comments": 1,
+			"created": "2022-01-27",
+			"updated": "2023-04-17",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
+			"human_step": "Code must be verified by real use; accepted issues only",
 			"fit": 40
 		},
 		{
@@ -1264,6 +1265,23 @@
 			"fit": 39
 		},
 		{
+			"id": "ggml-org/llama.cpp#2209",
+			"repo": "ggml-org/llama.cpp",
+			"number": 2209,
+			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
+			"labels": [
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-07-13",
+			"updated": "2023-07-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"human_step": "No autonomous agents",
+			"fit": 39
+		},
+		{
 			"id": "apache/arrow#32207",
 			"repo": "apache/arrow",
 			"number": 32207,
@@ -1283,21 +1301,25 @@
 			"fit": 39
 		},
 		{
-			"id": "ggml-org/llama.cpp#2209",
-			"repo": "ggml-org/llama.cpp",
-			"number": 2209,
-			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
+			"id": "netbox-community/netbox#23950",
+			"repo": "netbox-community/netbox",
+			"number": 23950,
+			"title": "ImportError exceptions in `local_settings.py` are silently ignored",
+			"url": "https://github.com/netbox-community/netbox/issues/23950",
 			"labels": [
-				"help wanted"
+				"type: bug",
+				"status: needs owner",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
 			],
-			"comments": 3,
-			"created": "2023-07-13",
-			"updated": "2023-07-16",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 2,
+			"created": "2026-12-09",
+			"updated": "2026-12-15",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": 38
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"fit": 37
 		},
 		{
 			"id": "lima-vm/lima#2578",
@@ -1319,62 +1341,20 @@
 			"fit": 37
 		},
 		{
-			"id": "go-delve/delve#2883",
-			"repo": "go-delve/delve",
-			"number": 2883,
-			"title": "s390x support?",
-			"url": "https://github.com/go-delve/delve/issues/2883",
-			"labels": [
-				"help wanted",
-				"kind/enhancement",
-				"area/proc/native",
-				"kind/port"
-			],
-			"comments": 1,
-			"created": "2022-01-27",
-			"updated": "2023-04-17",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 37
-		},
-		{
-			"id": "storytold/deckcraft#2752",
+			"id": "storytold/deckcraft#2789",
 			"repo": "storytold/deckcraft",
-			"number": 2752,
-			"title": "Save and Save As do nothing in DeckCraft 0.20.0 on Fedora (XFCE and GNOME)",
-			"url": "https://github.com/storytold/deckcraft/issues/2752",
+			"number": 2789,
+			"title": "Rotated video plays back unrotated (playing frames ignore the shape's rotation)",
+			"url": "https://github.com/storytold/deckcraft/issues/2789",
 			"labels": [
-				"bug",
 				"bugfix"
 			],
 			"comments": 1,
-			"created": "2026-12-06",
-			"updated": "2026-12-07",
+			"created": "2026-12-07",
+			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
-			"fit": 36
-		},
-		{
-			"id": "netbox-community/netbox#23950",
-			"repo": "netbox-community/netbox",
-			"number": 23950,
-			"title": "ImportError exceptions in `local_settings.py` are silently ignored",
-			"url": "https://github.com/netbox-community/netbox/issues/23950",
-			"labels": [
-				"type: bug",
-				"status: needs owner",
-				"severity: low",
-				"netbox",
-				"Bucket: KTLO"
-			],
-			"comments": 2,
-			"created": "2026-12-09",
-			"updated": "2026-12-15",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
 			"fit": 36
 		},
 		{
@@ -1398,6 +1378,43 @@
 			"fit": 36
 		},
 		{
+			"id": "JuliaLang/julia#51412",
+			"repo": "JuliaLang/julia",
+			"number": 51412,
+			"title": "Allow ignoring the native cache within a pkgimage. ",
+			"url": "https://github.com/JuliaLang/julia/issues/51412",
+			"labels": [
+				"help wanted",
+				"priority",
+				"compiler:precompilation",
+				"pkgimage"
+			],
+			"comments": 3,
+			"created": "2023-09-20",
+			"updated": "2026-08-09",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": 36
+		},
+		{
+			"id": "go-delve/delve#2035",
+			"repo": "go-delve/delve",
+			"number": 2035,
+			"title": "Restart while using --tty fails",
+			"url": "https://github.com/go-delve/delve/issues/2035",
+			"labels": [
+				"kind/bug"
+			],
+			"comments": 1,
+			"created": "2020-05-01",
+			"updated": "2020-06-01",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"fit": 35
+		},
+		{
 			"id": "influxdata/telegraf#16099",
 			"repo": "influxdata/telegraf",
 			"number": 16099,
@@ -1417,40 +1434,43 @@
 			"fit": 34
 		},
 		{
-			"id": "JuliaLang/julia#51412",
-			"repo": "JuliaLang/julia",
-			"number": 51412,
-			"title": "Allow ignoring the native cache within a pkgimage. ",
-			"url": "https://github.com/JuliaLang/julia/issues/51412",
+			"id": "netbox-community/netbox#23996",
+			"repo": "netbox-community/netbox",
+			"number": 23996,
+			"title": "Inconsistent number of VM interfaces",
+			"url": "https://github.com/netbox-community/netbox/issues/23996",
 			"labels": [
-				"help wanted",
-				"priority",
-				"compiler:precompilation",
-				"pkgimage"
+				"type: bug",
+				"status: revisions needed",
+				"netbox",
+				"topic: custom scripts"
 			],
-			"comments": 3,
-			"created": "2023-09-20",
-			"updated": "2026-08-09",
-			"oracle": "make test-<suite> (heavy build)",
+			"comments": 2,
+			"created": "2026-12-11",
+			"updated": "2026-12-11",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 34
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"fit": 32
 		},
 		{
-			"id": "go-delve/delve#2035",
-			"repo": "go-delve/delve",
-			"number": 2035,
-			"title": "Restart while using --tty fails",
-			"url": "https://github.com/go-delve/delve/issues/2035",
+			"id": "ggml-org/llama.cpp#17387",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17387,
+			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
 			"labels": [
-				"kind/bug"
+				"bug",
+				"help wanted",
+				"server/api",
+				"medium severity"
 			],
-			"comments": 1,
-			"created": "2020-05-01",
-			"updated": "2020-06-01",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"comments": 5,
+			"created": "2025-11-19",
+			"updated": "2025-11-26",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
+			"human_step": "No autonomous agents",
 			"fit": 32
 		},
 		{
@@ -1473,40 +1493,21 @@
 			"fit": 32
 		},
 		{
-			"id": "storytold/deckcraft#2789",
+			"id": "storytold/deckcraft#2814",
 			"repo": "storytold/deckcraft",
-			"number": 2789,
-			"title": "Rotated video plays back unrotated (playing frames ignore the shape's rotation)",
-			"url": "https://github.com/storytold/deckcraft/issues/2789",
+			"number": 2814,
+			"title": "The layout gallery popup is now wider than its four columns",
+			"url": "https://github.com/storytold/deckcraft/issues/2814",
 			"labels": [
-				"bugfix"
+				"bugfix",
+				"autocraft-followup"
 			],
 			"comments": 1,
-			"created": "2026-12-07",
-			"updated": "2026-12-14",
+			"created": "2026-12-08",
+			"updated": "2026-12-12",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
-			"fit": 31
-		},
-		{
-			"id": "netbox-community/netbox#23996",
-			"repo": "netbox-community/netbox",
-			"number": 23996,
-			"title": "Inconsistent number of VM interfaces",
-			"url": "https://github.com/netbox-community/netbox/issues/23996",
-			"labels": [
-				"type: bug",
-				"status: revisions needed",
-				"netbox",
-				"topic: custom scripts"
-			],
-			"comments": 2,
-			"created": "2026-12-11",
-			"updated": "2026-12-11",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
 			"fit": 31
 		},
 		{
@@ -1528,24 +1529,22 @@
 			"fit": 31
 		},
 		{
-			"id": "ggml-org/llama.cpp#17387",
-			"repo": "ggml-org/llama.cpp",
-			"number": 17387,
-			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
+			"id": "JuliaLang/julia#45142",
+			"repo": "JuliaLang/julia",
+			"number": 45142,
+			"title": "Explicitly document the `missing` behavior for all functions that handle `missing` values",
+			"url": "https://github.com/JuliaLang/julia/issues/45142",
 			"labels": [
-				"bug",
-				"help wanted",
-				"server/api",
-				"medium severity"
+				"docs",
+				"good first issue"
 			],
-			"comments": 5,
-			"created": "2025-11-19",
-			"updated": "2025-11-26",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 4,
+			"created": "2022-05-01",
+			"updated": "2026-11-13",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": 31
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": 30
 		},
 		{
 			"id": "influxdata/telegraf#16718",
@@ -1567,22 +1566,46 @@
 			"fit": 28
 		},
 		{
-			"id": "JuliaLang/julia#45142",
-			"repo": "JuliaLang/julia",
-			"number": 45142,
-			"title": "Explicitly document the `missing` behavior for all functions that handle `missing` values",
-			"url": "https://github.com/JuliaLang/julia/issues/45142",
+			"id": "go-delve/delve#328",
+			"repo": "go-delve/delve",
+			"number": 328,
+			"title": "Doesn't build on armhf",
+			"url": "https://github.com/go-delve/delve/issues/328",
 			"labels": [
-				"docs",
-				"good first issue"
+				"help wanted",
+				"kind/enhancement",
+				"area/proc/native",
+				"arch/arm32",
+				"kind/port"
 			],
-			"comments": 4,
-			"created": "2022-05-01",
-			"updated": "2026-11-13",
-			"oracle": "make test-<suite> (heavy build)",
+			"comments": 3,
+			"created": "2015-12-25",
+			"updated": "2025-02-17",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
+			"human_step": "Code must be verified by real use; accepted issues only",
 			"fit": 28
+		},
+		{
+			"id": "netbox-community/netbox#23815",
+			"repo": "netbox-community/netbox",
+			"number": 23815,
+			"title": "Filtering choice fields by null using non-exact lookups returns HTTP 500",
+			"url": "https://github.com/netbox-community/netbox/issues/23815",
+			"labels": [
+				"type: bug",
+				"severity: low",
+				"status: backlog",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 1,
+			"created": "2026-11-29",
+			"updated": "2026-12-04",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"fit": 27
 		},
 		{
 			"id": "apache/arrow#31597",
@@ -1604,43 +1627,24 @@
 			"fit": 27
 		},
 		{
-			"id": "storytold/deckcraft#2814",
+			"id": "storytold/deckcraft#2169",
 			"repo": "storytold/deckcraft",
-			"number": 2814,
-			"title": "The layout gallery popup is now wider than its four columns",
-			"url": "https://github.com/storytold/deckcraft/issues/2814",
+			"number": 2169,
+			"title": "Presenter View: \"The audience window is not responding\" when the audience tab is hidden (web)",
+			"url": "https://github.com/storytold/deckcraft/issues/2169",
 			"labels": [
-				"bugfix",
-				"autocraft-followup"
+				"bug",
+				"priority: medium",
+				"web",
+				"bugfix"
 			],
 			"comments": 1,
-			"created": "2026-12-08",
-			"updated": "2026-12-12",
+			"created": "2026-11-15",
+			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
-			"fit": 26
-		},
-		{
-			"id": "netbox-community/netbox#23815",
-			"repo": "netbox-community/netbox",
-			"number": 23815,
-			"title": "Filtering choice fields by null using non-exact lookups returns HTTP 500",
-			"url": "https://github.com/netbox-community/netbox/issues/23815",
-			"labels": [
-				"type: bug",
-				"severity: low",
-				"status: backlog",
-				"netbox",
-				"Bucket: KTLO"
-			],
-			"comments": 1,
-			"created": "2026-11-29",
-			"updated": "2026-12-04",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 26
+			"fit": 25
 		},
 		{
 			"id": "lima-vm/lima#3635",
@@ -1661,27 +1665,6 @@
 			"fit": 25
 		},
 		{
-			"id": "go-delve/delve#328",
-			"repo": "go-delve/delve",
-			"number": 328,
-			"title": "Doesn't build on armhf",
-			"url": "https://github.com/go-delve/delve/issues/328",
-			"labels": [
-				"help wanted",
-				"kind/enhancement",
-				"area/proc/native",
-				"arch/arm32",
-				"kind/port"
-			],
-			"comments": 3,
-			"created": "2015-12-25",
-			"updated": "2025-02-17",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 25
-		},
-		{
 			"id": "ggml-org/llama.cpp#1299",
 			"repo": "ggml-org/llama.cpp",
 			"number": 1299,
@@ -1697,7 +1680,7 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": 24
+			"fit": 25
 		},
 		{
 			"id": "JuliaLang/julia#58617",
@@ -1717,7 +1700,28 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
-			"fit": 23
+			"fit": 25
+		},
+		{
+			"id": "netbox-community/netbox#23819",
+			"repo": "netbox-community/netbox",
+			"number": 23819,
+			"title": "Concurrent cable creation can result in incomplete cable paths",
+			"url": "https://github.com/netbox-community/netbox/issues/23819",
+			"labels": [
+				"type: bug",
+				"status: blocked",
+				"severity: low",
+				"netbox",
+				"Bucket: KTLO"
+			],
+			"comments": 1,
+			"created": "2026-11-30",
+			"updated": "2026-11-30",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"policy": "accepts-ai-prs",
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"fit": 22
 		},
 		{
 			"id": "influxdata/telegraf#10032",
@@ -1739,41 +1743,37 @@
 			"fit": 22
 		},
 		{
-			"id": "netbox-community/netbox#23819",
-			"repo": "netbox-community/netbox",
-			"number": 23819,
-			"title": "Concurrent cable creation can result in incomplete cable paths",
-			"url": "https://github.com/netbox-community/netbox/issues/23819",
+			"id": "go-delve/delve#1112",
+			"repo": "go-delve/delve",
+			"number": 1112,
+			"title": "macOS's native backend doesn't work",
+			"url": "https://github.com/go-delve/delve/issues/1112",
 			"labels": [
-				"type: bug",
-				"status: blocked",
-				"severity: low",
-				"netbox",
-				"Bucket: KTLO"
+				"kind/bug",
+				"help wanted",
+				"area/proc/native"
 			],
-			"comments": 1,
-			"created": "2026-11-30",
-			"updated": "2026-11-30",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"comments": 5,
+			"created": "2018-02-01",
+			"updated": "2024-07-11",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"human_step": "Code must be verified by real use; accepted issues only",
 			"fit": 21
 		},
 		{
-			"id": "storytold/deckcraft#2169",
+			"id": "storytold/deckcraft#2526",
 			"repo": "storytold/deckcraft",
-			"number": 2169,
-			"title": "Presenter View: \"The audience window is not responding\" when the audience tab is hidden (web)",
-			"url": "https://github.com/storytold/deckcraft/issues/2169",
+			"number": 2526,
+			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
+			"url": "https://github.com/storytold/deckcraft/issues/2526",
 			"labels": [
 				"bug",
-				"priority: medium",
-				"web",
 				"bugfix"
 			],
-			"comments": 1,
-			"created": "2026-11-15",
-			"updated": "2026-12-14",
+			"comments": 2,
+			"created": "2026-12-01",
+			"updated": "2026-12-10",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -1814,26 +1814,26 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": 18
+			"fit": 19
 		},
 		{
-			"id": "go-delve/delve#1112",
-			"repo": "go-delve/delve",
-			"number": 1112,
-			"title": "macOS's native backend doesn't work",
-			"url": "https://github.com/go-delve/delve/issues/1112",
+			"id": "JuliaLang/julia#43266",
+			"repo": "JuliaLang/julia",
+			"number": 43266,
+			"title": "FR: Random sampler for `Iterators.ProductIterator`",
+			"url": "https://github.com/JuliaLang/julia/issues/43266",
 			"labels": [
-				"kind/bug",
-				"help wanted",
-				"area/proc/native"
+				"randomness",
+				"good first issue",
+				"feature"
 			],
 			"comments": 5,
-			"created": "2018-02-01",
-			"updated": "2024-07-11",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"created": "2021-11-30",
+			"updated": "2026-11-13",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 18
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": 19
 		},
 		{
 			"id": "apache/arrow#27905",
@@ -1876,37 +1876,39 @@
 			"fit": 17
 		},
 		{
-			"id": "JuliaLang/julia#43266",
-			"repo": "JuliaLang/julia",
-			"number": 43266,
-			"title": "FR: Random sampler for `Iterators.ProductIterator`",
-			"url": "https://github.com/JuliaLang/julia/issues/43266",
+			"id": "go-delve/delve#1910",
+			"repo": "go-delve/delve",
+			"number": 1910,
+			"title": "could not find symbol value for github.com/hyperledger/fabric/core/chaincode/platforms/util",
+			"url": "https://github.com/go-delve/delve/issues/1910",
 			"labels": [
-				"randomness",
-				"good first issue",
-				"feature"
+				"kind/bug",
+				"area/proc"
 			],
 			"comments": 5,
-			"created": "2021-11-30",
-			"updated": "2026-11-13",
-			"oracle": "make test-<suite> (heavy build)",
+			"created": "2020-03-03",
+			"updated": "2020-05-12",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 17
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"fit": 16
 		},
 		{
-			"id": "storytold/deckcraft#2526",
+			"id": "storytold/deckcraft#2248",
 			"repo": "storytold/deckcraft",
-			"number": 2526,
-			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
-			"url": "https://github.com/storytold/deckcraft/issues/2526",
+			"number": 2248,
+			"title": "[macOS] Save fails without a dialog when macOS blocks writes to the folder (for example Downloads), so work is lost",
+			"url": "https://github.com/storytold/deckcraft/issues/2248",
 			"labels": [
 				"bug",
+				"multiple issues",
+				"priority: critical",
+				"macos",
 				"bugfix"
 			],
-			"comments": 2,
-			"created": "2026-12-01",
-			"updated": "2026-12-10",
+			"comments": 1,
+			"created": "2026-11-19",
+			"updated": "2026-11-29",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -1932,7 +1934,7 @@
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 14
+			"fit": 15
 		},
 		{
 			"id": "ggml-org/llama.cpp#3294",
@@ -1950,24 +1952,26 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": 13
+			"fit": 14
 		},
 		{
-			"id": "go-delve/delve#1910",
-			"repo": "go-delve/delve",
-			"number": 1910,
-			"title": "could not find symbol value for github.com/hyperledger/fabric/core/chaincode/platforms/util",
-			"url": "https://github.com/go-delve/delve/issues/1910",
+			"id": "JuliaLang/julia#57976",
+			"repo": "JuliaLang/julia",
+			"number": 57976,
+			"title": "converting a `Float` to `String` might over allocate the length of the intermediate string vector.",
+			"url": "https://github.com/JuliaLang/julia/issues/57976",
 			"labels": [
-				"kind/bug",
-				"area/proc"
+				"performance",
+				"help wanted",
+				"io",
+				"strings"
 			],
-			"comments": 5,
-			"created": "2020-03-03",
-			"updated": "2020-05-12",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"comments": 6,
+			"created": "2025-04-01",
+			"updated": "2026-06-10",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
+			"human_step": "The human opens the PR after reviewing it",
 			"fit": 13
 		},
 		{
@@ -2007,41 +2011,18 @@
 			"fit": 12
 		},
 		{
-			"id": "JuliaLang/julia#57976",
-			"repo": "JuliaLang/julia",
-			"number": 57976,
-			"title": "converting a `Float` to `String` might over allocate the length of the intermediate string vector.",
-			"url": "https://github.com/JuliaLang/julia/issues/57976",
-			"labels": [
-				"performance",
-				"help wanted",
-				"io",
-				"strings"
-			],
-			"comments": 6,
-			"created": "2025-04-01",
-			"updated": "2026-06-10",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 11
-		},
-		{
-			"id": "storytold/deckcraft#2248",
+			"id": "storytold/deckcraft#2929",
 			"repo": "storytold/deckcraft",
-			"number": 2248,
-			"title": "[macOS] Save fails without a dialog when macOS blocks writes to the folder (for example Downloads), so work is lost",
-			"url": "https://github.com/storytold/deckcraft/issues/2248",
+			"number": 2929,
+			"title": "Standing install-location notice keeps the status bar repainting twice a second for the whole session",
+			"url": "https://github.com/storytold/deckcraft/issues/2929",
 			"labels": [
-				"bug",
-				"multiple issues",
-				"priority: critical",
-				"macos",
-				"bugfix"
+				"bugfix",
+				"autocraft-followup"
 			],
-			"comments": 1,
-			"created": "2026-11-19",
-			"updated": "2026-11-29",
+			"comments": 2,
+			"created": "2026-12-11",
+			"updated": "2026-12-13",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -2066,6 +2047,26 @@
 			"policy": "accepts-ai-prs",
 			"human_step": "Real human engagement required; agents must not ping maintainers",
 			"fit": 10
+		},
+		{
+			"id": "go-delve/delve#2212",
+			"repo": "go-delve/delve",
+			"number": 2212,
+			"title": "Test failed on arm64: TestCgoStacktrace and TestCgoEval",
+			"url": "https://github.com/go-delve/delve/issues/2212",
+			"labels": [
+				"kind/bug",
+				"os/linux",
+				"area/proc/native",
+				"arch/arm64"
+			],
+			"comments": 8,
+			"created": "2020-10-22",
+			"updated": "2021-01-09",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"fit": 8
 		},
 		{
 			"id": "lima-vm/lima#960",
@@ -2103,25 +2104,26 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": 6
+			"fit": 7
 		},
 		{
-			"id": "storytold/deckcraft#2929",
-			"repo": "storytold/deckcraft",
-			"number": 2929,
-			"title": "Standing install-location notice keeps the status bar repainting twice a second for the whole session",
-			"url": "https://github.com/storytold/deckcraft/issues/2929",
+			"id": "JuliaLang/julia#30438",
+			"repo": "JuliaLang/julia",
+			"number": 30438,
+			"title": "Uninformative Broadcast Error Message",
+			"url": "https://github.com/JuliaLang/julia/issues/30438",
 			"labels": [
-				"bugfix",
-				"autocraft-followup"
+				"good first issue",
+				"broadcast",
+				"error messages"
 			],
-			"comments": 2,
-			"created": "2026-12-11",
-			"updated": "2026-12-13",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 7,
+			"created": "2018-12-18",
+			"updated": "2026-06-05",
+			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 5
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": 7
 		},
 		{
 			"id": "influxdata/telegraf#16122",
@@ -2142,43 +2144,25 @@
 			"fit": 5
 		},
 		{
-			"id": "go-delve/delve#2212",
-			"repo": "go-delve/delve",
-			"number": 2212,
-			"title": "Test failed on arm64: TestCgoStacktrace and TestCgoEval",
-			"url": "https://github.com/go-delve/delve/issues/2212",
+			"id": "storytold/deckcraft#1908",
+			"repo": "storytold/deckcraft",
+			"number": 1908,
+			"title": "[Bug Report] [DeckCraft] Fullscreen playback drops to ~2 fps while windowed/minimized playback is smooth",
+			"url": "https://github.com/storytold/deckcraft/issues/1908",
 			"labels": [
-				"kind/bug",
-				"os/linux",
-				"area/proc/native",
-				"arch/arm64"
+				"bug",
+				"priority: medium",
+				"needs info",
+				"performance",
+				"bugfix"
 			],
-			"comments": 8,
-			"created": "2020-10-22",
-			"updated": "2021-01-09",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"comments": 2,
+			"created": "2026-11-06",
+			"updated": "2026-12-15",
+			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 5
-		},
-		{
-			"id": "JuliaLang/julia#30438",
-			"repo": "JuliaLang/julia",
-			"number": 30438,
-			"title": "Uninformative Broadcast Error Message",
-			"url": "https://github.com/JuliaLang/julia/issues/30438",
-			"labels": [
-				"good first issue",
-				"broadcast",
-				"error messages"
-			],
-			"comments": 7,
-			"created": "2018-12-18",
-			"updated": "2026-06-05",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 5
+			"human_step": null,
+			"fit": 4
 		},
 		{
 			"id": "netbox-community/netbox#23621",
@@ -2199,7 +2183,45 @@
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 3
+			"fit": 4
+		},
+		{
+			"id": "ggml-org/llama.cpp#5276",
+			"repo": "ggml-org/llama.cpp",
+			"number": 5276,
+			"title": "MiniCPM 2b model support?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+			"labels": [
+				"enhancement",
+				"good first issue"
+			],
+			"comments": 26,
+			"created": "2024-02-02",
+			"updated": "2024-04-23",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"human_step": "No autonomous agents",
+			"fit": 2
+		},
+		{
+			"id": "JuliaLang/julia#36718",
+			"repo": "JuliaLang/julia",
+			"number": 36718,
+			"title": "re-evaluate/remove `Random.UnsafeView`",
+			"url": "https://github.com/JuliaLang/julia/issues/36718",
+			"labels": [
+				"help wanted",
+				"randomness",
+				"good first issue",
+				"stdlib"
+			],
+			"comments": 7,
+			"created": "2020-07-17",
+			"updated": "2025-07-26",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": 2
 		},
 		{
 			"id": "lima-vm/lima#2597",
@@ -2220,59 +2242,40 @@
 			"fit": 1
 		},
 		{
-			"id": "ggml-org/llama.cpp#5276",
-			"repo": "ggml-org/llama.cpp",
-			"number": 5276,
-			"title": "MiniCPM 2b model support?",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+			"id": "go-delve/delve#3873",
+			"repo": "go-delve/delve",
+			"number": 3873,
+			"title": "[delve/pkg/dwarf] panic: runtime error: slice bounds out of range",
+			"url": "https://github.com/go-delve/delve/issues/3873",
 			"labels": [
-				"enhancement",
-				"good first issue"
+				"kind/bug",
+				"os/macOS",
+				"area/proc",
+				"kind/needs more info"
 			],
-			"comments": 26,
-			"created": "2024-02-02",
-			"updated": "2024-04-23",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 21,
+			"created": "2024-12-04",
+			"updated": "2026-04-27",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"human_step": "Code must be verified by real use; accepted issues only",
 			"fit": 1
 		},
 		{
-			"id": "JuliaLang/julia#36718",
-			"repo": "JuliaLang/julia",
-			"number": 36718,
-			"title": "re-evaluate/remove `Random.UnsafeView`",
-			"url": "https://github.com/JuliaLang/julia/issues/36718",
-			"labels": [
-				"help wanted",
-				"randomness",
-				"good first issue",
-				"stdlib"
-			],
-			"comments": 7,
-			"created": "2020-07-17",
-			"updated": "2025-07-26",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 0
-		},
-		{
-			"id": "storytold/deckcraft#1908",
+			"id": "storytold/deckcraft#1776",
 			"repo": "storytold/deckcraft",
-			"number": 1908,
-			"title": "[Bug Report] [DeckCraft] Fullscreen playback drops to ~2 fps while windowed/minimized playback is smooth",
-			"url": "https://github.com/storytold/deckcraft/issues/1908",
+			"number": 1776,
+			"title": "[Bug Report] [DeckCraft] Grouped Items Animations",
+			"url": "https://github.com/storytold/deckcraft/issues/1776",
 			"labels": [
 				"bug",
 				"priority: medium",
 				"needs info",
-				"performance",
 				"bugfix"
 			],
 			"comments": 2,
-			"created": "2026-11-06",
-			"updated": "2026-12-15",
+			"created": "2026-11-03",
+			"updated": "2026-12-12",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -2301,26 +2304,6 @@
 			"fit": -2
 		},
 		{
-			"id": "go-delve/delve#3873",
-			"repo": "go-delve/delve",
-			"number": 3873,
-			"title": "[delve/pkg/dwarf] panic: runtime error: slice bounds out of range",
-			"url": "https://github.com/go-delve/delve/issues/3873",
-			"labels": [
-				"kind/bug",
-				"os/macOS",
-				"area/proc",
-				"kind/needs more info"
-			],
-			"comments": 21,
-			"created": "2024-12-04",
-			"updated": "2026-04-27",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": -2
-		},
-		{
 			"id": "ggml-org/llama.cpp#10453",
 			"repo": "ggml-org/llama.cpp",
 			"number": 10453,
@@ -2337,7 +2320,25 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": -4
+			"fit": -3
+		},
+		{
+			"id": "JuliaLang/julia#58670",
+			"repo": "JuliaLang/julia",
+			"number": 58670,
+			"title": "warn on constant redefinition (in package tests)?",
+			"url": "https://github.com/JuliaLang/julia/issues/58670",
+			"labels": [
+				"help wanted",
+				"minor change"
+			],
+			"comments": 7,
+			"created": "2025-06-08",
+			"updated": "2026-05-20",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": -3
 		},
 		{
 			"id": "lima-vm/lima#3447",
@@ -2359,38 +2360,20 @@
 			"fit": -5
 		},
 		{
-			"id": "JuliaLang/julia#58670",
-			"repo": "JuliaLang/julia",
-			"number": 58670,
-			"title": "warn on constant redefinition (in package tests)?",
-			"url": "https://github.com/JuliaLang/julia/issues/58670",
-			"labels": [
-				"help wanted",
-				"minor change"
-			],
-			"comments": 7,
-			"created": "2025-06-08",
-			"updated": "2026-05-20",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": -5
-		},
-		{
-			"id": "storytold/deckcraft#1776",
+			"id": "storytold/deckcraft#1640",
 			"repo": "storytold/deckcraft",
-			"number": 1776,
-			"title": "[Bug Report] [DeckCraft] Grouped Items Animations",
-			"url": "https://github.com/storytold/deckcraft/issues/1776",
+			"number": 1640,
+			"title": "Problem Hyperlink",
+			"url": "https://github.com/storytold/deckcraft/issues/1640",
 			"labels": [
 				"bug",
 				"priority: medium",
-				"needs info",
-				"bugfix"
+				"bugfix",
+				"needs decision"
 			],
 			"comments": 2,
-			"created": "2026-11-03",
-			"updated": "2026-12-12",
+			"created": "2026-11-01",
+			"updated": "2026-12-09",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -2430,7 +2413,7 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": -9
+			"fit": -8
 		},
 		{
 			"id": "JuliaLang/julia#18295",
@@ -2449,23 +2432,23 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
-			"fit": -10
+			"fit": -8
 		},
 		{
-			"id": "storytold/deckcraft#1640",
+			"id": "storytold/deckcraft#1652",
 			"repo": "storytold/deckcraft",
-			"number": 1640,
-			"title": "Problem Hyperlink",
-			"url": "https://github.com/storytold/deckcraft/issues/1640",
+			"number": 1652,
+			"title": "Text appears distorted and unreadable on Fedora Linux",
+			"url": "https://github.com/storytold/deckcraft/issues/1652",
 			"labels": [
 				"bug",
-				"priority: medium",
-				"bugfix",
-				"needs decision"
+				"priority: high",
+				"ui",
+				"bugfix"
 			],
 			"comments": 2,
 			"created": "2026-11-01",
-			"updated": "2026-12-09",
+			"updated": "2026-11-30",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
@@ -2509,27 +2492,7 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": -14
-		},
-		{
-			"id": "storytold/deckcraft#1652",
-			"repo": "storytold/deckcraft",
-			"number": 1652,
-			"title": "Text appears distorted and unreadable on Fedora Linux",
-			"url": "https://github.com/storytold/deckcraft/issues/1652",
-			"labels": [
-				"bug",
-				"priority: high",
-				"ui",
-				"bugfix"
-			],
-			"comments": 2,
-			"created": "2026-11-01",
-			"updated": "2026-11-30",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": -16
+			"fit": -13
 		},
 		{
 			"id": "JuliaLang/julia#49440",
@@ -2548,6 +2511,25 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
+			"fit": -14
+		},
+		{
+			"id": "storytold/deckcraft#1995",
+			"repo": "storytold/deckcraft",
+			"number": 1995,
+			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
+			"url": "https://github.com/storytold/deckcraft/issues/1995",
+			"labels": [
+				"bug",
+				"priority: critical",
+				"performance"
+			],
+			"comments": 2,
+			"created": "2026-11-09",
+			"updated": "2026-11-24",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
 			"fit": -16
 		},
 		{
@@ -2586,26 +2568,7 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": -19
-		},
-		{
-			"id": "storytold/deckcraft#1995",
-			"repo": "storytold/deckcraft",
-			"number": 1995,
-			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
-			"url": "https://github.com/storytold/deckcraft/issues/1995",
-			"labels": [
-				"bug",
-				"priority: critical",
-				"performance"
-			],
-			"comments": 2,
-			"created": "2026-11-09",
-			"updated": "2026-11-24",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": -21
+			"fit": -18
 		},
 		{
 			"id": "JuliaLang/julia#19529",
@@ -2624,6 +2587,23 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
+			"fit": -19
+		},
+		{
+			"id": "storytold/deckcraft#2460",
+			"repo": "storytold/deckcraft",
+			"number": 2460,
+			"title": "Ctrl+shift shortcut doesn't work as in powerpoint",
+			"url": "https://github.com/storytold/deckcraft/issues/2460",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 2,
+			"created": "2026-11-29",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
 			"fit": -21
 		},
 		{
@@ -2663,24 +2643,7 @@
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
 			"human_step": "No autonomous agents",
-			"fit": -24
-		},
-		{
-			"id": "storytold/deckcraft#2460",
-			"repo": "storytold/deckcraft",
-			"number": 2460,
-			"title": "Ctrl+shift shortcut doesn't work as in powerpoint",
-			"url": "https://github.com/storytold/deckcraft/issues/2460",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 2,
-			"created": "2026-11-29",
-			"updated": "2026-12-13",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": -26
+			"fit": -23
 		},
 		{
 			"id": "JuliaLang/julia#29637",
@@ -2698,25 +2661,7 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
-			"fit": -26
-		},
-		{
-			"id": "ggml-org/llama.cpp#6506",
-			"repo": "ggml-org/llama.cpp",
-			"number": 6506,
-			"title": "Question: How to generate an MPS gputrace",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/6506",
-			"labels": [
-				"help wanted",
-				"high priority"
-			],
-			"comments": 11,
-			"created": "2024-04-05",
-			"updated": "2025-10-16",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": -29
+			"fit": -24
 		},
 		{
 			"id": "storytold/deckcraft#2125",
@@ -2735,7 +2680,25 @@
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
-			"fit": -32
+			"fit": -27
+		},
+		{
+			"id": "ggml-org/llama.cpp#6506",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6506,
+			"title": "Question: How to generate an MPS gputrace",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6506",
+			"labels": [
+				"help wanted",
+				"high priority"
+			],
+			"comments": 11,
+			"created": "2024-04-05",
+			"updated": "2025-10-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"human_step": "No autonomous agents",
+			"fit": -28
 		},
 		{
 			"id": "JuliaLang/julia#51716",
@@ -2753,26 +2716,7 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
-			"fit": -32
-		},
-		{
-			"id": "ggml-org/llama.cpp#1714",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1714,
-			"title": "Support CoreML like whisper.cpp?",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1714",
-			"labels": [
-				"help wanted",
-				"performance",
-				"macos"
-			],
-			"comments": 11,
-			"created": "2023-06-06",
-			"updated": "2025-02-20",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": -34
+			"fit": -30
 		},
 		{
 			"id": "storytold/deckcraft#1822",
@@ -2793,7 +2737,26 @@
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
-			"fit": -37
+			"fit": -32
+		},
+		{
+			"id": "ggml-org/llama.cpp#1714",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1714,
+			"title": "Support CoreML like whisper.cpp?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1714",
+			"labels": [
+				"help wanted",
+				"performance",
+				"macos"
+			],
+			"comments": 11,
+			"created": "2023-06-06",
+			"updated": "2025-02-20",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"human_step": "No autonomous agents",
+			"fit": -33
 		},
 		{
 			"id": "JuliaLang/julia#10092",
@@ -2811,25 +2774,7 @@
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
 			"human_step": "The human opens the PR after reviewing it",
-			"fit": -37
-		},
-		{
-			"id": "ggml-org/llama.cpp#3628",
-			"repo": "ggml-org/llama.cpp",
-			"number": 3628,
-			"title": "ci : fix Docker workflow",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/3628",
-			"labels": [
-				"help wanted",
-				"build"
-			],
-			"comments": 16,
-			"created": "2023-10-15",
-			"updated": "2024-03-20",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": -39
+			"fit": -35
 		},
 		{
 			"id": "storytold/deckcraft#2214",
@@ -2848,7 +2793,64 @@
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"human_step": null,
-			"fit": -42
+			"fit": -37
+		},
+		{
+			"id": "ggml-org/llama.cpp#3628",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3628,
+			"title": "ci : fix Docker workflow",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3628",
+			"labels": [
+				"help wanted",
+				"build"
+			],
+			"comments": 16,
+			"created": "2023-10-15",
+			"updated": "2024-03-20",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"human_step": "No autonomous agents",
+			"fit": -38
+		},
+		{
+			"id": "JuliaLang/julia#6148",
+			"repo": "JuliaLang/julia",
+			"number": 6148,
+			"title": "IEEE-754 recommended functions",
+			"url": "https://github.com/JuliaLang/julia/issues/6148",
+			"labels": [
+				"help wanted",
+				"maths",
+				"feature"
+			],
+			"comments": 9,
+			"created": "2014-03-13",
+			"updated": "2025-02-16",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"human_step": "The human opens the PR after reviewing it",
+			"fit": -40
+		},
+		{
+			"id": "storytold/deckcraft#2253",
+			"repo": "storytold/deckcraft",
+			"number": 2253,
+			"title": "PPTX import scales SmartArt twice inside a resized group",
+			"url": "https://github.com/storytold/deckcraft/issues/2253",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"file-compat",
+				"bugfix"
+			],
+			"comments": 4,
+			"created": "2026-11-19",
+			"updated": "2026-11-23",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"human_step": null,
+			"fit": -43
 		}
 	]
 }
