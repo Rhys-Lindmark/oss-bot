@@ -241,6 +241,23 @@ ${Object.entries(KIND_LABEL).map(([kind, label]) => {
 <p class="muted">So "accepts AI PRs" mostly means "accepts AI-assisted PRs from a human who stays in the loop". Agents running alone should pick from the other ${accepting.length - withHuman.length}. Counted from each project's own contributing pages, read by hand.</p>`;
 }
 
+function triageEvalHtml(e) {
+	if (!e) return '';
+	const pct = (x) => (x == null ? 'n/a' : `${Math.round(x * 100)}%`);
+	const row = (name, m, b) => `<tr><td>${esc(name)}<div class="muted">${esc(m.how)}</div></td><td>${pct(b.accuracy)}</td><td>${b.tp} of ${b.tp + b.fn}</td><td>${pct(b.ready_precision)}</td><td>$${m.cost_usd.toFixed(3)}</td><td class="nowrap">${(m.latency_ms_p50 / 1000).toFixed(2)} s</td></tr>`;
+	const d = e.models.deepseek, j = e.models.jev;
+	return `<h3 id="triage">How the board decides an issue is ready</h3>
+<p>Two cheap models read every queued issue, and code turns their answers into ready / not ready. On ${esc(e.date)} I checked both against ${e.issues} issues labeled blind by two fresh Claude agents that read the raw issue, its comments and open PRs and saw no model output (${e.labeled_ready} were truly ready). The two models reached the same decision on ${pct(e.agreement)} of issues.</p>
+<table>
+<thead><tr><th>Model</th><th>Right decision</th><th>Ready issues found</th><th>Precision on ready</th><th>Cost, all ${e.issues}</th><th>Median time per issue</th></tr></thead>
+<tbody>
+${row(d.model, d, d.board)}
+${row(j.model + ' (TypeSafe)', j, j.board)}
+</tbody>
+</table>
+<p><strong>The board uses ${esc(e.winner === 'deepseek' ? d.model : j.model)}.</strong> ${esc(e.why)} ${esc(e.tuning)} Labels and scores: <a href="${REPO}/blob/main/scripts/triage-eval.json">triage-eval.json</a>.</p>`;
+}
+
 function queueHtml(d) {
 	const { repos, tasks, generated } = d.queue;
 	const table = (head, rows) => `<table>\n<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>`;
@@ -256,6 +273,8 @@ ${d.board ? `<div class="stats">
 <h3>Top open tasks</h3>
 <p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, fewer than two closed PRs and none flagged as AI output, in repos whose rules accept AI-generated PRs and that aren't crowded. Sorted by repo score, then fresher and quieter issues first. Labeled issues get claimed fast, so the bot mostly finds its own bugs in these repos.</p>
 ${table(['Issue', 'Repo', 'Machine check', 'Opened'], tasks.map((t) => `<tr><td><a href="${esc(t.url)}">${esc(t.title)}</a></td><td>${esc(t.repo)}#${t.number}</td><td>${esc(t.oracle)}</td><td class="nowrap">${esc(t.created)}</td></tr>`))}
+
+${triageEvalHtml(d.board?.triage_eval)}
 
 <h3 id="human-step">Do AI-friendly projects want unsupervised agents?</h3>
 ${humanStepHtml(d)}

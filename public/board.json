@@ -1,32 +1,143 @@
 {
-	"refreshed": "2026-12-16T21:51:03.280Z",
+	"refreshed": "2026-12-16T22:10:45.748Z",
 	"queue_generated": "2026-12-16T21:51:02.232Z",
 	"tasks_in_queue": 68,
-	"ready_tasks": 9,
+	"ready_tasks": 7,
 	"repos_covered": 2,
-	"est_hours_open": 23,
+	"est_hours_open": 17,
 	"claimed": 0,
 	"prs_opened": 6,
 	"prs_merged": 2,
 	"by_platform": {
-		"any": 5,
-		"Linux": 4
+		"any": 4,
+		"Linux": 3
 	},
 	"dropped_by_triage": {
 		"repro file behind an outside link": 1,
-		"needs a special machine": 13,
-		"not a bug (feature)": 12,
-		"someone is on it": 1,
-		"waiting on a decision, the reporter or another PR": 14,
-		"already fixed or duplicate": 1,
-		"not a bug (other)": 1
+		"needs a special machine": 14,
+		"not a bug (feature)": 11,
+		"someone is on it": 3,
+		"waiting on a decision, the reporter or another PR": 13,
+		"belongs in another repo": 2,
+		"already fixed or duplicate": 1
 	},
 	"needs_a_look": [],
 	"triaged_by": {
 		"deepseek": 52
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
-	"triage_fallback_model": null,
+	"triage_fallback_model": "jev-1.14.0",
+	"triage_eval": {
+		"date": "2026-12-16",
+		"issues": 67,
+		"labeled_ready": 7,
+		"labels": "scripts/triage-labels/2026-12-16.json, written blind by two fresh Claude agents from the raw issues, comments and open PRs; they saw no model output.",
+		"agreement": 0.794,
+		"models": {
+			"deepseek": {
+				"model": "deepseek/deepseek-v4.1-flash-1017",
+				"how": "one JSON prompt per issue (scripts/triage.mjs)",
+				"cost_usd": 0.0151,
+				"latency_ms_p50": 3197,
+				"latency_ms_p90": 8434,
+				"board": {
+					"accuracy": 0.881,
+					"ready_precision": 0.462,
+					"ready_recall": 0.857,
+					"tp": 6,
+					"fp": 7,
+					"fn": 1,
+					"tn": 53
+				}
+			},
+			"jev": {
+				"model": "jev-1.14.0",
+				"how": "10 yes/no questions, a choice and a score per issue, decision table in code (scripts/triage-questions.mjs)",
+				"cost_usd": 0.007,
+				"latency_ms_p50": 91,
+				"latency_ms_p90": 632,
+				"board": {
+					"accuracy": 0.881,
+					"ready_precision": 0.4,
+					"ready_recall": 0.286,
+					"tp": 2,
+					"fp": 3,
+					"fn": 5,
+					"tn": 57
+				},
+				"board_if_look_counts_as_ready": {
+					"accuracy": 0.791,
+					"ready_precision": 0.316,
+					"ready_recall": 0.857,
+					"tp": 6,
+					"fp": 13,
+					"fn": 1,
+					"tn": 47
+				}
+			}
+		},
+		"fields": {
+			"defect": {
+				"jev_right": 64,
+				"jev_wrong": 2,
+				"jev_unsettled": 1,
+				"deepseek_right": 64,
+				"deepseek_wrong": 3
+			},
+			"steps": {
+				"jev_right": 46,
+				"jev_wrong": 11,
+				"jev_unsettled": 10,
+				"deepseek_right": 44,
+				"deepseek_wrong": 23
+			},
+			"waiting": {
+				"jev_right": 47,
+				"jev_wrong": 4,
+				"jev_unsettled": 16,
+				"deepseek_right": 50,
+				"deepseek_wrong": 17
+			},
+			"taken": {
+				"jev_right": 57,
+				"jev_wrong": 6,
+				"jev_unsettled": 4,
+				"deepseek_right": 60,
+				"deepseek_wrong": 7
+			},
+			"fixed": {
+				"jev_right": 63,
+				"jev_wrong": 3,
+				"jev_unsettled": 1,
+				"deepseek_right": 62,
+				"deepseek_wrong": 5
+			},
+			"external_file": {
+				"jev_right": 67,
+				"jev_wrong": 0,
+				"jev_unsettled": 0,
+				"deepseek_right": 67,
+				"deepseek_wrong": 0
+			},
+			"other_repo": {
+				"jev_right": 55,
+				"jev_wrong": 1,
+				"jev_unsettled": 11,
+				"deepseek_right": 65,
+				"deepseek_wrong": 2
+			},
+			"special_hardware": {
+				"jev_right": 51,
+				"jev_wrong": 9,
+				"jev_unsettled": 7,
+				"deepseek_right": 52,
+				"deepseek_wrong": 15
+			}
+		},
+		"winner": "deepseek",
+		"why": "Same board accuracy (88%), but deepseek finds 6 of the 7 truly ready issues and Jev 2, because Jev leaves most of them in the unsettled 0.3-0.7 band on at least one of eight blockers. Where Jev's answers are settled they are more often right (e.g. steps to reproduce: 11 wrong vs 23), and it is about half the cost and 35x faster.",
+		"tuning": "Half A was used to try one state fix (adding the repo's description); it did not change Jev's board result. Half B was held out: deepseek 3 of 4 ready found, precision 0.5; Jev 1 of 4, precision 1.0."
+	},
 	"start_here": [
 		{
 			"id": "storytold/deckcraft#2169",
@@ -36,26 +147,9 @@
 			"url": "https://github.com/storytold/deckcraft/issues/2169",
 			"est_hours": 3,
 			"why": "Clear repro steps · test suite · 97% of outside PRs merge in ~0.2 days",
-			"summary": "Presenter View disconnects when audience tab hidden; rAF stops; host execute stalls too",
+			"summary": "Presenter View disconnects when audience tab hidden because rAF stops.",
 			"triaged_by": "deepseek",
 			"platform": [],
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"claim": null
-		},
-		{
-			"id": "storytold/deckcraft#2526",
-			"repo": "storytold/deckcraft",
-			"number": 2526,
-			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
-			"url": "https://github.com/storytold/deckcraft/issues/2526",
-			"est_hours": 4,
-			"why": "Clear repro steps · test suite · 97% of outside PRs merge in ~0.2 days",
-			"summary": "Animation editing/deletion affects all animations and deletes element; concrete repro.",
-			"triaged_by": "deepseek",
-			"platform": [
-				"linux"
-			],
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"claim": null
@@ -68,7 +162,7 @@
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1132",
 			"est_hours": 2.5,
 			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
-			"summary": "Quit menu item fails to exit Outline on first run in Ubuntu 20",
+			"summary": "Quit menu item fails to exit app on first Ubuntu run before service install",
 			"triaged_by": "deepseek",
 			"platform": [
 				"linux"
@@ -85,11 +179,26 @@
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
 			"est_hours": 3,
 			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
-			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux.",
+			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux",
 			"triaged_by": "deepseek",
 			"platform": [
 				"linux"
 			],
+			"upstream_claim": null,
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"claim": null
+		},
+		{
+			"id": "OutlineFoundation/outline-apps#2400",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 2400,
+			"title": "[Bug]: reflected lit properties don't work in the manager electron application",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2400",
+			"est_hours": 1.5,
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
+			"summary": "Lit reflected getter properties fail in Electron app due to @lit/reactive-element version mismatch.",
+			"triaged_by": "deepseek",
+			"platform": [],
 			"upstream_claim": null,
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"claim": null
@@ -110,21 +219,6 @@
 			"claim": null
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2400",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2400,
-			"title": "[Bug]: reflected lit properties don't work in the manager electron application",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2400",
-			"est_hours": 1.5,
-			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.9 days",
-			"summary": "Reflected Lit getter dropped in Electron app due to @lit/reactive-element version mismatch.",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"claim": null
-		},
-		{
 			"id": "storytold/deckcraft#1652",
 			"repo": "storytold/deckcraft",
 			"number": 1652,
@@ -132,28 +226,13 @@
 			"url": "https://github.com/storytold/deckcraft/issues/1652",
 			"est_hours": 3,
 			"why": "Repro described · test suite · 97% of outside PRs merge in ~0.2 days",
-			"summary": "Garbled, overlapping text across editor, thumbnails, notes on Fedora GNOME; screenshot only",
+			"summary": "Text rendering broken across DeckCraft UI on Fedora GNOME; screenshot attached.",
 			"triaged_by": "deepseek",
 			"platform": [
 				"linux"
 			],
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"claim": null
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2372",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2372,
-			"title": "[Bug]: Investigate possible resource leakage",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2372",
-			"est_hours": 2,
-			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.9 days",
-			"summary": "UDP NAT entries in tun2socks are added but never removed, causing resource leak.",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"claim": null
 		},
 		{
@@ -164,7 +243,7 @@
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2611",
 			"est_hours": 2,
 			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.9 days",
-			"summary": "iOS client enters connect/disconnect loop after network disruption; needs logs/root cause.",
+			"summary": "iOS/macOS Outline client toggles on/off after network disruption; logs provided.",
 			"triaged_by": "deepseek",
 			"platform": [],
 			"upstream_claim": null,

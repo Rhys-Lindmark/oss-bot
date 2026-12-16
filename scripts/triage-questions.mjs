@@ -11,7 +11,7 @@
 export const MODEL = 'jev-1.14.0';
 export const ENDPOINT = 'https://api.typesafe.ai/v1/systemone';
 export const PRICE_PER_MTOK = 0.042;
-export const QUESTIONS_VERSION = 'tq-1';
+export const QUESTIONS_VERSION = 'tq-2';
 
 // A Noul above YES reads as yes, below NO as no; between is unsettled.
 export const YES = 0.7;

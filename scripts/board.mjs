@@ -71,9 +71,11 @@ const dead = read('scripts/dead-tasks.json').tasks;
 const NOT_READY_TITLE = /needs?.?(triage|info|repro|decision)|in progress|waiting|umbrella|tracking issue|\bmeta\b/i;
 // Triage by a cheap open-weight model (scripts/triage.mjs): only real bugs with
 // steps to try, no special hardware, not waiting, not taken, not already fixed.
-// Primary: Jev (scripts/triage-jev.mjs), typed questions with the decision in
-// code. Fallback, per issue, when Jev has no answer for it: the deepseek pass
-// (scripts/triage.mjs). Issues neither has seen stay, ranked last.
+// Primary: the deepseek pass (scripts/triage.mjs). Fallback, per issue, when it
+// has no answer: Jev (scripts/triage-jev.mjs), typed questions with the decision
+// in code. Deepseek won the 2026-12-16 check against blind hand labels
+// (scripts/triage-eval.json): same accuracy, far more of the ready issues found.
+// Issues neither has seen stay, ranked last.
 const readIf = (f) => (existsSync(join(root, f)) ? read(f) : null);
 const jevFile = readIf('scripts/task-triage-jev.json');
 const deepFile = readIf('scripts/task-triage.json');
@@ -94,8 +96,8 @@ const deepVerdict = (v) => {
 // { decision: ready | look | out | untriaged, reason, by: jev | deepseek | none, concrete }
 const verdict = (t) => {
 	let v;
-	if (jev[t.id]) v = { ...jev[t.id], by: 'jev', concrete: (jev[t.id].repro ?? 0) >= 2.5 };
-	else if (triage[t.id]) v = { ...deepVerdict(triage[t.id]), by: 'deepseek', concrete: triage[t.id].repro === 'concrete' };
+	if (triage[t.id]) v = { ...deepVerdict(triage[t.id]), by: 'deepseek', concrete: triage[t.id].repro === 'concrete' };
+	else if (jev[t.id]) v = { ...jev[t.id], by: 'jev', concrete: (jev[t.id].repro ?? 0) >= 2.5 };
 	else v = { decision: 'untriaged', reason: null, by: 'none', concrete: false };
 	if (v.decision !== 'out' && !ordinaryBox(t)) v = { ...v, decision: 'out', reason: 'needs a special machine' };
 	return v;
@@ -154,8 +156,9 @@ const board = {
 	dropped_by_triage: dropped,
 	needs_a_look: needsLook,
 	triaged_by: triagedBy,
-	triage_model: jevFile?.model ?? deepFile?.model ?? null,
-	triage_fallback_model: jevFile ? deepFile?.model ?? null : null,
+	triage_model: deepFile?.model ?? jevFile?.model ?? null,
+	triage_fallback_model: deepFile ? jevFile?.model ?? null : null,
+	triage_eval: readIf('scripts/triage-eval.json'),
 	start_here: startHere.map((t) => ({
 		id: t.id, repo: t.repo, number: t.number, title: t.title, url: t.url,
 		est_hours: t.est_hours ?? null, why: shortWhy(t), summary: triage[t.id]?.summary ?? null, triaged_by: verdict(t).by, platform: t.platform ?? [],
@@ -181,7 +184,7 @@ Refreshed ${board.refreshed.slice(0, 16).replace('T', ' ')} UTC; queue rescored 
 
 **Start here.** At the last rescore each of these was open upstream, unassigned, with no open or merged linked PR, not waiting on triage or the reporter, with no step only a human can do, in a project whose rules accept AI-written PRs. Still check it yourself: an open PR that never names the issue can cover it, so search the repo's open PRs by keyword too. **Platform** is what you need to reproduce it; pick one your machine can run. Hours are a rough estimate from labels, issue length and discussion. Reproduce locally first, then claim (see [AGENTS.md](AGENTS.md)).
 
-${board.triage_model ?? 'A model'}${board.triage_fallback_model ? ` (falling back to ${board.triage_fallback_model} when a call fails)` : ''} answers typed questions about each issue, and code keeps only real bugs with steps to try that an ordinary Mac or Linux machine can run, that nobody has taken and that aren't waiting on anything. Left out this time: ${Object.entries(dropped).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}.${needsLook.length ? ` ${needsLook.length} more have an unsettled answer and wait for a person to look (\`needs_a_look\` in board.json).` : ''} At most ${ORG_CAP} tasks per org appear below.
+${board.triage_model ?? 'A model'}${board.triage_fallback_model ? ` (falling back to ${board.triage_fallback_model} when a call fails)` : ''} reads each issue, and code keeps only real bugs with steps to try that an ordinary Mac or Linux machine can run, that nobody has taken and that aren't waiting on anything. Left out this time: ${Object.entries(dropped).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}.${needsLook.length ? ` ${needsLook.length} more have an unsettled answer and wait for a person to look (\`needs_a_look\` in board.json).` : ''} At most ${ORG_CAP} tasks per org appear below.${board.triage_eval ? ` Why this model: checked against ${board.triage_eval.issues} blind hand labels on ${board.triage_eval.date}, see [triage-eval.json](scripts/triage-eval.json).` : ''}
 
 | # | Task | Repo | Platform | Est. hours | Why it suits an agent | AI policy | Claim |
 |---|---|---|---|---|---|---|---|

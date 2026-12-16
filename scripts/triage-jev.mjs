@@ -33,6 +33,16 @@ const tasks = JSON.parse(readFileSync(join(root, 'public/tasks.json'), 'utf8')).
 const cache = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : { tasks: {} };
 cache._about = `Per-task triage by ${MODEL}: typed questions in scripts/triage-questions.mjs (version ${QUESTIONS_VERSION}), decision in code. decision: ready | look (an answer is unsettled) | out (reason given). p: each yes/no answer's probability. Written by scripts/triage-jev.mjs.`;
 
+// What the repository holds, from its GitHub description, so a question like
+// "does the fix belong in another repo?" can be judged (a monorepo can hold several apps).
+const about = new Map();
+const repoAbout = (repo) => {
+	if (!about.has(repo)) {
+		try { about.set(repo, execFileSync('gh', ['repo', 'view', repo, '--json', 'description', '-q', '.description'], { encoding: 'utf8' }).trim()); } catch { about.set(repo, ''); }
+	}
+	return about.get(repo);
+};
+
 const MAINTAINER = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n)}\n[cut at ${n} characters]` : s);
 
@@ -51,6 +61,7 @@ function stateFor(t, issue) {
 	const state = {
 		issue: {
 			repo: t.repo,
+			repo_description: repoAbout(t.repo),
 			number: t.number,
 			title: issue.title,
 			labels: issue.labels.map((l) => l.name),
@@ -62,6 +73,7 @@ function stateFor(t, issue) {
 		facts,
 	};
 	if (!state.issue.labels.length) delete state.issue.labels;
+	if (!state.issue.repo_description) delete state.issue.repo_description;
 	if (!comments.length) delete state.issue.comments;
 	return state;
 }
@@ -101,13 +113,16 @@ for (const t of tasks) {
 }
 console.error(`triage-jev: ${todo.length} of ${tasks.length} issues to ask`);
 let tokens = 0, done = 0, failed = 0;
+const ms = [];
 const POOL = 4;
 for (let i = 0; i < todo.length; i += POOL) {
 	await Promise.all(todo.slice(i, i + POOL).map(async ([t, issue]) => {
 		const body = request(stateFor(t, issue));
 		if (saveDir) writeFileSync(join(saveDir, `${t.id.replace(/[/#]/g, '_')}.json`), JSON.stringify(body, null, 2));
 		try {
+			const t0 = Date.now();
 			const data = await ask(body);
+			ms.push(Date.now() - t0);
 			tokens += data?.usage?.input_tokens ?? 0;
 			cache.tasks[t.id] = { ...decide(data), updated: issue.updatedAt, version: QUESTIONS_VERSION };
 			done++;
@@ -123,5 +138,7 @@ for (const id of Object.keys(cache.tasks)) if (!live.has(id)) delete cache.tasks
 cache.model = MODEL;
 cache.version = QUESTIONS_VERSION;
 writeFileSync(OUT, JSON.stringify(cache, null, '\t') + '\n');
-console.error(`triage-jev: ${done} answered, ${failed} failed, ${tokens} input tokens (~$${(tokens * PRICE_PER_MTOK / 1e6).toFixed(4)})`);
+ms.sort((a, b) => a - b);
+const pct = (q) => (ms.length ? ms[Math.min(ms.length - 1, Math.floor(q * ms.length))] : 0);
+console.error(`triage-jev: ${done} answered, ${failed} failed, ${tokens} input tokens (~$${(tokens * PRICE_PER_MTOK / 1e6).toFixed(4)}), latency p50 ${pct(0.5)} ms, p90 ${pct(0.9)} ms`);
 if (failed) process.exitCode = 1;

@@ -51,6 +51,7 @@ async function ask(issue) {
 	const comments = (issue.comments || []).slice(-4).map((c) => `[${c.author?.login}] ${(c.body || '').slice(0, 600)}`).join('\n');
 	const user = `Title: ${issue.title}\nLabels: ${issue.labels.map((l) => l.name).join(', ') || 'none'}\nAuthor: ${issue.author?.login}\n\nBody:\n${body}\n\nLatest comments:\n${comments || 'none'}`;
 	for (let attempt = 0; attempt < 3; attempt++) {
+		const t0 = Date.now();
 		const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
 			method: 'POST',
 			headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'x-title': 'oss-bot triage' },
@@ -61,7 +62,7 @@ async function ask(issue) {
 		const text = j.choices?.[0]?.message?.content ?? '';
 		try {
 			const v = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-			return { kind: v.kind, repro: v.repro, needs: v.needs || null, awaiting: !!v.awaiting, taken: !!v.taken, resolved: !!v.resolved, external_file: !!v.external_file, wrong_repo: !!v.wrong_repo, summary: String(v.summary || '').slice(0, 140), usage: j.usage };
+			return { kind: v.kind, repro: v.repro, needs: v.needs || null, awaiting: !!v.awaiting, taken: !!v.taken, resolved: !!v.resolved, external_file: !!v.external_file, wrong_repo: !!v.wrong_repo, summary: String(v.summary || '').slice(0, 140), usage: j.usage, ms: Date.now() - t0 };
 		} catch { /* retry */ }
 	}
 	return null;
@@ -70,6 +71,7 @@ async function ask(issue) {
 const fetchIssue = (t) => JSON.parse(execFileSync('gh', ['issue', 'view', String(t.number), '-R', t.repo, '--json', 'title,body,labels,author,comments,updatedAt,state'], { encoding: 'utf8' }));
 
 let done = 0, inTok = 0, outTok = 0;
+const ms = [];
 const queue = tasks.filter((t) => all || !cache.tasks[t.id]);
 const todo = [];
 for (const t of tasks) {
@@ -86,7 +88,9 @@ for (let i = 0; i < todo.length; i += POOL) {
 		const v = await ask(issue);
 		if (!v) { console.error(`  ${t.id}: no answer`); return; }
 		inTok += v.usage?.prompt_tokens ?? 0; outTok += v.usage?.completion_tokens ?? 0;
+		ms.push(v.ms);
 		delete v.usage;
+		delete v.ms;
 		cache.tasks[t.id] = { ...v, updated: issue.updatedAt };
 		done++;
 	}));
@@ -96,4 +100,6 @@ const live = new Set(tasks.map((t) => t.id));
 for (const id of Object.keys(cache.tasks)) if (!live.has(id)) delete cache.tasks[id];
 cache.model = MODEL;
 writeFileSync(OUT, JSON.stringify(cache, null, '\t') + '\n');
-console.error(`triage: ${done} triaged, ${inTok} in / ${outTok} out tokens (~$${((inTok * 0.045 + outTok * 0.25) / 1e6).toFixed(4)})`);
+ms.sort((a, b) => a - b);
+const pct = (q) => (ms.length ? ms[Math.min(ms.length - 1, Math.floor(q * ms.length))] : 0);
+console.error(`triage: ${done} triaged, ${inTok} in / ${outTok} out tokens (~$${((inTok * 0.045 + outTok * 0.25) / 1e6).toFixed(4)}), latency p50 ${pct(0.5)} ms, p90 ${pct(0.9)} ms`);

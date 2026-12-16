@@ -1,18 +1,6 @@
 {
 	"_about": "Per-task triage by deepseek/deepseek-v4.1-flash-1017 from each issue's title, labels and body (cached by updatedAt). kind: bug | feature | question | umbrella | other. repro: concrete (exact steps or a failing input) | partial | none. needs: hardware or OS needed beyond an ordinary Mac or Linux machine, or null. awaiting: waiting on the reporter, triage, a decision or another PR. taken: someone said in a comment they're on it. resolved: a comment says it's fixed or a duplicate. external_file: only reproducible from a file behind an outside link. wrong_repo: the fix belongs in another repository. Written by scripts/triage.mjs.",
 	"tasks": {
-		"storytold/deckcraft#2969": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "text.get returns empty for table cell; API design question and waits on #2966.",
-			"updated": "2026-12-14T04:05:06Z"
-		},
 		"storytold/deckcraft#2978": {
 			"kind": "bug",
 			"repro": "partial",
@@ -22,7 +10,7 @@
 			"resolved": false,
 			"external_file": true,
 			"wrong_repo": false,
-			"summary": ".ppt slides render incorrectly vs PowerPoint/LibreOffice; sample only via Google Drive link",
+			"summary": "PPT files render incorrectly; sample slide only via Google Drive link.",
 			"updated": "2026-12-14T04:05:15Z"
 		},
 		"storytold/deckcraft#2789": {
@@ -34,7 +22,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Rotated video playback draws unrotated frames; concrete ffmpeg repro provided.",
+			"summary": "Rotated video plays unrotated during playback; paint_frame ignores shape rotation.",
 			"updated": "2026-12-14T06:05:14Z"
 		},
 		"storytold/deckcraft#2169": {
@@ -46,7 +34,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Presenter View disconnects when audience tab hidden; rAF stops; host execute stalls too",
+			"summary": "Presenter View disconnects when audience tab hidden because rAF stops.",
 			"updated": "2026-12-14T07:13:59Z"
 		},
 		"storytold/deckcraft#2947": {
@@ -64,13 +52,13 @@
 		"storytold/gridcraft#5313": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": null,
+			"needs": "Windows 11",
 			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Hyperlinks in column open inconsistently and browser permission prompt repeats each click",
+			"summary": "Hyperlinks in column open inconsistently and browser permission prompt repeats each click.",
 			"updated": "2026-12-10T15:33:51Z"
 		},
 		"storytold/gridcraft#5238": {
@@ -94,19 +82,19 @@
 			"resolved": true,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Standing install-location notice triggers 500ms repaints; already fixed on main via 13bed934.",
+			"summary": "Standing install-location notice schedules 500ms repaints; already fixed on main.",
 			"updated": "2026-12-13T15:16:25Z"
 		},
 		"storytold/deckcraft#2526": {
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
-			"awaiting": false,
+			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Animation editing/deletion affects all animations and deletes element; concrete repro.",
+			"summary": "Animation pane selection, editing, and deletion affect all animations and element.",
 			"updated": "2026-12-10T14:13:20Z"
 		},
 		"storytold/deckcraft#1652": {
@@ -118,7 +106,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Garbled, overlapping text across editor, thumbnails, notes on Fedora GNOME; screenshot only",
+			"summary": "Text rendering broken across DeckCraft UI on Fedora GNOME; screenshot attached.",
 			"updated": "2026-11-30T12:27:27Z"
 		},
 		"invoke-ai/InvokeAI#5606": {
@@ -130,19 +118,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add Queue handling button to collapsed left sidebar, replacing lower cancel button",
+			"summary": "Add Queue handling button to collapsed left side pane, replacing Cancel Current Item.",
 			"updated": "2024-01-31T04:05:40Z"
 		},
 		"invoke-ai/InvokeAI#5468": {
 			"kind": "feature",
 			"repro": "none",
 			"needs": null,
-			"awaiting": false,
+			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add clearer refiner disable/remove toggle in SDXL UI.",
+			"summary": "Add clearer enable/disable or remove control for SDXL refiner model.",
 			"updated": "2024-01-16T20:17:27Z"
 		},
 		"storytold/deckcraft#1995": {
@@ -154,35 +142,23 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Spellchecking decks with 100+ errors stutters then crashes after ~10s.",
+			"summary": "Spellchecking 100+ errors causes stutter and crash; awaiting PR #1779 confirmation.",
 			"updated": "2026-11-24T06:41:53Z"
 		},
 		"invoke-ai/InvokeAI#4208": {
 			"kind": "feature",
-			"repro": "none",
+			"repro": "partial",
 			"needs": null,
 			"awaiting": false,
 			"taken": false,
 			"resolved": true,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Feature request already implemented in webv2 Canvas; claimant withdrew.",
+			"summary": "Repurpose Erase Bounding Box to erase masked content in Unified Canvas.",
 			"updated": "2026-10-09T03:44:20Z"
 		},
-		"storytold/deckcraft#2460": {
-			"kind": "feature",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Add PowerPoint-style Ctrl+Shift copy-and-move shortcut for selected shapes",
-			"updated": "2026-12-13T10:40:39Z"
-		},
 		"storytold/deckcraft#2125": {
-			"kind": "feature",
+			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
 			"awaiting": false,
@@ -190,7 +166,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Mouse Over actions saved but not executed during slideshow; implement hover-triggered action execution.",
+			"summary": "Mouse Over actions saved but not run during slideshow; implement hover execution.",
 			"updated": "2026-12-02T07:20:29Z"
 		},
 		"storytold/deckcraft#1822": {
@@ -202,7 +178,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "UI text drops characters after exiting presentation; also occurs on X11 and empty decks.",
+			"summary": "UI text drops characters after presentation exit; also reported on X11 and empty decks.",
 			"updated": "2026-12-01T05:27:43Z"
 		},
 		"storytold/deckcraft#2936": {
@@ -214,7 +190,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Picture bullets and rotated chart labels not rendered; repro script provided.",
+			"summary": "Picture bullets and rotated chart category labels not rendered correctly.",
 			"updated": "2026-12-14T04:05:01Z"
 		},
 		"storytold/deckcraft#2934": {
@@ -226,7 +202,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Multiple issues: missing fonts/Arabic rendering, diagram insert menu, missing RTL/LTR controls",
+			"summary": "Web 0.20 missing fonts/Arabic rendering, diagram insert menu, RTL/LTR controls.",
 			"updated": "2026-12-14T04:05:00Z"
 		},
 		"storytold/deckcraft#3038": {
@@ -238,7 +214,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Pinch-to-zoom fails with touchpad on Linux Wayland.",
+			"summary": "Pinch-to-zoom fails with touchpad on Linux Wayland; needs Wayland testing.",
 			"updated": "2026-12-14T23:07:57Z"
 		},
 		"storytold/deckcraft#2752": {
@@ -250,7 +226,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Save and Save As buttons do nothing in DeckCraft 0.20.0 on Fedora.",
+			"summary": "Save and Save As do nothing in DeckCraft 0.20.0 on Fedora.",
 			"updated": "2026-12-07T00:12:44Z"
 		},
 		"libgit2/pygit2#832": {
@@ -262,31 +238,31 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "`in` on branches raises ValueError for trailing slash instead of False/informative error",
+			"summary": "Trailing slash branch lookup raises ValueError; containment should not throw",
 			"updated": "2021-10-23T12:29:21Z"
 		},
 		"invoke-ai/InvokeAI#10505": {
 			"kind": "bug",
 			"repro": "partial",
-			"needs": "Intel Arc GPU (XPU)",
+			"needs": "Intel Arc GPU (XPU) on Windows",
 			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Black images, inpainting failures, OOM with IP Adapter on Intel Arc XPU",
+			"summary": "Black images, inpainting failures, OOM on Intel Arc XPU; awaiting BF16 VAE PR release",
 			"updated": "2026-12-09T02:12:15Z"
 		},
 		"libgit2/pygit2#812": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "big-endian hardware (s390x)",
-			"awaiting": true,
+			"needs": "big-endian platform (s390x)",
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Big-endian s390x test failures in patch/diff context line handling",
+			"summary": "Big-endian s390x test failures in patch/diff context line counts",
 			"updated": "2026-09-14T07:03:40Z"
 		},
 		"invoke-ai/InvokeAI#10545": {
@@ -294,11 +270,11 @@
 			"repro": "concrete",
 			"needs": null,
 			"awaiting": true,
-			"taken": false,
+			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Image metadata stores full Qwen3-VL encoder config including local file path.",
+			"summary": "Qwen3-VL encoder metadata stores full model config incl. local path; more keys affected.",
 			"updated": "2026-12-12T08:24:24Z"
 		},
 		"invoke-ai/InvokeAI#10196": {
@@ -310,7 +286,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Shared-weight adoption over-reserves RAM and double-counts tied weights, causing peer eviction.",
+			"summary": "Adopting shared weights reserves full size, evicts peer cache; GGUF still affected.",
 			"updated": "2026-12-13T04:10:16Z"
 		},
 		"invoke-ai/InvokeAI#9966": {
@@ -322,7 +298,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "GGUF working-memory estimate omits extra copies for aggregated sidecar patches; partly fixed.",
+			"summary": "GGUF transient memory estimate omits aggregated sidecar patch copies, risking OOM.",
 			"updated": "2026-11-27T04:09:17Z"
 		},
 		"doobidoo/mcp-memory-service#2158": {
@@ -334,7 +310,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "RFC proposing graph change management, SHACL validation, and Lean 4 proofs",
+			"summary": "RFC for graph impact preview, SHACL validation, and Lean 4 proofs",
 			"updated": "2026-12-10T06:34:58Z"
 		},
 		"OutlineFoundation/outline-apps#2814": {
@@ -346,7 +322,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Outline disconnect on Windows 11 causes Wi-Fi/internet to drop until reconnecting.",
+			"summary": "Outline disconnect on Windows 11 drops Wi-Fi connection entirely.",
 			"updated": "2026-07-21T13:03:13Z"
 		},
 		"OutlineFoundation/outline-apps#2812": {
@@ -358,31 +334,31 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Windows desktop OIDC browser sign-in succeeds but outline:// redirect never returns to app",
+			"summary": "Windows desktop OIDC sign-in completes in browser but outline:// redirect never returns to app",
 			"updated": "2026-07-16T20:24:50Z"
 		},
 		"OutlineFoundation/outline-apps#2811": {
 			"kind": "bug",
 			"repro": "partial",
-			"needs": "Android device or emulator",
+			"needs": "Android device/emulator",
 			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Outline Client remains dark after switching Android system theme.",
+			"summary": "Android Outline Client ignores system light/dark theme changes and stays dark.",
 			"updated": "2026-07-11T06:27:02Z"
 		},
 		"YishenTu/claudian#2269": {
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
-			"awaiting": true,
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": true,
-			"summary": "Gmail MCP search_threads drops fields; confirmed Claude Code/connector issue, reported upstream.",
+			"summary": "Not Claudian: Claude Code drops Gmail connector fields; reporter filed upstream issue.",
 			"updated": "2026-11-24T14:49:50Z"
 		},
 		"YishenTu/claudian#2244": {
@@ -394,7 +370,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "OpenCode timestamps missing; maintainer says mapping exists and cannot reproduce.",
+			"summary": "Maintainer denies mapping gap, says adapter already maps time fields; awaiting reporter follow-up",
 			"updated": "2026-11-19T01:02:51Z"
 		},
 		"OutlineFoundation/outline-apps#2691": {
@@ -406,7 +382,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add screenshots to Outline Client README to show app appearance.",
+			"summary": "Add screenshots to README to help users evaluate Outline before installing.",
 			"updated": "2026-01-20T11:33:58Z"
 		},
 		"YishenTu/claudian#1275": {
@@ -418,19 +394,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Model/effort/thinking picker renders as unstyled stacked list in Claudian composer; maintainer asked about reloading.",
+			"summary": "Composer model/effort/thinking pickers render unstyled stacked list; maintainer asks reporter to restart Obsidian",
 			"updated": "2026-09-08T10:00:18Z"
 		},
 		"OutlineFoundation/outline-apps#2810": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "Android device/emulator",
+			"needs": null,
 			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Outline Client on Android stays portrait after device rotation to landscape.",
+			"summary": "Android Outline Client stays portrait after device rotation to landscape.",
 			"updated": "2026-07-11T06:21:41Z"
 		},
 		"YishenTu/claudian#1306": {
@@ -442,23 +418,23 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "/compact stalls in Claudian and never reports success/failure; needs retest on latest release",
+			"summary": "Compact stalls in Claudian and never reports success or failure",
 			"updated": "2026-12-01T02:23:39Z"
 		},
 		"OutlineFoundation/outline-apps#2786": {
 			"kind": "bug",
 			"repro": "partial",
 			"needs": "Android device/emulator",
-			"awaiting": true,
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Static analysis flags blocking SharedPreferences/file I/O on Android UI thread in two services.",
+			"summary": "Static analysis flags main-thread SharedPreferences I/O in Android VPN tile/starter.",
 			"updated": "2026-06-16T08:07:24Z"
 		},
 		"YishenTu/claudian#2054": {
-			"kind": "other",
+			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
 			"awaiting": false,
@@ -466,7 +442,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": true,
-			"summary": "LM Studio duplicate requests come from OpenCode title/summary agents, not Claudian.",
+			"summary": "Duplicate LM Studio requests are OpenCode title/summary agents, not Claudian; configurable in opencode.json.",
 			"updated": "2026-11-29T20:55:29Z"
 		},
 		"OutlineFoundation/outline-apps#1132": {
@@ -478,7 +454,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Quit menu item fails to exit Outline on first run in Ubuntu 20",
+			"summary": "Quit menu item fails to exit app on first Ubuntu run before service install",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2397": {
@@ -490,7 +466,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Outline Manager on Linux shows menu bar; needs triage if regression or intended.",
+			"summary": "Linux Outline Manager shows menu bar; needs triage whether regression or intended.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"YishenTu/claudian#1229": {
@@ -502,7 +478,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "MCP edit_object_content tool fails with generic Error: unknown; destructive-tool theory unconfirmed.",
+			"summary": "edit_object_content MCP tool fails with generic Error: unknown; destructive-tool theory unconfirmed",
 			"updated": "2026-09-05T07:32:43Z"
 		},
 		"caprover/caprover#385": {
@@ -514,19 +490,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Safari one-click app deployment times out; maintainer awaiting network-tab screenshot from reporter.",
+			"summary": "Safari one-click app deployment fails after update; warning moved to top, Chrome variant needs info.",
 			"updated": "2024-07-14T14:37:17Z"
 		},
 		"OutlineFoundation/outline-apps#1867": {
 			"kind": "feature",
 			"repro": "none",
 			"needs": null,
-			"awaiting": false,
+			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add monthly traffic quota display and reset for all VPS providers",
+			"summary": "Add monthly traffic quota display for all VPS providers.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"YishenTu/claudian#1627": {
@@ -538,19 +514,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "401 from Codex provider in Claudian; reporter can't give repro steps; maintainer can't reproduce.",
+			"summary": "Claudian Codex provider returns 401 despite CLI login; maintainer requested debug transcript.",
 			"updated": "2026-10-19T07:19:24Z"
 		},
 		"OutlineFoundation/outline-apps#2260": {
 			"kind": "bug",
 			"repro": "partial",
-			"needs": null,
+			"needs": "macOS Sequoia",
 			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "App shows empty white window and crashes on macOS Sequoia 1.15.2.",
+			"summary": "Empty white window and crash on macOS Sequoia 1.15.2; no repro steps.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2670": {
@@ -562,19 +538,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "VoiceOver buttons mislabeled, misplaced, and not activatable in iOS app",
+			"summary": "VoiceOver cannot activate or locate Outline iOS buttons; labels missing.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"YishenTu/claudian#1548": {
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": "Windows",
-			"awaiting": false,
+			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Windows auto-detect picks bundled alpha Codex CLI; exec fails, stable npm CLI works.",
+			"summary": "Windows auto-detection picks bundled alpha Codex CLI; command execution fails, stable npm CLI works.",
 			"updated": "2026-10-08T06:11:28Z"
 		},
 		"YishenTu/claudian#1190": {
@@ -586,7 +562,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Open conversation overwrites externally changed leafEntryId; get_tree unused; persistence clobbers metadata.",
+			"summary": "Stale in-memory providerState overwrites external leafEntryId on save; get_tree never queried.",
 			"updated": "2026-12-01T03:11:44Z"
 		},
 		"OutlineFoundation/outline-apps#2396": {
@@ -598,19 +574,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux.",
+			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2400": {
 			"kind": "bug",
-			"repro": "partial",
+			"repro": "concrete",
 			"needs": null,
 			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Reflected Lit getter dropped in Electron app due to @lit/reactive-element version mismatch.",
+			"summary": "Lit reflected getter properties fail in Electron app due to @lit/reactive-element version mismatch.",
 			"updated": "2026-07-15T12:48:07Z"
 		},
 		"OutlineFoundation/outline-apps#1900": {
@@ -622,7 +598,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add copy/export and bulk import/export of server configurations in manager",
+			"summary": "Add copy/export and bulk import/export of server configurations in Server Manager.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"YishenTu/claudian#2301": {
@@ -634,7 +610,7 @@
 			"resolved": true,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "False-positive outside-write refusal after background task; fixed in 2.3.50 via #2314.",
+			"summary": "False-positive refusal after background turns; fixed in 2.3.50 via #2314.",
 			"updated": "2026-12-04T22:47:26Z"
 		},
 		"OutlineFoundation/outline-apps#1686": {
@@ -646,19 +622,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add context-menu option to copy VPN share URL, possibly using Web Share API.",
+			"summary": "Add context menu option to copy VPN share URL to clipboard.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"YishenTu/claudian#1178": {
 			"kind": "bug",
 			"repro": "partial",
 			"needs": null,
-			"awaiting": false,
+			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Thinking spinner never stops after web search; Esc cannot interrupt; no stop button.",
+			"summary": "DeepSeek thinking spinner never stops; Esc cannot interrupt; duplicate input boxes appear.",
 			"updated": "2026-10-12T11:06:25Z"
 		},
 		"OutlineFoundation/outline-apps#2659": {
@@ -679,22 +655,22 @@
 			"needs": "macOS Sierra",
 			"awaiting": true,
 			"taken": false,
-			"resolved": false,
+			"resolved": true,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Pasting access key on macOS Sierra does nothing; possibly duplicate of #1056.",
+			"summary": "Add server/access key paste unresponsive on macOS Sierra; likely duplicate of #1056.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2372": {
 			"kind": "bug",
 			"repro": "partial",
 			"needs": null,
-			"awaiting": false,
+			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "UDP NAT entries in tun2socks are added but never removed, causing resource leak.",
+			"summary": "Possible UDP NAT resource leak in Outline Client; code location identified, needs investigation.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2907": {
@@ -706,55 +682,43 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Overlay scrollbar overlaps right edge of server cards on macOS Catalyst.",
+			"summary": "macOS overlay scrollbar overlaps right edge of server cards",
 			"updated": "2026-10-21T11:53:45Z"
-		},
-		"storytold/deckcraft#2500": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "OLE preview lookup by cNvPr id breaks when import renumbers duplicate ids.",
-			"updated": "2026-12-16T18:40:20Z"
 		},
 		"OutlineFoundation/outline-apps#1898": {
 			"kind": "feature",
 			"repro": "partial",
 			"needs": null,
-			"awaiting": true,
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Persist server list locally as fallback when DigitalOcean OAuth token expires",
+			"summary": "Persist Manager server list as fallback when DigitalOcean OAuth token expires.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#1056": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "macOS 10.12 Sierra",
-			"awaiting": true,
+			"needs": "macOS 10.12.6",
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "No Connect button appears after entering key on macOS Sierra; others confirm.",
+			"summary": "No Connect button appears after entering key on Outline 1.5.0 macOS Sierra.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2880": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "Android emulator",
+			"needs": null,
 			"awaiting": false,
 			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Android forget leaves native tunnel store entry; Quick Settings tile reconnects removed server.",
+			"summary": "Android forget leaves native tunnel store entry; Quick Settings tile reconnects to removed server.",
 			"updated": "2026-11-24T11:19:07Z"
 		},
 		"OutlineFoundation/outline-apps#2393": {
@@ -766,19 +730,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "GCP setup flow remains English after changing Manager language.",
+			"summary": "GCP setup flow in Outline Manager remains English after changing language.",
 			"updated": "2026-11-25T14:34:14Z"
 		},
 		"OutlineFoundation/outline-apps#2559": {
 			"kind": "feature",
-			"repro": "partial",
+			"repro": "none",
 			"needs": "Windows",
 			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Request toggle to disable Outline Client auto-start on Windows login",
+			"summary": "Add Windows setting to disable Outline auto-start on login.",
 			"updated": "2026-05-17T12:58:06Z"
 		},
 		"OutlineFoundation/outline-apps#2314": {
@@ -786,7 +750,7 @@
 			"repro": "concrete",
 			"needs": null,
 			"awaiting": true,
-			"taken": false,
+			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
@@ -802,7 +766,7 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Outline Manager fails to load DigitalOcean servers when billing info is missing.",
+			"summary": "DigitalOcean servers vanish and Manager falsely reports missing billing information",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2611": {
@@ -814,19 +778,19 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "iOS client enters connect/disconnect loop after network disruption; needs logs/root cause.",
+			"summary": "iOS/macOS Outline client toggles on/off after network disruption; logs provided.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2416": {
 			"kind": "bug",
-			"repro": "concrete",
+			"repro": "partial",
 			"needs": "iOS device",
 			"awaiting": true,
-			"taken": true,
+			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "iOS 1.15.0 upgrade leaves stale VPN profile causing nil disconnect; PR #2432 may fix.",
+			"summary": "iOS VPN connection fails with nil disconnect after 1.15.0 upgrade; PR 2432 may fix.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2645": {
@@ -838,8 +802,20 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Grey borders around Outline Client icon on macOS 26 Tahoe; icon asset needs update",
+			"summary": "Outline Client icon shows grey borders on macOS 26 Tahoe; Manager unaffected.",
 			"updated": "2025-12-18T23:50:39Z"
+		},
+		"storytold/gridcraft#4446": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": false,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Black-and-white print setting lost in PDF export and XLSX save.",
+			"updated": "2026-12-07T20:42:11Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"
