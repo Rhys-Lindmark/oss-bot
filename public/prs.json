@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "lirantal/npq",
+			"number": 470,
+			"kind": "fix",
+			"title": "fix(npq-hero): forward all arguments to the package manager unchanged 🤖🤖🤖",
+			"bug": "With the alias the README recommends (alias npm=npq-hero), npq-hero stripped --dry-run before calling npm, so 'npm publish --dry-run' published for real and 'npm install x --dry-run' really installed.",
+			"found": "Read the CLI's argument handling looking for flags that change meaning between npq and npq-hero; confirmed with a fake package manager that prints its arguments.",
+			"bug_short": "With the recommended npm alias, 'npm publish --dry-run' actually published.",
+			"found_short": "Read the argument handling; confirmed with a fake package manager.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 1797,
+			"importance": {
+				"score": 4,
+				"reason": "A dry run that really publishes can push an unfinished package to npm; it hits anyone using the documented alias."
+			},
+			"tokens": {
+				"input": 102,
+				"cache_write": 150528,
+				"cache_read": 4982332,
+				"output": 30966,
+				"total": 5163928,
+				"estimate": false,
+				"scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
+			}
+		},
+		{
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 3007,
 			"kind": "fix",
