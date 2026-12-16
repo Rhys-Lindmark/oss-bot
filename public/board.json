@@ -1,31 +1,29 @@
 {
-	"refreshed": "2026-12-16T23:08:30.044Z",
-	"queue_generated": "2026-12-16T23:06:07.930Z",
-	"tasks_in_queue": 78,
-	"ready_tasks": 5,
-	"repos_covered": 2,
-	"est_hours_open": 14,
+	"refreshed": "2026-12-16T23:28:50.750Z",
+	"queue_generated": "2026-12-16T23:28:12.655Z",
+	"tasks_in_queue": 61,
+	"ready_tasks": 3,
+	"repos_covered": 1,
+	"est_hours_open": 8,
 	"claimed": 0,
 	"prs_opened": 8,
 	"prs_merged": 2,
-	"tokens_per_pr": 55536516,
-	"usd_per_pr_api_equivalent": 24,
+	"tokens_per_pr": 57408012,
+	"usd_per_pr_api_equivalent": 25,
 	"by_platform": {
-		"any": 2,
-		"Linux": 3
+		"Linux": 2,
+		"any": 1
 	},
 	"dropped_by_triage": {
-		"repro file behind an outside link": 1,
-		"needs a special machine": 21,
-		"someone is on it": 4,
+		"needs a special machine": 18,
 		"not a bug (feature)": 13,
-		"waiting on a decision, the reporter or another PR": 15,
+		"waiting on a decision, the reporter or another PR": 12,
 		"belongs in another repo": 2,
-		"already fixed or duplicate": 1
+		"someone is on it": 1
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 62
+		"deepseek": 49
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -142,21 +140,6 @@
 	},
 	"start_here": [
 		{
-			"id": "storytold/deckcraft#2169",
-			"repo": "storytold/deckcraft",
-			"number": 2169,
-			"title": "Presenter View: \"The audience window is not responding\" when the audience tab is hidden (web)",
-			"url": "https://github.com/storytold/deckcraft/issues/2169",
-			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 97% of outside PRs merge in ~0.2 days",
-			"summary": "Presenter View disconnects when audience tab hidden because rAF stops.",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"claim": null
-		},
-		{
 			"id": "OutlineFoundation/outline-apps#1132",
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 1132,
@@ -188,23 +171,6 @@
 			],
 			"upstream_claim": null,
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"claim": null
-		},
-		{
-			"id": "storytold/deckcraft#1652",
-			"repo": "storytold/deckcraft",
-			"number": 1652,
-			"title": "Text appears distorted and unreadable on Fedora Linux",
-			"url": "https://github.com/storytold/deckcraft/issues/1652",
-			"est_hours": 3,
-			"why": "Repro described · test suite · 97% of outside PRs merge in ~0.2 days",
-			"summary": "Text rendering broken across DeckCraft UI on Fedora GNOME; screenshot attached.",
-			"triaged_by": "deepseek",
-			"platform": [
-				"linux"
-			],
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"claim": null
 		},
 		{

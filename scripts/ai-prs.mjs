@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// How many pull requests to popular open-source repos come from AI coding agents?
-// Measures it from GitHub data alone and writes data/ai-prs.json.
+// How many pull requests to popular open-source repos carry an AI-tool marker?
+// Measures it from GitHub data alone and writes data/ai-prs.json (aggregates + hand-check samples)
+// and data/ai-prs-hits.jsonl.gz (one line per PR with any raw hit, so the counts can be recomputed
+// with a different detector set). The metric is a lower bound: most AI use leaves no marker.
 //
 // Reproduce (needs an authenticated `gh` CLI; no other deps, no LLM calls, read-only):
 //
@@ -19,14 +21,16 @@
 //   2. PRs: GraphQL search `repo:X is:pr is:closed created:<month>` per calendar month. Months with
 //      <= 300 closed PRs are read in full; bigger months are sampled as the first 100 PRs (by
 //      creation time) in each of three ~10-day windows, and weighted back up by each window's count.
-//   3. Signals per PR (see classify()): bot author, footers/trailers/agent-session links in the body
-//      or last commit, AI labels, an explicit AI-disclosure section. A PR counts as `agent` only on
-//      strict signals; weaker ones (branch prefix, Copilot co-author trailer, first-person "I used X
-//      to") count only toward `agent_broad`.
+//   3. Signals per PR (see classify()). Headline = "PRs with an AI-tool marker": any of the Agent
+//      Developer Survey's five main detectors (claude_code footer, codex/ branch without that footer,
+//      copilot-swe-agent / devin-ai-integration / cursor app authors). Each detector is also counted
+//      on its own, and lower-confidence signals (branch prefixes, Co-authored-by trailers, AI labels,
+//      plus this script's extra footer/link/trailer/disclosure detectors) are recorded separately.
 
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,6 +54,7 @@ const RESERVE = Number(arg('reserve', 600));
 const LIMIT = arg('limit', null) ? Number(arg('limit')) : null;
 const REPORT_ONLY = !!arg('report-only', false);
 const OUT = join(root, 'data', 'ai-prs.json');
+const HITS_OUT = join(root, 'data', 'ai-prs-hits.jsonl.gz');
 const MONTH_CAP = 300; // max PRs read per repo per month
 const PAGE = 100;
 const MIN_MERGED_90D = 30;
@@ -174,7 +179,7 @@ async function rest(path, fields) {
 // Only matched when __typename is Bot, so a human called "claude" never counts.
 const AGENT_BOTS = {
 	'copilot-swe-agent': 'copilot', copilot: 'copilot', 'github-copilot': 'copilot',
-	'devin-ai-integration': 'devin', 'google-labs-jules': 'jules', claude: 'claude', 'claude-code': 'claude', 'anthropic-claude': 'claude',
+	'devin-ai-integration': 'devin', 'google-labs-jules': 'other', claude: 'claude', 'claude-code': 'claude', 'anthropic-claude': 'claude',
 	cursor: 'cursor', 'cursor-agent': 'cursor', 'chatgpt-codex-connector': 'codex', 'openai-codex': 'codex', codex: 'codex',
 	'openhands-ai': 'openhands', 'openhands-agent': 'openhands', 'all-hands-ai': 'openhands', 'sweep-ai': 'sweep', 'sweep-nightly': 'sweep',
 	coderabbitai: 'coderabbit', 'codegen-sh': 'codegen', 'seer-by-sentry': 'sentry-seer', 'amazon-q-developer': 'amazon-q',
@@ -196,7 +201,7 @@ const TOOL_RX = [
 	['codex', /\b(codex|chatgpt|openai|gpt-?[0-9])/i],
 	['copilot', /\bcopilot/i],
 	['cursor', /\bCursor\b(?! (?:position|shape|blink|movement|style|key|logic))|cursor\.com|cursoragent/],
-	['gemini', /\b(gemini|antigravity|jules)/i],
+	['gemini', /\b(gemini|antigravity)/i],
 	['devin', /\bdevin/i],
 	['openhands', /\bopenhands|all-hands/i],
 	['aider', /\baider/i],
@@ -237,7 +242,7 @@ const FOOTER_RXS = [
 	/Generated (?:with|by|using) \[?Claude Code\]?/i,
 	/🤖\s*Generated (?:with|by|using)\b/i,
 	/Made with \[?Cursor\]?/,
-	/^[^\w\n]{0,6}(?:(?:this|the) (?:pr|pull request|change|changeset|patch|commit|fix|code|implementation)(?: and (?:its )?description| description)? (?:was|is|has been|were) )?(?:entirely |fully |mostly |largely |partially |partly |initially |primarily |mainly |co-?)?(?:generated|written|authored|created|drafted|opened|implemented|produced|coded|developed|made|prepared) (?:with|by|using|via|through|in) (?:the )?(?:help of |assistance (?:of|from) |support of )?(?:an? )?\[?(?:claude(?: code)?|codex|openai codex|github copilot|copilot(?: (?:coding )?agent)?|cursor(?: agent)?|devin|jules|openhands|aider|gemini(?: cli)?|amp|windsurf|cline|kiro|junie|opencode|chatgpt|gpt-?[0-9][\w.-]*|an? (?:ai|llm)(?: coding)?(?: agent| assistant| tool)?|ai(?: coding)?(?: agent| assistant| tools?)|llms?|coding agent)\b/im,
+	/^[^\w\n]{0,6}(?:(?:(?:this|the|all|most of the|some of the|all of the)\s+)?(?:pr|pull request|change|changes|changeset|patch|commit|diff|fix|code|implementation|description|tests?)(?:\s+(?:and|&)\s+(?:its\s+|the\s+|this\s+)?(?:description|pr description|tests?|code|commit message))?(?:\s+(?:was|is|has been|were|have been))?\s+)?(?:entirely |fully |mostly |largely |partially |partly |initially |primarily |mainly |heavily |co-?)?(?:generated|written|authored|created|drafted|opened|implemented|produced|coded|developed|made|prepared|done|vibe[- ]coded) (?:with|by|using|via|through|in) (?:the )?(?:help of |assistance (?:of|from) |support of )?(?:an? )?\[?(?:claude(?: code)?|codex|openai codex|github copilot|copilot(?: (?:coding )?agent)?|cursor(?: agent)?|devin|jules|openhands|aider|gemini(?: cli)?|amp|windsurf|cline|kiro|junie|opencode|chatgpt|gpt-?[0-9][\w.-]*|an? (?:ai|llm)(?: coding)?(?: agent| assistant| tool)?|ai(?: coding)?(?: agent| assistant| tools?)?|llms?|coding agent)\b/im,
 	/\bPR created automatically by Jules\b/,
 	/^[^\w\n]{0,6}Link to Devin run\b/im,
 	/^[^\w\n]{0,6}(?:This|The) (?:PR|pull request|change) (?:was|has been) (?:automatically )?(?:opened|created) by (?:an? )?(?:AI|coding) agent\b/im,
@@ -296,7 +301,7 @@ function parseDisclosure(text) {
 		// lines up to the next heading (for a heading) or the next blank line (for an inline label).
 		const colon = line.indexOf(':') !== -1 ? line.indexOf(':') : line.indexOf('：');
 		let answer = colon >= 0 ? line.slice(colon + 1) : '';
-		if (colon < 0 && !isHeading) answer = line.replace(DISCLOSURE_HEAD_RXS.find((rx) => rx.test(line)), '');
+		if (colon < 0 && !isHeading) answer = line; // e.g. "AI assistance was used to ..."
 		const body = [];
 		for (let j = i + 1; j < lines.length && body.length < 10; j++) {
 			const l = lines[j];
@@ -330,18 +335,15 @@ function classifyAnswer(all) {
 		if (neg || NEG_VALUE.test(t)) return 'no';
 		return 'unclear';
 	};
-	if (hasBoxes) {
-		if (!checked.length) return 'unclear';
-		const vs = checked.map(judge);
-		if (vs.includes('yes')) return vs.includes('no') ? 'mixed' : 'yes';
-		if (vs.includes('mixed')) return 'mixed';
-		if (vs.includes('no')) return 'no';
-		return 'unclear';
-	}
-	const t = ls.join(' ').trim();
-	if (!t) return 'unclear';
-	if (NEG_VALUE.test(t) && !/\bbut\b/i.test(t)) return 'no';
-	return judge(t);
+	// Free text (non-checkbox lines) and each checked box are judged separately, then combined.
+	const t = ls.filter((l) => !CHECKED.test(l) && !UNCHECKED.test(l)).join(' ').trim();
+	const vs = checked.map(judge);
+	if (t) vs.push(NEG_VALUE.test(t) && !/\bbut\b/i.test(t) ? 'no' : judge(t));
+	if (hasBoxes && !checked.length && !vs.length) return 'unclear';
+	if (vs.includes('yes')) return vs.includes('no') ? 'mixed' : 'yes';
+	if (vs.includes('mixed')) return 'mixed';
+	if (vs.includes('no')) return 'no';
+	return 'unclear';
 }
 
 // Weak: first-person use statement at the start of a line ("I used Claude Code to ...").
@@ -349,85 +351,133 @@ const FIRST_PERSON_RX = /^[^\w\n]{0,4}(?:I|We)(?: have| had)? (?:used|use|levera
 // Weak: agent products' default branch prefixes.
 const BRANCH_RX = /^(codex|cursor|copilot|devin|claude|jules|openhands|coderabbit|sweep)\//i;
 
-const STRICT = new Set(['a_bot_author', 'b_footer', 'b_agent_link', 'b_trailer', 'c_label', 'd_disclosure']);
+// Lines kept as raw hits (case-aware: "Cursor"/"Copilot" capitalised, "AI" upper-case).
+const HIT_LINE = /\b(?:Claude|claude|Anthropic|anthropic|Codex|codex|OpenAI|ChatGPT|GPT-?[0-9]|gpt-[0-9]|Copilot|copilot-swe-agent|Cursor|cursoragent|Gemini|Antigravity|Jules|Devin|OpenHands|openhands|[Aa]ider|Windsurf|Kiro|Junie|Cline|opencode|DeepSeek|Deepseek|Qwen|LLMs?|AI|A\.I\.|GenAI)\b|[Gg]enerated (?:with|by)|Co-[Aa]uthored-[Bb]y|Assisted-by|Generated-by|🤖|ampcode|coderabbit|devin\.ai|cursor\.com|chatgpt\.com/;
+
+// ---- Signal tiers ----
+// MAIN: the Agent Developer Survey's five detectors (github_signals.py, AGENTS dict, in
+// github.com/Rhys-Lindmark/agent-dev-survey), so both pages agree. A PR with any of them is a
+// "PR with an AI-tool marker" (field name: agent). It is a lower bound.
+const MAIN = ['claude_code', 'codex', 'copilot', 'devin', 'cursor'];
+// LOW-CONFIDENCE (survey): branch prefixes, Co-authored-by trailers, AI labels. EXTRA (this script's
+// own detectors, kept for the audit): other agent bots, other footers, agent-session links, other
+// trailers, AI-disclosure sections. agent_ext = MAIN or any of these. agent_broad = any signal at all.
+const EXT = (sig) => MAIN.includes(sig) || sig.startsWith('lc_') || ['x_bot_other', 'x_footer', 'x_agent_link', 'x_trailer', 'x_disclosure'].includes(sig);
+const CLAUDE_CODE_RX = /Generated with \[?Claude Code\]?/i;
+const SURVEY_COAUTHOR = [
+	['claude', /\b(claude|anthropic)/i], ['copilot', /\bcopilot/i], ['codex', /\b(codex|openai)/i], ['cursor', /\bcursor/i],
+	['aider', /\baider/i], ['gemini', /\bgemini/i], ['amp', /\bampcode|\bamp\b/i], ['opencode', /\bopencode/i], ['factory', /\bfactory|\bdroid\b/i],
+];
+const MAIN_BOTS = { 'copilot-swe-agent': 'copilot', copilot: 'copilot', 'devin-ai-integration': 'devin', cursor: 'cursor' };
 
 function classify(pr) {
 	const signals = new Set();
 	const tools = new Set();
 	const evidence = [];
+	const hits = [];
 	const add = (sig, ev, toolHint) => {
+		if (signals.has(sig)) return;
 		signals.add(sig);
-		if (ev && evidence.length < 3) evidence.push(`${sig}: ${ev.replace(/\s+/g, ' ').trim().slice(0, 200)}`);
+		const e = `${sig}: ${(ev || '').replace(/\s+/g, ' ').trim().slice(0, 200)}`;
+		if (hits.length < 14) hits.push(e);
+		if (evidence.length < 4) evidence.push(e);
 		for (const t of toolHint ? [toolHint] : toolsIn(ev || '')) tools.add(t);
 	};
+	const lineAt = (src, idx) => src.slice(src.lastIndexOf('\n', idx) + 1).split('\n')[0];
 	const login = (pr.author?.login || 'ghost').replace(/\[bot\]$/, '');
 	const isBot = pr.author?.__typename === 'Bot';
 	const lc = login.toLowerCase();
-
-	// (a)
-	if (isBot && AGENT_BOTS[lc]) add('a_bot_author', `${login}[bot]`, AGENT_BOTS[lc]);
-	else if (AGENT_USERS[lc]) add('a_bot_author', login, AGENT_USERS[lc]);
-
 	const raw = pr.body || '';
 	const body = cleanBody(raw);
-	const commit = pr.commits?.nodes?.[0]?.commit?.message || '';
+	const commitNode = pr.commits?.nodes?.[0]?.commit || {};
+	const commit = commitNode.message || '';
+	const branch = pr.headRefName || '';
 
-	// (b1) footers
+	// ---- MAIN (survey) ----
+	const cc = raw.match(CLAUDE_CODE_RX);
+	if (cc) add('claude_code', lineAt(raw, cc.index), 'claude');
+	if (/^codex\//i.test(branch) && !cc) add('codex', `branch ${branch}`, 'codex');
+	if (isBot && MAIN_BOTS[lc]) add(MAIN_BOTS[lc], `${login}[bot]`, MAIN_BOTS[lc]);
+	// Codex high-precision subset (recorded separately). GraphQL has no viaApp for PRs, so: the PR author is
+	// the chatgpt-codex-connector app, or the last commit's author is Codex.
+	const ca = commitNode.author || {};
+	const caText = `${ca.name || ''} <${ca.email || ''}> ${ca.user?.login || ''}`;
+	if ((isBot && lc === 'chatgpt-codex-connector') || /codex/i.test(caText)) add('codex_hp', isBot && lc === 'chatgpt-codex-connector' ? `${login}[bot]` : `commit author ${caText}`, 'codex');
+	const cl = raw.match(/chatgpt\.com\/codex\/tasks\//i);
+	if (cl) add('codex_link', lineAt(raw, cl.index), 'codex'); // counts for the survey only before Oct 2025
+
+	// ---- LOW-CONFIDENCE (survey) ----
+	const bp = branch.match(/^(copilot|cursor|claude)\//i);
+	if (bp) add(`lc_branch_${bp[1].toLowerCase()}`, `branch ${branch}`, bp[1].toLowerCase());
+	for (const src of [body, commit]) for (const m of src.matchAll(COAUTHOR_RX)) {
+		const hit = SURVEY_COAUTHOR.find(([, rx]) => rx.test(m[1]));
+		if (hit) add(`lc_coauthor_${hit[0]}`, m[0], hit[0]);
+		else if (COAUTHOR_AI.test(m[1])) add('x_trailer', m[0]);
+	}
+	let labelGeneric = false;
+	for (const l of pr.labels?.nodes || []) {
+		if (LABEL_STRONG.test(l.name)) add('lc_label', `label "${l.name}"`);
+		else if (LABEL_GENERIC.test(l.name)) labelGeneric = true;
+	}
+
+	// ---- EXTRA (this script) ----
+	if (isBot && AGENT_BOTS[lc] && !MAIN_BOTS[lc]) add('x_bot_other', `${login}[bot]`, AGENT_BOTS[lc]);
+	else if (AGENT_USERS[lc]) add('x_bot_other', login, AGENT_USERS[lc]);
 	for (const src of [body, commit]) {
 		for (const rx of FOOTER_RXS) {
 			const m = src.match(rx);
 			if (!m) continue;
-			const lineOf = src.slice(Math.max(0, src.lastIndexOf('\n', m.index) + 1)).split('\n')[0];
-			if (FOOTER_EXCLUDE.test(lineOf)) continue;
-			add('b_footer', lineOf);
+			const l = lineAt(src, m.index);
+			if (FOOTER_EXCLUDE.test(l)) continue;
+			add('x_footer', l);
 			break;
 		}
 	}
-	// (b2) agent session links (raw body: some products hide markers in comments)
 	for (const rx of LINK_RXS) {
 		const m = raw.match(rx);
-		if (m) { add('b_agent_link', raw.slice(Math.max(0, m.index - 40), m.index + 60)); break; }
+		if (m) { add('x_agent_link', raw.slice(Math.max(0, m.index - 40), m.index + 60)); break; }
 	}
-	// (b3) trailers
 	for (const src of [body, commit]) {
-		for (const m of src.matchAll(COAUTHOR_RX)) {
-			if (COAUTHOR_AI.test(m[1])) add('b_trailer', m[0]);
-			else if (COAUTHOR_COPILOT.test(m[1])) add('b_copilot_coauthor', m[0], 'copilot');
-		}
-		for (const m of src.matchAll(BYLINE_RX)) if (AI_NAME.test(m[1]) && !NEG_VALUE.test(m[1])) add('b_trailer', m[0]);
-		for (const m of src.matchAll(AI_ASSISTED_RX)) if (!NEG_VALUE.test(m[1]) && m[1].trim()) add('b_trailer', m[0]);
+		for (const m of src.matchAll(BYLINE_RX)) if (AI_NAME.test(m[1]) && !NEG_VALUE.test(m[1])) add('x_trailer', m[0]);
+		for (const m of src.matchAll(AI_ASSISTED_RX)) if (!NEG_VALUE.test(m[1]) && m[1].trim()) add('x_trailer', m[0]);
 	}
-	if (AIDER_COMMIT_RX.test(commit)) add('b_trailer', 'aider: (commit prefix)', 'aider');
-
-	// (c) labels
-	let labelGeneric = false;
-	for (const l of pr.labels?.nodes || []) {
-		if (LABEL_STRONG.test(l.name)) add('c_label', `label "${l.name}"`);
-		else if (LABEL_GENERIC.test(l.name)) labelGeneric = true;
-	}
-
-	// (d) disclosure section
+	if (AIDER_COMMIT_RX.test(commit)) add('x_trailer', 'aider: (commit prefix)', 'aider');
 	const disc = parseDisclosure(body);
-	let disclosure = null;
-	if (disc) {
-		disclosure = disc.verdict;
-		if (disc.verdict === 'yes') add('d_disclosure', disc.text);
-	}
-	// weak signals
+	const disclosure = disc ? disc.verdict : null;
+	if (disc && disc.verdict === 'yes') add('x_disclosure', disc.text);
 	const fp = body.match(FIRST_PERSON_RX);
-	if (fp) add('d_first_person', fp[0]);
-	if (BRANCH_RX.test(pr.headRefName || '')) add('e_branch', `branch ${pr.headRefName}`, pr.headRefName.split('/')[0].toLowerCase());
+	if (fp) add('x_first_person', fp[0]);
+	const bo = branch.match(/^(devin|jules|openhands|coderabbit|sweep|gemini|amp|kiro|factory|droid)\//i);
+	if (bo) add('x_branch_other', `branch ${branch}`, 'other');
 
-	const agent = [...signals].some((s) => STRICT.has(s));
-	const agentBroad = signals.size > 0;
-	const depBot = !agent && (isBot || BOTLIKE_USER.test(login));
-	return { agent, agentBroad, signals: [...signals], tools: [...tools], evidence, depBot, disclosure, labelGeneric, login, isBot };
+	const sig = [...signals];
+	const main = sig.filter((x) => MAIN.includes(x));
+	const agent = main.length > 0;
+	const agentExt = sig.some(EXT);
+	const agentBroad = sig.length > 0;
+	const depBot = !agentExt && (isBot || BOTLIKE_USER.test(login));
+	// Raw material for re-running a different detector set later: lines in the (cleaned) body and the
+	// last commit message that mention an AI tool, a trailer or AI.
+	const lines = [];
+	for (const src of [body, commit]) for (const l of src.split('\n')) {
+		if (lines.length >= 6) break;
+		const t = l.trim().slice(0, 200);
+		if (HIT_LINE.test(l) && !lines.includes(t)) lines.push(t);
+	}
+	const aiLabels = (pr.labels?.nodes || []).map((l) => l.name).filter((n) => /\b(ai|llm|agent|bot|copilot|claude|codex|cursor|devin|slop|generated|vibe)/i.test(n));
+	const branchPrefix = (branch.match(/^(codex|copilot|cursor|claude|devin|jules|openhands)\//i)?.[1] || '').toLowerCase().replace('jules', 'other') || null;
+	const candidate = agentBroad || lines.length > 0 || aiLabels.length > 0 || (isBot && !depBot) || !!branchPrefix;
+	const toolsOut = [...tools].map((t) => (t === 'jules' ? 'other' : t));
+	return {
+		agent, agentExt, agentBroad, main, signals: sig, tools: [...new Set(toolsOut)], evidence, hits, depBot, disclosure, labelGeneric,
+		login, isBot, branchPrefix, lines, aiLabels, candidate, commitAuthor: caText,
+	};
 }
 
 // =====================================================================================
 // Phase 1: repo sample
 // =====================================================================================
-const EXCLUDE_TEXT = /awesome|curated list|\blist of\b|interview|roadmap|cheat[- ]?sheet|tutorials?\b|\bbooks?\b|free-programming|public-apis|system[- ]design|\bguides?\b|\bcourses?\b|learning resources|\bmirror\b|read-only|readonly|leetcode|algorithms|30-seconds|snippets|exercises|\bexamples?\b|questions|hello-?world|for beginners|study|notes\b|handbook|resources\b|best practices|style ?guide|\bdocs?\b(?! ?(?:site|generator|engine))/i;
+const EXCLUDE_TEXT = /awesome|curated list|\blist of\b|interview|roadmap|cheat[- ]?sheet|tutorials?\b|\bbooks?\b(?! ?(?:reader|source))|free-programming|public-apis|system[- ]design|\bguides?\b|\bcourses?\b|learning resources|\bmirror\b|read-only|readonly|leetcode|algorithms|30-seconds|snippets|exercises|\bexamples?\b|questions|hello-?world|for beginners|study notes|cs-notes|handbook|resources\b|best practices|style ?guide|documentation only|docs only/i;
 
 async function selectRepos(since90) {
 	const cachePath = join(CACHE, 'repos.json');
@@ -523,7 +573,7 @@ const PR_QUERY = `query($q: String!, $after: String) {
       author { login __typename }
       title body
       labels(first: 15) { nodes { name } }
-      commits(last: 1) { nodes { commit { message } } }
+      commits(last: 1) { nodes { commit { message author { name email user { login } } } } }
     } }
   }
 }`;
@@ -555,12 +605,25 @@ async function fetchSearch(q, max) {
 
 function emptyMonth() {
 	return {
-		total: 0, agent: 0, agent_broad: 0, agent_by_signal: {}, agent_by_tool: {}, sole_signal: {}, dep_bot: 0,
-		merged_total: 0, merged_agent: 0, closed_unmerged_total: 0, closed_unmerged_agent: 0,
+		total: 0, agent: 0, agent_ext: 0, agent_broad: 0, agent_by_signal: {}, agent_by_tool: {}, ext_by_tool: {}, sole_signal: {}, branch_prefix: {}, dep_bot: 0,
+		merged_total: 0, merged_agent: 0, merged_agent_ext: 0, merged_dep_bot: 0, closed_unmerged_total: 0, closed_unmerged_agent: 0,
 		first_time_total: 0, first_time_agent: 0, disclosure: {}, label_generic: 0,
 	};
 }
 const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
+
+// Counters kept per window for sampled months, so they can be weighted up to the window's population.
+const emptyWindow = (range, population) => ({ range, population, n: 0, agent: 0, agent_ext: 0, agent_broad: 0, dep_bot: 0, merged_total: 0, merged_agent: 0, merged_agent_ext: 0, merged_dep_bot: 0, main: {} });
+function tallyWindow(w, pr, c) {
+	const merged = pr.state === 'MERGED';
+	w.n++;
+	if (merged) w.merged_total++;
+	if (c.depBot) { w.dep_bot++; if (merged) w.merged_dep_bot++; }
+	if (c.agent) { w.agent++; if (merged) w.merged_agent++; }
+	if (c.agentExt) { w.agent_ext++; if (merged) w.merged_agent_ext++; }
+	if (c.agentBroad) w.agent_broad++;
+	for (const k of c.main) inc(w.main, k);
+}
 
 function tally(m, pr, c) {
 	m.total++;
@@ -568,19 +631,23 @@ function tally(m, pr, c) {
 	if (merged) m.merged_total++; else m.closed_unmerged_total++;
 	const firstTime = ['FIRST_TIME_CONTRIBUTOR', 'FIRST_TIMER', 'NONE'].includes(pr.authorAssociation);
 	if (firstTime && !c.depBot) m.first_time_total++;
-	if (c.depBot) m.dep_bot++;
+	if (c.depBot) { m.dep_bot++; if (merged) m.merged_dep_bot++; }
 	if (c.disclosure) inc(m.disclosure, c.disclosure);
 	if (c.labelGeneric) m.label_generic++;
-	if (c.agentBroad) {
-		m.agent_broad++;
-		for (const s of c.signals) inc(m.agent_by_signal, s);
-		if (c.signals.length === 1) inc(m.sole_signal, c.signals[0]);
-	}
+	for (const s of c.signals) inc(m.agent_by_signal, s); // every signal that fired, whatever its tier
+	if (c.agentBroad) m.agent_broad++;
+	if (c.main.length === 1) inc(m.sole_signal, c.main[0]); // PRs that would drop out without this one main detector
+	if (c.branchPrefix) inc(m.branch_prefix, c.branchPrefix);
 	if (c.agent) {
 		m.agent++;
-		for (const t of c.tools.length ? c.tools : ['unknown']) inc(m.agent_by_tool, t);
+		for (const k of c.main) inc(m.agent_by_tool, k === 'claude_code' ? 'claude' : k);
 		if (merged) m.merged_agent++; else m.closed_unmerged_agent++;
 		if (firstTime) m.first_time_agent++;
+	}
+	if (c.agentExt) {
+		m.agent_ext++;
+		if (merged) m.merged_agent_ext++;
+		for (const t of c.tools.length ? c.tools : ['other']) inc(m.ext_by_tool, t);
 	}
 }
 
@@ -593,6 +660,10 @@ async function processRepo(meta, months, plan) {
 	const capped = [];
 	const flagged = [];
 	const reservoir = [];
+	const extOnly = [];
+	let extOnlySeen = 0;
+	const hits = [];
+	const botAuthors = {};
 	let unflaggedSeen = 0;
 	const rand = mulberry32(SEED ^ hash(repo));
 	for (const m of months) {
@@ -611,21 +682,28 @@ async function processRepo(meta, months, plan) {
 			const range = `${m}-${String(a).padStart(2, '0')}..${m}-${String(b).padStart(2, '0')}`;
 			const q = `repo:${repo} is:pr is:closed created:${range} sort:created-asc`;
 			const { nodes, issueCount } = await fetchSearch(q, pop <= MONTH_CAP ? MONTH_CAP : PAGE);
-			const w = { range, population: issueCount, n: 0, agent: 0, agent_broad: 0, dep_bot: 0, merged_total: 0, merged_agent: 0 };
+			const w = emptyWindow(range, issueCount);
+			const weight = agg.sampled ? Math.round((1000 * issueCount) / Math.max(1, nodes.length)) / 1000 : 1;
 			for (const pr of nodes) {
 				const c = classify(pr);
+				if (c.isBot || c.depBot) inc(botAuthors, c.login + (c.isBot ? '[bot]' : ''));
+				if (c.candidate) hits.push({
+					repo, n: pr.number, m, state: pr.state, created: pr.createdAt.slice(0, 10), w: weight, author: c.login, type: c.isBot ? 'Bot' : 'User',
+					assoc: pr.authorAssociation, branch: pr.headRefName, labels: c.aiLabels, signals: c.signals, disclosure: c.disclosure, dep_bot: c.depBot, hits: c.hits, lines: c.lines,
+				});
 				tally(agg, pr, c);
-				w.n++;
-				if (c.agent) w.agent++;
-				if (c.agentBroad) w.agent_broad++;
-				if (c.depBot) w.dep_bot++;
-				if (pr.state === 'MERGED') { w.merged_total++; if (c.agent) w.merged_agent++; }
+				tallyWindow(w, pr, c);
 				const rec = () => ({
 					url: pr.url, repo, month: m, title: pr.title.slice(0, 160), author: c.login + (c.isBot ? '[bot]' : ''), state: pr.state,
-					signals: c.signals, tools: c.tools, evidence: c.evidence, body_snippet: (pr.body || '').slice(0, 500),
+					signals: c.signals, tools: c.tools, evidence: c.evidence, branch: pr.headRefName, commit_author: c.commitAuthor, body_snippet: (pr.body || '').slice(0, 500),
 				});
 				if (c.agent) flagged.push(rec());
-				else if (!c.depBot) {
+				if (!c.agent && c.agentExt) {
+					extOnlySeen++;
+					if (extOnly.length < 20) extOnly.push(rec());
+					else { const j = Math.floor(rand() * extOnlySeen); if (j < 20) extOnly[j] = rec(); }
+				}
+				if (!c.agent && !c.depBot) {
 					unflaggedSeen++;
 					if (reservoir.length < 20) reservoir.push(rec());
 					else { const j = Math.floor(rand() * unflaggedSeen); if (j < 20) reservoir[j] = rec(); }
@@ -636,7 +714,7 @@ async function processRepo(meta, months, plan) {
 	}
 	return {
 		repo, stars: meta.stars, language: meta.language, ecosystem: meta.ecosystem, source: meta.source, merged_last_90d: meta.merged90,
-		prs_by_month, capped, flagged, reservoir, unflagged_seen: unflaggedSeen,
+		prs_by_month, capped, flagged, reservoir, unflagged_seen: unflaggedSeen, ext_only: extOnly, ext_only_seen: extOnlySeen, hits, bot_authors: botAuthors,
 		api: { calls: stats.calls - calls0, graphql_cost: stats.graphql_cost - cost0, seconds: Math.round((Date.now() - t0) / 1000) },
 	};
 }
@@ -655,13 +733,20 @@ async function pool(items, n, fn) {
 
 // Estimated counts for a month: for sampled months, weight each window's sample up to its population.
 function est(mo) {
-	if (!mo.sampled) return { total: mo.total, agent: mo.agent, broad: mo.agent_broad, dep: mo.dep_bot, merged: mo.merged_total, mergedAgent: mo.merged_agent };
-	const e = { total: 0, agent: 0, broad: 0, dep: 0, merged: 0, mergedAgent: 0 };
+	if (!mo.sampled) {
+		return {
+			total: mo.total, agent: mo.agent, ext: mo.agent_ext, broad: mo.agent_broad, dep: mo.dep_bot, merged: mo.merged_total,
+			mergedAgent: mo.merged_agent, mergedExt: mo.merged_agent_ext, mergedDep: mo.merged_dep_bot,
+			main: Object.fromEntries(MAIN.map((k) => [k, mo.agent_by_signal[k] || 0])),
+		};
+	}
+	const e = { total: 0, agent: 0, ext: 0, broad: 0, dep: 0, merged: 0, mergedAgent: 0, mergedExt: 0, mergedDep: 0, main: Object.fromEntries(MAIN.map((k) => [k, 0])) };
 	for (const w of mo.windows) {
 		if (!w.n) continue;
 		const f = w.population / w.n;
-		e.total += w.population; e.agent += w.agent * f; e.broad += w.agent_broad * f; e.dep += w.dep_bot * f;
-		e.merged += w.merged_total * f; e.mergedAgent += w.merged_agent * f;
+		e.total += w.population; e.agent += w.agent * f; e.ext += w.agent_ext * f; e.broad += w.agent_broad * f; e.dep += w.dep_bot * f;
+		e.merged += w.merged_total * f; e.mergedAgent += w.merged_agent * f; e.mergedExt += w.merged_agent_ext * f; e.mergedDep += w.merged_dep_bot * f;
+		for (const k of MAIN) e.main[k] += (w.main[k] || 0) * f;
 	}
 	return e;
 }
@@ -670,37 +755,47 @@ function build(repoResults, selection, months, apiTotals) {
 	const rand = mulberry32(SEED);
 	const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 	const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 : null);
+	const r1 = (x) => Math.round(x);
 
-	// Samples for hand-checking. Flagged: uniform over all flagged PRs read. Unflagged: uniform over all
-	// non-bot unflagged PRs read, drawn from per-repo reservoirs in proportion to each repo's count.
-	const allFlagged = repoResults.flatMap((r) => r.flagged);
-	const sample_flagged = shuffle([...allFlagged]).slice(0, SAMPLE_N);
-	const sample_unflagged = [];
-	const res = repoResults.map((r) => ({ left: r.unflagged_seen, items: shuffle([...r.reservoir]) }));
-	while (sample_unflagged.length < SAMPLE_N) {
-		const tot = res.reduce((s, r) => s + (r.items.length ? r.left : 0), 0);
-		if (!tot) break;
-		let x = rand() * tot;
-		const r = res.find((r) => r.items.length && (x -= r.left) < 0) || res.find((r) => r.items.length);
-		sample_unflagged.push(r.items.pop());
-		r.left--;
-	}
+	// Samples for hand-checking. Flagged: uniform over all PRs with a main marker that were read. Unflagged and
+	// ext-only: uniform over all such PRs read, drawn from per-repo reservoirs in proportion to each repo's count.
+	const sample_flagged = shuffle(repoResults.flatMap((r) => r.flagged)).slice(0, SAMPLE_N);
+	const drawFrom = (pools, n) => {
+		const out = [];
+		const ps = pools.map((p) => ({ left: p.seen, items: shuffle([...p.items]) }));
+		while (out.length < n) {
+			const tot = ps.reduce((s, p) => s + (p.items.length ? p.left : 0), 0);
+			if (!tot) break;
+			let x = rand() * tot;
+			const p = ps.find((q) => q.items.length && (x -= q.left) < 0) || ps.find((q) => q.items.length);
+			out.push(p.items.pop());
+			p.left--;
+		}
+		return out;
+	};
+	const sample_unflagged = drawFrom(repoResults.map((r) => ({ seen: r.unflagged_seen, items: r.reservoir })), SAMPLE_N);
+	const sample_ext_only = drawFrom(repoResults.map((r) => ({ seen: r.ext_only_seen || 0, items: r.ext_only || [] })), 40);
 
-	// Per-month pooled (estimated) shares, excluding dependency/automation bots from the denominator.
+	// Per-month pooled (estimated) shares; dependency/automation bots are excluded from the denominator.
 	const monthly = months.map((m) => {
-		let tot = 0, agent = 0, broad = 0, dep = 0, sTot = 0, sAgent = 0, sDep = 0;
+		const t = { total: 0, agent: 0, ext: 0, broad: 0, dep: 0, main: Object.fromEntries(MAIN.map((k) => [k, 0])) };
+		let sTot = 0, sAgent = 0, sDep = 0;
 		const repoShares = [];
 		for (const r of repoResults) {
 			const mo = r.prs_by_month[m];
 			const e = est(mo);
-			tot += e.total; agent += e.agent; broad += e.broad; dep += e.dep;
+			t.total += e.total; t.agent += e.agent; t.ext += e.ext; t.broad += e.broad; t.dep += e.dep;
+			for (const k of MAIN) t.main[k] += e.main[k];
 			sTot += mo.total; sAgent += mo.agent; sDep += mo.dep_bot;
 			if (mo.total - mo.dep_bot >= 10) repoShares.push(mo.agent / (mo.total - mo.dep_bot));
 		}
 		repoShares.sort((a, b) => a - b);
+		const den = t.total - t.dep;
 		return {
-			month: m, prs_read: sTot, prs_closed_est: Math.round(tot), dep_bot_est: Math.round(dep),
-			agent_share_pct: pct(agent, tot - dep), agent_broad_share_pct: pct(broad, tot - dep), unweighted_sample_share_pct: pct(sAgent, sTot - sDep),
+			month: m, prs_read: sTot, prs_closed_est: r1(t.total), non_bot_est: r1(den), marker_est: r1(t.agent),
+			marker_share_pct: pct(t.agent, den),
+			by_detector_pct: Object.fromEntries(MAIN.map((k) => [k, pct(t.main[k], den)])),
+			ext_share_pct: pct(t.ext, den), broad_share_pct: pct(t.broad, den), unweighted_sample_share_pct: pct(sAgent, sTot - sDep),
 			repo_median_share_pct: repoShares.length ? Math.round(1000 * repoShares[Math.floor(repoShares.length / 2)]) / 10 : null,
 			repo_mean_share_pct: repoShares.length ? Math.round(1000 * repoShares.reduce((a, b) => a + b, 0) / repoShares.length) / 10 : null,
 			repos_with_10plus: repoShares.length,
@@ -709,90 +804,97 @@ function build(repoResults, selection, months, apiTotals) {
 
 	// Per-repo 12-month shares.
 	const perRepo = repoResults.map((r) => {
-		const e = { total: 0, agent: 0, dep: 0, last3Tot: 0, last3Agent: 0, last3Dep: 0, read: 0 };
+		const e = { total: 0, agent: 0, ext: 0, dep: 0, l3Tot: 0, l3Agent: 0, l3Dep: 0, read: 0, main: {} };
 		months.forEach((m, i) => {
 			const x = est(r.prs_by_month[m]);
-			e.total += x.total; e.agent += x.agent; e.dep += x.dep; e.read += r.prs_by_month[m].total;
-			if (i >= months.length - 3) { e.last3Tot += x.total; e.last3Agent += x.agent; e.last3Dep += x.dep; }
+			e.total += x.total; e.agent += x.agent; e.ext += x.ext; e.dep += x.dep; e.read += r.prs_by_month[m].total;
+			for (const k of MAIN) inc(e.main, k, x.main[k]);
+			if (i >= months.length - 3) { e.l3Tot += x.total; e.l3Agent += x.agent; e.l3Dep += x.dep; }
 		});
-		const sig = {};
-		const tools = {};
-		for (const m of months) {
-			for (const [k, v] of Object.entries(r.prs_by_month[m].agent_by_signal)) inc(sig, k, v);
-			for (const [k, v] of Object.entries(r.prs_by_month[m].agent_by_tool)) inc(tools, k, v);
-		}
 		return {
-			repo: r.repo, language: r.language, stars: r.stars, prs_read: e.read, prs_est: Math.round(e.total), non_bot_est: Math.round(e.total - e.dep),
-			agent_est: Math.round(e.agent), agent_share_pct: pct(e.agent, e.total - e.dep), last3_share_pct: pct(e.last3Agent, e.last3Tot - e.last3Dep),
-			top_signal: Object.entries(sig).sort((a, b) => b[1] - a[1])[0]?.[0] || null, top_tool: Object.entries(tools).sort((a, b) => b[1] - a[1])[0]?.[0] || null,
+			repo: r.repo, language: r.language, stars: r.stars, prs_read: e.read, prs_est: r1(e.total), non_bot_est: r1(e.total - e.dep),
+			marker_est: r1(e.agent), marker_share_pct: pct(e.agent, e.total - e.dep), last3_share_pct: pct(e.l3Agent, e.l3Tot - e.l3Dep),
+			ext_share_pct: pct(e.ext, e.total - e.dep),
+			by_detector: Object.fromEntries(MAIN.filter((k) => e.main[k] >= 0.5).map((k) => [k, r1(e.main[k])])),
 		};
 	});
-	const top15 = perRepo.filter((r) => r.prs_read >= 50 && r.agent_share_pct !== null).sort((a, b) => b.agent_share_pct - a.agent_share_pct).slice(0, 15);
+	const top15 = perRepo.filter((r) => r.prs_read >= 50 && r.marker_share_pct !== null).sort((a, b) => b.marker_share_pct - a.marker_share_pct).slice(0, 15);
+	const top15ext = perRepo.filter((r) => r.prs_read >= 50 && r.ext_share_pct !== null).sort((a, b) => b.ext_share_pct - a.ext_share_pct).slice(0, 15)
+		.map((r) => ({ repo: r.repo, ext_share_pct: r.ext_share_pct, marker_share_pct: r.marker_share_pct, non_bot_est: r.non_bot_est }));
 
-	// Merge rates: pooled (weighted), and within-repo (paired) to avoid a composition effect.
+	// Merge rates. Marker PRs vs unmarked human PRs (no marker of any tier, not a bot). Pooled with weights,
+	// and within repo (paired) so that a few big repos with unusual merge habits can't drive the result.
 	let aT = 0, aM = 0, hT = 0, hM = 0;
 	const diffs = [];
 	for (const r of repoResults) {
 		let raT = 0, raM = 0, rhT = 0, rhM = 0;
 		for (const m of months) {
-			const mo = r.prs_by_month[m];
-			const e = est(mo);
-			// Human (non-agent, non-bot) merged ≈ merged - mergedAgent - merged dep-bot; dep-bot merges are not
-			// tracked per window, so use the read sample's ratio for them.
-			const depMergedFrac = mo.total ? mo.dep_bot / mo.total : 0;
+			const e = est(r.prs_by_month[m]);
 			raT += e.agent; raM += e.mergedAgent;
-			const humanTot = e.total - e.agent - e.dep;
-			const humanMerged = Math.max(0, e.merged - e.mergedAgent - e.dep * (mo.merged_total ? Math.min(1, (mo.merged_total - mo.merged_agent) / Math.max(1, mo.total - mo.agent)) : depMergedFrac));
-			rhT += humanTot; rhM += humanMerged;
+			rhT += e.total - e.ext - e.dep; rhM += e.merged - e.mergedExt - e.mergedDep;
 		}
 		aT += raT; aM += raM; hT += rhT; hM += rhM;
-		if (raT >= 10 && rhT >= 10) diffs.push({ repo: r.repo, agent: raM / raT, human: rhM / rhT });
+		if (raT >= 10 && rhT >= 10) diffs.push({ repo: r.repo, marker: raM / raT, human: rhM / rhT });
 	}
-	// Exact (unweighted) version on the PRs actually read, where dep-bot merges are known? Not stored per PR,
-	// so the pooled numbers above use estimates; the sample-only version below is exact for read PRs.
-	let sAT = 0, sAM = 0, sNT = 0, sNM = 0;
-	for (const r of repoResults) for (const m of months) {
-		const mo = r.prs_by_month[m];
-		sAT += mo.agent; sAM += mo.merged_agent;
-		sNT += mo.total - mo.agent; sNM += mo.merged_total - mo.merged_agent;
+	diffs.sort((a, b) => (a.marker - a.human) - (b.marker - b.human));
+	const med = diffs.length ? diffs[Math.floor(diffs.length / 2)] : null;
+	// Per-detector merge rates, unweighted, from the per-PR hit records.
+	const detMerge = {};
+	for (const r of repoResults) for (const h of r.hits || []) for (const s of h.signals) {
+		const d = detMerge[s] ||= { prs: 0, merged: 0 };
+		d.prs++; if (h.state === 'MERGED') d.merged++;
 	}
-	diffs.sort((a, b) => (a.agent - a.human) - (b.agent - b.human));
-	const medDiff = diffs.length ? diffs[Math.floor(diffs.length / 2)] : null;
 
-	// Signal and tool totals (PRs read, not weighted).
-	const sigTot = {}, soleTot = {}, toolTot = {}, discTot = {};
-	let readTotal = 0, agentRead = 0, broadRead = 0, depRead = 0, labelGeneric = 0, ftT = 0, ftA = 0;
+	// Signal totals (PRs read, unweighted).
+	const sigTot = {}, soleTot = {}, toolTot = {}, extToolTot = {}, discTot = {}, branchTot = {};
+	let readTotal = 0, agentRead = 0, extRead = 0, broadRead = 0, depRead = 0, labelGeneric = 0, ftT = 0, ftA = 0;
 	for (const r of repoResults) for (const m of months) {
 		const mo = r.prs_by_month[m];
-		readTotal += mo.total; agentRead += mo.agent; broadRead += mo.agent_broad; depRead += mo.dep_bot; labelGeneric += mo.label_generic;
+		readTotal += mo.total; agentRead += mo.agent; extRead += mo.agent_ext; broadRead += mo.agent_broad; depRead += mo.dep_bot; labelGeneric += mo.label_generic;
 		ftT += mo.first_time_total; ftA += mo.first_time_agent;
 		for (const [k, v] of Object.entries(mo.agent_by_signal)) inc(sigTot, k, v);
 		for (const [k, v] of Object.entries(mo.sole_signal)) inc(soleTot, k, v);
 		for (const [k, v] of Object.entries(mo.agent_by_tool)) inc(toolTot, k, v);
+		for (const [k, v] of Object.entries(mo.ext_by_tool)) inc(extToolTot, k, v);
 		for (const [k, v] of Object.entries(mo.disclosure)) inc(discTot, k, v);
+		for (const [k, v] of Object.entries(mo.branch_prefix)) inc(branchTot, k, v);
 	}
+	// Robustness: the marker share with any one main detector dropped (PRs flagged by it alone drop out), and
+	// each detector's share on its own. Unweighted, over the PRs read.
+	const nonBotRead = readTotal - depRead;
+	const robustness = {
+		marker_pct: pct(agentRead, nonBotRead),
+		without_detector_pct: Object.fromEntries(MAIN.map((k) => [k, pct(agentRead - (soleTot[k] || 0), nonBotRead)])),
+		detector_alone_pct: Object.fromEntries(MAIN.map((k) => [k, pct(sigTot[k] || 0, nonBotRead)])),
+	};
 	const byEco = {};
 	for (const r of repoResults) {
-		const e = byEco[r.ecosystem] ||= { repos: 0, total: 0, agent: 0, dep: 0 };
+		const e = byEco[r.ecosystem] ||= { repos: 0, total: 0, agent: 0, ext: 0, dep: 0 };
 		e.repos++;
-		for (const m of months) { const x = est(r.prs_by_month[m]); e.total += x.total; e.agent += x.agent; e.dep += x.dep; }
+		for (const m of months) { const x = est(r.prs_by_month[m]); e.total += x.total; e.agent += x.agent; e.ext += x.ext; e.dep += x.dep; }
 	}
 
 	const summary = {
+		metric: 'PRs with an AI-tool marker (any of the five main detectors), as a share of non-bot closed PRs. A lower bound.',
 		repos_sampled: repoResults.length,
-		prs_read: readTotal, prs_closed_est: Math.round(repoResults.reduce((s, r) => s + months.reduce((t, m) => t + est(r.prs_by_month[m]).total, 0), 0)),
-		agent_prs_read: agentRead, agent_broad_prs_read: broadRead, dep_bot_prs_read: depRead,
+		prs_read: readTotal, prs_closed_est: r1(repoResults.reduce((s, r) => s + months.reduce((t, m) => t + est(r.prs_by_month[m]).total, 0), 0)),
+		marker_prs_read: agentRead, ext_prs_read: extRead, broad_prs_read: broadRead, dep_bot_prs_read: depRead,
 		repos_capped: repoResults.filter((r) => r.capped.length).length, repo_months_capped: repoResults.reduce((s, r) => s + r.capped.length, 0),
 		monthly,
-		by_ecosystem: Object.fromEntries(Object.entries(byEco).map(([k, e]) => [k, { repos: e.repos, agent_share_pct: pct(e.agent, e.total - e.dep) }])),
-		top15_by_agent_share: top15,
+		by_ecosystem: Object.fromEntries(Object.entries(byEco).map(([k, e]) => [k, { repos: e.repos, marker_share_pct: pct(e.agent, e.total - e.dep), ext_share_pct: pct(e.ext, e.total - e.dep) }])),
+		top15_by_marker_share: top15,
+		top15_by_ext_share: top15ext,
 		merge_rate: {
-			pooled_weighted: { agent_pct: pct(aM, aT), human_pct: pct(hM, hT), agent_prs_est: Math.round(aT), human_prs_est: Math.round(hT) },
-			prs_read_unweighted: { agent_pct: pct(sAM, sAT), non_agent_incl_bots_pct: pct(sNM, sNT) },
-			within_repo: { repos: diffs.length, median_repo: medDiff && { repo: medDiff.repo, agent_pct: pct(medDiff.agent, 1), human_pct: pct(medDiff.human, 1) }, repos_agent_lower: diffs.filter((d) => d.agent < d.human).length },
+			pooled_weighted: { marker_pct: pct(aM, aT), unmarked_human_pct: pct(hM, hT), marker_prs_est: r1(aT), unmarked_human_prs_est: r1(hT) },
+			within_repo: {
+				repos_with_10plus_each: diffs.length, repos_marker_lower: diffs.filter((d) => d.marker < d.human).length,
+				median_gap_pts: med && Math.round(1000 * (med.marker - med.human)) / 10, median_repo: med && { repo: med.repo, marker_pct: pct(med.marker, 1), human_pct: pct(med.human, 1) },
+			},
+			by_signal_unweighted: Object.fromEntries(Object.entries(detMerge).sort((a, b) => b[1].prs - a[1].prs).map(([k, d]) => [k, { prs: d.prs, merged_pct: pct(d.merged, d.prs) }])),
 		},
-		first_time_contributor_share: { agent_pct: pct(ftA, agentRead), non_bot_pct: pct(ftT, readTotal - depRead) },
-		signals_on_flagged_prs: sigTot, sole_signal_counts: soleTot, tools_on_agent_prs: toolTot, disclosure_sections: discTot, generic_ai_label_prs: labelGeneric,
+		first_time_contributor_share: { marker_pct: pct(ftA, agentRead), non_bot_pct: pct(ftT, nonBotRead) },
+		signal_counts: sigTot, sole_main_signal_counts: soleTot, robustness, branch_prefix_prs: branchTot,
+		marker_prs_by_tool: toolTot, ext_prs_by_tool: extToolTot, disclosure_sections: discTot, generic_ai_label_prs: labelGeneric,
 		api: apiTotals,
 	};
 
@@ -804,37 +906,53 @@ function build(repoResults, selection, months, apiTotals) {
 		repos: repoResults.map((r) => ({
 			repo: r.repo, stars: r.stars, language: r.language, ecosystem: r.ecosystem, source: r.source, merged_last_90d: r.merged_last_90d,
 			prs_by_month: Object.fromEntries(Object.entries(r.prs_by_month).map(([m, mo]) => [m, compact(mo)])), capped: r.capped,
+			bot_authors: Object.fromEntries(Object.entries(r.bot_authors || {}).sort((a, b) => b[1] - a[1]).slice(0, 15)),
 		})),
 		excluded_repos: selection.excluded,
 		sample_flagged,
 		sample_unflagged,
+		sample_ext_only,
 	};
 	return { out, perRepo };
 }
 function compact(mo) {
 	const o = { ...mo };
-	for (const k of ['agent_by_signal', 'agent_by_tool', 'sole_signal', 'disclosure']) if (!Object.keys(o[k]).length) delete o[k];
+	for (const k of ['agent_by_signal', 'agent_by_tool', 'ext_by_tool', 'sole_signal', 'branch_prefix', 'disclosure']) if (!Object.keys(o[k]).length) delete o[k];
 	return o;
 }
 
 const METHOD = {
+	metric: 'Headline: "PRs with an AI-tool marker" = closed PRs flagged by any of the five main detectors (field name: agent), as a share of non-bot closed PRs. It is a lower bound on AI involvement: a marker appears only when a tool or author leaves one, and norms differ by project. Each tool/detector is also reported on its own (by_detector_pct, robustness), so no headline rests on a single marker.',
 	sample: `Every repo in scripts/candidates.json and scripts/policy-overrides.json (.repos), plus the most-starred repos per primary language (${Object.entries(LANG_QUOTA).map(([k, v]) => `${k} ${v}`).join(', ')}) from GitHub repo search (stars > 2000, not archived/fork/mirror), keeping only those with >= ${MIN_MERGED_90D} PRs merged in the 90 days before the run, and dropping awesome-lists, docs/educational collections and mirrors by name/description/topic keywords (see excluded_repos).`,
-	prs: `GraphQL search 'repo:X is:pr is:closed created:<range> sort:created-asc' per calendar month. Months with <= ${MONTH_CAP} closed PRs are read in full. Larger months ('capped') are sampled: the first ${PAGE} PRs by creation time in each of three windows (days 1-10, 11-20, 21-end); 'windows' gives each window's population and sample counts, and *_est / share figures weight each window up to its population. Open PRs are excluded (open_now records how many PRs created that month were still open at run time).`,
-	fields: 'Per PR: number, url, createdAt, mergedAt, closedAt, state, headRefName, authorAssociation, author login + __typename, title, full body, up to 15 labels, last commit message. Detection runs on the full body; only samples keep a 500-char snippet.',
-	signals: {
-		a_bot_author: 'Author is a Bot account of an AI coding agent (copilot-swe-agent, devin-ai-integration, google-labs-jules, claude, cursor, chatgpt-codex-connector, openhands, sweep-ai, coderabbitai, codegen-sh, seer-by-sentry, amazon-q-developer, factory-droid, ...). Strict.',
-		b_footer: 'Agent footer line in body or last commit: "Generated with [Claude Code]", "🤖 Generated with/by ...", "Made with Cursor", line-start "This PR was generated/written/created by|with <AI tool>", "PR created automatically by Jules", "Link to Devin run". Excludes Copilot description summaries ("Generated by Copilot at <sha>") and Cursor Bugbot notes. Strict.',
-		b_agent_link: 'Link to an agent task/session page (chatgpt.com/codex/tasks, cursor.com/background-agent, app.devin.ai/sessions, jules.google.com/task, claude.ai/code/session_, app.all-hands.dev, ampcode.com/threads, app.coderabbit.ai/code/tasks) or the Copilot coding agent marker. Strict.',
-		b_trailer: 'Line-start trailer naming an AI tool: Co-authored-by: Claude/Codex/Cursor Agent/Devin/Jules/OpenHands/aider/Gemini/..., Assisted-by:/Generated-by:/Written-by: <AI>, AI-assisted: <not no>, or an "aider: " commit prefix. Strict.',
-		c_label: 'Label that says the PR is AI-made (ai-generated, llm-assisted, ai-slop, vibe-coded, copilot-agent, ...). Strict. Generic topic labels (ai, llm, agent, copilot) are counted separately as label_generic and never count as a signal, since AI repos use them for components.',
-		d_disclosure: 'Explicit AI-disclosure section (heading or "AI disclosure:/AI usage:/Use of AI" line) whose answer says AI was used (names a tool or says used/generated/assisted, not negated; for checkboxes, a checked box saying so). Strict. "disclosure" counts every section found by verdict: yes / no / mixed / unclear (unfilled template).',
-		b_copilot_coauthor: 'Co-authored-by: Copilot. Broad only: GitHub adds this when a human accepts a Copilot review suggestion.',
-		d_first_person: 'Line-start first-person statement "I/We used <AI tool> to/for ...". Broad only.',
-		e_branch: 'Head branch starts with an agent product prefix (codex/, cursor/, copilot/, devin/, claude/, jules/, openhands/). Broad only: humans use these too.',
+	prs: `GraphQL search 'repo:X is:pr is:closed created:<range> sort:created-asc' per calendar month. Months with <= ${MONTH_CAP} closed PRs are read in full. Larger months ('capped') are sampled: the first ${PAGE} PRs by creation time in each of three windows (days 1-10, 11-20, 21-end); 'windows' gives each window's population and counts, and the *_est / share figures weight each window up to its population. Open PRs are excluded (open_now = PRs created that month still open at run time).`,
+	fields: 'Per PR: number, url, createdAt, mergedAt, closedAt, state, headRefName, authorAssociation, author login + __typename, title, full body, up to 15 labels, last commit message and author. Detection runs on the full body; only samples keep a 500-char snippet.',
+	signals_main: {
+		_source: 'The Agent Developer Survey detector list (github_signals.py, AGENTS/VALIDATION dicts, github.com/Rhys-Lindmark/agent-dev-survey), as given on 2026-12-16; recompute from the hits file when it ships its final list.',
+		claude_code: 'Body contains "Generated with Claude Code" (also the markdown-link form "Generated with [Claude Code]").',
+		codex: 'Head branch starts with codex/ AND the body lacks "Generated with Claude Code". Survey-measured precision 50-93%.',
+		copilot: 'Author is the copilot-swe-agent app (GraphQL login copilot-swe-agent / Copilot, type Bot).',
+		devin: 'Author is the devin-ai-integration app.',
+		cursor: 'Author is the cursor app.',
 	},
-	agent_definition: 'agent = any strict signal. agent_broad = any signal including broad-only ones. dep_bot = not agent and the author is any other Bot account or a *bot/*-robot user (dependabot, renovate, pre-commit-ci, github-actions, release/translation bots); shares exclude dep_bot from the denominator.',
+	signals_recorded: {
+		codex_hp: 'Codex high-precision subset, recorded separately (not added to codex): PR author is the chatgpt-codex-connector app, or the last commit author is Codex. GraphQL exposes no viaApp/performed_via_github_app for PRs, so that check is skipped.',
+		codex_link: 'Body links chatgpt.com/codex/tasks. The survey counts this only before Oct 2025, so it is outside this window: recorded only.',
+		lc_branch_copilot: 'Low-confidence (survey): copilot/ branch (many do not come through the app).', lc_branch_cursor: 'Low-confidence (survey): cursor/ branch.', lc_branch_claude: 'Low-confidence (survey): claude/ branch.',
+		'lc_coauthor_<tool>': 'Low-confidence (survey): line-start Co-authored-by trailer naming Claude, Copilot, Codex, Cursor, Aider, Gemini, Amp, OpenCode or Factory, in the body or last commit. Note: GitHub adds "Co-authored-by: Copilot" when a human accepts a Copilot review suggestion.',
+		lc_label: 'Low-confidence (survey): a label saying the PR is AI-made (ai-generated, llm-assisted, ai-slop, "Code agent slop", vibe-coded, ...). Generic topic labels (ai, llm, agent, copilot) are only counted in label_generic, since AI repos use them for components.',
+		x_bot_other: 'Extra: author is another AI-agent Bot (claude, chatgpt-codex-connector, google-labs-jules, openhands, sweep-ai, coderabbitai, codegen-sh, seer-by-sentry, amazon-q-developer, factory-droid, ...).',
+		x_footer: 'Extra: line-anchored footer naming an AI tool ("🤖 Generated with ...", "Made with Cursor", "This PR was generated/written/authored by|with <AI tool>", "PR created automatically by Jules", "Link to Devin run"). Excludes Copilot description summaries ("Generated by Copilot at <sha>") and Cursor Bugbot review notes.',
+		x_agent_link: 'Extra: link to an agent task/session page (chatgpt.com/codex/tasks, cursor.com/background-agent, app.devin.ai/sessions, jules.google.com/task, claude.ai/code/session_, app.all-hands.dev, ampcode.com/threads, app.coderabbit.ai/code/tasks) or Copilot\'s PR marker.',
+		x_trailer: 'Extra: Assisted-by:/Generated-by:/Written-by: <AI>, "AI-assisted: <not no>", "aider: " commit prefix, or Co-authored-by naming an AI tool outside the survey list (Devin, OpenHands, Jules, Kiro, ...).',
+		x_disclosure: 'Extra: an explicit AI-disclosure section (heading or "AI disclosure:/AI usage:/Use of AI/Was generative AI tooling used" line) whose answer says AI was used. "disclosure" counts every section found by verdict: yes / no / mixed / unclear (e.g. unfilled template).',
+		x_first_person: 'Extra, weak: line-start "I/We used <AI tool> to/for ...".',
+		x_branch_other: 'Extra, weak: devin/, jules/, openhands/, coderabbit/, sweep/, ... branch.',
+	},
+	tiers: 'agent = any main detector (the headline). agent_ext = main OR any lc_* OR x_bot_other/x_footer/x_agent_link/x_trailer/x_disclosure (a wider, lower-precision count). agent_broad = any signal at all. dep_bot = no agent_ext marker and the author is any other Bot or a *bot/*-robot user (dependabot, renovate, pre-commit-ci, github-actions, release/translation bots); shares exclude dep_bot from the denominator. agent_by_signal counts every signal that fired on any PR in the month (whatever the tier); sole_signal counts PRs flagged by exactly one main detector.',
+	tool_names: 'agent_by_tool counts marker PRs by main detector (claude, codex, copilot, devin, cursor). ext_by_tool attributes agent_ext PRs by tool names found in the evidence. Jules is counted in totals but grouped under "other", not broken out.',
+	hits_file: 'data/ai-prs-hits.jsonl.gz: one JSON line per PR read with any raw hit (any signal, an AI-ish label, a non-dependency Bot author, an AI-product branch prefix, or a body/commit line mentioning an AI tool, a trailer or "AI"). Fields: repo, n, m (month), state, created, w (sampling weight: 1, or window population / PRs read), author, type, assoc, branch, labels (AI-ish only), signals, disclosure verdict, dep_bot, hits (each signal\'s matched text), lines (up to 6 matching lines from the comment/code-stripped body and last commit message). PRs not in the file had no hit; totals per month come from prs_by_month.',
 	weighting: 'Shares in summary.monthly are pooled over repos with sampled months weighted to their populations, so busy repos weigh more; repo_median/mean_share_pct give each repo (>= 10 non-bot PRs that month) equal weight.',
-	samples: `sample_flagged: ${SAMPLE_N} PRs drawn uniformly from all agent-flagged PRs read. sample_unflagged: ${SAMPLE_N} drawn uniformly from all non-bot PRs not flagged by a strict signal (they may carry broad-only signals). Seed ${SEED}.`,
+	samples: `sample_flagged: ${SAMPLE_N} PRs drawn uniformly from all marker PRs read. sample_unflagged: ${SAMPLE_N} drawn uniformly from all non-bot PRs without a main marker (they may carry lower-tier signals). sample_ext_only: 40 PRs with an agent_ext marker but no main marker. Seed ${SEED}.`,
 };
 
 // =====================================================================================
@@ -886,25 +1004,31 @@ async function main() {
 	const { out, perRepo } = build(results, selection, months, apiTotals);
 	mkdirSync(dirname(OUT), { recursive: true });
 	writeFileSync(OUT, JSON.stringify(out));
+	writeFileSync(HITS_OUT, gzipSync(results.flatMap((r) => r.hits || []).map((h) => JSON.stringify(h)).join('\n') + '\n'));
 	writeFileSync(join(CACHE, 'per-repo.json'), JSON.stringify(perRepo, null, 1));
-	report(out, perRepo);
+	report(out);
 }
 
-function report(out, perRepo) {
+function report(out) {
 	const s = out.summary;
 	const p = (...a) => console.log(...a);
-	p(`\nAI-agent PRs in popular OSS repos, ${out.window.from} .. ${out.window.to}`);
-	p(`Repos: ${s.repos_sampled}; PRs read: ${s.prs_read} (est. ${s.prs_closed_est} closed PRs in population); ${s.repo_months_capped} repo-months sampled at ${MONTH_CAP}/month in ${s.repos_capped} repos`);
-	p(`Agent (strict) PRs read: ${s.agent_prs_read}; broad: ${s.agent_broad_prs_read}; dependency/automation bots: ${s.dep_bot_prs_read}\n`);
-	p('month    read   agent%  broad%  unweighted%  repo-median%  repo-mean%');
-	for (const m of s.monthly) p(`${m.month}  ${String(m.prs_read).padStart(5)}  ${String(m.agent_share_pct).padStart(6)}  ${String(m.agent_broad_share_pct).padStart(6)}  ${String(m.unweighted_sample_share_pct).padStart(11)}  ${String(m.repo_median_share_pct).padStart(12)}  ${String(m.repo_mean_share_pct).padStart(10)}`);
-	p('\nTop 15 repos by agent share (>= 50 PRs read):');
-	for (const r of s.top15_by_agent_share) p(`  ${r.repo.padEnd(40)} ${String(r.agent_share_pct).padStart(5)}%  last3 ${String(r.last3_share_pct).padStart(5)}%  (${r.agent_est}/${r.non_bot_est} non-bot, top signal ${r.top_signal}, tool ${r.top_tool})`);
-	p('\nMerge rate:', JSON.stringify(s.merge_rate));
+	const f = (x, n) => String(x ?? '-').padStart(n);
+	p(`\nPRs with an AI-tool marker (lower bound) in popular OSS repos, ${out.window.from} .. ${out.window.to}`);
+	p(`Repos: ${s.repos_sampled}; PRs read: ${s.prs_read} (est. ${s.prs_closed_est} closed PRs); ${s.repo_months_capped} repo-months sampled at ${MONTH_CAP}/month in ${s.repos_capped} repos`);
+	p(`Marker PRs read: ${s.marker_prs_read}; ext tier: ${s.ext_prs_read}; any signal: ${s.broad_prs_read}; dependency/automation bots: ${s.dep_bot_prs_read}\n`);
+	p(`month     read  marker%  ${MAIN.map((k) => k.padStart(11)).join('')}    ext%  broad%  unwtd%  repo-med%  repo-mean%`);
+	for (const m of s.monthly) p(`${m.month}  ${f(m.prs_read, 6)}  ${f(m.marker_share_pct, 7)}  ${MAIN.map((k) => f(m.by_detector_pct[k], 11)).join('')}  ${f(m.ext_share_pct, 6)}  ${f(m.broad_share_pct, 6)}  ${f(m.unweighted_sample_share_pct, 6)}  ${f(m.repo_median_share_pct, 9)}  ${f(m.repo_mean_share_pct, 10)}`);
+	p('\nTop 15 repos by marker share (>= 50 PRs read):');
+	for (const r of s.top15_by_marker_share) p(`  ${r.repo.padEnd(42)} ${f(r.marker_share_pct, 5)}%  last3 ${f(r.last3_share_pct, 5)}%  ext ${f(r.ext_share_pct, 5)}%  (${r.marker_est}/${r.non_bot_est} non-bot) ${JSON.stringify(r.by_detector)}`);
+	p('\nTop 15 repos by ext-tier share:');
+	for (const r of s.top15_by_ext_share) p(`  ${r.repo.padEnd(42)} ext ${f(r.ext_share_pct, 5)}%  marker ${f(r.marker_share_pct, 5)}%  (${r.non_bot_est} non-bot)`);
+	p('\nMerge rate:', JSON.stringify(s.merge_rate, null, 1));
 	p('By ecosystem:', JSON.stringify(s.by_ecosystem));
-	p('Signals on flagged PRs:', JSON.stringify(s.signals_on_flagged_prs));
-	p('Sole signal:', JSON.stringify(s.sole_signal_counts));
-	p('Tools:', JSON.stringify(s.tools_on_agent_prs));
+	p('Signal counts:', JSON.stringify(s.signal_counts));
+	p('Sole main signal:', JSON.stringify(s.sole_main_signal_counts));
+	p('Robustness:', JSON.stringify(s.robustness));
+	p('Branch prefixes (all PRs read):', JSON.stringify(s.branch_prefix_prs));
+	p('Marker PRs by tool:', JSON.stringify(s.marker_prs_by_tool), ' ext by tool:', JSON.stringify(s.ext_prs_by_tool));
 	p('Disclosure sections:', JSON.stringify(s.disclosure_sections), 'generic AI labels:', s.generic_ai_label_prs);
 	p('First-time contributors:', JSON.stringify(s.first_time_contributor_share));
 	p('API:', JSON.stringify(s.api));

@@ -1,114 +1,6 @@
 {
 	"_about": "Per-task triage by deepseek/deepseek-v4.1-flash-1017 from each issue's title, labels and body (cached by updatedAt). kind: bug | feature | question | umbrella | other. repro: concrete (exact steps or a failing input) | partial | none. needs: hardware or OS needed beyond an ordinary Mac or Linux machine, or null. awaiting: waiting on the reporter, triage, a decision or another PR. taken: someone said in a comment they're on it. resolved: a comment says it's fixed or a duplicate. external_file: only reproducible from a file behind an outside link. wrong_repo: the fix belongs in another repository. Written by scripts/triage.mjs.",
 	"tasks": {
-		"storytold/deckcraft#2978": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": true,
-			"wrong_repo": false,
-			"summary": "PPT files render incorrectly; sample slide only via Google Drive link.",
-			"updated": "2026-12-14T04:05:15Z"
-		},
-		"storytold/deckcraft#2789": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Rotated video plays unrotated during playback; paint_frame ignores shape rotation.",
-			"updated": "2026-12-14T06:05:14Z"
-		},
-		"storytold/deckcraft#2169": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Presenter View disconnects when audience tab hidden because rAF stops.",
-			"updated": "2026-12-14T07:13:59Z"
-		},
-		"storytold/deckcraft#2947": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Chart design edits (color, format) have no effect on chart.",
-			"updated": "2026-12-16T22:39:33Z"
-		},
-		"storytold/gridcraft#5313": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "Windows 11",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Hyperlinks in column open inconsistently and browser permission prompt repeats each click.",
-			"updated": "2026-12-10T15:33:51Z"
-		},
-		"storytold/gridcraft#5238": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "Windows",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Ctrl+S on Excel file opens Windows save dialog instead of saving existing path",
-			"updated": "2026-12-08T04:13:51Z"
-		},
-		"storytold/deckcraft#2929": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": true,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Standing install-location notice schedules 500ms repaints; already fixed on main.",
-			"updated": "2026-12-13T15:16:25Z"
-		},
-		"storytold/deckcraft#2526": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Animation pane selection, editing, and deletion affect all animations and element.",
-			"updated": "2026-12-10T14:13:20Z"
-		},
-		"storytold/deckcraft#1652": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Text rendering broken across DeckCraft UI on Fedora GNOME; screenshot attached.",
-			"updated": "2026-11-30T12:27:27Z"
-		},
 		"invoke-ai/InvokeAI#5606": {
 			"kind": "feature",
 			"repro": "none",
@@ -133,18 +25,6 @@
 			"summary": "Add clearer enable/disable or remove control for SDXL refiner model.",
 			"updated": "2024-01-16T20:17:27Z"
 		},
-		"storytold/deckcraft#1995": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Spellchecking 100+ errors causes stutter and crash; awaiting PR #1779 confirmation.",
-			"updated": "2026-11-24T06:41:53Z"
-		},
 		"invoke-ai/InvokeAI#4208": {
 			"kind": "feature",
 			"repro": "partial",
@@ -156,78 +36,6 @@
 			"wrong_repo": false,
 			"summary": "Repurpose Erase Bounding Box to erase masked content in Unified Canvas.",
 			"updated": "2026-10-09T03:44:20Z"
-		},
-		"storytold/deckcraft#2125": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Mouse Over actions saved but not run during slideshow; implement hover execution.",
-			"updated": "2026-12-02T07:20:29Z"
-		},
-		"storytold/deckcraft#1822": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "UI text drops characters after presentation exit; also reported on X11 and empty decks.",
-			"updated": "2026-12-01T05:27:43Z"
-		},
-		"storytold/deckcraft#2936": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Picture bullets and rotated chart category labels not rendered correctly.",
-			"updated": "2026-12-14T04:05:01Z"
-		},
-		"storytold/deckcraft#2934": {
-			"kind": "umbrella",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Web 0.20 missing fonts/Arabic rendering, diagram insert menu, RTL/LTR controls.",
-			"updated": "2026-12-14T04:05:00Z"
-		},
-		"storytold/deckcraft#3038": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": "Wayland desktop",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Pinch-to-zoom fails with touchpad on Linux Wayland; needs Wayland testing.",
-			"updated": "2026-12-14T23:07:57Z"
-		},
-		"storytold/deckcraft#2752": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Save and Save As do nothing in DeckCraft 0.20.0 on Fedora.",
-			"updated": "2026-12-07T00:12:44Z"
 		},
 		"libgit2/pygit2#832": {
 			"kind": "bug",
@@ -768,18 +576,6 @@
 			"wrong_repo": false,
 			"summary": "Outline Client icon shows grey borders on macOS 26 Tahoe; Manager unaffected.",
 			"updated": "2025-12-18T23:50:39Z"
-		},
-		"storytold/gridcraft#4446": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Black-and-white print setting lost in PDF export and XLSX save.",
-			"updated": "2026-12-07T20:42:11Z"
 		},
 		"OutlineFoundation/outline-apps#1093": {
 			"kind": "bug",

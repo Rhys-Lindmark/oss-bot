@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T23:06:07.930Z",
+	"generated": "2026-12-16T23:28:12.655Z",
 	"repos": [
 		{
 			"repo": "qpdf/qpdf",
@@ -42,85 +42,6 @@
 			"score": 97
 		},
 		{
-			"repo": "storytold/gridcraft",
-			"url": "https://github.com/storytold/gridcraft",
-			"description": "GridCraft: an open-source, clean-room spreadsheet in pure Rust. By ArtCraft.",
-			"area": "Creative tools",
-			"language": "Rust",
-			"license": "Apache-2.0",
-			"stars": 8215,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 14,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
-			"oracle_strength": 3,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.98,
-			"median_merge_days": 3,
-			"task_labels": [
-				"bug"
-			],
-			"open_tasks": 3,
-			"crowding": {
-				"issues_checked": 25,
-				"with_2plus_prs": 6,
-				"share_2plus_prs": 0.24,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 96
-		},
-		{
-			"repo": "storytold/deckcraft",
-			"url": "https://github.com/storytold/deckcraft",
-			"description": "DeckCraft: presentations and slide shows; an open-source, clean-room presentation app in pure Rust. Part of the ArtCraft Crafting Apps.",
-			"area": "Creative tools",
-			"language": "Rust",
-			"license": "Apache-2.0",
-			"stars": 5194,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 15,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "Rust compiler + cargo test",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.97,
-			"median_merge_days": 0.2,
-			"task_labels": [
-				"bug",
-				"bugfix"
-			],
-			"open_tasks": 14,
-			"crowding": {
-				"issues_checked": 45,
-				"with_2plus_prs": 9,
-				"share_2plus_prs": 0.2,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 96
-		},
-		{
 			"repo": "OutlineFoundation/outline-apps",
 			"url": "https://github.com/OutlineFoundation/outline-apps",
 			"description": "Outline Client and Manager. Outline Manager makes it easy to create your own VPN server. Outline Client lets you share access to your VPN with anyone in your network, giving them access to the free and open internet.",
@@ -129,7 +50,7 @@
 			"license": "Apache-2.0",
 			"stars": 9308,
 			"archived": false,
-			"pushed_days_ago": 0,
+			"pushed_days_ago": 1,
 			"ci_workflows": 7,
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
@@ -310,7 +231,7 @@
 			"area": "Security",
 			"language": "C",
 			"license": "LGPL-2.1",
-			"stars": 3145,
+			"stars": 3144,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 15,
@@ -577,7 +498,7 @@
 			"area": "Developer infrastructure",
 			"language": "TypeScript",
 			"license": "NOASSERTION",
-			"stars": 15215,
+			"stars": 15214,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 6,
@@ -758,6 +679,45 @@
 			"score": 76
 		},
 		{
+			"repo": "storytold/gridcraft",
+			"url": "https://github.com/storytold/gridcraft",
+			"description": "GridCraft: an open-source, clean-room spreadsheet in pure Rust. By ArtCraft.",
+			"area": "Creative tools",
+			"language": "Rust",
+			"license": "Apache-2.0",
+			"stars": 8215,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 14,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": "Craft house rule 15: \"No agent attribution. A pull request does not say an agent wrote it.\" OSS Bot PRs always disclose, so it skips these.",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"oracle_strength": 3,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.98,
+			"median_merge_days": 3,
+			"task_labels": [
+				"bug"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 25,
+				"with_2plus_prs": 6,
+				"share_2plus_prs": 0.24,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 73
+		},
+		{
 			"repo": "invoke-ai/InvokeAI",
 			"url": "https://github.com/invoke-ai/InvokeAI",
 			"description": "Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.",
@@ -780,7 +740,7 @@
 			"oracle": "pytest + frontend tests",
 			"oracle_strength": 1,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.23,
+			"outside_merged_share": 0.22,
 			"median_merge_days": 4.9,
 			"task_labels": [
 				"good first issue",
@@ -788,7 +748,7 @@
 			],
 			"open_tasks": 7,
 			"crowding": {
-				"issues_checked": 25,
+				"issues_checked": 22,
 				"with_2plus_prs": 0,
 				"share_2plus_prs": 0,
 				"ai_flagged_prs": 0
@@ -876,7 +836,7 @@
 			"area": "Dev tools",
 			"language": "Dart",
 			"license": "BSD-3-Clause",
-			"stars": 181644,
+			"stars": 181642,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 26,
@@ -976,6 +936,46 @@
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 67
+		},
+		{
+			"repo": "storytold/deckcraft",
+			"url": "https://github.com/storytold/deckcraft",
+			"description": "DeckCraft: presentations and slide shows; an open-source, clean-room presentation app in pure Rust. Part of the ArtCraft Crafting Apps.",
+			"area": "Creative tools",
+			"language": "Rust",
+			"license": "Apache-2.0",
+			"stars": 5194,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 15,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": "Craft house rule 15: \"No agent attribution. A pull request does not say an agent wrote it.\" OSS Bot PRs always disclose, so it skips these.",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "Rust compiler + cargo test",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.97,
+			"median_merge_days": 0.2,
+			"task_labels": [
+				"bug",
+				"bugfix"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 45,
+				"with_2plus_prs": 9,
+				"share_2plus_prs": 0.2,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 66
 		},
 		{
 			"repo": "aaif-goose/goose",
@@ -1097,7 +1097,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "Apache-2.0",
-			"stars": 169915,
+			"stars": 169916,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 65,
@@ -1115,42 +1115,6 @@
 			"merged_prs_120d": 60,
 			"outside_merged_share": 0.63,
 			"median_merge_days": 5.2,
-			"task_labels": [],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 0,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 64
-		},
-		{
-			"repo": "go-gitea/gitea",
-			"url": "https://github.com/go-gitea/gitea",
-			"description": "Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD",
-			"area": "Dev tools",
-			"language": "Go",
-			"license": "MIT",
-			"stars": 59669,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 18,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI-assisted PRs welcome if clearly disclosed, reviewed, tested, and you can defend them. AI may help draft issues and PRs. Undisclosed PRs may be closed.",
-			"policy_source": "https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md#ai-contribution-policy",
-			"human_step": "Review replies and discussion can't come from AI alone (CONTRIBUTING item 5).",
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "go test unit + sqlite integration, lint",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.48,
-			"median_merge_days": 1.8,
 			"task_labels": [],
 			"open_tasks": 0,
 			"crowding": {
@@ -1198,6 +1162,42 @@
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 64
+		},
+		{
+			"repo": "go-gitea/gitea",
+			"url": "https://github.com/go-gitea/gitea",
+			"description": "Git with a cup of tea! Painless self-hosted all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD",
+			"area": "Dev tools",
+			"language": "Go",
+			"license": "MIT",
+			"stars": 59669,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 18,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AI-assisted PRs welcome if clearly disclosed, reviewed, tested, and you can defend them. AI may help draft issues and PRs. Undisclosed PRs may be closed.",
+			"policy_source": "https://github.com/go-gitea/gitea/blob/main/CONTRIBUTING.md#ai-contribution-policy",
+			"human_step": "Review replies and discussion can't come from AI alone (CONTRIBUTING item 5).",
+			"agent_files": [
+				"AGENTS.md"
+			],
+			"oracle": "go test unit + sqlite integration, lint",
+			"oracle_strength": 2,
+			"merged_prs_120d": 58,
+			"outside_merged_share": 0.45,
+			"median_merge_days": 1.8,
+			"task_labels": [],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 0,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 63
 		},
 		{
 			"repo": "cloudnative-pg/cloudnative-pg",
@@ -1322,7 +1322,7 @@
 			"area": "Rust",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 13345,
+			"stars": 13346,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 16,
@@ -1462,7 +1462,7 @@
 			"area": "AI infrastructure",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 16470,
+			"stars": 16471,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 9,
@@ -1579,7 +1579,7 @@
 			"license": "Apache-2.0",
 			"stars": 1073,
 			"archived": false,
-			"pushed_days_ago": 0,
+			"pushed_days_ago": 1,
 			"ci_workflows": 5,
 			"policy": "unstated",
 			"policy_guess": null,
@@ -1721,53 +1721,13 @@
 			"score": 51
 		},
 		{
-			"repo": "JuliaLang/julia",
-			"url": "https://github.com/JuliaLang/julia",
-			"description": "The Julia Programming Language",
-			"area": "Measurable",
-			"language": "Julia",
-			"license": "MIT",
-			"stars": 49334,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 6,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Disclose substantive AI contributions; Assisted-by: <tool> (<model>) trailer; the human opens the PR after reviewing it.",
-			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
-			"human_step": "The human opens the PR after reviewing it",
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "make test-<suite> (heavy build)",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.42,
-			"median_merge_days": 0.4,
-			"task_labels": [
-				"good first issue",
-				"help wanted"
-			],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 42,
-				"with_2plus_prs": 17,
-				"share_2plus_prs": 0.4,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 51
-		},
-		{
 			"repo": "ggml-org/llama.cpp",
 			"url": "https://github.com/ggml-org/llama.cpp",
 			"description": "LLM inference in C/C++",
 			"area": "AI infrastructure",
 			"language": "C++",
 			"license": "MIT",
-			"stars": 139441,
+			"stars": 139442,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 69,
@@ -1793,6 +1753,46 @@
 				"issues_checked": 35,
 				"with_2plus_prs": 8,
 				"share_2plus_prs": 0.23,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 50
+		},
+		{
+			"repo": "JuliaLang/julia",
+			"url": "https://github.com/JuliaLang/julia",
+			"description": "The Julia Programming Language",
+			"area": "Measurable",
+			"language": "Julia",
+			"license": "MIT",
+			"stars": 49334,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 6,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Disclose substantive AI contributions; Assisted-by: <tool> (<model>) trailer; the human opens the PR after reviewing it.",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "make test-<suite> (heavy build)",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.4,
+			"median_merge_days": 0.4,
+			"task_labels": [
+				"good first issue",
+				"help wanted"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 42,
+				"with_2plus_prs": 17,
+				"share_2plus_prs": 0.4,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
@@ -1947,53 +1947,13 @@
 			"score": 46
 		},
 		{
-			"repo": "storytold/artcraft",
-			"url": "https://github.com/storytold/artcraft",
-			"description": "ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
-			"area": "Creative tools",
-			"language": "Rust",
-			"license": "Apache-2.0",
-			"stars": 43832,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 8,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Shared Craft standards say PRs may come from a person or an agent. Claim the issue in a comment, one issue per PR, tests, clean-room (never read GPL code), ask the operator before irreversible steps.",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "Rust compiler + cargo test",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.32,
-			"median_merge_days": 0.4,
-			"task_labels": [
-				"help wanted",
-				"bug"
-			],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 26,
-				"with_2plus_prs": 2,
-				"share_2plus_prs": 0.08,
-				"ai_flagged_prs": 0
-			},
-			"saturated": true,
-			"saturated_reason": "Saturated in practice: it's the issue tracker for the whole Craft suite, and every in-repo bug checked on 2026-12-15 already had an open PR (often same-day), a live claim, or 2+ closed PRs.",
-			"score": 44
-		},
-		{
 			"repo": "godotengine/godot",
 			"url": "https://github.com/godotengine/godot",
 			"description": "Godot Engine – Multi-platform 2D and 3D game engine",
 			"area": "Creative tools",
 			"language": "C++",
 			"license": "MIT",
-			"stars": 122280,
+			"stars": 122281,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 9,
@@ -2067,7 +2027,7 @@
 			"license": "GPL-3.0",
 			"stars": 11044,
 			"archived": false,
-			"pushed_days_ago": 0,
+			"pushed_days_ago": 1,
 			"ci_workflows": 1,
 			"policy": "unstated",
 			"policy_guess": null,
@@ -2251,7 +2211,7 @@
 			"area": "AI infrastructure",
 			"language": "Go",
 			"license": "MIT",
-			"stars": 190398,
+			"stars": 190400,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 9,
@@ -2284,13 +2244,53 @@
 			"score": 27
 		},
 		{
+			"repo": "storytold/artcraft",
+			"url": "https://github.com/storytold/artcraft",
+			"description": "ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
+			"area": "Creative tools",
+			"language": "Rust",
+			"license": "Apache-2.0",
+			"stars": 43834,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 8,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Shared Craft standards say PRs may come from a person or an agent. Claim the issue in a comment, one issue per PR, tests, clean-room (never read GPL code), ask the operator before irreversible steps.",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": "Craft house rule 15: \"No agent attribution. A pull request does not say an agent wrote it.\" OSS Bot PRs always disclose, so it skips these.",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "Rust compiler + cargo test",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.32,
+			"median_merge_days": 0.4,
+			"task_labels": [
+				"help wanted",
+				"bug"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 26,
+				"with_2plus_prs": 2,
+				"share_2plus_prs": 0.08,
+				"ai_flagged_prs": 0
+			},
+			"saturated": true,
+			"saturated_reason": "Saturated in practice: it's the issue tracker for the whole Craft suite, and every in-repo bug checked on 2026-12-15 already had an open PR (often same-day), a live claim, or 2+ closed PRs.",
+			"score": 24
+		},
+		{
 			"repo": "Comfy-Org/ComfyUI",
 			"url": "https://github.com/Comfy-Org/ComfyUI",
 			"description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
 			"area": "Creative tools",
 			"language": "Python",
 			"license": "GPL-3.0",
-			"stars": 151618,
+			"stars": 151619,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 29,
@@ -2576,7 +2576,7 @@
 			"oracle": "make verify, make test, integration tests",
 			"oracle_strength": 2,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.65,
+			"outside_merged_share": 0.67,
 			"median_merge_days": 21.3,
 			"task_labels": [
 				"good first issue",
@@ -2643,7 +2643,7 @@
 			"license": "NOASSERTION",
 			"stars": 13934,
 			"archived": false,
-			"pushed_days_ago": 1,
+			"pushed_days_ago": 0,
 			"ci_workflows": 7,
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
@@ -2696,7 +2696,7 @@
 			"oracle": "pytest unit tests, mypy, static checks",
 			"oracle_strength": 2,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.68,
+			"outside_merged_share": 0.7,
 			"median_merge_days": 7.9,
 			"task_labels": [
 				"good first issue"
@@ -2719,7 +2719,7 @@
 			"area": "Creative tools",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 28269,
+			"stars": 28270,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 10,
@@ -2770,7 +2770,7 @@
 			"oracle_strength": 2,
 			"merged_prs_120d": 60,
 			"outside_merged_share": 1,
-			"median_merge_days": 3,
+			"median_merge_days": 3.1,
 			"task_labels": [
 				"D-Straightforward"
 			],
@@ -2923,7 +2923,7 @@
 			"oracle": "Snapshot tests; parity with existing linters",
 			"oracle_strength": 3,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.47,
+			"outside_merged_share": 0.48,
 			"median_merge_days": 1,
 			"task_labels": [
 				"help wanted"
@@ -2946,7 +2946,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "Apache-2.0",
-			"stars": 98962,
+			"stars": 98963,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 25,
@@ -2963,7 +2963,7 @@
 			"oracle_strength": 1,
 			"merged_prs_120d": 60,
 			"outside_merged_share": 0.77,
-			"median_merge_days": 6.2,
+			"median_merge_days": 7,
 			"task_labels": [
 				"good first issue",
 				"help wanted"

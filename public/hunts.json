@@ -197,6 +197,20 @@
 				"total": 14971965,
 				"estimate": false
 			}
+		},
+		{
+			"name": "deckcraft #2947: Shape Fill on a chart (fixed locally, not posted)",
+			"repo": "storytold/deckcraft",
+			"date": "2026-12-16",
+			"outcome": "Fix and test done (729 engine tests passed), but Craft house rule 15 bans saying an agent wrote a PR, and OSS Bot PRs always disclose. Claim released with the root cause on the issue; Craft repos moved out of the queue.",
+			"tokens": {
+				"input": 176,
+				"cache_write": 149735,
+				"cache_read": 11845003,
+				"output": 31074,
+				"total": 12025988,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {

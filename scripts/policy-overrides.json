@@ -100,7 +100,10 @@
 			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"audited": "2026-12-16",
-			"autonomous_ok": true
+			"autonomous_ok": false,
+			"human_step": "Craft house rule 15: \"No agent attribution. A pull request does not say an agent wrote it.\" OSS Bot PRs always disclose, so it skips these.",
+			"human_step_kind": "no-disclosure",
+			"human_step_source": "https://github.com/storytold/craft-contrib/blob/main/standards/house-rules-core.md"
 		},
 		"storytold/gridcraft": {
 			"policy": "accepts-ai-prs",
@@ -108,7 +111,10 @@
 			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"audited": "2026-12-16",
-			"autonomous_ok": true
+			"autonomous_ok": false,
+			"human_step": "Craft house rule 15: \"No agent attribution. A pull request does not say an agent wrote it.\" OSS Bot PRs always disclose, so it skips these.",
+			"human_step_kind": "no-disclosure",
+			"human_step_source": "https://github.com/storytold/craft-contrib/blob/main/standards/house-rules-core.md"
 		},
 		"storytold/deckcraft": {
 			"policy": "accepts-ai-prs",
@@ -116,7 +122,10 @@
 			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"audited": "2026-12-16",
-			"autonomous_ok": true
+			"autonomous_ok": false,
+			"human_step": "Craft house rule 15: \"No agent attribution. A pull request does not say an agent wrote it.\" OSS Bot PRs always disclose, so it skips these.",
+			"human_step_kind": "no-disclosure",
+			"human_step_source": "https://github.com/storytold/craft-contrib/blob/main/standards/house-rules-core.md"
 		},
 		"ggml-org/llama.cpp": {
 			"policy": "accepts-ai-prs",
