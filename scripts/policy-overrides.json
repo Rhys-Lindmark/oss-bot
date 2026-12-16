@@ -338,7 +338,9 @@
 		"pyinfra-dev/pyinfra": {
 			"policy": "accepts-ai-prs",
 			"note": "Ghostty-style: disclose tool and extent; human must fully understand the code; AI text reviewed and edited by a human; no AI media.",
-			"source": "https://github.com/pyinfra-dev/pyinfra/blob/3.x/AI_POLICY.md"
+			"source": "https://github.com/pyinfra-dev/pyinfra/blob/3.x/AI_POLICY.md",
+			"human_step": "AI_POLICY.md: the human-in-the-loop must fully understand all code, and AI-written issue and PR text must be reviewed and edited by a human.",
+			"human_step_kind": "human-owns"
 		},
 		"n0-computer/iroh": {
 			"policy": "accepts-ai-prs",

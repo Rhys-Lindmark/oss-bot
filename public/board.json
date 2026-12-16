@@ -1,24 +1,24 @@
 {
-	"refreshed": "2026-12-16T18:22:08.056Z",
+	"refreshed": "2026-12-16T18:23:25.677Z",
 	"queue_generated": "2026-12-16T18:18:21.683Z",
 	"tasks_in_queue": 120,
-	"ready_tasks": 20,
-	"repos_covered": 6,
-	"est_hours_open": 62,
+	"ready_tasks": 17,
+	"repos_covered": 5,
+	"est_hours_open": 50,
 	"claimed": 0,
 	"prs_opened": 4,
 	"prs_merged": 2,
 	"by_platform": {
-		"any": 18,
+		"any": 15,
 		"Linux": 2
 	},
 	"dropped_by_triage": {
 		"waiting on a decision, the reporter or another PR": 20,
 		"repro file behind an outside link": 2,
-		"needs a special machine": 16,
-		"not a bug (feature)": 20,
-		"someone is on it": 5,
-		"already fixed or duplicate": 6,
+		"needs a special machine": 15,
+		"not a bug (feature)": 18,
+		"someone is on it": 3,
+		"already fixed or duplicate": 5,
 		"not a bug (question)": 2
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
@@ -38,34 +38,6 @@
 			"claim": null
 		},
 		{
-			"id": "pyinfra-dev/pyinfra#2174",
-			"repo": "pyinfra-dev/pyinfra",
-			"number": 2174,
-			"title": "uv.pythons: \"3.13\" never matches installed \"3.13.4\", causing re-installation on every run",
-			"url": "https://github.com/pyinfra-dev/pyinfra/issues/2174",
-			"est_hours": 4,
-			"why": "Clear repro steps · test suite · 70% of outside PRs merge in ~3.1 days",
-			"summary": "uv.pythons exact version match fails for minor version, reinstalls Python each run",
-			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/pyinfra-dev/pyinfra/blob/3.x/AI_POLICY.md",
-			"claim": null
-		},
-		{
-			"id": "pyinfra-dev/pyinfra#2073",
-			"repo": "pyinfra-dev/pyinfra",
-			"number": 2073,
-			"title": "iptables.rule fails when nftables mark expressions are present",
-			"url": "https://github.com/pyinfra-dev/pyinfra/issues/2073",
-			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 70% of outside PRs merge in ~3.1 days",
-			"summary": "iptables.rule fails when nftables ruleset contains mark expressions",
-			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/pyinfra-dev/pyinfra/blob/3.x/AI_POLICY.md",
-			"claim": null
-		},
-		{
 			"id": "storytold/deckcraft#2169",
 			"repo": "storytold/deckcraft",
 			"number": 2169,
@@ -77,20 +49,6 @@
 			"platform": [],
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"claim": null
-		},
-		{
-			"id": "pyinfra-dev/pyinfra#2028",
-			"repo": "pyinfra-dev/pyinfra",
-			"number": 2028,
-			"title": "`pip.virtualenv` / `pip.venv` / `uv.venv`: `python=` is ignored once the venv exists, so a stale or broken venv is never repaired",
-			"url": "https://github.com/pyinfra-dev/pyinfra/issues/2028",
-			"est_hours": 5,
-			"why": "Clear repro steps · test suite · 70% of outside PRs merge in ~3.1 days",
-			"summary": "python= ignored for existing venvs; stale/broken venv never recreated",
-			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/pyinfra-dev/pyinfra/blob/3.x/AI_POLICY.md",
 			"claim": null
 		},
 		{
@@ -163,6 +121,48 @@
 			"platform": [],
 			"upstream_claim": null,
 			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
+			"claim": null
+		},
+		{
+			"id": "tracel-ai/burn#4302",
+			"repo": "tracel-ai/burn",
+			"number": 4302,
+			"title": "autodiff: memory keeps growing unless tensors are dropped explicitly",
+			"url": "https://github.com/tracel-ai/burn/issues/4302",
+			"est_hours": 4,
+			"why": "Clear repro steps · test suite · 18% of outside PRs merge in ~1.7 days",
+			"summary": "Autodiff memory grows each minibatch iteration unless source tensors explicitly dropped.",
+			"platform": [],
+			"upstream_claim": null,
+			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
+			"claim": null
+		},
+		{
+			"id": "penpot/penpot#8424",
+			"repo": "penpot/penpot",
+			"number": 8424,
+			"title": "bug: Pasting inside just pasted board reverse order of component",
+			"url": "https://github.com/penpot/penpot/issues/8424",
+			"est_hours": 2,
+			"why": "Clear repro steps · test suite · 46% of outside PRs merge in ~1.9 days",
+			"summary": "Pasting a board inside a just-pasted board reverses component order.",
+			"platform": [],
+			"upstream_claim": null,
+			"policy_source": "https://github.com/penpot/penpot/blob/develop/CONTRIBUTING.md#ai-assisted-contributions",
+			"claim": null
+		},
+		{
+			"id": "storytold/deckcraft#2947",
+			"repo": "storytold/deckcraft",
+			"number": 2947,
+			"title": "Edit Chart Design not working",
+			"url": "https://github.com/storytold/deckcraft/issues/2947",
+			"est_hours": 2,
+			"why": "Repro described · test suite · 98% of outside PRs merge in ~0.2 days",
+			"summary": "Chart design edits (color, format) do not update the chart",
+			"platform": [],
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"claim": null
 		}
 	],
