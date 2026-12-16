@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "oss-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/repos.json public/tasks.json public/board.json README.md scripts/task-triage.json scripts/task-triage-jev.json
+          git add public/repos.json public/tasks.json public/board.json README.md scripts/  # the triage caches, including task-triage-jev.json once it exists
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "Rescore from live GitHub data"
           git pull --rebase
