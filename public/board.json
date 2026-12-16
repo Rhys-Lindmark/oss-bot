@@ -1,28 +1,29 @@
 {
-	"refreshed": "2026-12-16T18:57:54.529Z",
-	"queue_generated": "2026-12-16T18:18:21.683Z",
-	"tasks_in_queue": 120,
-	"ready_tasks": 4,
+	"refreshed": "2026-12-16T19:03:05.871Z",
+	"queue_generated": "2026-12-16T19:03:05.085Z",
+	"tasks_in_queue": 28,
+	"ready_tasks": 5,
 	"repos_covered": 1,
-	"est_hours_open": 12,
+	"est_hours_open": 14,
 	"claimed": 0,
 	"prs_opened": 4,
 	"prs_merged": 2,
 	"by_platform": {
-		"any": 2,
+		"any": 3,
 		"Linux": 2
 	},
 	"dropped_by_triage": {
 		"repro file behind an outside link": 1,
 		"waiting on a decision, the reporter or another PR": 4,
 		"someone is on it": 1,
-		"needs a special machine": 6,
+		"needs a special machine": 4,
 		"already fixed or duplicate": 1,
 		"not a bug (feature)": 5
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 22
+		"deepseek": 20,
+		"none": 1
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": null,
@@ -87,6 +88,21 @@
 			"platform": [
 				"linux"
 			],
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/deckcraft#2500",
+			"repo": "storytold/deckcraft",
+			"number": 2500,
+			"title": "OLE preview is matched to its shape by file cNvPr id, which the import can renumber",
+			"url": "https://github.com/storytold/deckcraft/issues/2500",
+			"est_hours": 2,
+			"why": "Not triaged yet · test suite · 98% of outside PRs merge in ~0.2 days",
+			"summary": null,
+			"triaged_by": "none",
+			"platform": [],
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"claim": null
