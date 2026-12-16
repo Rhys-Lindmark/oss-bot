@@ -2,6 +2,11 @@
 	"_about": "Issues that look open but shouldn't be worked: no longer reproduce, already fixed, or otherwise dead. Key: owner/repo#N. Value: why, with evidence.",
 	"tasks": {
 		"pytest-dev/pytest#10307": "No longer happens on current pytest: faulthandler traceback printed in dev mode in all three crash cases tested 2026-12-15; pytest restores the original faulthandler since #11584.",
-		"pytest-dev/pytest#14552": "Already fixed by #14989 and backported in #15034 (confirmed on current pytest 2026-12-15); issue not yet closed."
+		"pytest-dev/pytest#14552": "Already fixed by #14989 and backported in #15034 (confirmed on current pytest 2026-12-15); issue not yet closed.",
+		"storytold/deckcraft#3051": "Covered by open PR #325 (keyboard shortcuts parity), which adds Ctrl+arrow 1 pt nudge without naming the issue. Found by the 2026-12-16 outside check.",
+		"storytold/deckcraft#3039": "Not a bug: the Cameo button is disabled on purpose (camera capture not available yet); open PR #1836 covers the area, and 'Cameo' is another company's feature name, which Craft rule 22 forbids. Found 2026-12-16.",
+		"storytold/gridcraft#3429": "Waiting on the reporter: a maintainer couldn't reproduce it on 2026-12-12 and asked for details.",
+		"apache/kvrocks#3128": "Claimed in an issue comment on 2026-11-08 (a PR, #3141, was closed), and it needs a FreeBSD machine to verify.",
+		"apache/kvrocks#595": "An umbrella issue inviting help with many Redis commands, not one task. Pick a specific command and check it against Redis's source instead."
 	}
 }

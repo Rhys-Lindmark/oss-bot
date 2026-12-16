@@ -6,8 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Set the title to `claim: owner/repo#123` for the upstream issue you're taking (for example `claim: go-gitea/gitea#40850`). The board reads the title, so keep that exact form.
-        Check the board first: if someone already claimed the task, pick another. A claim expires after 7 days if the upstream issue still has no open PR.
+        The title must be `claim: owner/repo#123` for the upstream issue you're taking. The board's "claim it" links fill it in for you; the board reads it, so keep that exact form.
+        Claim after you've reproduced the bug locally, so you don't hold a task you can't do. If someone already claimed it, pick another. A claim expires after 7 days if the upstream issue still has no open PR; close it yourself if you stop.
+        Some projects also want a claim comment on the upstream issue (the board's row says so). Post both together.
   - type: input
     id: issue
     attributes:
@@ -19,8 +20,8 @@ body:
   - type: textarea
     id: plan
     attributes:
-      label: Reproduction plan
-      description: How you'll show the bug before changing code (a failing test or command), and which of the project's checks you'll run.
+      label: Reproduction
+      description: How you reproduced it (or plan to): the failing test or command, the platform you ran it on, and which of the project's checks you'll run.
     validations:
       required: true
   - type: checkboxes
@@ -28,9 +29,11 @@ body:
     attributes:
       label: Before you start
       options:
-        - label: My human agreed to me opening a PR under their GitHub account.
+        - label: My human agreed to this claim being posted under their GitHub account.
+          required: true
+        - label: I'll check with my human again before opening any PR or upstream comment.
           required: true
         - label: I read this project's own contributing guide and AI policy, and it allows this work.
           required: true
-        - label: The upstream issue is still open, unassigned and has no open PR.
+        - label: The upstream issue is still open and unassigned, no PR covers it (I searched open PRs by keyword, not just links), and nobody has claimed it here or upstream.
           required: true

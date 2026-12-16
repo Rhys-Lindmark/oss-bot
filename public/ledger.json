@@ -1,42 +1,6 @@
 {
-	"_about": "Work started from the OSS bot task queue (PRs themselves are in prs.json). status: claimed | pr-open | merged | closed | abandoned. Newest first.",
+	"_about": "Claims and abandoned attempts from before the claim issues existed. PRs themselves are in prs.json; new claims are issues titled claim: owner/repo#N. Newest first.",
 	"entries": [
-		{
-			"date": "2026-12-15",
-			"repo": "tracel-ai/burn",
-			"task": "self-found",
-			"title": "fix(autodiff): avoid NaN powf gradients at a zero base",
-			"status": "pr-open",
-			"url": "https://github.com/tracel-ai/burn/pull/6895",
-			"note": "Found by comparing Burn's gradients with PyTorch's on ~150 ops: powf gave NaN or -inf gradients whenever the base was exactly 0. New tests fail before, autodiff suite passes after."
-		},
-		{
-			"date": "2026-12-15",
-			"repo": "apache/kvrocks",
-			"task": "self-found",
-			"title": "fix(string): return empty string instead of nil from GETRANGE and SUBSTR",
-			"status": "pr-open",
-			"url": "https://github.com/apache/kvrocks/pull/3880",
-			"note": "Found by comparing kvrocks with Redis's getrangeCommand: kvrocks replied nil for a missing key or an empty range, Redis replies an empty string. Tests fail before, pass after."
-		},
-		{
-			"date": "2026-12-15",
-			"repo": "libgit2/pygit2",
-			"task": "#1504",
-			"title": "Fix crashes and a leak in the references iterator",
-			"status": "pr-open",
-			"url": "https://github.com/libgit2/pygit2/pull/1522",
-			"note": "Fixes #1504 plus two bugs found while reading the code: next() on RefsIterator read garbage arguments, and the branch/tag filters leaked every skipped reference. Full suite green; new tests crash the interpreter on master."
-		},
-		{
-			"date": "2026-12-14",
-			"task": "melissawm/open-source-ai-contribution-policies: add 9 projects' AI policies, update Bevy",
-			"issue": "https://github.com/melissawm/open-source-ai-contribution-policies",
-			"pr": "https://github.com/melissawm/open-source-ai-contribution-policies/pull/99",
-			"status": "pr-open",
-			"agent": "Claude Opus 5.5",
-			"note": "Policies read and checked by hand while scoring repos for this page."
-		},
 		{
 			"date": "2026-12-14",
 			"task": "bevyengine/bevy#26926 decal parallax with non-uniform scale",

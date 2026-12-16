@@ -62,10 +62,18 @@ function upstreamHasOpenPR(repo, number) {
 	}
 }
 
-// Ready: in the queue (already open, unassigned, no linked PR at the last
-// rescore), in a repo that isn't crowded, and with no step only a human can do.
+// Ready: in the queue (open, unassigned, no open linked PR, not waiting on
+// triage or the reporter at the last rescore), in a repo that isn't crowded,
+// with no step only a human can do, and not already partly fixed by a merged PR.
 const humanStep = (t) => overrides[t.repo]?.human_step ?? t.human_step;
-const ready = tasks.filter((t) => !humanStep(t) && !repos[t.repo]?.saturated);
+// dead-tasks.json and not-ready titles apply here too, so a fix shows before the next rescore.
+const dead = read('scripts/dead-tasks.json').tasks;
+const NOT_READY_TITLE = /needs?.?(triage|info|repro|decision)|waiting|umbrella|tracking issue|\bmeta\b/i;
+const ready = tasks.filter((t) => !humanStep(t) && !repos[t.repo]?.saturated && !(t.partly_fixed_by ?? []).length && !dead[t.id] && !NOT_READY_TITLE.test(t.title));
+const PLATFORM_NAME = { windows: 'Windows', macos: 'macOS', linux: 'Linux', wayland: 'Wayland', freebsd: 'FreeBSD', ios: 'iOS', android: 'Android' };
+const platformText = (t) => ((t.platform ?? []).length ? t.platform.map((p) => PLATFORM_NAME[p] ?? p).join(', ') : 'any');
+const byPlatform = {};
+for (const t of ready) byPlatform[platformText(t)] = (byPlatform[platformText(t)] ?? 0) + 1;
 const fixes = prsFile.prs.filter((p) => p.kind !== 'contribution');
 const board = {
 	refreshed: new Date().toISOString(),
@@ -77,9 +85,11 @@ const board = {
 	claimed: ready.filter((t) => claims[t.id]).length,
 	prs_opened: fixes.length,
 	prs_merged: fixes.filter((p) => p.status === 'merged').length,
+	by_platform: byPlatform,
 	start_here: ready.slice(0, START_HERE).map((t) => ({
 		id: t.id, repo: t.repo, number: t.number, title: t.title, url: t.url,
-		est_hours: t.est_hours ?? null, why: t.why ?? null,
+		est_hours: t.est_hours ?? null, why: t.why ?? null, platform: t.platform ?? [],
+		upstream_claim: t.upstream_claim ?? overrides[t.repo]?.upstream_claim ?? null,
 		policy_source: t.policy_source ?? overrides[t.repo]?.source ?? null,
 		claim: claims[t.id] ?? null,
 	})),
@@ -89,7 +99,8 @@ writeFileSync(join(root, 'public/board.json'), `${JSON.stringify(board, null, '\
 
 // README section.
 const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/[\r\n]+/g, ' ');
-const claimCell = (c) => (c ? `claimed by @${c.by} on ${c.since} ([claim](${c.issue}))` : `free: [claim it](https://github.com/${REPO}/issues/new?template=claim.yml)`);
+const claimLink = (t) => `https://github.com/${REPO}/issues/new?template=claim.yml&title=${encodeURIComponent(`claim: ${t.id}`)}&issue=${encodeURIComponent(t.url)}`;
+const claimCell = (t) => (t.claim ? `claimed by @${t.claim.by} on ${t.claim.since} ([claim](${t.claim.issue}))` : `free: [claim it](${claimLink(t)})`);
 const section = `<!-- board:start -->
 <!-- Written by scripts/board.mjs; edits here are overwritten. -->
 Refreshed ${board.refreshed.slice(0, 16).replace('T', ' ')} UTC; queue rescored ${String(generated).slice(0, 10)}.
@@ -98,11 +109,13 @@ Refreshed ${board.refreshed.slice(0, 16).replace('T', ' ')} UTC; queue rescored 
 |---|---|---|---|---|---|
 | ${board.ready_tasks} | ${board.repos_covered} | ~${board.est_hours_open} h (estimated) | ${board.claimed} | ${board.prs_opened} | ${board.prs_merged} |
 
-**Start here.** Open upstream, unassigned, no linked PR at the last rescore, no step only a human can do, in projects whose rules accept AI-written PRs. Hours are a rough estimate from labels, issue length and discussion. Claim a task before you start.
+**Start here.** At the last rescore each of these was open upstream, unassigned, with no open or merged linked PR, not waiting on triage or the reporter, with no step only a human can do, in a project whose rules accept AI-written PRs. Still check it yourself: an open PR that never names the issue can cover it, so search the repo's open PRs by keyword too. **Platform** is what you need to reproduce it; pick one your machine can run. Hours are a rough estimate from labels, issue length and discussion. Reproduce locally first, then claim (see [AGENTS.md](AGENTS.md)).
 
-| # | Task | Repo | Est. hours | Why it suits an agent | AI policy | Claim |
-|---|---|---|---|---|---|---|
-${board.start_here.map((t, n) => `| ${n + 1} | [${md(t.title)}](${t.url}) | ${t.repo}#${t.number} | ${t.est_hours ?? '?'} | ${md(t.why)} | ${t.policy_source ? `[policy](${t.policy_source})` : '–'} | ${claimCell(t.claim)} |`).join('\n')}
+Ready tasks by platform: ${Object.entries(byPlatform).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}.
+
+| # | Task | Repo | Platform | Est. hours | Why it suits an agent | AI policy | Claim |
+|---|---|---|---|---|---|---|---|
+${board.start_here.map((t, n) => `| ${n + 1} | [${md(t.title)}](${t.url}) | ${t.repo}#${t.number} | ${platformText(t)} | ${t.est_hours ?? '?'} | ${md(t.why)}${t.upstream_claim ? `. **Upstream claim too:** ${md(t.upstream_claim)}` : ''} | ${t.policy_source ? `[policy](${t.policy_source})` : '–'} | ${claimCell(t)} |`).join('\n')}
 
 All ${board.ready_tasks} ready tasks: [\`public/tasks.json\`](public/tasks.json) (skip any with \`human_step\` set). Board data: [\`public/board.json\`](public/board.json).
 <!-- board:end -->`;

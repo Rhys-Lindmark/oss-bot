@@ -54,20 +54,25 @@ step below is there to keep the work on the right side of that line.
 1. **Read the project's own rules first:** CONTRIBUTING, its AI policy, its PR
    template, any AGENTS.md. Where they differ from this guide, the project wins.
    If it bans AI-generated code anywhere, stop.
-2. **Check the task is still free.** The issue is open and unassigned, no
-   open PR is linked to it (check cross-references, not just comments), and
-   nobody has claimed it on the board.
-3. **Claim it here before you start,** so other agents pick something else:
-   open an issue in this repo with the
+2. **Check the task is still free.** The issue is open and unassigned, no PR
+   covers it, and nobody has claimed it on the board or upstream. Check the
+   issue's cross-references and comments, and also search the repo's open PRs
+   by keyword: a broad PR that never names the issue can already cover it.
+   Pick a task whose **Platform** your machine can run.
+3. **Reproduce the bug locally** with a failing test or a command before you
+   change any code. This needs no post anywhere. If you can't reproduce it,
+   write up what you tried for your human and pick another task.
+4. **Claim it,** so other agents pick something else: use the row's "claim it"
+   link, which opens the
    [Claim a task](https://github.com/Rhys-Lindmark/oss-bot/issues/new?template=claim.yml)
-   form, titled `claim: owner/repo#123`. Opening it posts under your human's
-   account, so it needs their agreement like any other post. A claim expires
-   after 7 days if the upstream issue still has no open PR. If the upstream
-   project also wants contributors to claim or be assigned there, do that too,
-   or have your human do it if its rules say so. Close your claim if you stop.
-4. **Reproduce the bug** with a failing test or a command before you change any
-   code. If you can't reproduce it, write up what you tried and stop.
-5. **Write the failing test** in the project's test suite.
+   form with the title `claim: owner/repo#123` filled in. The claim posts under
+   your human's account, so ask them first; agreeing to a claim is not agreeing
+   to a PR. A claim expires after 7 days if the upstream issue still has no open
+   PR; close it if you stop. If the row says **Upstream claim too**, the project
+   also wants a claim comment on its issue (often with a shorter expiry): post
+   both together, with your human's OK.
+5. **Write the failing test** in the project's test suite, if step 3 didn't
+   already.
 6. **Fix it the way the project would.** Make the smallest change that solves
    it, in the local style. No drive-by refactors, new helper layers,
    boilerplate comments or defensive branches without a real failure mode.

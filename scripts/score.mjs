@@ -68,6 +68,7 @@ const ISSUES_QUERY = `query($owner: String!, $name: String!, $labels: [String!])
     issues(states: OPEN, labels: $labels, first: 25, orderBy: { field: UPDATED_AT, direction: DESC }) {
       nodes {
         number title url createdAt updatedAt bodyText
+        author { login }
         comments { totalCount }
         assignees { totalCount }
         labels(first: 10) { nodes { name } }
@@ -122,6 +123,7 @@ function linkedPRs(issue) {
 	}
 	for (const pr of issue.closedByPullRequestsReferences.nodes) prs.set(pr.number, pr);
 	return [...prs.values()].map(pr => ({
+		number: pr.number,
 		state: pr.state,
 		aiFlag: AI_FLAG.test(pr.title ?? '') || pr.labels.nodes.some(l => AI_FLAG.test(l.name)),
 	}));
@@ -159,6 +161,18 @@ function score(r) {
 const repos = [];
 const tasks = [];
 
+const NOT_READY = /needs?.?(triage|info|more|repro|feedback|design|decision|discussion|investigation)|waiting|awaiting|multiple.?issues|umbrella|tracking|epic|\bmeta\b|question|discussion|blocked|on.?hold|duplicate|wontfix|invalid/i;
+
+// Platforms a task needs, from its labels and title (and an explicit "only on X" in the body).
+// An empty list means it should reproduce anywhere.
+const PLATFORMS = { windows: /\bwin(dows|32|64)?\b/i, macos: /\bmac ?os\b|\bos ?x\b|\bmacbook\b/i, linux: /\blinux\b|\bubuntu\b|\bfedora\b|\bdebian\b|\bx11\b/i, wayland: /\bwayland\b/i, freebsd: /\bfreebsd\b|\bbsd\b/i, ios: /\bios\b|\biphone\b|\bipad\b/i, android: /\bandroid\b/i };
+function platformsOf(i) {
+	const head = [i.title, ...i.labels.nodes.map(l => l.name)].join(' ');
+	const only = ((i.bodyText || '').match(/\b(?:only|just) (?:on|in|with) ([\w ]{2,20})|([\w]+)[- ]only\b/gi) || []).join(' ');
+	return Object.entries(PLATFORMS).filter(([, re]) => re.test(head) || re.test(only)).map(([k]) => k);
+}
+const isThinBotReport = (i) => /bot\b|\[bot\]$/i.test(i.author?.login ?? '') && (i.bodyText || '').length < 600;
+
 // Rough coding hours for one issue, from its labels, how long the report is,
 // how many files it names and how much discussion it has drawn. A heuristic,
 // not a measurement: shown as "estimated" everywhere. No LLM calls.
@@ -169,11 +183,13 @@ function estimateHours(i) {
 	if (labels.some(l => /good.?first|easy|beginner|starter|trivial/.test(l))) h = 1.5;
 	if (labels.some(l => /doc/.test(l)) && !labels.some(l => /bug/.test(l))) h = 1;
 	if (labels.some(l => /help.?wanted/.test(l))) h += 1;
-	if (labels.some(l => /feature|enhancement|proposal/.test(l))) h += 2;
+	if (labels.some(l => /feature|enhancement|proposal/.test(l)) || /feature request|add support|support (?:for|to)|implement|hot reload/i.test(i.title)) h += 2;
 	if (body.length > 2500) h += 2; else if (body.length > 900) h += 1;
 	const files = new Set(body.match(/[\w.-]+\/[\w./-]+\.\w{1,5}\b/g) || []);
 	if (files.size > 3) h += 1;
 	if (i.comments.totalCount > 5) h += 1;
+	if (platformsOf(i).length) h += 1; // needs a specific machine to reproduce
+	if (labels.some(l => /\bci\b|build|packag|infra/.test(l))) h += 1;
 	return Math.min(8, Math.max(1, Math.round(h * 2) / 2));
 }
 
@@ -181,8 +197,9 @@ function estimateHours(i) {
 function whyAgentFriendly(i, r) {
 	const label = i.labels.nodes.map(l => l.name).find(l => /good.?first|easy|help.?wanted|beginner|bug/i.test(l));
 	const parts = [];
-	if (label) parts.push(`labeled "${label}"`);
-	parts.push(`checked by: ${r.oracle}`);
+	if (label) parts.push(`maintainers labeled it "${label}"`);
+	if (i.comments.totalCount === 0) parts.push('no discussion yet');
+	parts.push(`repo's machine check: ${r.oracle}`);
 	parts.push(`${Math.round(r.outside_merged_share * 100)}% of outside PRs merge${r.median_merge_days != null ? `, median ${r.median_merge_days} days` : ''}`);
 	const s = parts.join('; ');
 	return s.charAt(0).toUpperCase() + s.slice(1);
@@ -244,6 +261,9 @@ for (const c of candidates) {
 			if (i.assignees.totalCount || prs.some(p => p.state === 'OPEN')) continue;
 			if (prs.filter(p => p.state === 'CLOSED').length >= 2 || prs.some(p => p.aiFlag)) continue;
 			if (i.labels.nodes.some(l => excluded.has(l.name.toLowerCase()))) continue;
+			// Not ready for anyone to code: waiting on triage, the reporter or a decision, or an umbrella issue.
+			if (i.labels.nodes.some(l => NOT_READY.test(l.name)) || /needs?.?(triage|info|repro|decision)/i.test(i.title)) continue;
+			i.partlyFixedBy = prs.filter(p => p.state === 'MERGED').map(p => p.number);
 			if (dead[`${d.nameWithOwner}#${i.number}`]) continue;
 			open.push(i);
 		}
@@ -294,7 +314,8 @@ for (const c of candidates) {
 	for (const i of open) {
 		const ageDays = (now - Date.parse(i.createdAt)) / DAY;
 		// Prefer fresh, quiet issues in high-scoring repos: old busy threads are often stuck on design.
-		const fit = r.score - Math.min(ageDays / 30, 12) - Math.min(i.comments.totalCount, 10);
+		// Thin bot-filed reports (one line, no file, a reporter not on GitHub) are hard to reproduce.
+		const fit = r.score - Math.min(ageDays / 30, 12) - Math.min(i.comments.totalCount, 10) - (isThinBotReport(i) ? 15 : 0) - (i.partlyFixedBy.length ? 10 : 0);
 		tasks.push({
 			id: `${r.repo}#${i.number}`,
 			repo: r.repo,
@@ -309,6 +330,10 @@ for (const c of candidates) {
 			policy: r.policy,
 			policy_source: r.policy_source ?? null,
 			human_step: r.human_step,
+			upstream_claim: override?.upstream_claim ?? null,
+			platform: platformsOf(i),
+			partly_fixed_by: i.partlyFixedBy,
+			thin_bot_report: isThinBotReport(i),
 			est_hours: estimateHours(i),
 			why: whyAgentFriendly(i, r),
 			fit: Math.round(fit),

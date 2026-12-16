@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T17:39:26.735Z",
+	"generated": "2026-12-16T17:55:51.182Z",
 	"repos": [
 		{
 			"repo": "apache/kvrocks",
@@ -29,7 +29,7 @@
 				"good first issue",
 				"help wanted"
 			],
-			"open_tasks": 8,
+			"open_tasks": 7,
 			"crowding": {
 				"issues_checked": 36,
 				"with_2plus_prs": 4,
@@ -38,7 +38,7 @@
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 104
+			"score": 103
 		},
 		{
 			"repo": "storytold/gridcraft",
@@ -54,7 +54,7 @@
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
 			"policy_excerpt": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"agent_files": [
 				"AGENTS.md",
@@ -64,11 +64,11 @@
 			"oracle_strength": 3,
 			"merged_prs_120d": 60,
 			"outside_merged_share": 1,
-			"median_merge_days": 2.7,
+			"median_merge_days": 2.5,
 			"task_labels": [
 				"bug"
 			],
-			"open_tasks": 8,
+			"open_tasks": 5,
 			"crowding": {
 				"issues_checked": 25,
 				"with_2plus_prs": 6,
@@ -77,7 +77,7 @@
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 101
+			"score": 98
 		},
 		{
 			"repo": "storytold/deckcraft",
@@ -93,7 +93,7 @@
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
 			"policy_excerpt": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"agent_files": [
 				"AGENTS.md",
@@ -108,7 +108,7 @@
 				"bug",
 				"bugfix"
 			],
-			"open_tasks": 26,
+			"open_tasks": 21,
 			"crowding": {
 				"issues_checked": 45,
 				"with_2plus_prs": 9,
@@ -126,7 +126,7 @@
 			"area": "Dev tools",
 			"language": "Dart",
 			"license": "BSD-3-Clause",
-			"stars": 181637,
+			"stars": 181638,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 26,
@@ -308,7 +308,7 @@
 			"area": "AI infrastructure",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 16468,
+			"stars": 16469,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 9,
@@ -401,7 +401,7 @@
 			"oracle": "Package build + test suite",
 			"oracle_strength": 2,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.37,
+			"outside_merged_share": 0.35,
 			"median_merge_days": 2.5,
 			"task_labels": [
 				"good first issue",
@@ -598,51 +598,13 @@
 			"score": 72
 		},
 		{
-			"repo": "RustPython/RustPython",
-			"url": "https://github.com/RustPython/RustPython",
-			"description": "A Python Interpreter written in Rust",
-			"area": "Rust",
-			"language": "Rust",
-			"license": "MIT",
-			"stars": 22549,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 13,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Disclose all AI use in the PR description and an Assisted-by trailer (no Co-authored-by for AI). Human-verified; AI PRs may be closed at maintainer discretion.",
-			"policy_source": "https://github.com/RustPython/.github/blob/main/AI_POLICY.md",
-			"human_step": "A human must verify the change by using it (\"fully verified with human use\")",
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "CPython Lib/test conformance + cargo test",
-			"oracle_strength": 3,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.35,
-			"median_merge_days": 0.1,
-			"task_labels": [
-				"E-help-wanted"
-			],
-			"open_tasks": 1,
-			"crowding": {
-				"issues_checked": 2,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 70
-		},
-		{
 			"repo": "lima-vm/lima",
 			"url": "https://github.com/lima-vm/lima",
 			"description": "Linux virtual machines, with a focus on running containers",
 			"area": "Dev tools",
 			"language": "Go",
 			"license": "Apache-2.0",
-			"stars": 22675,
+			"stars": 22677,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 6,
@@ -715,13 +677,51 @@
 			"score": 69
 		},
 		{
+			"repo": "RustPython/RustPython",
+			"url": "https://github.com/RustPython/RustPython",
+			"description": "A Python Interpreter written in Rust",
+			"area": "Rust",
+			"language": "Rust",
+			"license": "MIT",
+			"stars": 22549,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 13,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Disclose all AI use in the PR description and an Assisted-by trailer (no Co-authored-by for AI). Human-verified; AI PRs may be closed at maintainer discretion.",
+			"policy_source": "https://github.com/RustPython/.github/blob/main/AI_POLICY.md",
+			"human_step": "A human must verify the change by using it (\"fully verified with human use\")",
+			"agent_files": [
+				"AGENTS.md"
+			],
+			"oracle": "CPython Lib/test conformance + cargo test",
+			"oracle_strength": 3,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.35,
+			"median_merge_days": 0.1,
+			"task_labels": [
+				"E-help-wanted"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 2,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 69
+		},
+		{
 			"repo": "netbox-community/netbox",
 			"url": "https://github.com/netbox-community/netbox",
 			"description": "The premier source of truth powering network automation. Open source under Apache 2. Try NetBox Cloud free: https://netboxlabs.com/products/free-netbox-cloud/",
 			"area": "Infrastructure",
 			"language": "Python",
 			"license": "Apache-2.0",
-			"stars": 22118,
+			"stars": 22119,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 13,
@@ -742,7 +742,7 @@
 			"task_labels": [
 				"type: bug"
 			],
-			"open_tasks": 12,
+			"open_tasks": 11,
 			"crowding": {
 				"issues_checked": 25,
 				"with_2plus_prs": 0,
@@ -782,7 +782,7 @@
 				"help wanted",
 				"kind/bug"
 			],
-			"open_tasks": 11,
+			"open_tasks": 10,
 			"crowding": {
 				"issues_checked": 13,
 				"with_2plus_prs": 2,
@@ -830,6 +830,44 @@
 			"score": 67
 		},
 		{
+			"repo": "aaif-goose/goose",
+			"url": "https://github.com/aaif-goose/goose",
+			"description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+			"area": "AI infrastructure",
+			"language": "Rust",
+			"license": "Apache-2.0",
+			"stars": 57755,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 40,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Use AI any way you want; unreviewed vibe-coded PRs closed. PR must implement an issue at Ready status on the project board. Issues must be human-written. Not queued: tasks come from its project board, not labels.",
+			"policy_source": "https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING.md",
+			"human_step": "Issues must be human-written; only Ready issues on the project board",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md",
+				".github/copilot-instructions.md"
+			],
+			"oracle": "cargo test + clippy, vitest/tsc for desktop",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.7,
+			"median_merge_days": 9.3,
+			"task_labels": [],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 0,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 66
+		},
+		{
 			"repo": "secdev/scapy",
 			"url": "https://github.com/secdev/scapy",
 			"description": "Scapy: the Python-based interactive packet manipulation program & library.",
@@ -856,47 +894,9 @@
 			"task_labels": [
 				"help wanted"
 			],
-			"open_tasks": 2,
+			"open_tasks": 1,
 			"crowding": {
 				"issues_checked": 3,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 67
-		},
-		{
-			"repo": "aaif-goose/goose",
-			"url": "https://github.com/aaif-goose/goose",
-			"description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
-			"area": "AI infrastructure",
-			"language": "Rust",
-			"license": "Apache-2.0",
-			"stars": 57753,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 40,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Use AI any way you want; unreviewed vibe-coded PRs closed. PR must implement an issue at Ready status on the project board. Issues must be human-written. Not queued: tasks come from its project board, not labels.",
-			"policy_source": "https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING.md",
-			"human_step": "Issues must be human-written; only Ready issues on the project board",
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md",
-				".github/copilot-instructions.md"
-			],
-			"oracle": "cargo test + clippy, vitest/tsc for desktop",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.7,
-			"median_merge_days": 9.3,
-			"task_labels": [],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 0,
 				"with_2plus_prs": 0,
 				"share_2plus_prs": 0,
 				"ai_flagged_prs": 0
@@ -1130,7 +1130,7 @@
 			"area": "Creative tools",
 			"language": "Clojure",
 			"license": "MPL-2.0",
-			"stars": 63542,
+			"stars": 63543,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 38,
@@ -1462,14 +1462,14 @@
 			"area": "Creative tools",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 43823,
+			"stars": 43822,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 8,
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
 			"policy_excerpt": "Shared Craft standards say PRs may come from a person or an agent. Claim the issue in a comment, one issue per PR, tests, clean-room (never read GPL code), ask the operator before irreversible steps.",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"agent_files": [
 				"AGENTS.md",
@@ -1502,7 +1502,7 @@
 			"area": "Creative tools",
 			"language": "Python",
 			"license": "GPL-3.0",
-			"stars": 151592,
+			"stars": 151594,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 29,
@@ -1610,7 +1610,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "MIT",
-			"stars": 25176,
+			"stars": 25177,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 10,
@@ -1651,7 +1651,7 @@
 			"license": "GPL-3.0",
 			"stars": 15960,
 			"archived": false,
-			"pushed_days_ago": 1,
+			"pushed_days_ago": 0,
 			"ci_workflows": 8,
 			"policy": "unstated",
 			"policy_guess": null,
@@ -2034,7 +2034,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "NOASSERTION",
-			"stars": 106043,
+			"stars": 106042,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 164,
@@ -2151,7 +2151,7 @@
 			"area": "Creative tools",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 50514,
+			"stars": 50515,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 14,
@@ -2169,7 +2169,7 @@
 			"task_labels": [
 				"D-Straightforward"
 			],
-			"open_tasks": 17,
+			"open_tasks": 15,
 			"crowding": {
 				"issues_checked": 25,
 				"with_2plus_prs": 2,
@@ -2187,7 +2187,7 @@
 			"area": "Creative tools",
 			"language": "TypeScript",
 			"license": "MIT",
-			"stars": 137542,
+			"stars": 137543,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 12,
@@ -2284,7 +2284,7 @@
 				"good first issue",
 				"help wanted"
 			],
-			"open_tasks": 6,
+			"open_tasks": 4,
 			"crowding": {
 				"issues_checked": 6,
 				"with_2plus_prs": 0,
@@ -2302,7 +2302,7 @@
 			"area": "Measurable",
 			"language": "Rust",
 			"license": "MIT",
-			"stars": 51944,
+			"stars": 51945,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 30,
@@ -2489,7 +2489,7 @@
 			"area": "Known policy check",
 			"language": "Rust",
 			"license": "MPL-2.0",
-			"stars": 38932,
+			"stars": 38933,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 28,
@@ -2618,7 +2618,7 @@
 				"S-Help-wanted",
 				"S-Bug-confirmed"
 			],
-			"open_tasks": 10,
+			"open_tasks": 9,
 			"crowding": {
 				"issues_checked": 43,
 				"with_2plus_prs": 17,

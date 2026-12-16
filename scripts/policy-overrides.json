@@ -88,17 +88,20 @@
 		"storytold/artcraft": {
 			"policy": "accepts-ai-prs",
 			"note": "Shared Craft standards say PRs may come from a person or an agent. Claim the issue in a comment, one issue per PR, tests, clean-room (never read GPL code), ask the operator before irreversible steps.",
-			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md"
+			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md"
 		},
 		"storytold/gridcraft": {
 			"policy": "accepts-ai-prs",
 			"note": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
-			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md"
+			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md"
 		},
 		"storytold/deckcraft": {
 			"policy": "accepts-ai-prs",
 			"note": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
-			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md"
+			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md"
 		},
 		"ggml-org/llama.cpp": {
 			"policy": "accepts-ai-prs",
