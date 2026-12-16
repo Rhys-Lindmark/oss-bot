@@ -1,7 +1,7 @@
 {
-	"refreshed": "2026-12-16T20:05:19.841Z",
-	"queue_generated": "2026-12-16T19:38:35.357Z",
-	"tasks_in_queue": 70,
+	"refreshed": "2026-12-16T21:51:03.280Z",
+	"queue_generated": "2026-12-16T21:51:02.232Z",
+	"tasks_in_queue": 68,
 	"ready_tasks": 9,
 	"repos_covered": 2,
 	"est_hours_open": 23,
@@ -14,16 +14,16 @@
 	},
 	"dropped_by_triage": {
 		"repro file behind an outside link": 1,
-		"waiting on a decision, the reporter or another PR": 15,
 		"needs a special machine": 13,
-		"not a bug (feature)": 13,
-		"someone is on it": 2,
+		"not a bug (feature)": 12,
+		"someone is on it": 1,
+		"waiting on a decision, the reporter or another PR": 14,
 		"already fixed or duplicate": 1,
 		"not a bug (other)": 1
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 55
+		"deepseek": 52
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": null,
@@ -35,7 +35,7 @@
 			"title": "Presenter View: \"The audience window is not responding\" when the audience tab is hidden (web)",
 			"url": "https://github.com/storytold/deckcraft/issues/2169",
 			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 98% of outside PRs merge in ~0.2 days",
+			"why": "Clear repro steps · test suite · 97% of outside PRs merge in ~0.2 days",
 			"summary": "Presenter View disconnects when audience tab hidden; rAF stops; host execute stalls too",
 			"triaged_by": "deepseek",
 			"platform": [],
@@ -50,7 +50,7 @@
 			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
 			"url": "https://github.com/storytold/deckcraft/issues/2526",
 			"est_hours": 4,
-			"why": "Clear repro steps · test suite · 98% of outside PRs merge in ~0.2 days",
+			"why": "Clear repro steps · test suite · 97% of outside PRs merge in ~0.2 days",
 			"summary": "Animation editing/deletion affects all animations and deletes element; concrete repro.",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -101,7 +101,7 @@
 			"title": "Edit Chart Design not working",
 			"url": "https://github.com/storytold/deckcraft/issues/2947",
 			"est_hours": 2,
-			"why": "Repro described · test suite · 98% of outside PRs merge in ~0.2 days",
+			"why": "Repro described · test suite · 97% of outside PRs merge in ~0.2 days",
 			"summary": "Chart design edits (color, format) do not update the chart",
 			"triaged_by": "deepseek",
 			"platform": [],
@@ -131,7 +131,7 @@
 			"title": "Text appears distorted and unreadable on Fedora Linux",
 			"url": "https://github.com/storytold/deckcraft/issues/1652",
 			"est_hours": 3,
-			"why": "Repro described · test suite · 98% of outside PRs merge in ~0.2 days",
+			"why": "Repro described · test suite · 97% of outside PRs merge in ~0.2 days",
 			"summary": "Garbled, overlapping text across editor, thumbnails, notes on Fedora GNOME; screenshot only",
 			"triaged_by": "deepseek",
 			"platform": [

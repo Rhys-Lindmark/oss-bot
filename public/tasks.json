@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T19:38:35.357Z",
+	"generated": "2026-12-16T21:51:02.232Z",
 	"tasks": [
 		{
 			"id": "storytold/deckcraft#2978",
@@ -22,20 +22,20 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2,
-			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
 			"fit": 96
 		},
 		{
-			"id": "storytold/deckcraft#2969",
+			"id": "storytold/deckcraft#2947",
 			"repo": "storytold/deckcraft",
-			"number": 2969,
-			"title": "text.get returns empty text while a table cell is being edited",
-			"url": "https://github.com/storytold/deckcraft/issues/2969",
+			"number": 2947,
+			"title": "Edit Chart Design not working",
+			"url": "https://github.com/storytold/deckcraft/issues/2947",
 			"labels": [
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-13",
+			"created": "2026-12-12",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
@@ -45,8 +45,8 @@
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"est_hours": 2,
+			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
 			"fit": 91
 		},
 		{
@@ -75,57 +75,6 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
 			"fit": 91
-		},
-		{
-			"id": "doobidoo/mcp-memory-service#2158",
-			"repo": "doobidoo/mcp-memory-service",
-			"number": 2158,
-			"title": "[Feature]: Declarative Graph Change Management & Invariant Validation via Open Ontologies (Blast Radius, SHACL, Lean 4)",
-			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2158",
-			"labels": [
-				"enhancement",
-				"help wanted",
-				"research",
-				"rfc"
-			],
-			"comments": 0,
-			"created": "2026-11-29",
-			"updated": "2026-12-10",
-			"oracle": "pytest tests/",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
-			"human_step": null,
-			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 7,
-			"why": "Maintainers labeled it \"help wanted\"; no discussion yet; repo's machine check: pytest tests/; 70% of outside PRs merge, median 0.3 days",
-			"fit": 89
-		},
-		{
-			"id": "storytold/deckcraft#2947",
-			"repo": "storytold/deckcraft",
-			"number": 2947,
-			"title": "Edit Chart Design not working",
-			"url": "https://github.com/storytold/deckcraft/issues/2947",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-12",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 86
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2812",
@@ -178,7 +127,58 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 98% of outside PRs merge, median 3 days",
+			"fit": 86
+		},
+		{
+			"id": "doobidoo/mcp-memory-service#2158",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2158,
+			"title": "[Feature]: Declarative Graph Change Management & Invariant Validation via Open Ontologies (Blast Radius, SHACL, Lean 4)",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2158",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"research",
+				"rfc"
+			],
+			"comments": 0,
+			"created": "2026-11-29",
+			"updated": "2026-12-10",
+			"oracle": "pytest tests/",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"human_step": null,
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 7,
+			"why": "Maintainers labeled it \"help wanted\"; no discussion yet; repo's machine check: pytest tests/; 72% of outside PRs merge, median 0.3 days",
+			"fit": 86
+		},
+		{
+			"id": "storytold/deckcraft#2789",
+			"repo": "storytold/deckcraft",
+			"number": 2789,
+			"title": "Rotated video plays back unrotated (playing frames ignore the shape's rotation)",
+			"url": "https://github.com/storytold/deckcraft/issues/2789",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 1,
+			"created": "2026-12-07",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": null,
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bugfix\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
 			"fit": 85
 		},
 		{
@@ -234,16 +234,19 @@
 			"fit": 81
 		},
 		{
-			"id": "storytold/deckcraft#2789",
+			"id": "storytold/deckcraft#2169",
 			"repo": "storytold/deckcraft",
-			"number": 2789,
-			"title": "Rotated video plays back unrotated (playing frames ignore the shape's rotation)",
-			"url": "https://github.com/storytold/deckcraft/issues/2789",
+			"number": 2169,
+			"title": "Presenter View: \"The audience window is not responding\" when the audience tab is hidden (web)",
+			"url": "https://github.com/storytold/deckcraft/issues/2169",
 			"labels": [
+				"bug",
+				"priority: medium",
+				"web",
 				"bugfix"
 			],
 			"comments": 1,
-			"created": "2026-12-07",
+			"created": "2026-11-15",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
@@ -254,8 +257,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bugfix\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 80
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 79
 		},
 		{
 			"id": "libgit2/pygit2#832",
@@ -280,6 +283,34 @@
 			"est_hours": 2,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 100% of outside PRs merge, median 0.9 days",
 			"fit": 79
+		},
+		{
+			"id": "storytold/gridcraft#4446",
+			"repo": "storytold/gridcraft",
+			"number": 4446,
+			"title": "Workbook black-and-white print setting is lost in PDF and XLSX",
+			"url": "https://github.com/storytold/gridcraft/issues/4446",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"file-compat"
+			],
+			"comments": 2,
+			"created": "2026-11-18",
+			"updated": "2026-12-07",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": null,
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"platform": [],
+			"partly_fixed_by": [
+				5223
+			],
+			"thin_bot_report": false,
+			"est_hours": 2,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 98% of outside PRs merge, median 3 days",
+			"fit": 78
 		},
 		{
 			"id": "YishenTu/claudian#2269",
@@ -333,6 +364,31 @@
 			"fit": 76
 		},
 		{
+			"id": "storytold/deckcraft#2929",
+			"repo": "storytold/deckcraft",
+			"number": 2929,
+			"title": "Standing install-location notice keeps the status bar repainting twice a second for the whole session",
+			"url": "https://github.com/storytold/deckcraft/issues/2929",
+			"labels": [
+				"bugfix",
+				"autocraft-followup"
+			],
+			"comments": 2,
+			"created": "2026-12-11",
+			"updated": "2026-12-13",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": null,
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 2,
+			"why": "Maintainers labeled it \"bugfix\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 74
+		},
+		{
 			"id": "storytold/gridcraft#5238",
 			"repo": "storytold/gridcraft",
 			"number": 5238,
@@ -355,35 +411,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": true,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
-			"fit": 75
-		},
-		{
-			"id": "storytold/deckcraft#2169",
-			"repo": "storytold/deckcraft",
-			"number": 2169,
-			"title": "Presenter View: \"The audience window is not responding\" when the audience tab is hidden (web)",
-			"url": "https://github.com/storytold/deckcraft/issues/2169",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"web",
-				"bugfix"
-			],
-			"comments": 1,
-			"created": "2026-11-15",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 74
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 98% of outside PRs merge, median 3 days",
+			"fit": 71
 		},
 		{
 			"id": "YishenTu/claudian#1306",
@@ -437,29 +466,31 @@
 			"fit": 70
 		},
 		{
-			"id": "storytold/deckcraft#2929",
+			"id": "storytold/deckcraft#2526",
 			"repo": "storytold/deckcraft",
-			"number": 2929,
-			"title": "Standing install-location notice keeps the status bar repainting twice a second for the whole session",
-			"url": "https://github.com/storytold/deckcraft/issues/2929",
+			"number": 2526,
+			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
+			"url": "https://github.com/storytold/deckcraft/issues/2526",
 			"labels": [
-				"bugfix",
-				"autocraft-followup"
+				"bug",
+				"bugfix"
 			],
 			"comments": 2,
-			"created": "2026-12-11",
-			"updated": "2026-12-13",
+			"created": "2026-12-01",
+			"updated": "2026-12-10",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
+			"platform": [
+				"linux"
+			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bugfix\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 69
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 68
 		},
 		{
 			"id": "YishenTu/claudian#2054",
@@ -510,30 +541,29 @@
 			"fit": 64
 		},
 		{
-			"id": "storytold/deckcraft#2526",
+			"id": "storytold/deckcraft#1995",
 			"repo": "storytold/deckcraft",
-			"number": 2526,
-			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
-			"url": "https://github.com/storytold/deckcraft/issues/2526",
+			"number": 1995,
+			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
+			"url": "https://github.com/storytold/deckcraft/issues/1995",
 			"labels": [
 				"bug",
-				"bugfix"
+				"priority: critical",
+				"performance"
 			],
 			"comments": 2,
-			"created": "2026-12-01",
-			"updated": "2026-12-10",
+			"created": "2026-11-09",
+			"updated": "2026-11-24",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [
-				"linux"
-			],
+			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"est_hours": 2,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
 			"fit": 63
 		},
 		{
@@ -612,33 +642,30 @@
 			"fit": 59
 		},
 		{
-			"id": "storytold/deckcraft#1652",
+			"id": "storytold/deckcraft#2125",
 			"repo": "storytold/deckcraft",
-			"number": 1652,
-			"title": "Text appears distorted and unreadable on Fedora Linux",
-			"url": "https://github.com/storytold/deckcraft/issues/1652",
+			"number": 2125,
+			"title": "Slide show: Mouse Over actions are saved but never run",
+			"url": "https://github.com/storytold/deckcraft/issues/2125",
 			"labels": [
 				"bug",
-				"priority: high",
-				"ui",
+				"priority: medium",
 				"bugfix"
 			],
-			"comments": 2,
-			"created": "2026-11-01",
-			"updated": "2026-11-30",
+			"comments": 3,
+			"created": "2026-11-14",
+			"updated": "2026-12-02",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [
-				"linux"
-			],
+			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 58
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 57
 		},
 		{
 			"id": "caprover/caprover#385",
@@ -745,30 +772,35 @@
 			"fit": 54
 		},
 		{
-			"id": "storytold/deckcraft#1995",
+			"id": "storytold/deckcraft#1822",
 			"repo": "storytold/deckcraft",
-			"number": 1995,
-			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
-			"url": "https://github.com/storytold/deckcraft/issues/1995",
+			"number": 1822,
+			"title": "[BUG] UI text corrupts and drops characters after exiting a .ppsx presentation when running on KDE Plasma with Wayland",
+			"url": "https://github.com/storytold/deckcraft/issues/1822",
 			"labels": [
 				"bug",
-				"priority: critical",
-				"performance"
+				"priority: medium",
+				"ui",
+				"linux",
+				"bugfix"
 			],
-			"comments": 2,
-			"created": "2026-11-09",
-			"updated": "2026-11-24",
+			"comments": 3,
+			"created": "2026-11-04",
+			"updated": "2026-12-01",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
+			"platform": [
+				"linux",
+				"wayland"
+			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 53
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 52
 		},
 		{
 			"id": "invoke-ai/InvokeAI#5606",
@@ -823,28 +855,33 @@
 			"fit": 49
 		},
 		{
-			"id": "storytold/deckcraft#2460",
+			"id": "storytold/deckcraft#1652",
 			"repo": "storytold/deckcraft",
-			"number": 2460,
-			"title": "Ctrl+shift shortcut doesn't work as in powerpoint",
-			"url": "https://github.com/storytold/deckcraft/issues/2460",
+			"number": 1652,
+			"title": "Text appears distorted and unreadable on Fedora Linux",
+			"url": "https://github.com/storytold/deckcraft/issues/1652",
 			"labels": [
+				"bug",
+				"priority: high",
+				"ui",
 				"bugfix"
 			],
 			"comments": 2,
-			"created": "2026-11-29",
-			"updated": "2026-12-13",
+			"created": "2026-11-01",
+			"updated": "2026-11-30",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
+			"platform": [
+				"linux"
+			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bugfix\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 48
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 47
 		},
 		{
 			"id": "YishenTu/claudian#1229",
@@ -928,32 +965,6 @@
 			"fit": 44
 		},
 		{
-			"id": "storytold/deckcraft#2125",
-			"repo": "storytold/deckcraft",
-			"number": 2125,
-			"title": "Slide show: Mouse Over actions are saved but never run",
-			"url": "https://github.com/storytold/deckcraft/issues/2125",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"bugfix"
-			],
-			"comments": 3,
-			"created": "2026-11-14",
-			"updated": "2026-12-02",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 42
-		},
-		{
 			"id": "YishenTu/claudian#1190",
 			"repo": "YishenTu/claudian",
 			"number": 1190,
@@ -1032,35 +1043,30 @@
 			"fit": 39
 		},
 		{
-			"id": "storytold/deckcraft#1822",
+			"id": "storytold/deckcraft#2936",
 			"repo": "storytold/deckcraft",
-			"number": 1822,
-			"title": "[BUG] UI text corrupts and drops characters after exiting a .ppsx presentation when running on KDE Plasma with Wayland",
-			"url": "https://github.com/storytold/deckcraft/issues/1822",
+			"number": 2936,
+			"title": "PPTX: picture bullets (a:buBlip) not drawn; rotated chart category labels drawn horizontally",
+			"url": "https://github.com/storytold/deckcraft/issues/2936",
 			"labels": [
-				"bug",
-				"priority: medium",
-				"ui",
-				"linux",
 				"bugfix"
 			],
-			"comments": 3,
-			"created": "2026-11-04",
-			"updated": "2026-12-01",
+			"comments": 0,
+			"created": "2026-12-11",
+			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [
-				"linux",
-				"wayland"
+			"platform": [],
+			"partly_fixed_by": [
+				2937
 			],
-			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 37
+			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 36
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2260",
@@ -1118,6 +1124,32 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 4.9 days",
 			"fit": 34
+		},
+		{
+			"id": "storytold/deckcraft#2934",
+			"repo": "storytold/deckcraft",
+			"number": 2934,
+			"title": "Web version 0.20 : missing fonts, does not write Arabic, Inserting Diagram: unclear menu , no RTL/LRT button",
+			"url": "https://github.com/storytold/deckcraft/issues/2934",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 0,
+			"created": "2026-12-11",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": null,
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"platform": [],
+			"partly_fixed_by": [
+				2935
+			],
+			"thin_bot_report": false,
+			"est_hours": 2,
+			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 31
 		},
 		{
 			"id": "YishenTu/claudian#1548",
@@ -1200,32 +1232,6 @@
 			"fit": 28
 		},
 		{
-			"id": "storytold/deckcraft#2936",
-			"repo": "storytold/deckcraft",
-			"number": 2936,
-			"title": "PPTX: picture bullets (a:buBlip) not drawn; rotated chart category labels drawn horizontally",
-			"url": "https://github.com/storytold/deckcraft/issues/2936",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-11",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
-			"partly_fixed_by": [
-				2937
-			],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 26
-		},
-		{
 			"id": "OutlineFoundation/outline-apps#2670",
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 2670,
@@ -1291,29 +1297,31 @@
 			"fit": 23
 		},
 		{
-			"id": "storytold/deckcraft#2934",
+			"id": "storytold/deckcraft#3038",
 			"repo": "storytold/deckcraft",
-			"number": 2934,
-			"title": "Web version 0.20 : missing fonts, does not write Arabic, Inserting Diagram: unclear menu , no RTL/LRT button",
-			"url": "https://github.com/storytold/deckcraft/issues/2934",
+			"number": 3038,
+			"title": "Pinch to zoom not working with touchpad on Linux Wayland",
+			"url": "https://github.com/storytold/deckcraft/issues/3038",
 			"labels": [
+				"bug",
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-11",
+			"created": "2026-12-14",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"human_step": null,
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
-			"partly_fixed_by": [
-				2935
+			"platform": [
+				"linux",
+				"wayland"
 			],
-			"thin_bot_report": false,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bugfix\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"partly_fixed_by": [],
+			"thin_bot_report": true,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
 			"fit": 21
 		},
 		{
@@ -1339,6 +1347,33 @@
 			"est_hours": 1.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
 			"fit": 18
+		},
+		{
+			"id": "storytold/deckcraft#2752",
+			"repo": "storytold/deckcraft",
+			"number": 2752,
+			"title": "Save and Save As do nothing in DeckCraft 0.20.0 on Fedora (XFCE and GNOME)",
+			"url": "https://github.com/storytold/deckcraft/issues/2752",
+			"labels": [
+				"bug",
+				"bugfix"
+			],
+			"comments": 1,
+			"created": "2026-12-06",
+			"updated": "2026-12-07",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
+			"human_step": null,
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"platform": [
+				"linux"
+			],
+			"partly_fixed_by": [],
+			"thin_bot_report": true,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 97% of outside PRs merge, median 0.2 days",
+			"fit": 15
 		},
 		{
 			"id": "YishenTu/claudian#1178",
@@ -1393,34 +1428,6 @@
 			"fit": 13
 		},
 		{
-			"id": "storytold/deckcraft#3038",
-			"repo": "storytold/deckcraft",
-			"number": 3038,
-			"title": "Pinch to zoom not working with touchpad on Linux Wayland",
-			"url": "https://github.com/storytold/deckcraft/issues/3038",
-			"labels": [
-				"bug",
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-14",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [
-				"linux",
-				"wayland"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": true,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 11
-		},
-		{
 			"id": "OutlineFoundation/outline-apps#1686",
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 1686,
@@ -1445,33 +1452,6 @@
 			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
 			"fit": 8
-		},
-		{
-			"id": "storytold/deckcraft#2752",
-			"repo": "storytold/deckcraft",
-			"number": 2752,
-			"title": "Save and Save As do nothing in DeckCraft 0.20.0 on Fedora (XFCE and GNOME)",
-			"url": "https://github.com/storytold/deckcraft/issues/2752",
-			"labels": [
-				"bug",
-				"bugfix"
-			],
-			"comments": 1,
-			"created": "2026-12-06",
-			"updated": "2026-12-07",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [
-				"linux"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": true,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
-			"fit": 5
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1093",
@@ -1521,30 +1501,6 @@
 			"thin_bot_report": false,
 			"est_hours": 2,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -2
-		},
-		{
-			"id": "storytold/deckcraft#2500",
-			"repo": "storytold/deckcraft",
-			"number": 2500,
-			"title": "OLE preview is matched to its shape by file cNvPr id, which the import can renumber",
-			"url": "https://github.com/storytold/deckcraft/issues/2500",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 2,
-			"created": "2026-12-01",
-			"updated": "2026-12-16",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"human_step": null,
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": true,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bugfix\"; repo's machine check: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
 			"fit": -2
 		},
 		{
