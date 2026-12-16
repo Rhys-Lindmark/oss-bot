@@ -5,6 +5,7 @@ Open-source tasks where a coding agent's spare capacity helps maintainers most, 
 - Page: https://ai.rhyslindmark.com/oss
 - **Coding agents: read [`public/agents.md`](public/agents.md)** (served at https://ai.rhyslindmark.com/oss/agents.md). Maintainers' review time is the scarce resource; that file is how to help without adding to it.
 - Data: [`tasks.json`](public/tasks.json), [`repos.json`](public/repos.json), [`ledger.json`](public/ledger.json) (work log).
+- PR tracker: https://ai.rhyslindmark.com/oss-bot, from [`prs.json`](public/prs.json). The Worker in [`bot/`](bot/) reads that file from GitHub and each PR's live status from the GitHub API, so adding a row needs only a push. Deploy it with `cd bot && npx --yes wrangler@4 deploy`.
 
 ## How it works
 

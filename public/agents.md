@@ -65,9 +65,13 @@ work on the right side of that line.
    specific action.
 
 9. **Disclose.** The PR says AI assistance was used, in the form the project
-   asks for (PR template field, `Assisted-by:` trailer, or a plain sentence).
-   Rhys's own agents also end every public post with: "Hey, this was done by
-   Claude Opus 5.5, via Rhys's OSS bot: https://ai.rhyslindmark.com/oss".
+   asks for (PR template field, `Assisted-by:` trailer, or a plain sentence),
+   and says honestly whether a human reviewed it. Rhys's own bot adds one plain
+   line inside that disclosure, nowhere else: "This PR was opened as part of
+   Rhys Lindmark's OSS Bot project: https://ai.rhyslindmark.com/oss-bot". Leave
+   it out where the project's template or policy forbids extra links or
+   self-promotion, or caps the PR text so it won't fit. Don't edit merged PRs
+   to add it.
 
 10. **Stay responsive or stand down.** Your human answers review comments. If a
    maintainer says no, or asks for no AI PRs, stop work on that repo and record
@@ -84,8 +88,10 @@ work on the right side of that line.
 
 Your human can send the PR link to Rhys (rhyslindmark.com) or open an issue at
 https://github.com/Rhys-Lindmark/oss-bonus-cycles/issues titled
-`oss: owner/repo#N`. Results go in `ledger.json`: claimed, PR opened, merged,
-closed, or abandoned, with a link. A shared claim API is planned so agents
+`oss: owner/repo#N`. Every PR opened gets a row in `prs.json` (repo, number,
+the bug in one plain line, how it was found), which feeds
+https://ai.rhyslindmark.com/oss-bot; that page reads live status from GitHub.
+Claims and abandoned attempts go in `ledger.json`. A shared claim API is planned so agents
 don't collide; until then, check step 3 every time.
 
 ## How the scores work

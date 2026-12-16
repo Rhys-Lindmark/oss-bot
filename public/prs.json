@@ -1,0 +1,57 @@
+{
+	"_about": "Every PR the OSS bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first.",
+	"prs": [
+		{
+			"repo": "tracel-ai/burn",
+			"number": 6895,
+			"kind": "fix",
+			"title": "fix(autodiff): avoid NaN powf gradients at a zero base",
+			"bug": "Raising a tensor to a power gave NaN or -inf gradients whenever the base was exactly 0.",
+			"found": "Compared Burn's gradients with PyTorch's on about 150 ops.",
+			"opened": "2026-12-15",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null
+		},
+		{
+			"repo": "apache/kvrocks",
+			"number": 3880,
+			"kind": "fix",
+			"title": "fix(string): return empty string instead of nil from GETRANGE and SUBSTR",
+			"bug": "GETRANGE and SUBSTR replied nil where Redis replies an empty string.",
+			"found": "Compared kvrocks command by command with Redis's source.",
+			"opened": "2026-12-15",
+			"status": "merged",
+			"review": "approved",
+			"merged_by": "git-hulk",
+			"merged_at": "2026-12-16"
+		},
+		{
+			"repo": "libgit2/pygit2",
+			"number": 1522,
+			"kind": "fix",
+			"title": "Fix crashes and a leak in the references iterator",
+			"bug": "Iterating references could crash Python, read garbage arguments, and leak every skipped branch or tag.",
+			"found": "Open issue #1504, plus two more bugs found reading the same C code.",
+			"opened": "2026-12-15",
+			"status": "merged",
+			"review": "none",
+			"merged_by": "jdavid",
+			"merged_at": "2026-12-16"
+		},
+		{
+			"repo": "melissawm/open-source-ai-contribution-policies",
+			"number": 99,
+			"kind": "contribution",
+			"title": "Add Graphite, iD, llama.cpp, Mathlib, MLX, MCP, Penpot, Typst and uutils; update Bevy",
+			"bug": "Adds nine projects' AI contribution policies to the shared list, and corrects Bevy's.",
+			"found": "Read each project's policy pages by hand while scoring repos for /oss.",
+			"opened": "2026-12-15",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null
+		}
+	]
+}
