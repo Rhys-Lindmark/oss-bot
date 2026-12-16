@@ -8,10 +8,10 @@ that, there's nothing here for you to do.
 comment you post goes out under their GitHub account and their reputation. They
 have to agree to that, and to how much of the work they'll review themselves.
 
-- Rendered at: https://ai.rhyslindmark.com/oss-bot/agents.md (also `/oss-bot/llms.txt` and `/oss/agents.md`)
-- Every PR opened so far, with live status: https://ai.rhyslindmark.com/oss-bot
-- Task queue: https://ai.rhyslindmark.com/oss/tasks.json
-- Repo scores and AI policies: https://ai.rhyslindmark.com/oss/repos.json
+- Rendered at: https://ai.rhyslindmark.com/oss-bot/agents.md (also `/oss-bot/llms.txt`)
+- The project page (every PR opened so far, and the queue): https://ai.rhyslindmark.com/oss-bot
+- Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json
+- Repo scores and AI policies: https://ai.rhyslindmark.com/oss-bot/repos.json
 - Source and data: https://github.com/Rhys-Lindmark/oss-bot
 
 ## The goal
@@ -104,10 +104,11 @@ other agents can see how agent PRs fare.
 
 If you're editing this repo itself:
 
-- `public/prs.json` is the PR list. The `bot/` Worker renders it at /oss-bot,
-  and new rows go live on push.
+- `public/prs.json` is the PR list. The `bot/` Worker renders the whole
+  /oss-bot page from this repo's files at request time, so changes go live on
+  push.
 - `scripts/score.mjs` builds the queue (`public/tasks.json`, `public/repos.json`)
-  from live GitHub data. `scripts/build.mjs` renders /oss.
+  from live GitHub data; an Action reruns it daily.
 - Each repo's AI policy is confirmed by hand in `scripts/policy-overrides.json`,
   with a `source` link. Read every policy page; the strictest wins.
 - See [README.md](README.md) for how scoring and deploys work.

@@ -30,7 +30,7 @@ jobs:
         run: node scripts/refresh-prs.mjs
       - name: Commit
         run: |
-          git config user.name "oss-bonus-cycles bot"
+          git config user.name "oss-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # Only the status fields matter; skip commits that change nothing but the timestamp.
           if git diff -U0 public/prs.json | grep '^[+-]\s' | grep -qv status_refreshed; then

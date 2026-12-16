@@ -1,10 +1,10 @@
 {
-	"name": "oss-bonus-cycles",
+	"name": "oss-bot",
 	"private": true,
 	"type": "module",
 	"scripts": {
 		"score": "node scripts/score.mjs",
-		"build": "node scripts/build.mjs",
-		"deploy": "node scripts/build.mjs && wrangler deploy"
+		"refresh-prs": "node scripts/refresh-prs.mjs",
+		"deploy": "cd bot && wrangler deploy"
 	}
 }
