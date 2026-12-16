@@ -2,6 +2,35 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first.",
 	"prs": [
 		{
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 3007,
+			"kind": "fix",
+			"title": "fix(manager): reflect data limit warnings in the Electron app",
+			"bug": "The Outline Manager's data-limit warning never showed in the desktop app: the usage meter and bandwidth row used a Lit pattern that the app's pinned Lit 1.x silently ignores.",
+			"found": "Picked from the OSS Bot work board (issue #2400); reproduced with headless browser tests built through the app's own webpack config.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 9300,
+			"importance": {
+				"score": 3,
+				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
+			},
+			"tokens": {
+				"input": 147,
+				"cache_write": 169194,
+				"cache_read": 7337351,
+				"output": 44502,
+				"total": 7551194,
+				"estimate": false,
+				"scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
+			}
+		},
+		{
 			"repo": "mistralai/mistral-common",
 			"number": 575,
 			"kind": "fix",

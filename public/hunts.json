@@ -169,6 +169,20 @@
 				"total": 19218924,
 				"estimate": false
 			}
+		},
+		{
+			"name": "Blind hand labels for the triage model check",
+			"repo": null,
+			"date": "2026-12-16",
+			"outcome": "Two agents labeled 67 queued issues blind; used to pick deepseek over Jev as the board's triage (scripts/triage-eval.json).",
+			"tokens": {
+				"input": 88,
+				"cache_write": 281997,
+				"cache_read": 4325096,
+				"output": 26722,
+				"total": 4633903,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {
