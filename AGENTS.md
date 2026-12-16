@@ -112,7 +112,8 @@ If you're editing this repo itself:
 - Each new PR's row gets `importance` (the 1–5 rubric on the page, with a
   one-line reason) and `tokens`: the usage of the agents that found and fixed
   it, summed from their Claude Code transcripts (numbers only). Searches that
-  don't become a PR go in `public/hunts.json`.
+  don't become a PR go in `public/hunts.json`. `scripts/count-tokens.py` does
+  the counting.
 - Each repo's AI policy is confirmed by hand in `scripts/policy-overrides.json`,
   with a `source` link. Read every policy page; the strictest wins.
 - See [README.md](README.md) for how scoring and deploys work.
