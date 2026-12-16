@@ -649,18 +649,6 @@
 			"summary": "Add dark and tinted icon variants for macOS and iOS apps.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
-		"OutlineFoundation/outline-apps#1093": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": "macOS Sierra",
-			"awaiting": true,
-			"taken": false,
-			"resolved": true,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Add server/access key paste unresponsive on macOS Sierra; likely duplicate of #1056.",
-			"updated": "2025-12-18T23:50:39Z"
-		},
 		"OutlineFoundation/outline-apps#2372": {
 			"kind": "bug",
 			"repro": "partial",
@@ -695,18 +683,6 @@
 			"external_file": false,
 			"wrong_repo": false,
 			"summary": "Persist Manager server list as fallback when DigitalOcean OAuth token expires.",
-			"updated": "2025-12-18T23:50:39Z"
-		},
-		"OutlineFoundation/outline-apps#1056": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "macOS 10.12.6",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "No Connect button appears after entering key on Outline 1.5.0 macOS Sierra.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
 		"OutlineFoundation/outline-apps#2880": {

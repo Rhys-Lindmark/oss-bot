@@ -29,16 +29,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/score.mjs
-      - name: Triage with deepseek (fallback and comparison; skipped without the OPENROUTER_API_KEY secret)
+      - name: Triage with deepseek (primary; skipped without the OPENROUTER_API_KEY secret)
         env:
           GH_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node scripts/triage.mjs
-      - name: Triage with Jev (primary; skipped without the TYPESAFE_API_KEY secret)
+      - name: Triage with Jev (fallback and comparison; skipped without the TYPESAFE_API_KEY secret)
         env:
           GH_TOKEN: ${{ github.token }}
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
-        run: node scripts/triage-jev.mjs || echo "::error::Some Jev calls failed; the board uses the deepseek triage for those issues"
+        run: node scripts/triage-jev.mjs || echo "::error::Some Jev calls failed; those issues have no Jev answer"
       - name: Board (and expire stale claims)
         env:
           GH_TOKEN: ${{ github.token }}
