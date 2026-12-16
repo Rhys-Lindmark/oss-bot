@@ -2,6 +2,35 @@
 	"_about": "Every PR the OSS bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first.",
 	"prs": [
 		{
+			"repo": "mistralai/mistral-common",
+			"number": 575,
+			"kind": "fix",
+			"title": "Reject out-of-range token IDs in SentencePieceTokenizer.decode",
+			"bug": "Decoding an out-of-range token ID with the SentencePiece tokenizer leaked a raw IndexError or TypeError instead of the ValueError the Tekken tokenizer raises, so the detokenize endpoint answered 500 instead of 400.",
+			"found": "Fuzzed the tokenizers against Hugging Face's, checked round trips, tool-call and chat-template output across versions; all matched, and comparing the two tokenizers on bad input found this gap.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 976,
+			"importance": {
+				"score": 2,
+				"reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
+			},
+			"tokens": {
+				"input": 520,
+				"cache_write": 1042916,
+				"cache_read": 39639931,
+				"output": 179319,
+				"total": 40862686,
+				"scope": "The agent and its three sub-agents that fuzzed, fixed and tested it. Main-session review, re-runs and opening the issue and PR are counted under coordination.",
+				"estimate": false
+			}
+		},
+		{
 			"repo": "libgit2/pygit2",
 			"number": 1523,
 			"kind": "fix",

@@ -155,6 +155,20 @@
 				"total": 8787766,
 				"estimate": false
 			}
+		},
+		{
+			"name": "Search for repos that allow fully autonomous agent PRs",
+			"repo": null,
+			"date": "2026-12-16",
+			"outcome": "Code search of AGENTS.md, CONTRIBUTING and AI policies; 8 repos added to the queue (outline-apps, mistral-common, caprover, claudian and others).",
+			"tokens": {
+				"input": 194,
+				"cache_write": 298097,
+				"cache_read": 18872895,
+				"output": 47738,
+				"total": 19218924,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {
