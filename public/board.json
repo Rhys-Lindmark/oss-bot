@@ -1,0 +1,124 @@
+{
+	"refreshed": "2026-12-16T17:39:44.272Z",
+	"queue_generated": "2026-12-16T17:39:26.735Z",
+	"tasks_in_queue": 150,
+	"ready_tasks": 54,
+	"repos_covered": 6,
+	"est_hours_open": 183,
+	"claimed": 0,
+	"prs_opened": 4,
+	"prs_merged": 2,
+	"start_here": [
+		{
+			"id": "storytold/gridcraft#5313",
+			"repo": "storytold/gridcraft",
+			"number": 5313,
+			"title": "Hyperlinks in a column are hard to open consistently and show a repeated browser prompt",
+			"url": "https://github.com/storytold/gridcraft/issues/5313",
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/gridcraft#5238",
+			"repo": "storytold/gridcraft",
+			"number": 5238,
+			"title": "Ctrl+S on an Excel file opens the Windows save dialog instead of saving to the existing path",
+			"url": "https://github.com/storytold/gridcraft/issues/5238",
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/deckcraft#3038",
+			"repo": "storytold/deckcraft",
+			"number": 3038,
+			"title": "Pinch to zoom not working with touchpad on Linux Wayland",
+			"url": "https://github.com/storytold/deckcraft/issues/3038",
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/deckcraft#3051",
+			"repo": "storytold/deckcraft",
+			"number": 3051,
+			"title": "No fine movement when holding down the control key and using arrows",
+			"url": "https://github.com/storytold/deckcraft/issues/3051",
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "apache/kvrocks#3128",
+			"repo": "apache/kvrocks",
+			"number": 3128,
+			"title": "Support to build and run Kvrocks on FreeBSD",
+			"url": "https://github.com/apache/kvrocks/issues/3128",
+			"est_hours": 4.5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/gridcraft#3429",
+			"repo": "storytold/gridcraft",
+			"number": 3429,
+			"title": "Windows: numpad minus loses leading zero and enters 966 in a cell",
+			"url": "https://github.com/storytold/gridcraft/issues/3429",
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/deckcraft#3039",
+			"repo": "storytold/deckcraft",
+			"number": 3039,
+			"title": "Cameo for presentations",
+			"url": "https://github.com/storytold/deckcraft/issues/3039",
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/gridcraft#3848",
+			"repo": "storytold/gridcraft",
+			"number": 3848,
+			"title": "[Bug Report] [GridCraft] Window Problem",
+			"url": "https://github.com/storytold/gridcraft/issues/3848",
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		},
+		{
+			"id": "apache/kvrocks#884",
+			"repo": "apache/kvrocks",
+			"number": 884,
+			"title": "Add redis-benchmark to CI",
+			"url": "https://github.com/apache/kvrocks/issues/884",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
+			"claim": null
+		},
+		{
+			"id": "storytold/deckcraft#3010",
+			"repo": "storytold/deckcraft",
+			"number": 3010,
+			"title": "Linux 0.20.0: embedded PPTX video appears not to start in slide show despite autoplay=true (needs triage)",
+			"url": "https://github.com/storytold/deckcraft/issues/3010",
+			"est_hours": 3,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"claim": null
+		}
+	],
+	"claims": []
+}

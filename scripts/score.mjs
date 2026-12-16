@@ -67,7 +67,7 @@ const ISSUES_QUERY = `query($owner: String!, $name: String!, $labels: [String!])
   repository(owner: $owner, name: $name) {
     issues(states: OPEN, labels: $labels, first: 25, orderBy: { field: UPDATED_AT, direction: DESC }) {
       nodes {
-        number title url createdAt updatedAt
+        number title url createdAt updatedAt bodyText
         comments { totalCount }
         assignees { totalCount }
         labels(first: 10) { nodes { name } }
@@ -158,6 +158,35 @@ function score(r) {
 
 const repos = [];
 const tasks = [];
+
+// Rough coding hours for one issue, from its labels, how long the report is,
+// how many files it names and how much discussion it has drawn. A heuristic,
+// not a measurement: shown as "estimated" everywhere. No LLM calls.
+function estimateHours(i) {
+	const labels = i.labels.nodes.map(l => l.name.toLowerCase());
+	const body = i.bodyText || '';
+	let h = 2;
+	if (labels.some(l => /good.?first|easy|beginner|starter|trivial/.test(l))) h = 1.5;
+	if (labels.some(l => /doc/.test(l)) && !labels.some(l => /bug/.test(l))) h = 1;
+	if (labels.some(l => /help.?wanted/.test(l))) h += 1;
+	if (labels.some(l => /feature|enhancement|proposal/.test(l))) h += 2;
+	if (body.length > 2500) h += 2; else if (body.length > 900) h += 1;
+	const files = new Set(body.match(/[\w.-]+\/[\w./-]+\.\w{1,5}\b/g) || []);
+	if (files.size > 3) h += 1;
+	if (i.comments.totalCount > 5) h += 1;
+	return Math.min(8, Math.max(1, Math.round(h * 2) / 2));
+}
+
+// One line on why a task suits an agent: the label maintainers chose, the machine check, and how outside PRs fare.
+function whyAgentFriendly(i, r) {
+	const label = i.labels.nodes.map(l => l.name).find(l => /good.?first|easy|help.?wanted|beginner|bug/i.test(l));
+	const parts = [];
+	if (label) parts.push(`labeled "${label}"`);
+	parts.push(`checked by: ${r.oracle}`);
+	parts.push(`${Math.round(r.outside_merged_share * 100)}% of outside PRs merge${r.median_merge_days != null ? `, median ${r.median_merge_days} days` : ''}`);
+	const s = parts.join('; ');
+	return s.charAt(0).toUpperCase() + s.slice(1);
+}
 const now = Date.now();
 
 for (const c of candidates) {
@@ -278,7 +307,10 @@ for (const c of candidates) {
 			updated: i.updatedAt.slice(0, 10),
 			oracle: r.oracle,
 			policy: r.policy,
+			policy_source: r.policy_source ?? null,
 			human_step: r.human_step,
+			est_hours: estimateHours(i),
+			why: whyAgentFriendly(i, r),
 			fit: Math.round(fit),
 		});
 	}

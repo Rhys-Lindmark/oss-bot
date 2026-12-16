@@ -1,0 +1,57 @@
+name: Report a PR
+
+# Adds a PR reported through the "Report a PR" issue form to public/prs.json,
+# then comments and closes the issue. The issue body is untrusted: it is passed
+# to the script in an environment variable and never interpolated into shell.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: prs-json
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'report-pr') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Add the row
+        id: add
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set +e
+          node scripts/add-reported-pr.mjs > result.txt
+          echo "ok=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        if: steps.add.outputs.ok == '0'
+        run: |
+          git config user.name "oss-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/prs.json
+          git commit -m "Add reported PR from issue #${{ github.event.issue.number }}"
+          git pull --rebase
+          git push
+      - name: Reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          OK: ${{ steps.add.outputs.ok }}
+        run: |
+          if [ "$OK" = "0" ]; then
+            gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" --comment "$(cat result.txt)"
+          else
+            gh issue comment "$ISSUE" -R "$GITHUB_REPOSITORY" --body "$(cat result.txt) Edit the issue to try again."
+          fi

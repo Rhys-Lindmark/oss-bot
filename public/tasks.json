@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T06:38:53.017Z",
+	"generated": "2026-12-16T17:39:26.735Z",
 	"tasks": [
 		{
 			"id": "storytold/gridcraft#5313",
@@ -15,8 +15,11 @@
 			"updated": "2026-12-10",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 103
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 101
 		},
 		{
 			"id": "storytold/gridcraft#5238",
@@ -32,8 +35,11 @@
 			"updated": "2026-12-08",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 98
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 96
 		},
 		{
 			"id": "storytold/deckcraft#3038",
@@ -50,8 +56,11 @@
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 97
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 96
 		},
 		{
 			"id": "storytold/deckcraft#3051",
@@ -67,28 +76,11 @@
 			"updated": "2026-12-15",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 92
-		},
-		{
-			"id": "storytold/gridcraft#3779",
-			"repo": "storytold/gridcraft",
-			"number": 3779,
-			"title": "[Bug Report] [GridCraft] Closing the window on macOS leaves GridCraft running, and it can't be reopened without quitting",
-			"url": "https://github.com/storytold/gridcraft/issues/3779",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"ui",
-				"macos"
-			],
-			"comments": 2,
-			"created": "2026-11-11",
-			"updated": "2026-12-15",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 90
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 91
 		},
 		{
 			"id": "apache/kvrocks#3128",
@@ -106,25 +98,11 @@
 			"updated": "2026-11-08",
 			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
 			"human_step": null,
+			"est_hours": 4.5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
 			"fit": 90
-		},
-		{
-			"id": "storytold/deckcraft#3039",
-			"repo": "storytold/deckcraft",
-			"number": 3039,
-			"title": "Cameo for presentations",
-			"url": "https://github.com/storytold/deckcraft/issues/3039",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-15",
-			"updated": "2026-12-15",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 87
 		},
 		{
 			"id": "storytold/gridcraft#3429",
@@ -142,43 +120,31 @@
 			"updated": "2026-12-12",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 85
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 88
 		},
 		{
-			"id": "storytold/deckcraft#3010",
+			"id": "storytold/deckcraft#3039",
 			"repo": "storytold/deckcraft",
-			"number": 3010,
-			"title": "Linux 0.20.0: embedded PPTX video appears not to start in slide show despite autoplay=true (needs triage)",
-			"url": "https://github.com/storytold/deckcraft/issues/3010",
+			"number": 3039,
+			"title": "Cameo for presentations",
+			"url": "https://github.com/storytold/deckcraft/issues/3039",
 			"labels": [
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-14",
-			"updated": "2026-12-14",
+			"created": "2026-12-15",
+			"updated": "2026-12-15",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 82
-		},
-		{
-			"id": "apache/kvrocks#884",
-			"repo": "apache/kvrocks",
-			"number": 884,
-			"title": "Add redis-benchmark to CI",
-			"url": "https://github.com/apache/kvrocks/issues/884",
-			"labels": [
-				"enhancement",
-				"help wanted"
-			],
-			"comments": 5,
-			"created": "2022-09-18",
-			"updated": "2026-12-07",
-			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 82
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 86
 		},
 		{
 			"id": "storytold/gridcraft#3848",
@@ -197,44 +163,52 @@
 			"updated": "2026-12-14",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 79
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 82
 		},
 		{
-			"id": "storytold/deckcraft#2982",
+			"id": "apache/kvrocks#884",
+			"repo": "apache/kvrocks",
+			"number": 884,
+			"title": "Add redis-benchmark to CI",
+			"url": "https://github.com/apache/kvrocks/issues/884",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 5,
+			"created": "2022-09-18",
+			"updated": "2026-12-07",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
+			"human_step": null,
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
+			"fit": 82
+		},
+		{
+			"id": "storytold/deckcraft#3010",
 			"repo": "storytold/deckcraft",
-			"number": 2982,
-			"title": "Swedish Home screen shows an English empty recent-files message",
-			"url": "https://github.com/storytold/deckcraft/issues/2982",
+			"number": 3010,
+			"title": "Linux 0.20.0: embedded PPTX video appears not to start in slide show despite autoplay=true (needs triage)",
+			"url": "https://github.com/storytold/deckcraft/issues/3010",
 			"labels": [
 				"bugfix"
 			],
 			"comments": 0,
-			"created": "2026-12-13",
+			"created": "2026-12-14",
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 77
-		},
-		{
-			"id": "apache/kvrocks#2370",
-			"repo": "apache/kvrocks",
-			"number": 2370,
-			"title": "Feature request: improve password hygeine / security ",
-			"url": "https://github.com/apache/kvrocks/issues/2370",
-			"labels": [
-				"enhancement",
-				"help wanted",
-				"good first issue"
-			],
-			"comments": 6,
-			"created": "2024-06-18",
-			"updated": "2024-07-07",
-			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 76
+			"est_hours": 3,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 81
 		},
 		{
 			"id": "storytold/gridcraft#1897",
@@ -252,15 +226,18 @@
 			"updated": "2026-12-14",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 74
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 77
 		},
 		{
-			"id": "storytold/deckcraft#2978",
+			"id": "storytold/deckcraft#2982",
 			"repo": "storytold/deckcraft",
-			"number": 2978,
-			"title": "Some documents aren't viewed correctly (mainly PPT)",
-			"url": "https://github.com/storytold/deckcraft/issues/2978",
+			"number": 2982,
+			"title": "Swedish Home screen shows an English empty recent-files message",
+			"url": "https://github.com/storytold/deckcraft/issues/2982",
 			"labels": [
 				"bugfix"
 			],
@@ -269,26 +246,33 @@
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 72
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 76
 		},
 		{
-			"id": "apache/kvrocks#2558",
+			"id": "apache/kvrocks#2370",
 			"repo": "apache/kvrocks",
-			"number": 2558,
-			"title": "Tracking Issues: support t-digest data structure and commands",
-			"url": "https://github.com/apache/kvrocks/issues/2558",
+			"number": 2370,
+			"title": "Feature request: improve password hygeine / security ",
+			"url": "https://github.com/apache/kvrocks/issues/2370",
 			"labels": [
 				"enhancement",
-				"help wanted"
+				"help wanted",
+				"good first issue"
 			],
 			"comments": 6,
-			"created": "2024-09-27",
-			"updated": "2026-08-18",
+			"created": "2024-06-18",
+			"updated": "2024-07-07",
 			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
 			"human_step": null,
-			"fit": 71
+			"est_hours": 6.5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
+			"fit": 76
 		},
 		{
 			"id": "storytold/gridcraft#4083",
@@ -308,8 +292,52 @@
 			"updated": "2026-12-12",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 69
+			"est_hours": 4,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 72
+		},
+		{
+			"id": "storytold/deckcraft#2978",
+			"repo": "storytold/deckcraft",
+			"number": 2978,
+			"title": "Some documents aren't viewed correctly (mainly PPT)",
+			"url": "https://github.com/storytold/deckcraft/issues/2978",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 0,
+			"created": "2026-12-13",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 71
+		},
+		{
+			"id": "apache/kvrocks#2558",
+			"repo": "apache/kvrocks",
+			"number": 2558,
+			"title": "Tracking Issues: support t-digest data structure and commands",
+			"url": "https://github.com/apache/kvrocks/issues/2558",
+			"labels": [
+				"enhancement",
+				"help wanted"
+			],
+			"comments": 6,
+			"created": "2024-09-27",
+			"updated": "2026-08-18",
+			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
+			"human_step": null,
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
+			"fit": 71
 		},
 		{
 			"id": "netbox-community/netbox#24018",
@@ -329,25 +357,34 @@
 			"updated": "2026-12-14",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 3,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 69
 		},
 		{
-			"id": "storytold/deckcraft#2969",
-			"repo": "storytold/deckcraft",
-			"number": 2969,
-			"title": "text.get returns empty text while a table cell is being edited",
-			"url": "https://github.com/storytold/deckcraft/issues/2969",
+			"id": "go-delve/delve#4483",
+			"repo": "go-delve/delve",
+			"number": 4483,
+			"title": "arm64: stack skips the immediate caller after a nil pointer dereference",
+			"url": "https://github.com/go-delve/delve/issues/4483",
 			"labels": [
-				"bugfix"
+				"kind/bug",
+				"os/linux",
+				"area/proc",
+				"arch/arm64"
 			],
 			"comments": 0,
-			"created": "2026-12-13",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
+			"created": "2026-12-15",
+			"updated": "2026-12-16",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 67
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 3,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 68
 		},
 		{
 			"id": "tracel-ai/burn#3571",
@@ -364,8 +401,54 @@
 			"updated": "2026-09-25",
 			"oracle": "cargo run-checks (xtask)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: cargo run-checks (xtask); 18% of outside PRs merge, median 1.7 days",
 			"fit": 67
+		},
+		{
+			"id": "storytold/gridcraft#2898",
+			"repo": "storytold/gridcraft",
+			"number": 2898,
+			"title": "different row height",
+			"url": "https://github.com/storytold/gridcraft/issues/2898",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"needs info",
+				"file-compat"
+			],
+			"comments": 3,
+			"created": "2026-10-29",
+			"updated": "2026-12-13",
+			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 66
+		},
+		{
+			"id": "storytold/deckcraft#2969",
+			"repo": "storytold/deckcraft",
+			"number": 2969,
+			"title": "text.get returns empty text while a table cell is being edited",
+			"url": "https://github.com/storytold/deckcraft/issues/2969",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 0,
+			"created": "2026-12-13",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 3,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 66
 		},
 		{
 			"id": "pyodide/pyodide#1824",
@@ -383,7 +466,10 @@
 			"updated": "2021-09-09",
 			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: Package build + test suite; 37% of outside PRs merge, median 2.5 days",
 			"fit": 66
 		},
 		{
@@ -402,7 +488,10 @@
 			"updated": "2026-03-04",
 			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
 			"human_step": null,
+			"est_hours": 6.5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
 			"fit": 64
 		},
 		{
@@ -422,28 +511,11 @@
 			"updated": "2026-12-10",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 4,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 64
-		},
-		{
-			"id": "storytold/gridcraft#2898",
-			"repo": "storytold/gridcraft",
-			"number": 2898,
-			"title": "different row height",
-			"url": "https://github.com/storytold/gridcraft/issues/2898",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"needs info",
-				"file-compat"
-			],
-			"comments": 3,
-			"created": "2026-10-29",
-			"updated": "2026-12-13",
-			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 63
 		},
 		{
 			"id": "lima-vm/lima#5286",
@@ -461,7 +533,10 @@
 			"updated": "2026-09-11",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 63
 		},
 		{
@@ -479,8 +554,11 @@
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 62
+			"est_hours": 4,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 61
 		},
 		{
 			"id": "pyodide/pyodide#5759",
@@ -497,7 +575,10 @@
 			"updated": "2026-03-03",
 			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 1.5,
+			"why": "Labeled \"good first issue\"; checked by: Package build + test suite; 37% of outside PRs merge, median 2.5 days",
 			"fit": 60
 		},
 		{
@@ -516,7 +597,10 @@
 			"updated": "2026-11-21",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 5,
+			"why": "Labeled \"bug\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 60
 		},
 		{
@@ -535,7 +619,10 @@
 			"updated": "2024-05-06",
 			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
 			"human_step": null,
+			"est_hours": 5.5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
 			"fit": 59
 		},
 		{
@@ -556,43 +643,11 @@
 			"updated": "2026-12-08",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 4,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 59
-		},
-		{
-			"id": "storytold/deckcraft#2947",
-			"repo": "storytold/deckcraft",
-			"number": 2947,
-			"title": "Edit Chart Design not working",
-			"url": "https://github.com/storytold/deckcraft/issues/2947",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-12",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 57
-		},
-		{
-			"id": "ggml-org/llama.cpp#7559",
-			"repo": "ggml-org/llama.cpp",
-			"number": 7559,
-			"title": "Refactor: Existing examples refactoring opportunities",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
-			"labels": [
-				"help wanted",
-				"refactoring"
-			],
-			"comments": 0,
-			"created": "2024-05-27",
-			"updated": "2024-05-27",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": 57
 		},
 		{
 			"id": "storytold/gridcraft#3090",
@@ -614,7 +669,30 @@
 			"updated": "2026-12-08",
 			"oracle": "Clean-room spreadsheet: formula results checkable against known spreadsheet behavior",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
+			"est_hours": 4,
+			"why": "Labeled \"bug\"; checked by: Clean-room spreadsheet: formula results checkable against known spreadsheet behavior; 100% of outside PRs merge, median 2.7 days",
+			"fit": 58
+		},
+		{
+			"id": "storytold/deckcraft#2947",
+			"repo": "storytold/deckcraft",
+			"number": 2947,
+			"title": "Edit Chart Design not working",
+			"url": "https://github.com/storytold/deckcraft/issues/2947",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 0,
+			"created": "2026-12-12",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
 			"fit": 56
 		},
 		{
@@ -634,7 +712,10 @@
 			"updated": "2026-09-28",
 			"oracle": "cargo run-checks (xtask)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 3.5,
+			"why": "Labeled \"help wanted\"; checked by: cargo run-checks (xtask); 18% of outside PRs merge, median 1.7 days",
 			"fit": 56
 		},
 		{
@@ -653,27 +734,10 @@
 			"updated": "2024-01-31",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
-			"fit": 56
-		},
-		{
-			"id": "go-delve/delve#2768",
-			"repo": "go-delve/delve",
-			"number": 2768,
-			"title": "pkg/proc/native: intermittent test failures in TestWatchpointsBasic",
-			"url": "https://github.com/go-delve/delve/issues/2768",
-			"labels": [
-				"kind/bug",
-				"help wanted",
-				"os/windows",
-				"area/proc/native"
-			],
-			"comments": 0,
-			"created": "2021-10-29",
-			"updated": "2021-10-29",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 4.5,
+			"why": "Labeled \"good first issue\"; checked by: pytest + frontend tests; 25% of outside PRs merge, median 4.5 days",
 			"fit": 56
 		},
 		{
@@ -691,7 +755,10 @@
 			"updated": "2024-05-21",
 			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 5,
+			"why": "Labeled \"bug\"; checked by: Package build + test suite; 37% of outside PRs merge, median 2.5 days",
 			"fit": 55
 		},
 		{
@@ -710,7 +777,10 @@
 			"updated": "2026-10-27",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 55
 		},
 		{
@@ -731,7 +801,10 @@
 			"updated": "2026-12-08",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 3,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 54
 		},
 		{
@@ -749,25 +822,11 @@
 			"updated": "2025-07-03",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 53
-		},
-		{
-			"id": "storytold/deckcraft#2936",
-			"repo": "storytold/deckcraft",
-			"number": 2936,
-			"title": "PPTX: picture bullets (a:buBlip) not drawn; rotated chart category labels drawn horizontally",
-			"url": "https://github.com/storytold/deckcraft/issues/2936",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 0,
-			"created": "2026-12-11",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 52
 		},
 		{
 			"id": "apache/kvrocks#1942",
@@ -786,45 +845,53 @@
 			"updated": "2026-12-12",
 			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
 			"human_step": null,
+			"est_hours": 3.5,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
 			"fit": 52
 		},
 		{
-			"id": "ggml-org/llama.cpp#1865",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1865,
-			"title": "[IDEA] Global token enhancement/depression",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
+			"id": "storytold/deckcraft#2936",
+			"repo": "storytold/deckcraft",
+			"number": 2936,
+			"title": "PPTX: picture bullets (a:buBlip) not drawn; rotated chart category labels drawn horizontally",
+			"url": "https://github.com/storytold/deckcraft/issues/2936",
 			"labels": [
-				"help wanted",
-				"research 🔬"
+				"bugfix"
 			],
-			"comments": 1,
-			"created": "2023-06-15",
-			"updated": "2023-06-17",
-			"oracle": "Builds + test-backend-ops numeric checks",
+			"comments": 0,
+			"created": "2026-12-11",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 4,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
 			"fit": 51
 		},
 		{
-			"id": "go-delve/delve#3158",
+			"id": "go-delve/delve#2768",
 			"repo": "go-delve/delve",
-			"number": 3158,
-			"title": "TestCGONext fails occasionally on darwin/amd64",
-			"url": "https://github.com/go-delve/delve/issues/3158",
+			"number": 2768,
+			"title": "pkg/proc/native: intermittent test failures in TestWatchpointsBasic",
+			"url": "https://github.com/go-delve/delve/issues/2768",
 			"labels": [
 				"kind/bug",
-				"os/macOS",
-				"area/proc",
-				"arch/amd64"
+				"help wanted",
+				"os/windows",
+				"area/proc/native"
 			],
 			"comments": 0,
-			"created": "2022-10-05",
-			"updated": "2022-10-05",
+			"created": "2021-10-29",
+			"updated": "2021-10-29",
 			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
 			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 3,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
 			"fit": 51
 		},
 		{
@@ -844,7 +911,10 @@
 			"updated": "2025-08-06",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 50
 		},
 		{
@@ -863,7 +933,10 @@
 			"updated": "2024-01-16",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
+			"est_hours": 3.5,
+			"why": "Labeled \"good first issue\"; checked by: pytest + frontend tests; 25% of outside PRs merge, median 4.5 days",
 			"fit": 50
 		},
 		{
@@ -881,7 +954,10 @@
 			"updated": "2026-12-11",
 			"oracle": "cargo run-checks (xtask)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 4.5,
+			"why": "Labeled \"good first issue\"; checked by: cargo run-checks (xtask); 18% of outside PRs merge, median 1.7 days",
 			"fit": 49
 		},
 		{
@@ -900,7 +976,10 @@
 			"updated": "2023-06-01",
 			"oracle": "UTscapy regression campaigns (test/run_tests)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/secdev/scapy/blob/master/CONTRIBUTING.md#ai-assisted-reports-and-prs",
 			"human_step": "Replies to maintainers must be the human's own",
+			"est_hours": 6,
+			"why": "Labeled \"bug\"; checked by: UTscapy regression campaigns (test/run_tests); 69% of outside PRs merge, median 7.9 days",
 			"fit": 49
 		},
 		{
@@ -918,7 +997,10 @@
 			"updated": "2025-05-05",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 3.5,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": 49
 		},
 		{
@@ -939,7 +1021,10 @@
 			"updated": "2026-12-11",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 3,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 48
 		},
 		{
@@ -958,7 +1043,10 @@
 			"updated": "2023-05-28",
 			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 2.5,
+			"why": "Labeled \"help wanted\"; checked by: Package build + test suite; 37% of outside PRs merge, median 2.5 days",
 			"fit": 48
 		},
 		{
@@ -976,25 +1064,32 @@
 			"updated": "2025-06-25",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 48
 		},
 		{
-			"id": "storytold/deckcraft#2934",
-			"repo": "storytold/deckcraft",
-			"number": 2934,
-			"title": "Web version 0.20 : missing fonts, does not write Arabic, Inserting Diagram: unclear menu , no RTL/LRT button",
-			"url": "https://github.com/storytold/deckcraft/issues/2934",
+			"id": "RustPython/RustPython#5387",
+			"repo": "RustPython/RustPython",
+			"number": 5387,
+			"title": "Recruiting maintainers",
+			"url": "https://github.com/RustPython/RustPython/issues/5387",
 			"labels": [
-				"bugfix"
+				"E-help-wanted",
+				"C-discussion"
 			],
-			"comments": 0,
-			"created": "2026-12-11",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 10,
+			"created": "2024-08-07",
+			"updated": "2026-05-23",
+			"oracle": "CPython Lib/test conformance + cargo test",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 47
+			"policy_source": "https://github.com/RustPython/.github/blob/main/AI_POLICY.md",
+			"human_step": "A human must verify the change by using it (\"fully verified with human use\")",
+			"est_hours": 4,
+			"why": "Labeled \"E-help-wanted\"; checked by: CPython Lib/test conformance + cargo test; 35% of outside PRs merge, median 0.1 days",
+			"fit": 48
 		},
 		{
 			"id": "apache/kvrocks#1478",
@@ -1012,45 +1107,53 @@
 			"updated": "2026-02-22",
 			"oracle": "C++ unit tests + Go Redis-compatibility suite (x.py test)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
 			"human_step": null,
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: C++ unit tests + Go Redis-compatibility suite (x.py test); 93% of outside PRs merge, median 2.8 days",
 			"fit": 47
 		},
 		{
-			"id": "RustPython/RustPython#5387",
-			"repo": "RustPython/RustPython",
-			"number": 5387,
-			"title": "Recruiting maintainers",
-			"url": "https://github.com/RustPython/RustPython/issues/5387",
+			"id": "storytold/deckcraft#2934",
+			"repo": "storytold/deckcraft",
+			"number": 2934,
+			"title": "Web version 0.20 : missing fonts, does not write Arabic, Inserting Diagram: unclear menu , no RTL/LRT button",
+			"url": "https://github.com/storytold/deckcraft/issues/2934",
 			"labels": [
-				"E-help-wanted",
-				"C-discussion"
-			],
-			"comments": 10,
-			"created": "2024-08-07",
-			"updated": "2026-05-23",
-			"oracle": "CPython Lib/test conformance + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": "A human must verify the change by using it (\"fully verified with human use\")",
-			"fit": 47
-		},
-		{
-			"id": "go-delve/delve#2231",
-			"repo": "go-delve/delve",
-			"number": 2231,
-			"title": "Intermittent failure of TestClientServer_FullStacktrace on linux/arm64 in CI",
-			"url": "https://github.com/go-delve/delve/issues/2231",
-			"labels": [
-				"kind/bug",
-				"os/linux",
-				"area/proc",
-				"arch/arm64"
+				"bugfix"
 			],
 			"comments": 0,
-			"created": "2020-11-19",
-			"updated": "2020-11-19",
+			"created": "2026-12-11",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 46
+		},
+		{
+			"id": "go-delve/delve#3158",
+			"repo": "go-delve/delve",
+			"number": 3158,
+			"title": "TestCGONext fails occasionally on darwin/amd64",
+			"url": "https://github.com/go-delve/delve/issues/3158",
+			"labels": [
+				"kind/bug",
+				"os/macOS",
+				"area/proc",
+				"arch/amd64"
+			],
+			"comments": 0,
+			"created": "2022-10-05",
+			"updated": "2022-10-05",
 			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
 			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 2,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
 			"fit": 46
 		},
 		{
@@ -1069,7 +1172,10 @@
 			"updated": "2026-07-13",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 7,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 44
 		},
 		{
@@ -1087,7 +1193,10 @@
 			"updated": "2026-09-24",
 			"oracle": "cargo run-checks (xtask)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: cargo run-checks (xtask); 18% of outside PRs merge, median 1.7 days",
 			"fit": 44
 		},
 		{
@@ -1106,28 +1215,10 @@
 			"updated": "2026-10-09",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
-			"fit": 44
-		},
-		{
-			"id": "ggml-org/llama.cpp#17861",
-			"repo": "ggml-org/llama.cpp",
-			"number": 17861,
-			"title": "Feature Request: support the  multi-modal Bagel model",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/17861",
-			"labels": [
-				"enhancement",
-				"help wanted",
-				"model",
-				"Review Complexity : High",
-				"mtmd"
-			],
-			"comments": 3,
-			"created": "2025-12-08",
-			"updated": "2026-10-25",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"est_hours": 4.5,
+			"why": "Labeled \"good first issue\"; checked by: pytest + frontend tests; 25% of outside PRs merge, median 4.5 days",
 			"fit": 44
 		},
 		{
@@ -1145,7 +1236,10 @@
 			"updated": "2025-06-22",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": 43
 		},
 		{
@@ -1167,7 +1261,10 @@
 			"updated": "2026-12-15",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 5,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 42
 		},
 		{
@@ -1186,7 +1283,10 @@
 			"updated": "2025-09-08",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 2,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 42
 		},
 		{
@@ -1204,8 +1304,55 @@
 			"updated": "2021-08-14",
 			"oracle": "UTscapy regression campaigns (test/run_tests)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/secdev/scapy/blob/master/CONTRIBUTING.md#ai-assisted-reports-and-prs",
 			"human_step": "Replies to maintainers must be the human's own",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: UTscapy regression campaigns (test/run_tests); 69% of outside PRs merge, median 7.9 days",
 			"fit": 42
+		},
+		{
+			"id": "ggml-org/llama.cpp#7559",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7559,
+			"title": "Refactor: Existing examples refactoring opportunities",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7559",
+			"labels": [
+				"help wanted",
+				"refactoring"
+			],
+			"comments": 0,
+			"created": "2024-05-27",
+			"updated": "2024-05-27",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 42
+		},
+		{
+			"id": "go-delve/delve#2231",
+			"repo": "go-delve/delve",
+			"number": 2231,
+			"title": "Intermittent failure of TestClientServer_FullStacktrace on linux/arm64 in CI",
+			"url": "https://github.com/go-delve/delve/issues/2231",
+			"labels": [
+				"kind/bug",
+				"os/linux",
+				"area/proc",
+				"arch/arm64"
+			],
+			"comments": 0,
+			"created": "2020-11-19",
+			"updated": "2020-11-19",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 2,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 41
 		},
 		{
 			"id": "storytold/deckcraft#2752",
@@ -1222,27 +1369,10 @@
 			"updated": "2026-12-07",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 41
-		},
-		{
-			"id": "go-delve/delve#2883",
-			"repo": "go-delve/delve",
-			"number": 2883,
-			"title": "s390x support?",
-			"url": "https://github.com/go-delve/delve/issues/2883",
-			"labels": [
-				"help wanted",
-				"kind/enhancement",
-				"area/proc/native",
-				"kind/port"
-			],
-			"comments": 1,
-			"created": "2022-01-27",
-			"updated": "2023-04-17",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
 			"fit": 40
 		},
 		{
@@ -1261,24 +1391,10 @@
 			"updated": "2026-06-10",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
-			"fit": 39
-		},
-		{
-			"id": "ggml-org/llama.cpp#2209",
-			"repo": "ggml-org/llama.cpp",
-			"number": 2209,
-			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
-			"labels": [
-				"help wanted"
-			],
-			"comments": 3,
-			"created": "2023-07-13",
-			"updated": "2023-07-16",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 39
 		},
 		{
@@ -1297,7 +1413,10 @@
 			"updated": "2026-12-03",
 			"oracle": "C++/Python test suites, archery lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
 			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"est_hours": 3.5,
+			"why": "Labeled \"good-first-issue\"; checked by: C++/Python test suites, archery lint; 42% of outside PRs merge, median 7.6 days",
 			"fit": 39
 		},
 		{
@@ -1318,7 +1437,10 @@
 			"updated": "2026-12-15",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 3,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 37
 		},
 		{
@@ -1337,25 +1459,11 @@
 			"updated": "2024-09-02",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 7,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 37
-		},
-		{
-			"id": "storytold/deckcraft#2789",
-			"repo": "storytold/deckcraft",
-			"number": 2789,
-			"title": "Rotated video plays back unrotated (playing frames ignore the shape's rotation)",
-			"url": "https://github.com/storytold/deckcraft/issues/2789",
-			"labels": [
-				"bugfix"
-			],
-			"comments": 1,
-			"created": "2026-12-07",
-			"updated": "2026-12-14",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 36
 		},
 		{
 			"id": "pyodide/pyodide#646",
@@ -1374,7 +1482,10 @@
 			"updated": "2025-06-24",
 			"oracle": "Package build + test suite",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
 			"human_step": null,
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: Package build + test suite; 37% of outside PRs merge, median 2.5 days",
 			"fit": 36
 		},
 		{
@@ -1394,24 +1505,74 @@
 			"updated": "2026-08-09",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": 36
 		},
 		{
-			"id": "go-delve/delve#2035",
-			"repo": "go-delve/delve",
-			"number": 2035,
-			"title": "Restart while using --tty fails",
-			"url": "https://github.com/go-delve/delve/issues/2035",
+			"id": "ggml-org/llama.cpp#1865",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1865,
+			"title": "[IDEA] Global token enhancement/depression",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1865",
 			"labels": [
-				"kind/bug"
+				"help wanted",
+				"research 🔬"
 			],
 			"comments": 1,
-			"created": "2020-05-01",
-			"updated": "2020-06-01",
+			"created": "2023-06-15",
+			"updated": "2023-06-17",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 36
+		},
+		{
+			"id": "storytold/deckcraft#2789",
+			"repo": "storytold/deckcraft",
+			"number": 2789,
+			"title": "Rotated video plays back unrotated (playing frames ignore the shape's rotation)",
+			"url": "https://github.com/storytold/deckcraft/issues/2789",
+			"labels": [
+				"bugfix"
+			],
+			"comments": 1,
+			"created": "2026-12-07",
+			"updated": "2026-12-14",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 3,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 35
+		},
+		{
+			"id": "go-delve/delve#2883",
+			"repo": "go-delve/delve",
+			"number": 2883,
+			"title": "s390x support?",
+			"url": "https://github.com/go-delve/delve/issues/2883",
+			"labels": [
+				"help wanted",
+				"kind/enhancement",
+				"area/proc/native",
+				"kind/port"
+			],
+			"comments": 1,
+			"created": "2022-01-27",
+			"updated": "2023-04-17",
 			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
 			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
 			"fit": 35
 		},
 		{
@@ -1430,7 +1591,10 @@
 			"updated": "2025-07-01",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 34
 		},
 		{
@@ -1450,27 +1614,10 @@
 			"updated": "2026-12-11",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 32
-		},
-		{
-			"id": "ggml-org/llama.cpp#17387",
-			"repo": "ggml-org/llama.cpp",
-			"number": 17387,
-			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
-			"labels": [
-				"bug",
-				"help wanted",
-				"server/api",
-				"medium severity"
-			],
-			"comments": 5,
-			"created": "2025-11-19",
-			"updated": "2025-11-26",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"est_hours": 2,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 32
 		},
 		{
@@ -1489,26 +1636,11 @@
 			"updated": "2026-12-10",
 			"oracle": "C++/Python test suites, archery lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
 			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"est_hours": 3.5,
+			"why": "Labeled \"good-first-issue\"; checked by: C++/Python test suites, archery lint; 42% of outside PRs merge, median 7.6 days",
 			"fit": 32
-		},
-		{
-			"id": "storytold/deckcraft#2814",
-			"repo": "storytold/deckcraft",
-			"number": 2814,
-			"title": "The layout gallery popup is now wider than its four columns",
-			"url": "https://github.com/storytold/deckcraft/issues/2814",
-			"labels": [
-				"bugfix",
-				"autocraft-followup"
-			],
-			"comments": 1,
-			"created": "2026-12-08",
-			"updated": "2026-12-12",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 31
 		},
 		{
 			"id": "lima-vm/lima#2957",
@@ -1525,8 +1657,31 @@
 			"updated": "2026-04-28",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 2,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 31
+		},
+		{
+			"id": "go-delve/delve#2035",
+			"repo": "go-delve/delve",
+			"number": 2035,
+			"title": "Restart while using --tty fails",
+			"url": "https://github.com/go-delve/delve/issues/2035",
+			"labels": [
+				"kind/bug"
+			],
+			"comments": 1,
+			"created": "2020-05-01",
+			"updated": "2020-06-01",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 3,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 30
 		},
 		{
 			"id": "JuliaLang/julia#45142",
@@ -1543,88 +1698,11 @@
 			"updated": "2026-11-13",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 1,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": 30
-		},
-		{
-			"id": "influxdata/telegraf#16718",
-			"repo": "influxdata/telegraf",
-			"number": 16718,
-			"title": "Output to stdout by default",
-			"url": "https://github.com/influxdata/telegraf/issues/16718",
-			"labels": [
-				"help wanted",
-				"feature request",
-				"size/s"
-			],
-			"comments": 4,
-			"created": "2025-04-02",
-			"updated": "2026-06-10",
-			"oracle": "go test per plugin, golangci-lint",
-			"policy": "accepts-ai-prs",
-			"human_step": "Sign the InfluxData CLA",
-			"fit": 28
-		},
-		{
-			"id": "go-delve/delve#328",
-			"repo": "go-delve/delve",
-			"number": 328,
-			"title": "Doesn't build on armhf",
-			"url": "https://github.com/go-delve/delve/issues/328",
-			"labels": [
-				"help wanted",
-				"kind/enhancement",
-				"area/proc/native",
-				"arch/arm32",
-				"kind/port"
-			],
-			"comments": 3,
-			"created": "2015-12-25",
-			"updated": "2025-02-17",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 28
-		},
-		{
-			"id": "netbox-community/netbox#23815",
-			"repo": "netbox-community/netbox",
-			"number": 23815,
-			"title": "Filtering choice fields by null using non-exact lookups returns HTTP 500",
-			"url": "https://github.com/netbox-community/netbox/issues/23815",
-			"labels": [
-				"type: bug",
-				"severity: low",
-				"status: backlog",
-				"netbox",
-				"Bucket: KTLO"
-			],
-			"comments": 1,
-			"created": "2026-11-29",
-			"updated": "2026-12-04",
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 27
-		},
-		{
-			"id": "apache/arrow#31597",
-			"repo": "apache/arrow",
-			"number": 31597,
-			"title": "[Python] Fix nogil declarations on libarrow_python.pxd",
-			"url": "https://github.com/apache/arrow/issues/31597",
-			"labels": [
-				"Type: enhancement",
-				"Component: Python",
-				"good-first-issue"
-			],
-			"comments": 3,
-			"created": "2022-04-14",
-			"updated": "2026-12-01",
-			"oracle": "C++/Python test suites, archery lint",
-			"policy": "accepts-ai-prs",
-			"human_step": "Real human engagement required; agents must not ping maintainers",
-			"fit": 27
 		},
 		{
 			"id": "storytold/deckcraft#2169",
@@ -1643,64 +1721,57 @@
 			"updated": "2026-12-14",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 25
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 29
 		},
 		{
-			"id": "lima-vm/lima#3635",
-			"repo": "lima-vm/lima",
-			"number": 3635,
-			"title": "Add scheduled CI job to check for link rot in repo and website",
-			"url": "https://github.com/lima-vm/lima/issues/3635",
+			"id": "ggml-org/llama.cpp#17861",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17861,
+			"title": "Feature Request: support the  multi-modal Bagel model",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17861",
 			"labels": [
-				"documentation",
-				"good first issue"
+				"enhancement",
+				"help wanted",
+				"model",
+				"Review Complexity : High",
+				"mtmd"
 			],
 			"comments": 3,
-			"created": "2025-06-17",
-			"updated": "2026-11-22",
-			"oracle": "go test ./... + make lint (VM integration tests need a host)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Human DCO sign-off; replies to review must be the human's own",
-			"fit": 25
-		},
-		{
-			"id": "ggml-org/llama.cpp#1299",
-			"repo": "ggml-org/llama.cpp",
-			"number": 1299,
-			"title": "Test replit-code-v1-3b model",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1299",
-			"labels": [
-				"help wanted",
-				"model"
-			],
-			"comments": 7,
-			"created": "2023-05-03",
-			"updated": "2023-05-05",
+			"created": "2025-12-08",
+			"updated": "2026-10-25",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
-			"fit": 25
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 29
 		},
 		{
-			"id": "JuliaLang/julia#58617",
-			"repo": "JuliaLang/julia",
-			"number": 58617,
-			"title": "Printf for complex numbers",
-			"url": "https://github.com/JuliaLang/julia/issues/58617",
+			"id": "influxdata/telegraf#16718",
+			"repo": "influxdata/telegraf",
+			"number": 16718,
+			"title": "Output to stdout by default",
+			"url": "https://github.com/influxdata/telegraf/issues/16718",
 			"labels": [
 				"help wanted",
-				"complex",
-				"display and printing",
-				"feature"
+				"feature request",
+				"size/s"
 			],
 			"comments": 4,
-			"created": "2025-06-03",
-			"updated": "2025-06-05",
-			"oracle": "make test-<suite> (heavy build)",
+			"created": "2025-04-02",
+			"updated": "2026-06-10",
+			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 25
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
+			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
+			"fit": 28
 		},
 		{
 			"id": "netbox-community/netbox#23819",
@@ -1720,8 +1791,145 @@
 			"updated": "2026-11-30",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"fit": 22
+			"est_hours": 4,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
+			"fit": 27
+		},
+		{
+			"id": "apache/arrow#31597",
+			"repo": "apache/arrow",
+			"number": 31597,
+			"title": "[Python] Fix nogil declarations on libarrow_python.pxd",
+			"url": "https://github.com/apache/arrow/issues/31597",
+			"labels": [
+				"Type: enhancement",
+				"Component: Python",
+				"good-first-issue"
+			],
+			"comments": 3,
+			"created": "2022-04-14",
+			"updated": "2026-12-01",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
+			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"est_hours": 3.5,
+			"why": "Labeled \"good-first-issue\"; checked by: C++/Python test suites, archery lint; 42% of outside PRs merge, median 7.6 days",
+			"fit": 27
+		},
+		{
+			"id": "lima-vm/lima#3635",
+			"repo": "lima-vm/lima",
+			"number": 3635,
+			"title": "Add scheduled CI job to check for link rot in repo and website",
+			"url": "https://github.com/lima-vm/lima/issues/3635",
+			"labels": [
+				"documentation",
+				"good first issue"
+			],
+			"comments": 3,
+			"created": "2025-06-17",
+			"updated": "2026-11-22",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
+			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 1,
+			"why": "Labeled \"good first issue\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
+			"fit": 25
+		},
+		{
+			"id": "JuliaLang/julia#58617",
+			"repo": "JuliaLang/julia",
+			"number": 58617,
+			"title": "Printf for complex numbers",
+			"url": "https://github.com/JuliaLang/julia/issues/58617",
+			"labels": [
+				"help wanted",
+				"complex",
+				"display and printing",
+				"feature"
+			],
+			"comments": 4,
+			"created": "2025-06-03",
+			"updated": "2025-06-05",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
+			"fit": 25
+		},
+		{
+			"id": "storytold/deckcraft#2248",
+			"repo": "storytold/deckcraft",
+			"number": 2248,
+			"title": "[macOS] Save fails without a dialog when macOS blocks writes to the folder (for example Downloads), so work is lost",
+			"url": "https://github.com/storytold/deckcraft/issues/2248",
+			"labels": [
+				"bug",
+				"multiple issues",
+				"priority: critical",
+				"macos",
+				"bugfix"
+			],
+			"comments": 1,
+			"created": "2026-11-19",
+			"updated": "2026-11-29",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 4,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 24
+		},
+		{
+			"id": "ggml-org/llama.cpp#2209",
+			"repo": "ggml-org/llama.cpp",
+			"number": 2209,
+			"title": "Using MPI w/ 65b model but each node uses the full RAM.",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2209",
+			"labels": [
+				"help wanted"
+			],
+			"comments": 3,
+			"created": "2023-07-13",
+			"updated": "2023-07-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 24
+		},
+		{
+			"id": "go-delve/delve#328",
+			"repo": "go-delve/delve",
+			"number": 328,
+			"title": "Doesn't build on armhf",
+			"url": "https://github.com/go-delve/delve/issues/328",
+			"labels": [
+				"help wanted",
+				"kind/enhancement",
+				"area/proc/native",
+				"arch/arm32",
+				"kind/port"
+			],
+			"comments": 3,
+			"created": "2015-12-25",
+			"updated": "2025-02-17",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 23
 		},
 		{
 			"id": "influxdata/telegraf#10032",
@@ -1739,45 +1947,56 @@
 			"updated": "2026-09-15",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 22
 		},
 		{
-			"id": "go-delve/delve#1112",
-			"repo": "go-delve/delve",
-			"number": 1112,
-			"title": "macOS's native backend doesn't work",
-			"url": "https://github.com/go-delve/delve/issues/1112",
+			"id": "netbox-community/netbox#23815",
+			"repo": "netbox-community/netbox",
+			"number": 23815,
+			"title": "Filtering choice fields by null using non-exact lookups returns HTTP 500",
+			"url": "https://github.com/netbox-community/netbox/issues/23815",
 			"labels": [
-				"kind/bug",
-				"help wanted",
-				"area/proc/native"
+				"type: bug",
+				"severity: low",
+				"status: backlog",
+				"netbox",
+				"Bucket: KTLO"
 			],
-			"comments": 5,
-			"created": "2018-02-01",
-			"updated": "2024-07-11",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"comments": 2,
+			"created": "2026-11-29",
+			"updated": "2026-12-16",
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 3,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 21
 		},
 		{
-			"id": "storytold/deckcraft#2526",
+			"id": "storytold/deckcraft#2929",
 			"repo": "storytold/deckcraft",
-			"number": 2526,
-			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
-			"url": "https://github.com/storytold/deckcraft/issues/2526",
+			"number": 2929,
+			"title": "Standing install-location notice keeps the status bar repainting twice a second for the whole session",
+			"url": "https://github.com/storytold/deckcraft/issues/2929",
 			"labels": [
-				"bug",
-				"bugfix"
+				"bugfix",
+				"autocraft-followup"
 			],
 			"comments": 2,
-			"created": "2026-12-01",
-			"updated": "2026-12-10",
+			"created": "2026-12-11",
+			"updated": "2026-12-13",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 20
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 19
 		},
 		{
 			"id": "lima-vm/lima#587",
@@ -1794,26 +2013,10 @@
 			"updated": "2023-10-13",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
-			"fit": 19
-		},
-		{
-			"id": "ggml-org/llama.cpp#6268",
-			"repo": "ggml-org/llama.cpp",
-			"number": 6268,
-			"title": "llama cpp server cant open to public",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/6268",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"server"
-			],
-			"comments": 8,
-			"created": "2024-03-24",
-			"updated": "2026-09-06",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 19
 		},
 		{
@@ -1832,7 +2035,10 @@
 			"updated": "2026-11-13",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 4.5,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": 19
 		},
 		{
@@ -1853,7 +2059,10 @@
 			"updated": "2026-12-03",
 			"oracle": "C++/Python test suites, archery lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
 			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"est_hours": 6,
+			"why": "Labeled \"good-first-issue\"; checked by: C++/Python test suites, archery lint; 42% of outside PRs merge, median 7.6 days",
 			"fit": 18
 		},
 		{
@@ -1872,47 +2081,56 @@
 			"updated": "2026-05-04",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": 17
 		},
 		{
-			"id": "go-delve/delve#1910",
-			"repo": "go-delve/delve",
-			"number": 1910,
-			"title": "could not find symbol value for github.com/hyperledger/fabric/core/chaincode/platforms/util",
-			"url": "https://github.com/go-delve/delve/issues/1910",
-			"labels": [
-				"kind/bug",
-				"area/proc"
-			],
-			"comments": 5,
-			"created": "2020-03-03",
-			"updated": "2020-05-12",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 16
-		},
-		{
-			"id": "storytold/deckcraft#2248",
-			"repo": "storytold/deckcraft",
-			"number": 2248,
-			"title": "[macOS] Save fails without a dialog when macOS blocks writes to the folder (for example Downloads), so work is lost",
-			"url": "https://github.com/storytold/deckcraft/issues/2248",
+			"id": "ggml-org/llama.cpp#17387",
+			"repo": "ggml-org/llama.cpp",
+			"number": 17387,
+			"title": "Eval bug: llama server response hangs for /slots/0?action=erase",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/17387",
 			"labels": [
 				"bug",
-				"multiple issues",
-				"priority: critical",
-				"macos",
-				"bugfix"
+				"help wanted",
+				"server/api",
+				"medium severity"
 			],
-			"comments": 1,
-			"created": "2026-11-19",
-			"updated": "2026-11-29",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 5,
+			"created": "2025-11-19",
+			"updated": "2025-11-26",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 15
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"bug\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 17
+		},
+		{
+			"id": "go-delve/delve#1112",
+			"repo": "go-delve/delve",
+			"number": 1112,
+			"title": "macOS's native backend doesn't work",
+			"url": "https://github.com/go-delve/delve/issues/1112",
+			"labels": [
+				"kind/bug",
+				"help wanted",
+				"area/proc/native"
+			],
+			"comments": 5,
+			"created": "2018-02-01",
+			"updated": "2024-07-11",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 4,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 16
 		},
 		{
 			"id": "netbox-community/netbox#23623",
@@ -1933,215 +2151,11 @@
 			"updated": "2026-12-10",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 3,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 15
-		},
-		{
-			"id": "ggml-org/llama.cpp#3294",
-			"repo": "ggml-org/llama.cpp",
-			"number": 3294,
-			"title": "Request: Nougat OCR Integration",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/3294",
-			"labels": [
-				"help wanted",
-				"model"
-			],
-			"comments": 8,
-			"created": "2023-09-21",
-			"updated": "2024-07-02",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": 14
-		},
-		{
-			"id": "JuliaLang/julia#57976",
-			"repo": "JuliaLang/julia",
-			"number": 57976,
-			"title": "converting a `Float` to `String` might over allocate the length of the intermediate string vector.",
-			"url": "https://github.com/JuliaLang/julia/issues/57976",
-			"labels": [
-				"performance",
-				"help wanted",
-				"io",
-				"strings"
-			],
-			"comments": 6,
-			"created": "2025-04-01",
-			"updated": "2026-06-10",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 13
-		},
-		{
-			"id": "influxdata/telegraf#16149",
-			"repo": "influxdata/telegraf",
-			"number": 16149,
-			"title": "BMP Support in Telegraf",
-			"url": "https://github.com/influxdata/telegraf/issues/16149",
-			"labels": [
-				"help wanted",
-				"feature request"
-			],
-			"comments": 5,
-			"created": "2024-11-05",
-			"updated": "2025-06-07",
-			"oracle": "go test per plugin, golangci-lint",
-			"policy": "accepts-ai-prs",
-			"human_step": "Sign the InfluxData CLA",
-			"fit": 12
-		},
-		{
-			"id": "lima-vm/lima#4402",
-			"repo": "lima-vm/lima",
-			"number": 4402,
-			"title": "`limactl create` should ask whether to start the instance",
-			"url": "https://github.com/lima-vm/lima/issues/4402",
-			"labels": [
-				"good first issue",
-				"area/cli"
-			],
-			"comments": 6,
-			"created": "2025-11-24",
-			"updated": "2026-04-12",
-			"oracle": "go test ./... + make lint (VM integration tests need a host)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Human DCO sign-off; replies to review must be the human's own",
-			"fit": 12
-		},
-		{
-			"id": "storytold/deckcraft#2929",
-			"repo": "storytold/deckcraft",
-			"number": 2929,
-			"title": "Standing install-location notice keeps the status bar repainting twice a second for the whole session",
-			"url": "https://github.com/storytold/deckcraft/issues/2929",
-			"labels": [
-				"bugfix",
-				"autocraft-followup"
-			],
-			"comments": 2,
-			"created": "2026-12-11",
-			"updated": "2026-12-13",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": 10
-		},
-		{
-			"id": "apache/arrow#20472",
-			"repo": "apache/arrow",
-			"number": 20472,
-			"title": "[R] Rename read_ipc_file to read_arrow_file & highlight arrow over feather",
-			"url": "https://github.com/apache/arrow/issues/20472",
-			"labels": [
-				"Type: enhancement",
-				"Component: R",
-				"Component: Documentation",
-				"good-first-issue"
-			],
-			"comments": 11,
-			"created": "2022-10-25",
-			"updated": "2026-10-30",
-			"oracle": "C++/Python test suites, archery lint",
-			"policy": "accepts-ai-prs",
-			"human_step": "Real human engagement required; agents must not ping maintainers",
-			"fit": 10
-		},
-		{
-			"id": "go-delve/delve#2212",
-			"repo": "go-delve/delve",
-			"number": 2212,
-			"title": "Test failed on arm64: TestCgoStacktrace and TestCgoEval",
-			"url": "https://github.com/go-delve/delve/issues/2212",
-			"labels": [
-				"kind/bug",
-				"os/linux",
-				"area/proc/native",
-				"arch/arm64"
-			],
-			"comments": 8,
-			"created": "2020-10-22",
-			"updated": "2021-01-09",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 8
-		},
-		{
-			"id": "lima-vm/lima#960",
-			"repo": "lima-vm/lima",
-			"number": 960,
-			"title": "Show `serial.log` (and cloud-init.log maybe) during booting the VM",
-			"url": "https://github.com/lima-vm/lima/issues/960",
-			"labels": [
-				"enhancement",
-				"help wanted",
-				"roadmap"
-			],
-			"comments": 6,
-			"created": "2022-07-15",
-			"updated": "2025-04-10",
-			"oracle": "go test ./... + make lint (VM integration tests need a host)",
-			"policy": "accepts-ai-prs",
-			"human_step": "Human DCO sign-off; replies to review must be the human's own",
-			"fit": 7
-		},
-		{
-			"id": "ggml-org/llama.cpp#10747",
-			"repo": "ggml-org/llama.cpp",
-			"number": 10747,
-			"title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/10747",
-			"labels": [
-				"help wanted",
-				"good first issue",
-				"build"
-			],
-			"comments": 41,
-			"created": "2024-12-10",
-			"updated": "2025-03-21",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": 7
-		},
-		{
-			"id": "JuliaLang/julia#30438",
-			"repo": "JuliaLang/julia",
-			"number": 30438,
-			"title": "Uninformative Broadcast Error Message",
-			"url": "https://github.com/JuliaLang/julia/issues/30438",
-			"labels": [
-				"good first issue",
-				"broadcast",
-				"error messages"
-			],
-			"comments": 7,
-			"created": "2018-12-18",
-			"updated": "2026-06-05",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": 7
-		},
-		{
-			"id": "influxdata/telegraf#16122",
-			"repo": "influxdata/telegraf",
-			"number": 16122,
-			"title": "[[inputs.vsphere]] to get VM snapshot information",
-			"url": "https://github.com/influxdata/telegraf/issues/16122",
-			"labels": [
-				"help wanted",
-				"feature request"
-			],
-			"comments": 7,
-			"created": "2024-11-01",
-			"updated": "2026-12-13",
-			"oracle": "go test per plugin, golangci-lint",
-			"policy": "accepts-ai-prs",
-			"human_step": "Sign the InfluxData CLA",
-			"fit": 5
 		},
 		{
 			"id": "storytold/deckcraft#1908",
@@ -2161,8 +2175,229 @@
 			"updated": "2026-12-15",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": 4
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 13
+		},
+		{
+			"id": "JuliaLang/julia#57976",
+			"repo": "JuliaLang/julia",
+			"number": 57976,
+			"title": "converting a `Float` to `String` might over allocate the length of the intermediate string vector.",
+			"url": "https://github.com/JuliaLang/julia/issues/57976",
+			"labels": [
+				"performance",
+				"help wanted",
+				"io",
+				"strings"
+			],
+			"comments": 6,
+			"created": "2025-04-01",
+			"updated": "2026-06-10",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
+			"fit": 13
+		},
+		{
+			"id": "influxdata/telegraf#16149",
+			"repo": "influxdata/telegraf",
+			"number": 16149,
+			"title": "BMP Support in Telegraf",
+			"url": "https://github.com/influxdata/telegraf/issues/16149",
+			"labels": [
+				"help wanted",
+				"feature request"
+			],
+			"comments": 5,
+			"created": "2024-11-05",
+			"updated": "2025-06-07",
+			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
+			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
+			"fit": 12
+		},
+		{
+			"id": "lima-vm/lima#4402",
+			"repo": "lima-vm/lima",
+			"number": 4402,
+			"title": "`limactl create` should ask whether to start the instance",
+			"url": "https://github.com/lima-vm/lima/issues/4402",
+			"labels": [
+				"good first issue",
+				"area/cli"
+			],
+			"comments": 6,
+			"created": "2025-11-24",
+			"updated": "2026-04-12",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
+			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 2.5,
+			"why": "Labeled \"good first issue\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
+			"fit": 12
+		},
+		{
+			"id": "go-delve/delve#1910",
+			"repo": "go-delve/delve",
+			"number": 1910,
+			"title": "could not find symbol value for github.com/hyperledger/fabric/core/chaincode/platforms/util",
+			"url": "https://github.com/go-delve/delve/issues/1910",
+			"labels": [
+				"kind/bug",
+				"area/proc"
+			],
+			"comments": 5,
+			"created": "2020-03-03",
+			"updated": "2020-05-12",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 4,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 11
+		},
+		{
+			"id": "ggml-org/llama.cpp#1299",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1299,
+			"title": "Test replit-code-v1-3b model",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1299",
+			"labels": [
+				"help wanted",
+				"model"
+			],
+			"comments": 7,
+			"created": "2023-05-03",
+			"updated": "2023-05-05",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 10
+		},
+		{
+			"id": "apache/arrow#20472",
+			"repo": "apache/arrow",
+			"number": 20472,
+			"title": "[R] Rename read_ipc_file to read_arrow_file & highlight arrow over feather",
+			"url": "https://github.com/apache/arrow/issues/20472",
+			"labels": [
+				"Type: enhancement",
+				"Component: R",
+				"Component: Documentation",
+				"good-first-issue"
+			],
+			"comments": 11,
+			"created": "2022-10-25",
+			"updated": "2026-10-30",
+			"oracle": "C++/Python test suites, archery lint",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
+			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"est_hours": 4,
+			"why": "Labeled \"good-first-issue\"; checked by: C++/Python test suites, archery lint; 42% of outside PRs merge, median 7.6 days",
+			"fit": 10
+		},
+		{
+			"id": "storytold/deckcraft#1776",
+			"repo": "storytold/deckcraft",
+			"number": 1776,
+			"title": "[Bug Report] [DeckCraft] Grouped Items Animations",
+			"url": "https://github.com/storytold/deckcraft/issues/1776",
+			"labels": [
+				"bug",
+				"priority: medium",
+				"needs info",
+				"bugfix"
+			],
+			"comments": 2,
+			"created": "2026-11-03",
+			"updated": "2026-12-12",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 8
+		},
+		{
+			"id": "lima-vm/lima#960",
+			"repo": "lima-vm/lima",
+			"number": 960,
+			"title": "Show `serial.log` (and cloud-init.log maybe) during booting the VM",
+			"url": "https://github.com/lima-vm/lima/issues/960",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"roadmap"
+			],
+			"comments": 6,
+			"created": "2022-07-15",
+			"updated": "2025-04-10",
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
+			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
+			"fit": 7
+		},
+		{
+			"id": "JuliaLang/julia#30438",
+			"repo": "JuliaLang/julia",
+			"number": 30438,
+			"title": "Uninformative Broadcast Error Message",
+			"url": "https://github.com/JuliaLang/julia/issues/30438",
+			"labels": [
+				"good first issue",
+				"broadcast",
+				"error messages"
+			],
+			"comments": 7,
+			"created": "2018-12-18",
+			"updated": "2026-06-05",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 2.5,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
+			"fit": 7
+		},
+		{
+			"id": "influxdata/telegraf#16122",
+			"repo": "influxdata/telegraf",
+			"number": 16122,
+			"title": "[[inputs.vsphere]] to get VM snapshot information",
+			"url": "https://github.com/influxdata/telegraf/issues/16122",
+			"labels": [
+				"help wanted",
+				"feature request"
+			],
+			"comments": 7,
+			"created": "2024-11-01",
+			"updated": "2026-12-13",
+			"oracle": "go test per plugin, golangci-lint",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
+			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
+			"fit": 5
 		},
 		{
 			"id": "netbox-community/netbox#23621",
@@ -2182,26 +2417,77 @@
 			"updated": "2026-12-11",
 			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
 			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"est_hours": 4,
+			"why": "Labeled \"type: bug\"; checked by: Django test suite (manage.py test; Postgres + Redis); 28% of outside PRs merge, median 2.3 days",
 			"fit": 4
 		},
 		{
-			"id": "ggml-org/llama.cpp#5276",
+			"id": "ggml-org/llama.cpp#6268",
 			"repo": "ggml-org/llama.cpp",
-			"number": 5276,
-			"title": "MiniCPM 2b model support?",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
+			"number": 6268,
+			"title": "llama cpp server cant open to public",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6268",
 			"labels": [
 				"enhancement",
-				"good first issue"
+				"good first issue",
+				"server"
 			],
-			"comments": 26,
-			"created": "2024-02-02",
-			"updated": "2024-04-23",
+			"comments": 8,
+			"created": "2024-03-24",
+			"updated": "2026-09-06",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
-			"fit": 2
+			"est_hours": 4.5,
+			"why": "Labeled \"good first issue\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": 4
+		},
+		{
+			"id": "storytold/deckcraft#2526",
+			"repo": "storytold/deckcraft",
+			"number": 2526,
+			"title": "System: Debian 13 (Laptop) 1) Selecting individual animations and editing them …",
+			"url": "https://github.com/storytold/deckcraft/issues/2526",
+			"labels": [
+				"bug",
+				"bugfix"
+			],
+			"comments": 2,
+			"created": "2026-12-01",
+			"updated": "2026-12-10",
+			"oracle": "Rust compiler + cargo test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
+			"human_step": null,
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": 3
+		},
+		{
+			"id": "go-delve/delve#2212",
+			"repo": "go-delve/delve",
+			"number": 2212,
+			"title": "Test failed on arm64: TestCgoStacktrace and TestCgoEval",
+			"url": "https://github.com/go-delve/delve/issues/2212",
+			"labels": [
+				"kind/bug",
+				"os/linux",
+				"area/proc/native",
+				"arch/arm64"
+			],
+			"comments": 8,
+			"created": "2020-10-22",
+			"updated": "2021-01-09",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 5,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": 3
 		},
 		{
 			"id": "JuliaLang/julia#36718",
@@ -2220,7 +2506,10 @@
 			"updated": "2025-07-26",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 3.5,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": 2
 		},
 		{
@@ -2238,48 +2527,55 @@
 			"updated": "2025-09-12",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": 1
 		},
 		{
-			"id": "go-delve/delve#3873",
-			"repo": "go-delve/delve",
-			"number": 3873,
-			"title": "[delve/pkg/dwarf] panic: runtime error: slice bounds out of range",
-			"url": "https://github.com/go-delve/delve/issues/3873",
+			"id": "ggml-org/llama.cpp#3294",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3294,
+			"title": "Request: Nougat OCR Integration",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3294",
 			"labels": [
-				"kind/bug",
-				"os/macOS",
-				"area/proc",
-				"kind/needs more info"
+				"help wanted",
+				"model"
 			],
-			"comments": 21,
-			"created": "2024-12-04",
-			"updated": "2026-04-27",
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"comments": 8,
+			"created": "2023-09-21",
+			"updated": "2024-07-02",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"fit": 1
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": -1
 		},
 		{
-			"id": "storytold/deckcraft#1776",
+			"id": "storytold/deckcraft#1652",
 			"repo": "storytold/deckcraft",
-			"number": 1776,
-			"title": "[Bug Report] [DeckCraft] Grouped Items Animations",
-			"url": "https://github.com/storytold/deckcraft/issues/1776",
+			"number": 1652,
+			"title": "Text appears distorted and unreadable on Fedora Linux",
+			"url": "https://github.com/storytold/deckcraft/issues/1652",
 			"labels": [
 				"bug",
-				"priority: medium",
-				"needs info",
+				"priority: high",
+				"ui",
 				"bugfix"
 			],
 			"comments": 2,
-			"created": "2026-11-03",
-			"updated": "2026-12-12",
+			"created": "2026-11-01",
+			"updated": "2026-11-30",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -1
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -2
 		},
 		{
 			"id": "influxdata/telegraf#6539",
@@ -2300,27 +2596,11 @@
 			"updated": "2026-08-20",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"bug\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": -2
-		},
-		{
-			"id": "ggml-org/llama.cpp#10453",
-			"repo": "ggml-org/llama.cpp",
-			"number": 10453,
-			"title": "ggml : add ANE backend",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/10453",
-			"labels": [
-				"help wanted",
-				"research 🔬",
-				"roadmap"
-			],
-			"comments": 26,
-			"created": "2024-11-22",
-			"updated": "2026-12-09",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": -3
 		},
 		{
 			"id": "JuliaLang/julia#58670",
@@ -2337,8 +2617,34 @@
 			"updated": "2026-05-20",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -3
+		},
+		{
+			"id": "go-delve/delve#3873",
+			"repo": "go-delve/delve",
+			"number": 3873,
+			"title": "[delve/pkg/dwarf] panic: runtime error: slice bounds out of range",
+			"url": "https://github.com/go-delve/delve/issues/3873",
+			"labels": [
+				"kind/bug",
+				"os/macOS",
+				"area/proc",
+				"kind/needs more info"
+			],
+			"comments": 21,
+			"created": "2024-12-04",
+			"updated": "2026-04-27",
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"est_hours": 6,
+			"why": "Labeled \"kind/bug\"; checked by: go test ./pkg/proc/... (debugger behaviour tests); 43% of outside PRs merge, median 2.9 days",
+			"fit": -4
 		},
 		{
 			"id": "lima-vm/lima#3447",
@@ -2356,28 +2662,33 @@
 			"updated": "2025-04-21",
 			"oracle": "go test ./... + make lint (VM integration tests need a host)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
 			"human_step": "Human DCO sign-off; replies to review must be the human's own",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test ./... + make lint (VM integration tests need a host); 85% of outside PRs merge, median 1.5 days",
 			"fit": -5
 		},
 		{
-			"id": "storytold/deckcraft#1640",
+			"id": "storytold/deckcraft#1995",
 			"repo": "storytold/deckcraft",
-			"number": 1640,
-			"title": "Problem Hyperlink",
-			"url": "https://github.com/storytold/deckcraft/issues/1640",
+			"number": 1995,
+			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
+			"url": "https://github.com/storytold/deckcraft/issues/1995",
 			"labels": [
 				"bug",
-				"priority: medium",
-				"bugfix",
-				"needs decision"
+				"priority: critical",
+				"performance"
 			],
 			"comments": 2,
-			"created": "2026-11-01",
-			"updated": "2026-12-09",
+			"created": "2026-11-09",
+			"updated": "2026-11-24",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -6
+			"est_hours": 2,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -7
 		},
 		{
 			"id": "influxdata/telegraf#15191",
@@ -2394,26 +2705,11 @@
 			"updated": "2026-01-07",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": -7
-		},
-		{
-			"id": "ggml-org/llama.cpp#8188",
-			"repo": "ggml-org/llama.cpp",
-			"number": 8188,
-			"title": "Feature Request: Installable package via winget",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/8188",
-			"labels": [
-				"enhancement",
-				"help wanted"
-			],
-			"comments": 24,
-			"created": "2024-06-28",
-			"updated": "2026-12-08",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": -8
 		},
 		{
 			"id": "JuliaLang/julia#18295",
@@ -2431,28 +2727,53 @@
 			"updated": "2025-12-27",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -8
 		},
 		{
-			"id": "storytold/deckcraft#1652",
-			"repo": "storytold/deckcraft",
-			"number": 1652,
-			"title": "Text appears distorted and unreadable on Fedora Linux",
-			"url": "https://github.com/storytold/deckcraft/issues/1652",
+			"id": "ggml-org/llama.cpp#10747",
+			"repo": "ggml-org/llama.cpp",
+			"number": 10747,
+			"title": "Compile bug: ios swift xcode build error when upgrade to llama : use cmake for swift build ",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/10747",
 			"labels": [
-				"bug",
-				"priority: high",
-				"ui",
+				"help wanted",
+				"good first issue",
+				"build"
+			],
+			"comments": 41,
+			"created": "2024-12-10",
+			"updated": "2025-03-21",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 5.5,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": -8
+		},
+		{
+			"id": "storytold/deckcraft#2460",
+			"repo": "storytold/deckcraft",
+			"number": 2460,
+			"title": "Ctrl+shift shortcut doesn't work as in powerpoint",
+			"url": "https://github.com/storytold/deckcraft/issues/2460",
+			"labels": [
 				"bugfix"
 			],
 			"comments": 2,
-			"created": "2026-11-01",
-			"updated": "2026-11-30",
+			"created": "2026-11-29",
+			"updated": "2026-12-13",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -11
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -12
 		},
 		{
 			"id": "influxdata/telegraf#12518",
@@ -2471,27 +2792,31 @@
 			"updated": "2026-01-04",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": -12
 		},
 		{
-			"id": "ggml-org/llama.cpp#6758",
+			"id": "ggml-org/llama.cpp#5276",
 			"repo": "ggml-org/llama.cpp",
-			"number": 6758,
-			"title": "ggml : add GPU support for Mamba models",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/6758",
+			"number": 5276,
+			"title": "MiniCPM 2b model support?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/5276",
 			"labels": [
 				"enhancement",
-				"help wanted",
-				"Nvidia GPU",
-				"roadmap"
+				"good first issue"
 			],
-			"comments": 38,
-			"created": "2024-04-19",
-			"updated": "2026-05-04",
+			"comments": 26,
+			"created": "2024-02-02",
+			"updated": "2024-04-23",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
+			"est_hours": 4.5,
+			"why": "Labeled \"good first issue\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
 			"fit": -13
 		},
 		{
@@ -2510,27 +2835,34 @@
 			"updated": "2025-10-23",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 2.5,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -14
 		},
 		{
-			"id": "storytold/deckcraft#1995",
+			"id": "storytold/deckcraft#1640",
 			"repo": "storytold/deckcraft",
-			"number": 1995,
-			"title": "DeckCraft stutters and crashes when spellchecking documents with lots of spelling errors",
-			"url": "https://github.com/storytold/deckcraft/issues/1995",
+			"number": 1640,
+			"title": "Problem Hyperlink",
+			"url": "https://github.com/storytold/deckcraft/issues/1640",
 			"labels": [
 				"bug",
-				"priority: critical",
-				"performance"
+				"priority: medium",
+				"bugfix",
+				"needs decision"
 			],
 			"comments": 2,
-			"created": "2026-11-09",
-			"updated": "2026-11-24",
+			"created": "2026-11-01",
+			"updated": "2026-12-09",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -16
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -18
 		},
 		{
 			"id": "influxdata/telegraf#17546",
@@ -2548,26 +2880,32 @@
 			"updated": "2026-10-13",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 5,
+			"why": "Labeled \"bug\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": -18
 		},
 		{
-			"id": "ggml-org/llama.cpp#7772",
+			"id": "ggml-org/llama.cpp#10453",
 			"repo": "ggml-org/llama.cpp",
-			"number": 7772,
-			"title": "ggml : add DirectML backend",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/7772",
+			"number": 10453,
+			"title": "ggml : add ANE backend",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/10453",
 			"labels": [
 				"help wanted",
 				"research 🔬",
 				"roadmap"
 			],
-			"comments": 20,
-			"created": "2024-06-05",
-			"updated": "2026-02-25",
+			"comments": 26,
+			"created": "2024-11-22",
+			"updated": "2026-12-09",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
 			"fit": -18
 		},
 		{
@@ -2586,25 +2924,33 @@
 			"updated": "2026-05-03",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 3,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -19
 		},
 		{
-			"id": "storytold/deckcraft#2460",
+			"id": "storytold/deckcraft#2125",
 			"repo": "storytold/deckcraft",
-			"number": 2460,
-			"title": "Ctrl+shift shortcut doesn't work as in powerpoint",
-			"url": "https://github.com/storytold/deckcraft/issues/2460",
+			"number": 2125,
+			"title": "Slide show: Mouse Over actions are saved but never run",
+			"url": "https://github.com/storytold/deckcraft/issues/2125",
 			"labels": [
+				"bug",
+				"priority: medium",
 				"bugfix"
 			],
-			"comments": 2,
-			"created": "2026-11-29",
-			"updated": "2026-12-13",
+			"comments": 3,
+			"created": "2026-11-14",
+			"updated": "2026-12-02",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -21
+			"est_hours": 4,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -23
 		},
 		{
 			"id": "influxdata/telegraf#11258",
@@ -2623,26 +2969,31 @@
 			"updated": "2026-02-05",
 			"oracle": "go test per plugin, golangci-lint",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
 			"human_step": "Sign the InfluxData CLA",
+			"est_hours": 7,
+			"why": "Labeled \"help wanted\"; checked by: go test per plugin, golangci-lint; 90% of outside PRs merge, median 0.9 days",
 			"fit": -23
 		},
 		{
-			"id": "ggml-org/llama.cpp#2164",
+			"id": "ggml-org/llama.cpp#8188",
 			"repo": "ggml-org/llama.cpp",
-			"number": 2164,
-			"title": "mpi : attempt inference of 65B LLaMA on a cluster of Raspberry Pis",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/2164",
+			"number": 8188,
+			"title": "Feature Request: Installable package via winget",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/8188",
 			"labels": [
-				"help wanted",
-				"hardware",
-				"research 🔬"
+				"enhancement",
+				"help wanted"
 			],
-			"comments": 54,
-			"created": "2023-07-10",
-			"updated": "2025-11-29",
+			"comments": 24,
+			"created": "2024-06-28",
+			"updated": "2026-12-08",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
 			"fit": -23
 		},
 		{
@@ -2660,63 +3011,11 @@
 			"updated": "2025-02-17",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -24
-		},
-		{
-			"id": "storytold/deckcraft#2125",
-			"repo": "storytold/deckcraft",
-			"number": 2125,
-			"title": "Slide show: Mouse Over actions are saved but never run",
-			"url": "https://github.com/storytold/deckcraft/issues/2125",
-			"labels": [
-				"bug",
-				"priority: medium",
-				"bugfix"
-			],
-			"comments": 3,
-			"created": "2026-11-14",
-			"updated": "2026-12-02",
-			"oracle": "Rust compiler + cargo test",
-			"policy": "accepts-ai-prs",
-			"human_step": null,
-			"fit": -27
-		},
-		{
-			"id": "ggml-org/llama.cpp#6506",
-			"repo": "ggml-org/llama.cpp",
-			"number": 6506,
-			"title": "Question: How to generate an MPS gputrace",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/6506",
-			"labels": [
-				"help wanted",
-				"high priority"
-			],
-			"comments": 11,
-			"created": "2024-04-05",
-			"updated": "2025-10-16",
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"policy": "accepts-ai-prs",
-			"human_step": "No autonomous agents",
-			"fit": -28
-		},
-		{
-			"id": "JuliaLang/julia#51716",
-			"repo": "JuliaLang/julia",
-			"number": 51716,
-			"title": "add `Threads.@once`",
-			"url": "https://github.com/JuliaLang/julia/issues/51716",
-			"labels": [
-				"multithreading",
-				"good first issue"
-			],
-			"comments": 9,
-			"created": "2023-10-15",
-			"updated": "2026-01-12",
-			"oracle": "make test-<suite> (heavy build)",
-			"policy": "accepts-ai-prs",
-			"human_step": "The human opens the PR after reviewing it",
-			"fit": -30
 		},
 		{
 			"id": "storytold/deckcraft#1822",
@@ -2736,26 +3035,76 @@
 			"updated": "2026-12-01",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -32
+			"est_hours": 3,
+			"why": "Labeled \"bug\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -28
 		},
 		{
-			"id": "ggml-org/llama.cpp#1714",
+			"id": "ggml-org/llama.cpp#6758",
 			"repo": "ggml-org/llama.cpp",
-			"number": 1714,
-			"title": "Support CoreML like whisper.cpp?",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/1714",
+			"number": 6758,
+			"title": "ggml : add GPU support for Mamba models",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6758",
 			"labels": [
+				"enhancement",
 				"help wanted",
-				"performance",
-				"macos"
+				"Nvidia GPU",
+				"roadmap"
 			],
-			"comments": 11,
-			"created": "2023-06-06",
-			"updated": "2025-02-20",
+			"comments": 38,
+			"created": "2024-04-19",
+			"updated": "2026-05-04",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": -28
+		},
+		{
+			"id": "JuliaLang/julia#51716",
+			"repo": "JuliaLang/julia",
+			"number": 51716,
+			"title": "add `Threads.@once`",
+			"url": "https://github.com/JuliaLang/julia/issues/51716",
+			"labels": [
+				"multithreading",
+				"good first issue"
+			],
+			"comments": 9,
+			"created": "2023-10-15",
+			"updated": "2026-01-12",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 2.5,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
+			"fit": -30
+		},
+		{
+			"id": "ggml-org/llama.cpp#7772",
+			"repo": "ggml-org/llama.cpp",
+			"number": 7772,
+			"title": "ggml : add DirectML backend",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/7772",
+			"labels": [
+				"help wanted",
+				"research 🔬",
+				"roadmap"
+			],
+			"comments": 20,
+			"created": "2024-06-05",
+			"updated": "2026-02-25",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
 			"fit": -33
 		},
 		{
@@ -2773,44 +3122,52 @@
 			"updated": "2025-04-12",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -35
 		},
 		{
-			"id": "storytold/deckcraft#2214",
+			"id": "storytold/deckcraft#91",
 			"repo": "storytold/deckcraft",
-			"number": 2214,
-			"title": "SmartArt: regenerating a graphic drops per-run language and hyperlinks",
-			"url": "https://github.com/storytold/deckcraft/issues/2214",
+			"number": 91,
+			"title": "[Bug/Performance] Video Does Not Play in Edit Mode and Plays Very Slowly in Presentation Mode",
+			"url": "https://github.com/storytold/deckcraft/issues/91",
 			"labels": [
-				"bug",
-				"priority: medium",
 				"bugfix"
 			],
-			"comments": 3,
-			"created": "2026-11-18",
-			"updated": "2026-11-24",
+			"comments": 5,
+			"created": "2026-10-10",
+			"updated": "2026-12-12",
 			"oracle": "Rust compiler + cargo test",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md",
 			"human_step": null,
-			"fit": -37
+			"est_hours": 2,
+			"why": "Labeled \"bugfix\"; checked by: Rust compiler + cargo test; 98% of outside PRs merge, median 0.2 days",
+			"fit": -36
 		},
 		{
-			"id": "ggml-org/llama.cpp#3628",
+			"id": "ggml-org/llama.cpp#2164",
 			"repo": "ggml-org/llama.cpp",
-			"number": 3628,
-			"title": "ci : fix Docker workflow",
-			"url": "https://github.com/ggml-org/llama.cpp/issues/3628",
+			"number": 2164,
+			"title": "mpi : attempt inference of 65B LLaMA on a cluster of Raspberry Pis",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/2164",
 			"labels": [
 				"help wanted",
-				"build"
+				"hardware",
+				"research 🔬"
 			],
-			"comments": 16,
-			"created": "2023-10-15",
-			"updated": "2024-03-20",
+			"comments": 54,
+			"created": "2023-07-10",
+			"updated": "2025-11-29",
 			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
 			"human_step": "No autonomous agents",
+			"est_hours": 5,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
 			"fit": -38
 		},
 		{
@@ -2829,28 +3186,119 @@
 			"updated": "2025-02-16",
 			"oracle": "make test-<suite> (heavy build)",
 			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
 			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 6,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
 			"fit": -40
 		},
 		{
-			"id": "storytold/deckcraft#2253",
-			"repo": "storytold/deckcraft",
-			"number": 2253,
-			"title": "PPTX import scales SmartArt twice inside a resized group",
-			"url": "https://github.com/storytold/deckcraft/issues/2253",
+			"id": "ggml-org/llama.cpp#6506",
+			"repo": "ggml-org/llama.cpp",
+			"number": 6506,
+			"title": "Question: How to generate an MPS gputrace",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/6506",
 			"labels": [
-				"bug",
-				"priority: medium",
-				"file-compat",
-				"bugfix"
+				"help wanted",
+				"high priority"
 			],
-			"comments": 4,
-			"created": "2026-11-19",
-			"updated": "2026-11-23",
-			"oracle": "Rust compiler + cargo test",
+			"comments": 11,
+			"created": "2024-04-05",
+			"updated": "2025-10-16",
+			"oracle": "Builds + test-backend-ops numeric checks",
 			"policy": "accepts-ai-prs",
-			"human_step": null,
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
 			"fit": -43
+		},
+		{
+			"id": "JuliaLang/julia#28712",
+			"repo": "JuliaLang/julia",
+			"number": 28712,
+			"title": "Better documentation of stdlibs",
+			"url": "https://github.com/JuliaLang/julia/issues/28712",
+			"labels": [
+				"docs",
+				"good first issue"
+			],
+			"comments": 20,
+			"created": "2018-08-16",
+			"updated": "2026-01-29",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 2,
+			"why": "Labeled \"good first issue\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
+			"fit": -46
+		},
+		{
+			"id": "ggml-org/llama.cpp#1714",
+			"repo": "ggml-org/llama.cpp",
+			"number": 1714,
+			"title": "Support CoreML like whisper.cpp?",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/1714",
+			"labels": [
+				"help wanted",
+				"performance",
+				"macos"
+			],
+			"comments": 11,
+			"created": "2023-06-06",
+			"updated": "2025-02-20",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": -48
+		},
+		{
+			"id": "JuliaLang/julia#57875",
+			"repo": "JuliaLang/julia",
+			"number": 57875,
+			"title": "disallow return in finally",
+			"url": "https://github.com/JuliaLang/julia/issues/57875",
+			"labels": [
+				"help wanted",
+				"breaking",
+				"minor change",
+				"needs pkgeval"
+			],
+			"comments": 20,
+			"created": "2025-03-24",
+			"updated": "2025-05-08",
+			"oracle": "make test-<suite> (heavy build)",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: make test-<suite> (heavy build); 42% of outside PRs merge, median 0.4 days",
+			"fit": -51
+		},
+		{
+			"id": "ggml-org/llama.cpp#3628",
+			"repo": "ggml-org/llama.cpp",
+			"number": 3628,
+			"title": "ci : fix Docker workflow",
+			"url": "https://github.com/ggml-org/llama.cpp/issues/3628",
+			"labels": [
+				"help wanted",
+				"build"
+			],
+			"comments": 16,
+			"created": "2023-10-15",
+			"updated": "2024-03-20",
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"est_hours": 4,
+			"why": "Labeled \"help wanted\"; checked by: Builds + test-backend-ops numeric checks; 12% of outside PRs merge, median 6.9 days",
+			"fit": -53
 		}
 	]
 }

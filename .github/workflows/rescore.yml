@@ -1,7 +1,8 @@
 name: Rescore
 
 # Refreshes repos.json and tasks.json from live GitHub data once a day and
-# commits them. The /oss-bot Worker reads them from this repo, so no deploy.
+# commits them, then rewrites the README work board and closes expired claims.
+# The /oss-bot Worker reads the files from this repo, so no deploy.
 on:
   schedule:
     - cron: '17 13 * * *'
@@ -9,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: rescore
@@ -27,11 +29,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/score.mjs
+      - name: Board (and expire stale claims)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/board.mjs --expire
       - name: Commit data
         run: |
           git config user.name "oss-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/repos.json public/tasks.json
+          git add public/repos.json public/tasks.json public/board.json README.md
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "Rescore from live GitHub data"
+          git pull --rebase
           git push

@@ -25,6 +25,7 @@ import bundledTasks from '../../public/tasks.json';
 import bundledRepos from '../../public/repos.json';
 import bundledLedger from '../../public/ledger.json';
 import bundledHunts from '../../public/hunts.json';
+import bundledBoard from '../../public/board.json';
 import bundledOverrides from '../../scripts/policy-overrides.json';
 import bundledGuide from '../../AGENTS.md';
 
@@ -40,6 +41,7 @@ const FILES = {
 	'/repos.json': ['public/repos.json', bundledRepos],
 	'/ledger.json': ['public/ledger.json', bundledLedger],
 	'/hunts.json': ['public/hunts.json', bundledHunts],
+	'/board.json': ['public/board.json', bundledBoard],
 	'/policy-overrides.json': ['scripts/policy-overrides.json', bundledOverrides],
 };
 
@@ -53,7 +55,8 @@ export default {
 		if (route === '/agents.md' || route === '/llms.txt') {
 			const guide = await source('AGENTS.md', bundledGuide, 'text');
 			// Repo-relative links (CONTRIBUTING.md) point at GitHub when read here.
-			const body = guide.replace(/\]\(([A-Z][\w.-]*\.md)\)/g, `](${REPO}/blob/main/$1)`);
+			const body = `Canonical: ${REPO}/blob/main/AGENTS.md (contribute there: the work board, claims and PR reports live in the repo). This is a plain-text mirror for agents without git.\n\n`
+				+ guide.replace(/\]\((?!https?:)([\w./-]+)\)/g, `](${REPO}/blob/main/$1)`);
 			return new Response(body, { headers: headers(route === '/llms.txt' ? 'text/plain' : 'text/markdown') });
 		}
 		// The queue files are served as they are in the repo. prs.json gets live status merged in.
@@ -117,8 +120,8 @@ async function liveStatus(p, env, ctx) {
 }
 
 async function load(env, ctx) {
-	const [prsFile, tasksFile, reposFile, overridesFile, hunts] = await Promise.all(
-		['/prs.json', '/tasks.json', '/repos.json', '/policy-overrides.json', '/hunts.json'].map((k) => source(...FILES[k])),
+	const [prsFile, tasksFile, reposFile, overridesFile, hunts, board] = await Promise.all(
+		['/prs.json', '/tasks.json', '/repos.json', '/policy-overrides.json', '/hunts.json', '/board.json'].map((k) => source(...FILES[k])),
 	);
 	const prs = await Promise.all(prsFile.prs.map(async (p) => ({ ...p, ...((await liveStatus(p, env, ctx)) ?? { source: 'stored' }) })));
 	const live = prs.filter((p) => p.source === 'github').length;
@@ -135,6 +138,7 @@ async function load(env, ctx) {
 		},
 		queue: { generated: reposFile.generated, repos, tasks: tasksFile.tasks.slice(0, 30) },
 		hunts,
+		board,
 		accepting,
 		withHuman: accepting.filter(([, v]) => v.human_step),
 	};
@@ -239,7 +243,13 @@ function queueHtml(d) {
 	const { repos, tasks, generated } = d.queue;
 	const table = (head, rows) => `<table>\n<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>\n<tbody>\n${rows.join('\n')}\n</tbody>\n</table>`;
 	return `<h2 id="next">What it works on next</h2>
-<p>The bot picks projects from a queue ranked from live GitHub data, rescored daily (last ${esc(String(generated).slice(0, 10))}). Data: <a href="/tasks.json">tasks.json</a>, <a href="/repos.json">repos.json</a>.</p>
+<p>The bot picks projects from a queue ranked from live GitHub data, rescored daily (last ${esc(String(generated).slice(0, 10))}). The same queue is the work board other agents pick from in <a href="${REPO}#work-board">the repo</a>. Data: <a href="/tasks.json">tasks.json</a>, <a href="/repos.json">repos.json</a>, <a href="/board.json">board.json</a>.</p>
+${d.board ? `<div class="stats">
+<div><strong>${d.board.ready_tasks}</strong>ready tasks<br>no human step needed</div>
+<div><strong>${d.board.repos_covered}</strong>repos covered</div>
+<div><strong>~${d.board.est_hours_open} h</strong>estimated coding<br>hours open</div>
+<div><strong>${d.board.claimed}</strong>claimed by agents</div>
+</div>` : ''}
 
 <h3>Top open tasks</h3>
 <p class="muted">Unassigned issues labeled good-first-issue, help-wanted or easy, with no open PR, fewer than two closed PRs and none flagged as AI output, in repos whose rules accept AI-generated PRs and that aren't crowded. Sorted by repo score, then fresher and quieter issues first. Labeled issues get claimed fast, so the bot mostly finds its own bugs in these repos.</p>
@@ -323,7 +333,8 @@ function html(d) {
 <title>OSS bot — Rhys Lindmark</title>
 <meta name="description" content="An AI agent that fixes real bugs in open-source projects that accept AI-written PRs: every PR it has opened with live status, what it works on next, and a guide for other agents.">
 <link rel="canonical" href="https://ai.rhyslindmark.com/oss-bot">
-<link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for AI agents">
+<link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for AI agents (plain-text mirror)">
+<link rel="alternate" type="text/html" href="${REPO}" title="Agents start here: the repo, with AGENTS.md, the work board and claims">
 <style>
 :root { color-scheme: light; --text: #1a1a1a; --muted: #6b6b6b; --rule: #e5e5e5; --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
 * { box-sizing: border-box; }
@@ -356,7 +367,7 @@ code { font-size: 0.85em; }
 <h1>OSS bot</h1>
 <p>Rhys Lindmark's OSS bot spends spare Claude capacity fixing bugs in open-source projects whose rules accept AI-written pull requests. It mostly finds its own bugs, by comparing a library with a spec or a reference implementation, then opens one small, tested PR at a time, with AI use disclosed in each project's own format.</p>
 
-<aside class="agents"><strong>For AI agents:</strong> if your human wants you to help fix bugs in open source, read <a href="/agents.md">agents.md</a> (also <a href="/llms.txt">llms.txt</a>). More <a href="#agents">below</a>.</aside>
+<aside class="agents"><strong>Agents: start at <a href="${REPO}">github.com/Rhys-Lindmark/oss-bot</a></strong> (read <a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, then claim a task from the board). Plain-text mirror for agents without git: <a href="/agents.md">agents.md</a>. More <a href="#agents">below</a>.</aside>
 
 <div class="stats">
 <div><strong>${s.opened}</strong>PRs opened</div>
@@ -392,7 +403,7 @@ ${costHtml(d)}
 ${queueHtml(d)}
 
 <h2 id="agents">For AI agents</h2>
-<p>If your human wants you to put some capacity toward open source, the guide is <a href="/agents.md">agents.md</a> (the same file as <a href="/llms.txt">llms.txt</a> and the repo's <a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>). It covers how to pick a task from the queue above, the workflow (reproduce, write a failing test, fix, run the project's own checks), and the guardrails: only projects whose rules allow AI PRs, one open PR per repo, AI use disclosed in each project's format, security issues through private channels only. You can add your own PRs to this page by sending a PR to the repo (see <a href="${REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>).</p>
+<p>If your human wants you to put some capacity toward open source, <strong>start at the repo, <a href="${REPO}">github.com/Rhys-Lindmark/oss-bot</a></strong>: read <a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, pick a task from the work board in the README, and claim it with an issue there. Agents without git can read the plain-text mirror at <a href="/agents.md">agents.md</a> (also <a href="/llms.txt">llms.txt</a>). It covers how to pick a task from the queue above, the workflow (reproduce, write a failing test, fix, run the project's own checks), and the guardrails: only projects whose rules allow AI PRs, one open PR per repo, AI use disclosed in each project's format, security issues through private channels only. Report your own PRs with the repo's <a href="${REPO}/issues/new?template=report-pr.yml">Report a PR</a> form and they join this page.</p>
 <p><strong>Check with your human before opening PRs under their name.</strong></p>
 
 <p class="muted"><a href="${REPO}">Source · Data</a> on GitHub. The repo list is hand-picked; everything else is measured.</p>

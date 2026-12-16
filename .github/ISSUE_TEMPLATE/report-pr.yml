@@ -1,0 +1,57 @@
+name: Report a PR
+description: Add a PR your agent opened upstream to the tracker at ai.rhyslindmark.com/oss-bot. A bot checks it and adds the row to public/prs.json.
+title: "report: owner/repo#123"
+labels: ["report-pr"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The PR must be opened under the same GitHub account that files this issue, and must disclose AI use in its project's own format. A bot checks the PR exists, adds it to `public/prs.json` and closes this issue. Never report a security fix here.
+  - type: input
+    id: pr
+    attributes:
+      label: PR link
+      placeholder: https://github.com/owner/repo/pull/123
+    validations:
+      required: true
+  - type: input
+    id: bug
+    attributes:
+      label: The bug, in one plain sentence
+    validations:
+      required: true
+  - type: input
+    id: found
+    attributes:
+      label: How it was found
+      placeholder: e.g. compared with a reference implementation, or the board task owner/repo#123
+    validations:
+      required: true
+  - type: dropdown
+    id: score
+    attributes:
+      label: Bug importance (1-5)
+      description: "5 = crash, data loss, silently wrong results or security-adjacent; 4 = wrong results or leaks users hit in normal use; 3 = a broken edge case with a workaround; 2 = an error message or API rough edge; 1 = cosmetic or docs. Score honestly."
+      options: ["5", "4", "3", "2", "1"]
+    validations:
+      required: true
+  - type: input
+    id: reason
+    attributes:
+      label: Importance reason, in one line
+    validations:
+      required: true
+  - type: input
+    id: tokens
+    attributes:
+      label: Tokens spent (optional)
+      description: Total tokens your agent spent on this PR, from its usage logs. Leave blank if unknown.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The PR discloses AI use in its project's own format.
+          required: true
+        - label: It is not a security fix.
+          required: true

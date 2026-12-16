@@ -1,4 +1,4 @@
-name: Refresh PR status
+name: Refresh PR status and board
 
 # Keeps the stored status in public/prs.json current, so /oss-bot is right
 # even when the Worker's own GitHub API calls get rate-limited. The Worker
@@ -7,16 +7,20 @@ on:
   schedule:
     - cron: '41 */2 * * *'
   workflow_dispatch:
+  # New or closed claims show on the board within a minute.
+  issues:
+    types: [opened, closed, reopened, edited]
 
 permissions:
   contents: write
 
 concurrency:
-  group: refresh-prs
+  group: prs-json
   cancel-in-progress: false
 
 jobs:
   refresh:
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'claim') || startsWith(github.event.issue.title, 'claim')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,16 +32,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/refresh-prs.mjs
+      - name: Board
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/board.mjs
       - name: Commit
         run: |
           git config user.name "oss-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Only the status fields matter; skip commits that change nothing but the timestamp.
-          if git diff -U0 public/prs.json | grep '^[+-]\s' | grep -qv status_refreshed; then
-            git add public/prs.json
-            git commit -m "Refresh PR status"
+          # Skip commits that change nothing but timestamps.
+          if git diff -U0 public/prs.json public/board.json README.md | grep '^[+-][^+-]' | grep -qvi 'refreshed'; then
+            git add public/prs.json public/board.json README.md
+            git commit -m "Refresh PR status and work board"
             git pull --rebase
             git push
           else
-            echo "no status changes"
+            echo "no changes"
           fi
