@@ -209,6 +209,7 @@ const KIND_LABEL = {
 	'issue-gating': 'a maintainer must assign, label or vouch first',
 	'human-verification': 'a human must verify the change by using it',
 	cla: 'a CLA the human must sign',
+	'human-owns': 'a human must understand, author and defend the change',
 };
 const POLICY = {
 	'accepts-ai-prs': 'accepts AI-generated PRs, with its disclosure',
