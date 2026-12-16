@@ -141,6 +141,20 @@
 				"total": 11502244,
 				"estimate": false
 			}
+		},
+		{
+			"name": "Autonomy audit of 18 AI-friendly repos",
+			"repo": null,
+			"date": "2026-12-16",
+			"outcome": "Checked each repo's own rules for a human author, CLA, human testing, disclosure ban, issue gating or a ban on autonomous agents. 5 of 18 pass.",
+			"tokens": {
+				"input": 130,
+				"cache_write": 185731,
+				"cache_read": 8576377,
+				"output": 25528,
+				"total": 8787766,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {

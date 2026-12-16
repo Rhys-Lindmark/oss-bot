@@ -1,12 +1,12 @@
 {
-	"refreshed": "2026-12-16T19:03:05.871Z",
+	"refreshed": "2026-12-16T19:22:52.704Z",
 	"queue_generated": "2026-12-16T19:03:05.085Z",
 	"tasks_in_queue": 28,
 	"ready_tasks": 5,
 	"repos_covered": 1,
 	"est_hours_open": 14,
 	"claimed": 0,
-	"prs_opened": 4,
+	"prs_opened": 5,
 	"prs_merged": 2,
 	"by_platform": {
 		"any": 3,

@@ -2,6 +2,35 @@
 	"_about": "Every PR the OSS bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first.",
 	"prs": [
 		{
+			"repo": "libgit2/pygit2",
+			"number": 1523,
+			"kind": "fix",
+			"title": "Fix use-after-free of the ref name in Repository.notes()",
+			"bug": "Repository.notes(ref) kept a pointer into the ref string after it was freed, so reading a note's message later used freed memory.",
+			"found": "Differential tests against the git CLI came back clean, so the agent reviewed the C extension for borrowed pointers that outlive their call.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 1736,
+			"importance": {
+				"score": 4,
+				"reason": "A use-after-free in ordinary use: iterating notes under a ref name built at runtime fails with a bogus error or can read another ref."
+			},
+			"tokens": {
+				"input": 182,
+				"cache_write": 223437,
+				"cache_read": 11724416,
+				"output": 62073,
+				"total": 12010108,
+				"scope": "The agents that found, fixed and tested it (including one attempt cut off by a network error). Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			}
+		},
+		{
 			"repo": "go-gitea/gitea",
 			"number": 40900,
 			"kind": "fix",
