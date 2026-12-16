@@ -134,7 +134,7 @@
 			"found": "Checked Gitea's download code against the HTTP spec (RFC 9110), then tested on a local Gitea.",
 			"opened": "2026-12-16",
 			"status": "open",
-			"review": "none",
+			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
 			"stars": 59666,
@@ -151,7 +151,10 @@
 				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
 				"estimate": false
 			},
-			"reviewers": [],
+			"reviewers": [
+				"lunny",
+				"copilot-pull-request-reviewer"
+			],
 			"hours_to_merge": null,
 			"bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
 			"found_short": "Checked the download code against the HTTP spec, then tested a local Gitea."
