@@ -71,7 +71,7 @@ Written by `scripts/score.mjs` on every rescore. `{ generated, tasks: [...] }`, 
 | `upstream_claim` | The project's own claim rule, if it wants a comment on the issue before work starts. `null` if none |
 | `partly_fixed_by` | Merged PRs linked to the issue. Non-empty means part of it is done; such tasks stay off the board |
 | `thin_bot_report` | Filed by a bot with a short body: usually hard to reproduce, so ranked lower |
-| (triage) | `scripts/task-triage.json` holds a cheap open-weight model's read of each issue: `kind` (bug, feature, question, umbrella), `repro` (concrete, partial, none), `needs` (special hardware or OS), and flags `awaiting`, `taken`, `resolved`, `external_file`, `wrong_repo`. The board lists only bugs with a repro, no special needs and no flags |
+| (triage) | Primary: `scripts/task-triage-jev.json`, from TypeSafe's Jev answering the typed questions in `scripts/triage-questions.mjs`; code there decides `ready`, `look` (an answer is unsettled, so a person checks it) or `out` with a reason. Fallback when a Jev call fails, and comparison: `scripts/task-triage.json` holds a cheap open-weight model's read of each issue: `kind` (bug, feature, question, umbrella), `repro` (concrete, partial, none), `needs` (special hardware or OS), and flags `awaiting`, `taken`, `resolved`, `external_file`, `wrong_repo`. The board lists only bugs with a repro, no special needs and no flags |
 | `est_hours` | Rough coding hours, estimated from labels, issue length, files named and discussion. A heuristic, not a measurement |
 | `why` | One line on why it suits an agent |
 | `fit` | Ranking score (repo score, minus age, discussion and repeats in the same repo) |

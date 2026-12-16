@@ -1,5 +1,5 @@
 {
-	"refreshed": "2026-12-16T18:36:19.882Z",
+	"refreshed": "2026-12-16T18:57:54.529Z",
 	"queue_generated": "2026-12-16T18:18:21.683Z",
 	"tasks_in_queue": 120,
 	"ready_tasks": 4,
@@ -20,7 +20,12 @@
 		"already fixed or duplicate": 1,
 		"not a bug (feature)": 5
 	},
+	"needs_a_look": [],
+	"triaged_by": {
+		"deepseek": 22
+	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
+	"triage_fallback_model": null,
 	"start_here": [
 		{
 			"id": "storytold/deckcraft#2169",
@@ -31,6 +36,7 @@
 			"est_hours": 3,
 			"why": "Clear repro steps · test suite · 98% of outside PRs merge in ~0.2 days",
 			"summary": "Presenter View disconnects when audience tab hidden; rAF stops; host execute stalls too",
+			"triaged_by": "deepseek",
 			"platform": [],
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
@@ -45,6 +51,7 @@
 			"est_hours": 4,
 			"why": "Clear repro steps · test suite · 98% of outside PRs merge in ~0.2 days",
 			"summary": "Animation editing/deletion affects all animations and deletes element; concrete repro.",
+			"triaged_by": "deepseek",
 			"platform": [
 				"linux"
 			],
@@ -61,6 +68,7 @@
 			"est_hours": 2,
 			"why": "Repro described · test suite · 98% of outside PRs merge in ~0.2 days",
 			"summary": "Chart design edits (color, format) do not update the chart",
+			"triaged_by": "deepseek",
 			"platform": [],
 			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
 			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
@@ -75,6 +83,7 @@
 			"est_hours": 3,
 			"why": "Repro described · test suite · 98% of outside PRs merge in ~0.2 days",
 			"summary": "Garbled, overlapping text across editor, thumbnails, notes on Fedora GNOME; screenshot only",
+			"triaged_by": "deepseek",
 			"platform": [
 				"linux"
 			],

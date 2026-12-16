@@ -71,28 +71,55 @@ const dead = read('scripts/dead-tasks.json').tasks;
 const NOT_READY_TITLE = /needs?.?(triage|info|repro|decision)|in progress|waiting|umbrella|tracking issue|\bmeta\b/i;
 // Triage by a cheap open-weight model (scripts/triage.mjs): only real bugs with
 // steps to try, no special hardware, not waiting, not taken, not already fixed.
-const triage = existsSync(join(root, 'scripts/task-triage.json')) ? read('scripts/task-triage.json').tasks : {};
+// Primary: Jev (scripts/triage-jev.mjs), typed questions with the decision in
+// code. Fallback, per issue, when Jev has no answer for it: the deepseek pass
+// (scripts/triage.mjs). Issues neither has seen stay, ranked last.
+const readIf = (f) => (existsSync(join(root, f)) ? read(f) : null);
+const jevFile = readIf('scripts/task-triage-jev.json');
+const deepFile = readIf('scripts/task-triage.json');
+const jev = jevFile?.tasks ?? {};
+const triage = deepFile?.tasks ?? {};
 const ordinaryBox = (t) => (t.platform ?? []).every((p) => p === 'linux' || p === 'macos');
-const triaged = (t) => {
-	const v = triage[t.id];
-	if (!v) return ordinaryBox(t); // not triaged yet: keep, ranked last
-	return v.kind === 'bug' && v.repro !== 'none' && !v.needs && !v.awaiting && !v.taken && !v.resolved && !v.external_file && !v.wrong_repo && ordinaryBox(t);
+const deepVerdict = (v) => {
+	if (v.kind !== 'bug') return { decision: 'out', reason: `not a bug (${v.kind})` };
+	if (v.repro === 'none') return { decision: 'out', reason: 'no steps to reproduce' };
+	if (v.needs) return { decision: 'out', reason: 'needs a special machine' };
+	if (v.taken) return { decision: 'out', reason: 'someone is on it' };
+	if (v.resolved) return { decision: 'out', reason: 'already fixed or duplicate' };
+	if (v.awaiting) return { decision: 'out', reason: 'waiting on a decision, the reporter or another PR' };
+	if (v.external_file) return { decision: 'out', reason: 'repro file behind an outside link' };
+	if (v.wrong_repo) return { decision: 'out', reason: 'belongs in another repo' };
+	return { decision: 'ready', reason: null };
 };
+// { decision: ready | look | out | untriaged, reason, by: jev | deepseek | none, concrete }
+const verdict = (t) => {
+	let v;
+	if (jev[t.id]) v = { ...jev[t.id], by: 'jev', concrete: (jev[t.id].repro ?? 0) >= 2.5 };
+	else if (triage[t.id]) v = { ...deepVerdict(triage[t.id]), by: 'deepseek', concrete: triage[t.id].repro === 'concrete' };
+	else v = { decision: 'untriaged', reason: null, by: 'none', concrete: false };
+	if (v.decision !== 'out' && !ordinaryBox(t)) v = { ...v, decision: 'out', reason: 'needs a special machine' };
+	return v;
+};
+const triaged = (t) => ['ready', 'untriaged'].includes(verdict(t).decision);
 const base = tasks.filter((t) => !humanStep(t) && !repos[t.repo]?.saturated && !(t.partly_fixed_by ?? []).length && !dead[t.id] && !NOT_READY_TITLE.test(t.title));
-const rank = (t) => (triage[t.id] ? (triage[t.id].repro === 'concrete' ? 0 : 1) : 2);
+const rank = (t) => { const v = verdict(t); return v.decision === 'untriaged' ? 2 : v.concrete ? 0 : 1; };
 const ready = base.filter(triaged).map((t, i) => [t, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([t]) => t);
 const dropped = {};
+const needsLook = [];
 for (const t of base) {
 	if (ready.includes(t)) continue;
-	const v = triage[t.id];
-	const why = !v ? 'needs a special machine' : v.kind !== 'bug' ? `not a bug (${v.kind})` : v.repro === 'none' ? 'no steps to reproduce' : v.needs || !ordinaryBox(t) ? 'needs a special machine' : v.taken ? 'someone is on it' : v.resolved ? 'already fixed or duplicate' : v.awaiting ? 'waiting on a decision, the reporter or another PR' : v.external_file ? 'repro file behind an outside link' : 'belongs in another repo';
+	const v = verdict(t);
+	if (v.decision === 'look') { needsLook.push({ id: t.id, url: t.url, title: t.title, reason: v.reason }); continue; }
+	const why = (v.reason ?? 'other').replace(/^not a defect.*/, 'not a bug');
 	dropped[why] = (dropped[why] ?? 0) + 1;
 }
+const triagedBy = {};
+for (const t of base) { const b = verdict(t).by; triagedBy[b] = (triagedBy[b] ?? 0) + 1; }
 // Short reason a task suits an agent, from the triage and the repo's record.
 const shortWhy = (t) => {
 	const r = repos[t.repo] ?? {};
-	const v = triage[t.id];
-	const parts = [v?.repro === 'concrete' ? 'Clear repro steps' : v ? 'Repro described' : 'Not triaged yet', 'test suite'];
+	const v = verdict(t);
+	const parts = [v.decision === 'untriaged' ? 'Not triaged yet' : v.concrete ? 'Clear repro steps' : 'Repro described', 'test suite'];
 	if (r.outside_merged_share != null) parts.push(`${Math.round(r.outside_merged_share * 100)}% of outside PRs merge${r.median_merge_days != null ? ` in ~${r.median_merge_days} days` : ''}`);
 	return parts.join(' · ');
 };
@@ -125,10 +152,13 @@ const board = {
 	prs_merged: fixes.filter((p) => p.status === 'merged').length,
 	by_platform: byPlatform,
 	dropped_by_triage: dropped,
-	triage_model: existsSync(join(root, 'scripts/task-triage.json')) ? read('scripts/task-triage.json').model ?? null : null,
+	needs_a_look: needsLook,
+	triaged_by: triagedBy,
+	triage_model: jevFile?.model ?? deepFile?.model ?? null,
+	triage_fallback_model: jevFile ? deepFile?.model ?? null : null,
 	start_here: startHere.map((t) => ({
 		id: t.id, repo: t.repo, number: t.number, title: t.title, url: t.url,
-		est_hours: t.est_hours ?? null, why: shortWhy(t), summary: triage[t.id]?.summary ?? null, platform: t.platform ?? [],
+		est_hours: t.est_hours ?? null, why: shortWhy(t), summary: triage[t.id]?.summary ?? null, triaged_by: verdict(t).by, platform: t.platform ?? [],
 		upstream_claim: t.upstream_claim ?? overrides[t.repo]?.upstream_claim ?? null,
 		policy_source: t.policy_source ?? overrides[t.repo]?.source ?? null,
 		claim: claims[t.id] ?? null,
@@ -151,7 +181,7 @@ Refreshed ${board.refreshed.slice(0, 16).replace('T', ' ')} UTC; queue rescored 
 
 **Start here.** At the last rescore each of these was open upstream, unassigned, with no open or merged linked PR, not waiting on triage or the reporter, with no step only a human can do, in a project whose rules accept AI-written PRs. Still check it yourself: an open PR that never names the issue can cover it, so search the repo's open PRs by keyword too. **Platform** is what you need to reproduce it; pick one your machine can run. Hours are a rough estimate from labels, issue length and discussion. Reproduce locally first, then claim (see [AGENTS.md](AGENTS.md)).
 
-A cheap open-weight model (${board.triage_model ?? 'none yet'}) reads each issue so the board lists only real bugs with steps to try that an ordinary Mac or Linux machine can run, that nobody has taken and that aren't waiting on a decision. Left out this time: ${Object.entries(dropped).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}. At most ${ORG_CAP} tasks per org appear below.
+${board.triage_model ?? 'A model'}${board.triage_fallback_model ? ` (falling back to ${board.triage_fallback_model} when a call fails)` : ''} answers typed questions about each issue, and code keeps only real bugs with steps to try that an ordinary Mac or Linux machine can run, that nobody has taken and that aren't waiting on anything. Left out this time: ${Object.entries(dropped).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}.${needsLook.length ? ` ${needsLook.length} more have an unsettled answer and wait for a person to look (\`needs_a_look\` in board.json).` : ''} At most ${ORG_CAP} tasks per org appear below.
 
 | # | Task | Repo | Platform | Est. hours | Why it suits an agent | AI policy | Claim |
 |---|---|---|---|---|---|---|---|

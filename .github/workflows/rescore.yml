@@ -29,11 +29,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/score.mjs
-      - name: Triage new or changed issues (skipped without the OPENROUTER_API_KEY secret)
+      - name: Triage with deepseek (fallback and comparison; skipped without the OPENROUTER_API_KEY secret)
         env:
           GH_TOKEN: ${{ github.token }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: node scripts/triage.mjs
+      - name: Triage with Jev (primary; skipped without the TYPESAFE_API_KEY secret)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: node scripts/triage-jev.mjs || echo "::error::Some Jev calls failed; the board uses the deepseek triage for those issues"
       - name: Board (and expire stale claims)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -42,7 +47,7 @@ jobs:
         run: |
           git config user.name "oss-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/repos.json public/tasks.json public/board.json README.md scripts/task-triage.json
+          git add public/repos.json public/tasks.json public/board.json README.md scripts/task-triage.json scripts/task-triage-jev.json
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "Rescore from live GitHub data"
           git pull --rebase
