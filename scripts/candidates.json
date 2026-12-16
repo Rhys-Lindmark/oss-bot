@@ -455,6 +455,78 @@
 			"area": "Data",
 			"oracle": "go test ./... (testcontainers Postgres)",
 			"oracle_strength": 1
+		},
+		{
+			"repo": "OutlineFoundation/outline-apps",
+			"area": "Privacy and anti-censorship",
+			"oracle": "npm run action client/web/test",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "Giskard-AI/giskard-oss",
+			"area": "AI evaluation",
+			"oracle": "make check && make test-unit",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "mistralai/mistral-common",
+			"area": "AI infrastructure",
+			"oracle": "uv run pytest, ruff, mypy",
+			"oracle_strength": 3,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "doobidoo/mcp-memory-service",
+			"area": "AI infrastructure",
+			"oracle": "pytest tests/",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "caprover/caprover",
+			"area": "Developer infrastructure",
+			"oracle": "npm test, npm run lint",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "YishenTu/claudian",
+			"area": "Developer tools",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "lirantal/npq",
+			"area": "Supply-chain security",
+			"oracle": "npm test",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "bosun-ai/swiftide",
+			"area": "AI infrastructure",
+			"oracle": "cargo test --all-features",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
 		}
 	]
 }

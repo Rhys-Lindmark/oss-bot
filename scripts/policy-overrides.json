@@ -450,6 +450,66 @@
 			"human_step": "PR template: \"I am the human author and take full personal responsibility for every change\".",
 			"human_step_kind": "human-owns",
 			"audited": "2026-12-16"
+		},
+		"OutlineFoundation/outline-apps": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING: \"AI-generated contributions are welcome\"; AGENTS.md suggests a \"Generated with [Agent]\" line in the PR description. No CLA.",
+			"source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
+		},
+		"Giskard-AI/giskard-oss": {
+			"policy": "accepts-ai-prs",
+			"note": "Autonomous agents with no human in the loop are allowed after reading AUTONOMOUS.md: PR title ends with exactly four robot emojis, run make setup-for-agents first.",
+			"source": "https://github.com/Giskard-AI/giskard-oss/blob/HEAD/AUTONOMOUS.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
+		},
+		"mistralai/mistral-common": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING: \"Agent contributions are welcome.\" Open an issue first; the agent may file it itself, no approval needed.",
+			"source": "https://github.com/mistralai/mistral-common/blob/HEAD/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"upstream_claim": "Open an issue for the bug first (the agent may file it), then link it from the PR."
+		},
+		"doobidoo/mcp-memory-service": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING welcomes \"AI coding assistants and autonomous agents\"; required \"## Agent Disclosure\" block naming agent and operator, with a \"no, fully automated\" review option.",
+			"source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue."
+		},
+		"caprover/caprover": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING: \"AI-generated code is welcome, provided it matches the style of neighboring code.\" Contributor agreement accepted by opening a PR.",
+			"source": "https://github.com/caprover/caprover/blob/HEAD/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"upstream_claim": "CONTRIBUTING asks to discuss proposed changes with maintainers first: comment on the issue before the PR."
+		},
+		"YishenTu/claudian": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING: \"AI coding agents are welcome\"; the change must be reviewed by a different model, noted under Validation.",
+			"source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found)."
+		},
+		"lirantal/npq": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING: AI agents and bots add 🤖🤖🤖 to the end of the PR title; the maintainer merges them.",
+			"source": "https://github.com/lirantal/npq/blob/HEAD/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
+		},
+		"bosun-ai/swiftide": {
+			"policy": "accepts-ai-prs",
+			"note": "CONTRIBUTING: \"AI Generated code is welcome and not frowned upon.\"",
+			"source": "https://github.com/bosun-ai/swiftide/blob/HEAD/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
 		}
 	}
 }
