@@ -26,7 +26,9 @@
 				"total": 4168693,
 				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
 				"estimate": false
-			}
+			},
+			"reviewers": [],
+			"hours_to_merge": null
 		},
 		{
 			"repo": "tracel-ai/burn",
@@ -143,5 +145,5 @@
 			}
 		}
 	],
-	"status_refreshed": "2026-12-16T17:09:45.471Z"
+	"status_refreshed": "2026-12-16T17:40:48.571Z"
 }
