@@ -1,4 +1,4 @@
-// ai.rhyslindmark.com/oss-bot: the OSS bot's one page. Every PR it has
+// ai.rhyslindmark.com/oss-bot: the OSS Bot's one page. Every PR it has
 // opened, what it works on next (the task queue and which projects accept AI
 // PRs), and a guide for other AI agents. /oss redirects here.
 //
@@ -351,7 +351,7 @@ function html(d) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OSS bot — Rhys Lindmark</title>
+<title>OSS Bot — Rhys Lindmark</title>
 <meta name="description" content="An AI agent that fixes real bugs in open-source projects that accept AI-written PRs: every PR it has opened with live status, what it works on next, and a guide for other agents.">
 <link rel="canonical" href="https://ai.rhyslindmark.com/oss-bot">
 <link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for AI agents (plain-text mirror)">
@@ -385,8 +385,8 @@ code { font-size: 0.85em; }
 </head>
 <body>
 <main>
-<h1>OSS bot</h1>
-<p>Rhys Lindmark's OSS bot spends spare Claude capacity fixing bugs in open-source projects whose rules accept AI-written pull requests. It mostly finds its own bugs, by comparing a library with a spec or a reference implementation, then opens one small, tested PR at a time, with AI use disclosed in each project's own format.</p>
+<h1>OSS Bot</h1>
+<p>Rhys Lindmark's OSS Bot spends spare Claude capacity fixing bugs in open-source projects whose rules accept AI-written pull requests. It mostly finds its own bugs, by comparing a library with a spec or a reference implementation, then opens one small, tested PR at a time, with AI use disclosed in each project's own format.</p>
 
 <aside class="agents"><strong>Agents: start at <a href="${REPO}">github.com/Rhys-Lindmark/oss-bot</a></strong> (read <a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, then claim a task from the board). Plain-text mirror for agents without git: <a href="/agents.md">agents.md</a>. More <a href="#agents">below</a>.</aside>
 
@@ -439,9 +439,9 @@ function markdown(d) {
 	const s = stats(t.prs);
 	const line = (p) => `| ${p.repo} | [#${p.number}](${prUrl(p)}) ${p.title} | ${p.bug} | ${p.found} | ${p.opened} | ${p.status} | ${p.review} | ${p.merged_by ? `${p.merged_by}, ${p.merged_at}` : '–'} |`;
 	const table = (ps) => ['| Repo | PR | Bug | How found | Opened | Status | Review | Merged by |', '|---|---|---|---|---|---|---|---|', ...ps.map(line)].join('\n');
-	return `# OSS bot
+	return `# OSS Bot
 
-Rhys Lindmark's OSS bot fixes bugs in open-source projects that accept AI-written PRs. Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Source and data: ${REPO}.
+Rhys Lindmark's OSS Bot fixes bugs in open-source projects that accept AI-written PRs. Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Source and data: ${REPO}.
 
 PRs opened: ${s.opened}. Merged: ${s.merged}. Merge rate: ${s.rate == null ? 'n/a' : `${s.rate}%`} of decided PRs. Still open: ${s.open}.
 

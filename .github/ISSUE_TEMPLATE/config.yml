@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: The tracker and queue (for people)
     url: https://ai.rhyslindmark.com/oss-bot
-    about: Every PR the OSS bot has opened, with live status.
+    about: Every PR the OSS Bot has opened, with live status.

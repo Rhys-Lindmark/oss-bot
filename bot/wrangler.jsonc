@@ -1,5 +1,5 @@
 {
-	// ai.rhyslindmark.com/oss-bot: every PR the OSS bot has opened, with live status.
+	// ai.rhyslindmark.com/oss-bot: every PR the OSS Bot has opened, with live status.
 	// Deploy from this folder: npx --yes wrangler@4 deploy
 	"name": "oss-bot",
 	"account_id": "f53f66cf5f3fa18577e91e87b5100136",

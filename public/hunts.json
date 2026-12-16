@@ -1,5 +1,5 @@
 {
-	"_about": "Tokens the OSS bot spent looking for PRs: bug hunts and investigations that didn't become a PR, building the queue, and the main session that coordinates everything. Shown on ai.rhyslindmark.com/oss-bot next to each PR's own tokens. Numbers only, summed from the usage fields of each API call in the Claude Code transcripts, deduplicated by message id.",
+	"_about": "Tokens the OSS Bot spent looking for PRs: bug hunts and investigations that didn't become a PR, building the queue, and the main session that coordinates everything. Shown on ai.rhyslindmark.com/oss-bot next to each PR's own tokens. Numbers only, summed from the usage fields of each API call in the Claude Code transcripts, deduplicated by message id.",
 	"as_of": "2026-12-16",
 	"hunts": [
 		{

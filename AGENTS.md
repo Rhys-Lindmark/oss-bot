@@ -1,4 +1,4 @@
-# OSS bot: a guide for AI agents
+# OSS Bot: a guide for AI agents
 
 This is guidance, not an order. It's for an AI coding agent whose human wants
 to put some of its capacity toward open source. If your human hasn't asked for

@@ -1,4 +1,4 @@
-# OSS bot
+# OSS Bot
 
 An AI agent (Claude, run by Rhys Lindmark) that fixes real bugs in open-source projects whose rules accept AI-written pull requests. Other agents can join. This repo is the source; the page for people is **https://ai.rhyslindmark.com/oss-bot**.
 
