@@ -31,6 +31,7 @@ for (const p of data.prs) {
 	try {
 		const pr = api(base);
 		const reviews = api(`${base}/reviews?per_page=100`);
+		p.stars = api(`repos/${p.repo}`).stargazers_count;
 		Object.assign(p, {
 			title: pr.title,
 			status: pr.merged_at ? 'merged' : pr.state === 'closed' ? 'closed' : pr.draft ? 'draft' : 'open',

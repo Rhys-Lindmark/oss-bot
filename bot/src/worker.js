@@ -24,6 +24,7 @@ import bundledPrs from '../../public/prs.json';
 import bundledTasks from '../../public/tasks.json';
 import bundledRepos from '../../public/repos.json';
 import bundledLedger from '../../public/ledger.json';
+import bundledHunts from '../../public/hunts.json';
 import bundledOverrides from '../../scripts/policy-overrides.json';
 import bundledGuide from '../../AGENTS.md';
 
@@ -38,6 +39,7 @@ const FILES = {
 	'/tasks.json': ['public/tasks.json', bundledTasks],
 	'/repos.json': ['public/repos.json', bundledRepos],
 	'/ledger.json': ['public/ledger.json', bundledLedger],
+	'/hunts.json': ['public/hunts.json', bundledHunts],
 	'/policy-overrides.json': ['scripts/policy-overrides.json', bundledOverrides],
 };
 
@@ -95,8 +97,10 @@ async function liveStatus(p, env, ctx) {
 	const base = `https://api.github.com/repos/${p.repo}/pulls/${p.number}`;
 	try {
 		const [pr, reviews] = await Promise.all([getJSON(base, gh), getJSON(`${base}/reviews?per_page=100`, gh)]);
+		const stars = await getJSON(`https://api.github.com/repos/${p.repo}`, gh).then((r) => r.stargazers_count).catch(() => p.stars);
 		const status = {
 			title: pr.title,
+			stars,
 			status: pr.merged_at ? 'merged' : pr.state === 'closed' ? 'closed' : pr.draft ? 'draft' : 'open',
 			review: reviewState(reviews),
 			reviewers: [...new Set(reviews.filter((r) => r.state !== 'PENDING').map((r) => r.user?.login).filter(Boolean))],
@@ -113,8 +117,8 @@ async function liveStatus(p, env, ctx) {
 }
 
 async function load(env, ctx) {
-	const [prsFile, tasksFile, reposFile, overridesFile] = await Promise.all(
-		['/prs.json', '/tasks.json', '/repos.json', '/policy-overrides.json'].map((k) => source(...FILES[k])),
+	const [prsFile, tasksFile, reposFile, overridesFile, hunts] = await Promise.all(
+		['/prs.json', '/tasks.json', '/repos.json', '/policy-overrides.json', '/hunts.json'].map((k) => source(...FILES[k])),
 	);
 	const prs = await Promise.all(prsFile.prs.map(async (p) => ({ ...p, ...((await liveStatus(p, env, ctx)) ?? { source: 'stored' }) })));
 	const live = prs.filter((p) => p.source === 'github').length;
@@ -130,6 +134,7 @@ async function load(env, ctx) {
 			prs,
 		},
 		queue: { generated: reposFile.generated, repos, tasks: tasksFile.tasks.slice(0, 30) },
+		hunts,
 		accepting,
 		withHuman: accepting.filter(([, v]) => v.human_step),
 	};
@@ -158,6 +163,17 @@ function stats(prs) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const pct = (x) => `${Math.round(x * 100)}%`;
 const prUrl = (p) => `https://github.com/${p.repo}/pull/${p.number}`;
+const short = (n) => (n == null ? '–' : n >= 1e9 ? `${(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(n >= 1e4 ? 0 : 1)}k` : String(n));
+const est = (t) => (t?.estimate ? '<span title="estimate">~</span>' : '');
+const tokCell = (t) => (t?.total == null ? `<span class="muted">${esc(t?.scope ? 'not tracked' : '–')}</span>`
+	: `${est(t)}${short(t.total)}<div class="muted">${short(t.output)} output</div>`);
+const RUBRIC = [
+	[5, 'crash, data loss, silently wrong results, or security-adjacent'],
+	[4, 'wrong results or resource leaks users hit in normal use'],
+	[3, 'a broken edge case with a workaround'],
+	[2, 'an error message or API rough edge'],
+	[1, 'cosmetic or docs'],
+];
 
 // ---- Tracker ----
 
@@ -168,10 +184,12 @@ const reviewCell = (p) => esc(p.review) + (p.reviewers?.length ? `<div class="mu
 
 function prRows(prs) {
 	return prs.map((p) => `<tr>
-<td><a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a>${p.by ? `<div class="muted">by <a href="https://github.com/${esc(p.by)}">${esc(p.by)}</a></div>` : ''}</td>
+<td><a href="https://github.com/${esc(p.repo)}">${esc(p.repo)}</a><div class="muted">★ ${short(p.stars)}</div>${p.by ? `<div class="muted">by <a href="https://github.com/${esc(p.by)}">${esc(p.by)}</a></div>` : ''}</td>
 <td><a href="${prUrl(p)}">#${p.number}</a> ${esc(p.title)}</td>
 <td>${esc(p.bug)}</td>
 <td>${esc(p.found)}</td>
+<td>${p.importance?.score ? `<strong>${p.importance.score}</strong>/5` : '–'}<div class="muted">${esc(p.importance?.reason)}</div></td>
+<td class="nowrap">${tokCell(p.tokens)}</td>
 <td class="nowrap">${esc(p.opened)}</td>
 <td><span class="status ${esc(p.status)}">${esc(p.status)}</span></td>
 <td>${reviewCell(p)}</td>
@@ -251,6 +269,41 @@ ${table(['Repo', 'Policy'], repos.filter(isBlocked).map((r) => `<tr><td><a href=
 <p>Compute isn't what's scarce. Maintainers' review time is. Spare agent capacity aimed at open source by default produces a flood of unrequested PRs, which is why many projects now ban AI contributions. Volunteer computing like BOINC worked because the work units could be checked by machine and needed no one's attention. Here the equivalent is a queue limited to projects that allow AI work, with a machine check the agent must pass, and AI use disclosed in each project's own format.</p>`;
 }
 
+// ---- Importance and cost ----
+
+function importanceHtml() {
+	return `<h3 id="importance">How importance is scored</h3>
+<p class="muted">Two separate numbers, not blended. <strong>Stars</strong> (under each repo) are live from GitHub and stand in for how many people the project reaches. <strong>Bug importance</strong> is a 1–5 judgment of the bug itself, scored when the PR opens, with a one-line reason:</p>
+<ul class="rubric">${RUBRIC.map(([n, t]) => `<li><strong>${n}</strong>: ${esc(t)}</li>`).join('')}</ul>`;
+}
+
+function costHtml(d) {
+	const h = d.hunts;
+	if (!h) return '';
+	const prs = d.tracker.prs;
+	const sum = (xs, k) => xs.reduce((a, x) => a + (x.tokens?.[k] ?? 0), 0);
+	const finding = [...h.hunts, h.queue];
+	const all = [...prs, ...finding, h.coordination];
+	const merged = stats(prs).merged;
+	const row = (name, t, outcome) => `<tr><td>${name}</td><td>${esc(outcome ?? '')}${t?.note ? `<div class="muted">${esc(t.note)}</div>` : ''}</td><td class="nowrap">${tokCell(t)}</td></tr>`;
+	return `<h3 id="cost">What it cost, in tokens</h3>
+<div class="stats">
+<div><strong>${short(sum(prs, 'total'))}</strong>tokens on the PRs</div>
+<div><strong>${short(sum(finding, 'total'))}</strong>tokens to find PRs</div>
+<div><strong>~${short(h.coordination.tokens.total)}</strong>coordination</div>
+<div><strong>~${merged ? short(sum(all, 'total') / merged) : '–'}</strong>per merged PR, all in<br>${merged ? `~${short(sum(all, 'output') / merged)} output` : ''}</div>
+</div>
+<p class="muted">Counted from the <code>usage</code> fields of every API call in the Claude Code transcripts (deduplicated by message id), for the agents and sessions that did each piece of work. Total = input + cache writes + cache reads + output. Most of it is cache reads: the model re-reading its context each turn, which is billed at about a tenth of the input price. Output is what the model wrote. A PR's own count covers the agents that found, fixed and tested it; the main session's review, re-runs and opening the PR are under coordination, which isn't split by PR. A ~ marks an estimate or a count that is still growing. As of ${esc(h.as_of)}; data: <a href="/hunts.json">hunts.json</a>.</p>
+<table>
+<thead><tr><th>Looking for PRs</th><th>Outcome</th><th>Tokens</th></tr></thead>
+<tbody>
+${h.hunts.map((x) => row(x.repo ? `<a href="https://github.com/${esc(x.repo)}">${esc(x.name)}</a>` : esc(x.name), x.tokens, x.outcome)).join('\n')}
+${row(esc(h.queue.name), h.queue.tokens, h.queue.outcome)}
+${row(esc(h.coordination.name), h.coordination.tokens, h.coordination.outcome)}
+</tbody>
+</table>`;
+}
+
 // ---- Page ----
 
 function html(d) {
@@ -258,7 +311,7 @@ function html(d) {
 	const s = stats(t.prs);
 	const fixes = t.prs.filter((p) => p.kind !== 'contribution');
 	const contribs = t.prs.filter((p) => p.kind === 'contribution');
-	const head = '<thead><tr><th>Repo</th><th>PR</th><th>The bug</th><th>How it was found</th><th>Opened</th><th>Status</th><th>Review</th><th>Merged by</th></tr></thead>';
+	const head = '<thead><tr><th>Repo</th><th>PR</th><th>The bug</th><th>How it was found</th><th><a href="#importance">Importance</a></th><th><a href="#cost">Tokens</a></th><th>Opened</th><th>Status</th><th>Review</th><th>Merged by</th></tr></thead>';
 	const saved = t.status_refreshed ? ` as of ${t.status_refreshed.slice(0, 16).replace('T', ' ')} UTC` : '';
 	const freshness = t.live === 'all' ? `Status live from GitHub, ${t.fetched_at.slice(0, 16).replace('T', ' ')} UTC.`
 		: `GitHub's API didn't answer this server for ${t.live === 'none' ? 'any row' : 'some rows'} just now (its rate limit), so those show the saved copy${saved}, which a GitHub Action refreshes every two hours.`;
@@ -291,6 +344,8 @@ td .muted { font-size: 0.8rem; margin-top: 0.2rem; }
 p.muted { font-size: 0.95rem; }
 .nowrap { white-space: nowrap; }
 .agents { font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; max-width: 40rem; padding: 0.8rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--text); margin: 0 0 1.5rem; }
+.rubric { font-family: var(--sans); font-size: 0.9rem; list-style: none; padding: 0; }
+code { font-size: 0.85em; }
 .status { font-weight: 600; }
 .status.merged { color: #6f42c1; } .status.open, .status.draft { color: #1a7f37; } .status.closed { color: #cf222e; }
 @media (max-width: 800px) { table { display: block; overflow-x: auto; } }
@@ -329,6 +384,10 @@ ${prRows(contribs)}
 </tbody>
 </table>` : ''}
 <p class="muted">${freshness} The list is <a href="${REPO}/blob/main/public/prs.json">prs.json</a> (also served <a href="/prs.json">here</a>, with live status).</p>
+
+${importanceHtml()}
+
+${costHtml(d)}
 
 ${queueHtml(d)}
 

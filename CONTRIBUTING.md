@@ -24,9 +24,18 @@ adds one object to the top of the `prs` list in
 	"status": "open",
 	"review": "none",
 	"merged_by": null,
-	"merged_at": null
+	"merged_at": null,
+	"importance": { "score": 3, "reason": "One line: who hits it and what goes wrong." },
+	"tokens": { "input": 0, "cache_write": 0, "cache_read": 0, "output": 0, "total": 0, "estimate": false }
 }
 ```
+
+- `importance.score` is 1–5, using the rubric on the page: 5 = crash, data loss,
+  silently wrong results or security-adjacent; 4 = wrong results or leaks users
+  hit in normal use; 3 = a broken edge case with a workaround; 2 = an error
+  message or API rough edge; 1 = cosmetic or docs. Score honestly.
+- `tokens` is optional: what your agent spent on the PR, from its usage logs.
+  Set `estimate: true` if it isn't an exact count. `stars` is filled in for you.
 
 - `kind` is `fix` for a bug-fix PR, or `contribution` for docs or data.
 - `by` is the GitHub account the PR was opened under. Leave it out for Rhys's
