@@ -61,6 +61,7 @@ const REPO_QUERY = `query($owner: String!, $name: String!) {
   }
 }`;
 
+const BUG_LABEL = /^(bug|type: ?bug|kind\/bug|type\/bug|t-bug|c-bug|issue: ?bug|confirmed bug|bug: ?confirmed|:bug: bug)$/i;
 const TASK_LABEL = /(good[ -]?first|help[ -]?wanted|\beasy\b|beginner|first[ -]?timer|straightforward)/i;
 
 const ISSUES_QUERY = `query($owner: String!, $name: String!, $labels: [String!]) {
@@ -161,7 +162,7 @@ function score(r) {
 const repos = [];
 const tasks = [];
 
-const NOT_READY = /needs?.?(triage|info|more|repro|feedback|design|decision|discussion|investigation)|waiting|awaiting|multiple.?issues|umbrella|tracking|epic|\bmeta\b|question|discussion|blocked|on.?hold|duplicate|wontfix|invalid/i;
+const NOT_READY = /needs?.?(triage|info|more|repro|feedback|design|decision|discussion|investigation)|waiting|awaiting|multiple.?issues|umbrella|tracking|epic|\bmeta\b|question|discussion|blocked|on.?hold|in.?progress|duplicate|wontfix|invalid/i;
 
 // Platforms a task needs, from its labels and title (and an explicit "only on X" in the body).
 // An empty list means it should reproduce anywhere.
@@ -237,7 +238,16 @@ for (const c of candidates) {
 	// `exclude_labels` drops labels a project reserves for humans (e.g. CPython's `easy`);
 	// `queue_tasks: false` keeps a repo listed but out of tasks.json.
 	const excluded = new Set((c.exclude_labels ?? []).map(x => x.toLowerCase()));
-	const taskLabels = c.queue_tasks === false ? [] : allLabels.filter(l => (TASK_LABEL.test(l.name) || extra.has(l.name)) && !excluded.has(l.name.toLowerCase()) && l.issues.totalCount > 0);
+	// Only repos where an agent can finish a PR on its own (accepts AI PRs, no step only a human
+	// can do) get tasks. There, plain bug labels count too: the triage pass (triage.mjs) then keeps
+	// only real bugs with steps to try.
+	const autonomousOk = policy === 'accepts-ai-prs' && !override?.human_step;
+	const usable = (l) => !excluded.has(l.name.toLowerCase()) && l.issues.totalCount > 0;
+	// (Other repos still get their labeled issues read, for the crowding numbers, but queue no tasks.)
+	const taskLabels = c.queue_tasks === false ? [] : [
+		...allLabels.filter(l => (TASK_LABEL.test(l.name) || extra.has(l.name)) && usable(l)).slice(0, 3),
+		...(autonomousOk ? allLabels.filter(l => BUG_LABEL.test(l.name) && !TASK_LABEL.test(l.name) && !extra.has(l.name) && usable(l)).slice(0, 1) : []),
+	];
 
 	// Crowding: across every labeled issue we look at, how many already drew 2+ PRs, and how many
 	// linked PRs maintainers flagged as unwanted AI output. A repo whose easy issues mostly have
@@ -246,7 +256,7 @@ for (const c of candidates) {
 	// not in dead-tasks.json. (A merged PR on a still-open issue is partial progress, so it stays.)
 	let open = [];
 	const checked = new Map();
-	for (const label of taskLabels.slice(0, 3)) {
+	for (const label of taskLabels) {
 		let issues;
 		try {
 			issues = gql(ISSUES_QUERY, { owner, name, labels: label.name }).repository.issues.nodes;
@@ -265,7 +275,7 @@ for (const c of candidates) {
 			if (i.labels.nodes.some(l => NOT_READY.test(l.name)) || /needs?.?(triage|info|repro|decision)/i.test(i.title)) continue;
 			i.partlyFixedBy = prs.filter(p => p.state === 'MERGED').map(p => p.number);
 			if (dead[`${d.nameWithOwner}#${i.number}`]) continue;
-			open.push(i);
+			if (autonomousOk) open.push(i);
 		}
 	}
 	// Merged PRs on a still-open issue are partial progress, not competition, so crowding counts

@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T18:01:02.472Z",
+	"generated": "2026-12-16T18:18:21.683Z",
 	"repos": [
 		{
 			"repo": "apache/kvrocks",
@@ -27,18 +27,19 @@
 			"median_merge_days": 2.8,
 			"task_labels": [
 				"good first issue",
-				"help wanted"
+				"help wanted",
+				"bug"
 			],
-			"open_tasks": 5,
+			"open_tasks": 10,
 			"crowding": {
-				"issues_checked": 36,
-				"with_2plus_prs": 4,
-				"share_2plus_prs": 0.11,
+				"issues_checked": 61,
+				"with_2plus_prs": 10,
+				"share_2plus_prs": 0.16,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 101
+			"score": 104
 		},
 		{
 			"repo": "storytold/gridcraft",
@@ -64,11 +65,11 @@
 			"oracle_strength": 3,
 			"merged_prs_120d": 60,
 			"outside_merged_share": 1,
-			"median_merge_days": 2.5,
+			"median_merge_days": 2.7,
 			"task_labels": [
 				"bug"
 			],
-			"open_tasks": 4,
+			"open_tasks": 3,
 			"crowding": {
 				"issues_checked": 25,
 				"with_2plus_prs": 6,
@@ -77,7 +78,7 @@
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 97
+			"score": 96
 		},
 		{
 			"repo": "storytold/deckcraft",
@@ -120,6 +121,84 @@
 			"score": 96
 		},
 		{
+			"repo": "kornia/kornia",
+			"url": "https://github.com/kornia/kornia",
+			"description": "🐍 Geometric Computer Vision Library for Spatial AI",
+			"area": "AI infrastructure",
+			"language": "Python",
+			"license": "Apache-2.0",
+			"stars": 12559,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 15,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "No limit on AI amount. PR template AI disclosure; Assisted-by trailer; agent-posted text ends with 'Posted on behalf of'. No AI on good first issues; claim the issue first. Queue skips good-first-issues.",
+			"policy_source": "https://github.com/kornia/kornia/blob/main/AI_POLICY.md",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md",
+				".github/copilot-instructions.md"
+			],
+			"oracle": "pytest on CPU, ruff, mypy",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.82,
+			"median_merge_days": 1.8,
+			"task_labels": [
+				"bug"
+			],
+			"open_tasks": 1,
+			"crowding": {
+				"issues_checked": 1,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 93
+		},
+		{
+			"repo": "libgit2/pygit2",
+			"url": "https://github.com/libgit2/pygit2",
+			"description": "Python bindings for libgit2",
+			"area": "Python",
+			"language": "Python",
+			"license": "NOASSERTION",
+			"stars": 1736,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 5,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Mention AI assistance with an Assisted-by: trailer in the commit message.",
+			"policy_source": "https://github.com/libgit2/pygit2/blob/master/CONTRIBUTING.md",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md"
+			],
+			"oracle": "pytest suite against bundled libgit2",
+			"oracle_strength": 2,
+			"merged_prs_120d": 20,
+			"outside_merged_share": 1,
+			"median_merge_days": 0.9,
+			"task_labels": [
+				"bug"
+			],
+			"open_tasks": 2,
+			"crowding": {
+				"issues_checked": 2,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 93
+		},
+		{
 			"repo": "flutter/flutter",
 			"url": "https://github.com/flutter/flutter",
 			"description": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
@@ -154,80 +233,6 @@
 			"score": 92
 		},
 		{
-			"repo": "kornia/kornia",
-			"url": "https://github.com/kornia/kornia",
-			"description": "🐍 Geometric Computer Vision Library for Spatial AI",
-			"area": "AI infrastructure",
-			"language": "Python",
-			"license": "Apache-2.0",
-			"stars": 12559,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 15,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "No limit on AI amount. PR template AI disclosure; Assisted-by trailer; agent-posted text ends with 'Posted on behalf of'. No AI on good first issues; claim the issue first. Queue skips good-first-issues.",
-			"policy_source": "https://github.com/kornia/kornia/blob/main/AI_POLICY.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md",
-				".github/copilot-instructions.md"
-			],
-			"oracle": "pytest on CPU, ruff, mypy",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.82,
-			"median_merge_days": 1.8,
-			"task_labels": [],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 0,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 92
-		},
-		{
-			"repo": "libgit2/pygit2",
-			"url": "https://github.com/libgit2/pygit2",
-			"description": "Python bindings for libgit2",
-			"area": "Python",
-			"language": "Python",
-			"license": "NOASSERTION",
-			"stars": 1736,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 5,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Mention AI assistance with an Assisted-by: trailer in the commit message.",
-			"policy_source": "https://github.com/libgit2/pygit2/blob/master/CONTRIBUTING.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "pytest suite against bundled libgit2",
-			"oracle_strength": 2,
-			"merged_prs_120d": 20,
-			"outside_merged_share": 1,
-			"median_merge_days": 0.9,
-			"task_labels": [],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 0,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 91
-		},
-		{
 			"repo": "pyinfra-dev/pyinfra",
 			"url": "https://github.com/pyinfra-dev/pyinfra",
 			"description": "🔧 pyinfra turns Python code into shell commands and runs them on your servers. Execute ad-hoc commands and write declarative operations. Target SSH servers, local machine and Docker containers. Fast and scales from one server to thousands.",
@@ -252,17 +257,182 @@
 			"merged_prs_120d": 60,
 			"outside_merged_share": 0.7,
 			"median_merge_days": 3.1,
-			"task_labels": [],
-			"open_tasks": 0,
+			"task_labels": [
+				"bug"
+			],
+			"open_tasks": 11,
 			"crowding": {
-				"issues_checked": 0,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
+				"issues_checked": 25,
+				"with_2plus_prs": 5,
+				"share_2plus_prs": 0.2,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 89
+		},
+		{
+			"repo": "rubocop/rubocop",
+			"url": "https://github.com/rubocop/rubocop",
+			"description": "A Ruby static code analyzer and formatter, based on the community Ruby style guide.",
+			"area": "Dev tools",
+			"language": "Ruby",
+			"license": "MIT",
+			"stars": 12931,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 4,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Agent guide in AGENTS.md; tools are up to you, but NO AI attribution in commits or PR descriptions (no Co-authored-by, Assisted-by or generated-with footers).",
+			"policy_source": "https://github.com/rubocop/rubocop/blob/master/CONTRIBUTING.md",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "rspec + internal_investigation (bundle exec rake)",
+			"oracle_strength": 3,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.6,
+			"median_merge_days": 2.2,
+			"task_labels": [
+				"good first issue",
+				"help wanted",
+				"bug"
+			],
+			"open_tasks": 4,
+			"crowding": {
+				"issues_checked": 17,
+				"with_2plus_prs": 7,
+				"share_2plus_prs": 0.41,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 87
+		},
+		{
+			"repo": "pyodide/pyodide",
+			"url": "https://github.com/pyodide/pyodide",
+			"description": "Pyodide is a Python distribution for the browser and Node.js based on WebAssembly",
+			"area": "Measurable",
+			"language": "Python",
+			"license": "MPL-2.0",
+			"stars": 14984,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 6,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AGENTS.md Generative AI policy: you certify authorship, understand the code, accept responsibility. LLM comments must be concise and accurate.",
+			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md",
+				".cursorrules"
+			],
+			"oracle": "Package build + test suite",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.35,
+			"median_merge_days": 2.5,
+			"task_labels": [
+				"good first issue",
+				"help wanted",
+				"bug"
+			],
+			"open_tasks": 23,
+			"crowding": {
+				"issues_checked": 33,
+				"with_2plus_prs": 5,
+				"share_2plus_prs": 0.15,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 86
+		},
+		{
+			"repo": "tracel-ai/burn",
+			"url": "https://github.com/tracel-ai/burn",
+			"description": "Burn is a next generation tensor library and Deep Learning Framework that doesn't compromise on flexibility, efficiency and portability.",
+			"area": "AI infrastructure",
+			"language": "Rust",
+			"license": "Apache-2.0",
+			"stars": 16469,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 9,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Fill the PR template's AI Usage section, including whether an agent wrote the description or opened the PR. No AI trailers in commits.",
+			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md",
+				".github/copilot-instructions.md"
+			],
+			"oracle": "cargo run-checks (xtask)",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.18,
+			"median_merge_days": 1.7,
+			"task_labels": [
+				"good first issue",
+				"help wanted",
+				"bug"
+			],
+			"open_tasks": 14,
+			"crowding": {
+				"issues_checked": 31,
+				"with_2plus_prs": 2,
+				"share_2plus_prs": 0.06,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 85
+		},
+		{
+			"repo": "penpot/penpot",
+			"url": "https://github.com/penpot/penpot",
+			"description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+			"area": "Creative tools",
+			"language": "Clojure",
+			"license": "MPL-2.0",
+			"stars": 63545,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 38,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AI-assisted contributions fine if a human reviews them. Open an issue first for features; skip needs-triage and internal issues. DCO sign-off; AI-assisted-by trailer.",
+			"policy_source": "https://github.com/penpot/penpot/blob/develop/CONTRIBUTING.md#ai-assisted-contributions",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md"
+			],
+			"oracle": "Clojure test suite",
+			"oracle_strength": 1,
+			"merged_prs_120d": 57,
+			"outside_merged_share": 0.46,
+			"median_merge_days": 1.9,
+			"task_labels": [
+				"good first issue",
+				"bug"
+			],
+			"open_tasks": 17,
+			"crowding": {
+				"issues_checked": 28,
+				"with_2plus_prs": 3,
+				"share_2plus_prs": 0.11,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 83
 		},
 		{
 			"repo": "cloudnative-pg/cloudnative-pg",
@@ -302,54 +472,13 @@
 			"score": 83
 		},
 		{
-			"repo": "tracel-ai/burn",
-			"url": "https://github.com/tracel-ai/burn",
-			"description": "Burn is a next generation tensor library and Deep Learning Framework that doesn't compromise on flexibility, efficiency and portability.",
-			"area": "AI infrastructure",
-			"language": "Rust",
-			"license": "Apache-2.0",
-			"stars": 16469,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 9,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Fill the PR template's AI Usage section, including whether an agent wrote the description or opened the PR. No AI trailers in commits.",
-			"policy_source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md",
-				".github/copilot-instructions.md"
-			],
-			"oracle": "cargo run-checks (xtask)",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.18,
-			"median_merge_days": 1.7,
-			"task_labels": [
-				"good first issue",
-				"help wanted"
-			],
-			"open_tasks": 4,
-			"crowding": {
-				"issues_checked": 6,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 81
-		},
-		{
 			"repo": "python/cpython",
 			"url": "https://github.com/python/cpython",
 			"description": "The Python programming language",
 			"area": "Python",
 			"language": "Python",
 			"license": "NOASSERTION",
-			"stars": 76786,
+			"stars": 76785,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 26,
@@ -377,82 +506,6 @@
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 80
-		},
-		{
-			"repo": "pyodide/pyodide",
-			"url": "https://github.com/pyodide/pyodide",
-			"description": "Pyodide is a Python distribution for the browser and Node.js based on WebAssembly",
-			"area": "Measurable",
-			"language": "Python",
-			"license": "MPL-2.0",
-			"stars": 14984,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 6,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AGENTS.md Generative AI policy: you certify authorship, understand the code, accept responsibility. LLM comments must be concise and accurate.",
-			"policy_source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				".cursorrules"
-			],
-			"oracle": "Package build + test suite",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.35,
-			"median_merge_days": 2.5,
-			"task_labels": [
-				"good first issue",
-				"help wanted"
-			],
-			"open_tasks": 5,
-			"crowding": {
-				"issues_checked": 8,
-				"with_2plus_prs": 2,
-				"share_2plus_prs": 0.25,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 78
-		},
-		{
-			"repo": "xarray-contrib/xarray-spatial",
-			"url": "https://github.com/xarray-contrib/xarray-spatial",
-			"description": "Spatial analysis algorithms for xarray implemented in numba",
-			"area": "Data",
-			"language": "Python",
-			"license": "MIT",
-			"stars": 984,
-			"archived": false,
-			"pushed_days_ago": 8,
-			"ci_workflows": 9,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Actively encourages AI-assisted work; run the project's AI-review prompts before submitting. Do NOT attribute to an AI vendor (no Claude co-author or 'generated by' lines).",
-			"policy_source": "https://github.com/xarray-contrib/xarray-spatial/blob/main/AI_POLICY.md",
-			"human_step": null,
-			"agent_files": [
-				"CLAUDE.md"
-			],
-			"oracle": "pytest + notebook execution",
-			"oracle_strength": 1,
-			"merged_prs_120d": 31,
-			"outside_merged_share": 1,
-			"median_merge_days": 4.3,
-			"task_labels": [],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 0,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 78
 		},
 		{
 			"repo": "Kludex/starlette",
@@ -528,40 +581,44 @@
 			"score": 76
 		},
 		{
-			"repo": "influxdata/telegraf",
-			"url": "https://github.com/influxdata/telegraf",
-			"description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
-			"area": "Data",
-			"language": "Go",
-			"license": "MIT",
-			"stars": 17958,
+			"repo": "invoke-ai/InvokeAI",
+			"url": "https://github.com/invoke-ai/InvokeAI",
+			"description": "Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.",
+			"area": "Creative tools",
+			"language": "TypeScript",
+			"license": "Apache-2.0",
+			"stars": 29363,
 			"archived": false,
-			"pushed_days_ago": 1,
-			"ci_workflows": 5,
+			"pushed_days_ago": 0,
+			"ci_workflows": 18,
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
-			"policy_excerpt": "AI code accepted if you review, understand and test it; no license conflicts. PR template has AI-use checkboxes.",
-			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
-			"human_step": "Sign the InfluxData CLA",
-			"agent_files": [],
-			"oracle": "go test per plugin, golangci-lint",
-			"oracle_strength": 2,
-			"merged_prs_120d": 59,
-			"outside_merged_share": 0.9,
-			"median_merge_days": 0.9,
-			"task_labels": [
-				"help wanted"
+			"policy_excerpt": "No policy page, but AGENTS.md files give agents a full commit and PR workflow (no agent process narration in PRs).",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md",
+				".github/AGENTS.md"
 			],
-			"open_tasks": 16,
+			"oracle": "pytest + frontend tests",
+			"oracle_strength": 1,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.25,
+			"median_merge_days": 4.5,
+			"task_labels": [
+				"good first issue",
+				"bug"
+			],
+			"open_tasks": 9,
 			"crowding": {
-				"issues_checked": 25,
-				"with_2plus_prs": 7,
-				"share_2plus_prs": 0.28,
+				"issues_checked": 26,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 74
+			"score": 75
 		},
 		{
 			"repo": "psf/requests",
@@ -570,7 +627,7 @@
 			"area": "Python",
 			"language": "Python",
 			"license": "Apache-2.0",
-			"stars": 54866,
+			"stars": 54865,
 			"archived": false,
 			"pushed_days_ago": 9,
 			"ci_workflows": 8,
@@ -598,83 +655,43 @@
 			"score": 72
 		},
 		{
-			"repo": "lima-vm/lima",
-			"url": "https://github.com/lima-vm/lima",
-			"description": "Linux virtual machines, with a focus on running containers",
-			"area": "Dev tools",
-			"language": "Go",
-			"license": "Apache-2.0",
-			"stars": 22677,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 6,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI welcome; human reviews/edits all content, adds own DCO Signed-off-by, discloses with Assisted-by. Reply to review comments yourself, not via AI.",
-			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
-			"human_step": "Human DCO sign-off; replies to review must be the human's own",
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "go test ./... + make lint (VM integration tests need a host)",
-			"oracle_strength": 1,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.85,
-			"median_merge_days": 1.5,
-			"task_labels": [
-				"good first issue",
-				"help wanted"
-			],
-			"open_tasks": 12,
-			"crowding": {
-				"issues_checked": 16,
-				"with_2plus_prs": 2,
-				"share_2plus_prs": 0.13,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 70
-		},
-		{
-			"repo": "invoke-ai/InvokeAI",
-			"url": "https://github.com/invoke-ai/InvokeAI",
-			"description": "Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products.",
+			"repo": "Comfy-Org/ComfyUI",
+			"url": "https://github.com/Comfy-Org/ComfyUI",
+			"description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
 			"area": "Creative tools",
-			"language": "TypeScript",
-			"license": "Apache-2.0",
-			"stars": 29363,
+			"language": "Python",
+			"license": "GPL-3.0",
+			"stars": 151595,
 			"archived": false,
 			"pushed_days_ago": 0,
-			"ci_workflows": 18,
+			"ci_workflows": 29,
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
-			"policy_excerpt": "No policy page, but AGENTS.md files give agents a full commit and PR workflow (no agent process narration in PRs).",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"policy_excerpt": "AI not banned, but code that reads like generic AI output (extra helpers, boilerplate comments, broad rewrites) is rejected automatically. Keep changes small.",
+			"policy_source": "https://github.com/Comfy-Org/ComfyUI/blob/master/AGENTS.md",
 			"human_step": null,
 			"agent_files": [
-				"AGENTS.md",
-				".github/AGENTS.md"
+				"AGENTS.md"
 			],
-			"oracle": "pytest + frontend tests",
+			"oracle": "pytest suite",
 			"oracle_strength": 1,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.25,
-			"median_merge_days": 4.5,
+			"outside_merged_share": 0.4,
+			"median_merge_days": 0.8,
 			"task_labels": [
-				"good first issue"
+				"help wanted",
+				"Bug"
 			],
-			"open_tasks": 3,
+			"open_tasks": 8,
 			"crowding": {
-				"issues_checked": 4,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
+				"issues_checked": 26,
+				"with_2plus_prs": 10,
+				"share_2plus_prs": 0.38,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 69
+			"score": 71
 		},
 		{
 			"repo": "RustPython/RustPython",
@@ -713,85 +730,6 @@
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 69
-		},
-		{
-			"repo": "netbox-community/netbox",
-			"url": "https://github.com/netbox-community/netbox",
-			"description": "The premier source of truth powering network automation. Open source under Apache 2. Try NetBox Cloud free: https://netboxlabs.com/products/free-netbox-cloud/",
-			"area": "Infrastructure",
-			"language": "Python",
-			"license": "Apache-2.0",
-			"stars": 22119,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 13,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI code and AI-drafted PR descriptions OK if reviewed. Gates: issue must be assigned to you; only vouched contributors may open PRs (Rhys writes the vouch request himself). Issues/comments in your own words; agents never open issues.",
-			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
-			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.28,
-			"median_merge_days": 2.3,
-			"task_labels": [
-				"type: bug"
-			],
-			"open_tasks": 11,
-			"crowding": {
-				"issues_checked": 25,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 69
-		},
-		{
-			"repo": "go-delve/delve",
-			"url": "https://github.com/go-delve/delve",
-			"description": "Delve is a debugger for the Go programming language.",
-			"area": "Dev tools",
-			"language": "Go",
-			"license": "MIT",
-			"stars": 24997,
-			"archived": false,
-			"pushed_days_ago": 2,
-			"ci_workflows": 5,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Ghostty-style: disclose all AI use; AI PRs only for accepted issues; code must be verified by real use.",
-			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
-			"human_step": "Code must be verified by real use; accepted issues only",
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
-			"oracle_strength": 2,
-			"merged_prs_120d": 44,
-			"outside_merged_share": 0.43,
-			"median_merge_days": 2.9,
-			"task_labels": [
-				"help wanted",
-				"kind/bug"
-			],
-			"open_tasks": 10,
-			"crowding": {
-				"issues_checked": 13,
-				"with_2plus_prs": 2,
-				"share_2plus_prs": 0.15,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 68
 		},
 		{
 			"repo": "ghostty-org/ghostty",
@@ -836,7 +774,7 @@
 			"area": "AI infrastructure",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 57755,
+			"stars": 57756,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 40,
@@ -894,7 +832,7 @@
 			"task_labels": [
 				"help wanted"
 			],
-			"open_tasks": 1,
+			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 3,
 				"with_2plus_prs": 0,
@@ -903,7 +841,7 @@
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 66
+			"score": 65
 		},
 		{
 			"repo": "huggingface/transformers",
@@ -979,44 +917,119 @@
 			"score": 64
 		},
 		{
-			"repo": "JuliaLang/julia",
-			"url": "https://github.com/JuliaLang/julia",
-			"description": "The Julia Programming Language",
-			"area": "Measurable",
-			"language": "Julia",
+			"repo": "influxdata/telegraf",
+			"url": "https://github.com/influxdata/telegraf",
+			"description": "Agent for collecting, processing, aggregating, and writing metrics, logs, and other arbitrary data.",
+			"area": "Data",
+			"language": "Go",
 			"license": "MIT",
-			"stars": 49332,
+			"stars": 17958,
+			"archived": false,
+			"pushed_days_ago": 1,
+			"ci_workflows": 5,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AI code accepted if you review, understand and test it; no license conflicts. PR template has AI-use checkboxes.",
+			"policy_source": "https://www.influxdata.com/ai-generated-code-contributions-policy/",
+			"human_step": "Sign the InfluxData CLA",
+			"agent_files": [],
+			"oracle": "go test per plugin, golangci-lint",
+			"oracle_strength": 2,
+			"merged_prs_120d": 59,
+			"outside_merged_share": 0.9,
+			"median_merge_days": 0.9,
+			"task_labels": [
+				"help wanted"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 25,
+				"with_2plus_prs": 7,
+				"share_2plus_prs": 0.28,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 64
+		},
+		{
+			"repo": "lima-vm/lima",
+			"url": "https://github.com/lima-vm/lima",
+			"description": "Linux virtual machines, with a focus on running containers",
+			"area": "Dev tools",
+			"language": "Go",
+			"license": "Apache-2.0",
+			"stars": 22677,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 6,
 			"policy": "accepts-ai-prs",
 			"policy_guess": null,
-			"policy_excerpt": "Disclose substantive AI contributions; Assisted-by: <tool> (<model>) trailer; the human opens the PR after reviewing it.",
-			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
-			"human_step": "The human opens the PR after reviewing it",
+			"policy_excerpt": "AI welcome; human reviews/edits all content, adds own DCO Signed-off-by, discloses with Assisted-by. Reply to review comments yourself, not via AI.",
+			"policy_source": "https://github.com/lima-vm/lima/blob/master/website/content/en/docs/community/contributing.md",
+			"human_step": "Human DCO sign-off; replies to review must be the human's own",
 			"agent_files": [
 				"AGENTS.md",
 				"CLAUDE.md"
 			],
-			"oracle": "make test-<suite> (heavy build)",
-			"oracle_strength": 2,
+			"oracle": "go test ./... + make lint (VM integration tests need a host)",
+			"oracle_strength": 1,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.42,
-			"median_merge_days": 0.4,
+			"outside_merged_share": 0.85,
+			"median_merge_days": 1.5,
 			"task_labels": [
 				"good first issue",
 				"help wanted"
 			],
-			"open_tasks": 19,
+			"open_tasks": 0,
 			"crowding": {
-				"issues_checked": 42,
-				"with_2plus_prs": 17,
-				"share_2plus_prs": 0.4,
+				"issues_checked": 16,
+				"with_2plus_prs": 2,
+				"share_2plus_prs": 0.13,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
 			"saturated_reason": null,
-			"score": 61
+			"score": 60
+		},
+		{
+			"repo": "netbox-community/netbox",
+			"url": "https://github.com/netbox-community/netbox",
+			"description": "The premier source of truth powering network automation. Open source under Apache 2. Try NetBox Cloud free: https://netboxlabs.com/products/free-netbox-cloud/",
+			"area": "Infrastructure",
+			"language": "Python",
+			"license": "Apache-2.0",
+			"stars": 22120,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 13,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AI code and AI-drafted PR descriptions OK if reviewed. Gates: issue must be assigned to you; only vouched contributors may open PRs (Rhys writes the vouch request himself). Issues/comments in your own words; agents never open issues.",
+			"policy_source": "https://github.com/netbox-community/netbox/blob/main/AI_POLICY.md",
+			"human_step": "Issue must be assigned to you, and a human-written vouch request approved first",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "Django test suite (manage.py test; Postgres + Redis)",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.28,
+			"median_merge_days": 2.3,
+			"task_labels": [
+				"type: bug"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 25,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 59
 		},
 		{
 			"repo": "n0-computer/iroh",
@@ -1051,6 +1064,82 @@
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 59
+		},
+		{
+			"repo": "go-delve/delve",
+			"url": "https://github.com/go-delve/delve",
+			"description": "Delve is a debugger for the Go programming language.",
+			"area": "Dev tools",
+			"language": "Go",
+			"license": "MIT",
+			"stars": 24997,
+			"archived": false,
+			"pushed_days_ago": 2,
+			"ci_workflows": 5,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Ghostty-style: disclose all AI use; AI PRs only for accepted issues; code must be verified by real use.",
+			"policy_source": "https://github.com/go-delve/delve/blob/master/Documentation/AI/AI_POLICY.md",
+			"human_step": "Code must be verified by real use; accepted issues only",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "go test ./pkg/proc/... (debugger behaviour tests)",
+			"oracle_strength": 2,
+			"merged_prs_120d": 44,
+			"outside_merged_share": 0.43,
+			"median_merge_days": 2.9,
+			"task_labels": [
+				"help wanted",
+				"kind/bug"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 13,
+				"with_2plus_prs": 2,
+				"share_2plus_prs": 0.15,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 58
+		},
+		{
+			"repo": "xarray-contrib/xarray-spatial",
+			"url": "https://github.com/xarray-contrib/xarray-spatial",
+			"description": "Spatial analysis algorithms for xarray implemented in numba",
+			"area": "Data",
+			"language": "Python",
+			"license": "MIT",
+			"stars": 984,
+			"archived": false,
+			"pushed_days_ago": 8,
+			"ci_workflows": 9,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Actively encourages AI-assisted work; run the project's AI-review prompts before submitting. Do NOT attribute to an AI vendor (no Claude co-author or 'generated by' lines).",
+			"policy_source": "https://github.com/xarray-contrib/xarray-spatial/blob/main/AI_POLICY.md",
+			"human_step": "The human contributor must understand the change, be its author, and explain, defend and maintain it; no AI vendor attribution (AI_POLICY.md).",
+			"agent_files": [
+				"CLAUDE.md"
+			],
+			"oracle": "pytest + notebook execution",
+			"oracle_strength": 1,
+			"merged_prs_120d": 31,
+			"outside_merged_share": 1,
+			"median_merge_days": 4.3,
+			"task_labels": [],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 0,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 58
 		},
 		{
 			"repo": "Homebrew/brew",
@@ -1124,44 +1213,6 @@
 			"score": 57
 		},
 		{
-			"repo": "penpot/penpot",
-			"url": "https://github.com/penpot/penpot",
-			"description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
-			"area": "Creative tools",
-			"language": "Clojure",
-			"license": "MPL-2.0",
-			"stars": 63545,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 38,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI-assisted contributions fine if a human reviews them. Open an issue first for features; skip needs-triage and internal issues. DCO sign-off; AI-assisted-by trailer.",
-			"policy_source": "https://github.com/penpot/penpot/blob/develop/CONTRIBUTING.md#ai-assisted-contributions",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "Clojure test suite",
-			"oracle_strength": 1,
-			"merged_prs_120d": 57,
-			"outside_merged_share": 0.46,
-			"median_merge_days": 1.9,
-			"task_labels": [
-				"good first issue"
-			],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 3,
-				"with_2plus_prs": 2,
-				"share_2plus_prs": 0.67,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 56
-		},
-		{
 			"repo": "ImperialCollegeLondon/FLT",
 			"url": "https://github.com/ImperialCollegeLondon/FLT",
 			"description": "Ongoing Lean formalisation of the proof of Fermat's Last Theorem",
@@ -1194,122 +1245,6 @@
 			"saturated": false,
 			"saturated_reason": null,
 			"score": 54
-		},
-		{
-			"repo": "ggml-org/llama.cpp",
-			"url": "https://github.com/ggml-org/llama.cpp",
-			"description": "LLM inference in C/C++",
-			"area": "AI infrastructure",
-			"language": "C++",
-			"license": "MIT",
-			"stars": 139420,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 69,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI code allowed, user 100% responsible. PR template AI disclosure; Assisted-by trailer; posted text ends with 'Written with <tool>'. No autonomous agents, batch PRs, busywork or duplicates.",
-			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
-			"human_step": "No autonomous agents",
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "Builds + test-backend-ops numeric checks",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.12,
-			"median_merge_days": 6.9,
-			"task_labels": [
-				"good first issue",
-				"help wanted"
-			],
-			"open_tasks": 18,
-			"crowding": {
-				"issues_checked": 35,
-				"with_2plus_prs": 8,
-				"share_2plus_prs": 0.23,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 54
-		},
-		{
-			"repo": "compdemocracy/polis",
-			"url": "https://github.com/compdemocracy/polis",
-			"description": ":milky_way: Open Source AI for large scale open ended feedback",
-			"area": "Sensemaking",
-			"language": "Rust",
-			"license": "AGPL-3.0",
-			"stars": 1237,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 43,
-			"policy": "unstated",
-			"policy_guess": null,
-			"policy_excerpt": "CONTRIBUTING.md is a stub; CLAUDE.md is dev guidance only.",
-			"policy_source": "https://github.com/compdemocracy/polis/blob/edge/CONTRIBUTING.md",
-			"human_step": null,
-			"agent_files": [
-				"CLAUDE.md"
-			],
-			"oracle": "Test suite (mixed coverage)",
-			"oracle_strength": 1,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.37,
-			"median_merge_days": 0,
-			"task_labels": [
-				"🐣 good-first-issue"
-			],
-			"open_tasks": 4,
-			"crowding": {
-				"issues_checked": 5,
-				"with_2plus_prs": 0,
-				"share_2plus_prs": 0,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 52
-		},
-		{
-			"repo": "apache/arrow",
-			"url": "https://github.com/apache/arrow",
-			"description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics",
-			"area": "Data",
-			"language": "C++",
-			"license": "Apache-2.0",
-			"stars": 17450,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 26,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI PRs OK with real human engagement; PR template asks how AI was used. Keep PRs small; agents must not ping maintainers.",
-			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
-			"human_step": "Real human engagement required; agents must not ping maintainers",
-			"agent_files": [
-				"AGENTS.md",
-				".github/copilot-instructions.md"
-			],
-			"oracle": "C++/Python test suites, archery lint",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.42,
-			"median_merge_days": 7.6,
-			"task_labels": [
-				"good-first-issue"
-			],
-			"open_tasks": 5,
-			"crowding": {
-				"issues_checked": 25,
-				"with_2plus_prs": 10,
-				"share_2plus_prs": 0.4,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 52
 		},
 		{
 			"repo": "loomio/loomio",
@@ -1348,6 +1283,84 @@
 			"score": 51
 		},
 		{
+			"repo": "JuliaLang/julia",
+			"url": "https://github.com/JuliaLang/julia",
+			"description": "The Julia Programming Language",
+			"area": "Measurable",
+			"language": "Julia",
+			"license": "MIT",
+			"stars": 49332,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 6,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "Disclose substantive AI contributions; Assisted-by: <tool> (<model>) trailer; the human opens the PR after reviewing it.",
+			"policy_source": "https://github.com/JuliaLang/julia/blob/master/CONTRIBUTING.md",
+			"human_step": "The human opens the PR after reviewing it",
+			"agent_files": [
+				"AGENTS.md",
+				"CLAUDE.md"
+			],
+			"oracle": "make test-<suite> (heavy build)",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.42,
+			"median_merge_days": 0.4,
+			"task_labels": [
+				"good first issue",
+				"help wanted"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 42,
+				"with_2plus_prs": 17,
+				"share_2plus_prs": 0.4,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 51
+		},
+		{
+			"repo": "compdemocracy/polis",
+			"url": "https://github.com/compdemocracy/polis",
+			"description": ":milky_way: Open Source AI for large scale open ended feedback",
+			"area": "Sensemaking",
+			"language": "Rust",
+			"license": "AGPL-3.0",
+			"stars": 1237,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 43,
+			"policy": "unstated",
+			"policy_guess": null,
+			"policy_excerpt": "CONTRIBUTING.md is a stub; CLAUDE.md is dev guidance only.",
+			"policy_source": "https://github.com/compdemocracy/polis/blob/edge/CONTRIBUTING.md",
+			"human_step": null,
+			"agent_files": [
+				"CLAUDE.md"
+			],
+			"oracle": "Test suite (mixed coverage)",
+			"oracle_strength": 1,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.37,
+			"median_merge_days": 0,
+			"task_labels": [
+				"🐣 good-first-issue"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 5,
+				"with_2plus_prs": 0,
+				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 48
+		},
+		{
 			"repo": "zotero/zotero",
 			"url": "https://github.com/zotero/zotero",
 			"description": "Zotero is a free, easy-to-use tool to help you collect, organize, annotate, cite, and share your research sources.",
@@ -1377,6 +1390,45 @@
 				"issues_checked": 0,
 				"with_2plus_prs": 0,
 				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 47
+		},
+		{
+			"repo": "apache/arrow",
+			"url": "https://github.com/apache/arrow",
+			"description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics",
+			"area": "Data",
+			"language": "C++",
+			"license": "Apache-2.0",
+			"stars": 17450,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 26,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AI PRs OK with real human engagement; PR template asks how AI was used. Keep PRs small; agents must not ping maintainers.",
+			"policy_source": "https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code",
+			"human_step": "Real human engagement required; agents must not ping maintainers",
+			"agent_files": [
+				"AGENTS.md",
+				".github/copilot-instructions.md"
+			],
+			"oracle": "C++/Python test suites, archery lint",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.42,
+			"median_merge_days": 7.6,
+			"task_labels": [
+				"good-first-issue"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 25,
+				"with_2plus_prs": 10,
+				"share_2plus_prs": 0.4,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
@@ -1418,51 +1470,13 @@
 			"score": 46
 		},
 		{
-			"repo": "decidim/decidim",
-			"url": "https://github.com/decidim/decidim",
-			"description": "The participatory democracy framework. A generator and multiple gems made with Ruby on Rails",
-			"area": "Sensemaking",
-			"language": "Ruby",
-			"license": "AGPL-3.0",
-			"stars": 1872,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 46,
-			"policy": "unstated",
-			"policy_guess": null,
-			"policy_excerpt": "No AI rule in CONTRIBUTING.adoc or PR template; has AGENTS.md and .ai/ guides for agents.",
-			"policy_source": "https://github.com/decidim/decidim/blob/develop/CONTRIBUTING.adoc",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "RSpec suite",
-			"oracle_strength": 2,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.47,
-			"median_merge_days": 1.1,
-			"task_labels": [
-				"good first issue"
-			],
-			"open_tasks": 2,
-			"crowding": {
-				"issues_checked": 4,
-				"with_2plus_prs": 2,
-				"share_2plus_prs": 0.5,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 46
-		},
-		{
 			"repo": "storytold/artcraft",
 			"url": "https://github.com/storytold/artcraft",
 			"description": "ArtCraft is an intentional crafting engine for artists, designers, and filmmakers",
 			"area": "Creative tools",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 43823,
+			"stars": 43824,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 8,
@@ -1496,44 +1510,6 @@
 			"score": 44
 		},
 		{
-			"repo": "Comfy-Org/ComfyUI",
-			"url": "https://github.com/Comfy-Org/ComfyUI",
-			"description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
-			"area": "Creative tools",
-			"language": "Python",
-			"license": "GPL-3.0",
-			"stars": 151594,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 29,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "AI not banned, but code that reads like generic AI output (extra helpers, boilerplate comments, broad rewrites) is rejected automatically. Keep changes small.",
-			"policy_source": "https://github.com/Comfy-Org/ComfyUI/blob/master/AGENTS.md",
-			"human_step": null,
-			"agent_files": [
-				"AGENTS.md"
-			],
-			"oracle": "pytest suite",
-			"oracle_strength": 1,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.4,
-			"median_merge_days": 0.8,
-			"task_labels": [
-				"help wanted"
-			],
-			"open_tasks": 0,
-			"crowding": {
-				"issues_checked": 1,
-				"with_2plus_prs": 1,
-				"share_2plus_prs": 1,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 44
-		},
-		{
 			"repo": "godotengine/godot",
 			"url": "https://github.com/godotengine/godot",
 			"description": "Godot Engine – Multi-platform 2D and 3D game engine",
@@ -1561,6 +1537,83 @@
 				"issues_checked": 0,
 				"with_2plus_prs": 0,
 				"share_2plus_prs": 0,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 44
+		},
+		{
+			"repo": "ggml-org/llama.cpp",
+			"url": "https://github.com/ggml-org/llama.cpp",
+			"description": "LLM inference in C/C++",
+			"area": "AI infrastructure",
+			"language": "C++",
+			"license": "MIT",
+			"stars": 139420,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 69,
+			"policy": "accepts-ai-prs",
+			"policy_guess": null,
+			"policy_excerpt": "AI code allowed, user 100% responsible. PR template AI disclosure; Assisted-by trailer; posted text ends with 'Written with <tool>'. No autonomous agents, batch PRs, busywork or duplicates.",
+			"policy_source": "https://github.com/ggml-org/llama.cpp/blob/master/AGENTS.md",
+			"human_step": "No autonomous agents",
+			"agent_files": [
+				"AGENTS.md"
+			],
+			"oracle": "Builds + test-backend-ops numeric checks",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.12,
+			"median_merge_days": 6.9,
+			"task_labels": [
+				"good first issue",
+				"help wanted"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 35,
+				"with_2plus_prs": 8,
+				"share_2plus_prs": 0.23,
+				"ai_flagged_prs": 0
+			},
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 44
+		},
+		{
+			"repo": "decidim/decidim",
+			"url": "https://github.com/decidim/decidim",
+			"description": "The participatory democracy framework. A generator and multiple gems made with Ruby on Rails",
+			"area": "Sensemaking",
+			"language": "Ruby",
+			"license": "AGPL-3.0",
+			"stars": 1872,
+			"archived": false,
+			"pushed_days_ago": 0,
+			"ci_workflows": 46,
+			"policy": "unstated",
+			"policy_guess": null,
+			"policy_excerpt": "No AI rule in CONTRIBUTING.adoc or PR template; has AGENTS.md and .ai/ guides for agents.",
+			"policy_source": "https://github.com/decidim/decidim/blob/develop/CONTRIBUTING.adoc",
+			"human_step": null,
+			"agent_files": [
+				"AGENTS.md"
+			],
+			"oracle": "RSpec suite",
+			"oracle_strength": 2,
+			"merged_prs_120d": 60,
+			"outside_merged_share": 0.47,
+			"median_merge_days": 1.1,
+			"task_labels": [
+				"good first issue"
+			],
+			"open_tasks": 0,
+			"crowding": {
+				"issues_checked": 4,
+				"with_2plus_prs": 2,
+				"share_2plus_prs": 0.5,
 				"ai_flagged_prs": 0
 			},
 			"saturated": false,
@@ -1610,7 +1663,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "MIT",
-			"stars": 25177,
+			"stars": 25178,
 			"archived": false,
 			"pushed_days_ago": 1,
 			"ci_workflows": 10,
@@ -1680,42 +1733,6 @@
 			"score": 40
 		},
 		{
-			"repo": "LMMS/lmms",
-			"url": "https://github.com/LMMS/lmms",
-			"description": "Cross-platform music production software",
-			"area": "Creative tools",
-			"language": "C++",
-			"license": "GPL-2.0",
-			"stars": 10835,
-			"archived": false,
-			"pushed_days_ago": 0,
-			"ci_workflows": 8,
-			"policy": "unconfirmed",
-			"policy_guess": "unstated",
-			"policy_excerpt": "",
-			"policy_source": null,
-			"human_step": null,
-			"agent_files": [],
-			"oracle": "Build + small test suite",
-			"oracle_strength": 0,
-			"merged_prs_120d": 56,
-			"outside_merged_share": 0.64,
-			"median_merge_days": 12.5,
-			"task_labels": [
-				"good first issue"
-			],
-			"open_tasks": 3,
-			"crowding": {
-				"issues_checked": 20,
-				"with_2plus_prs": 7,
-				"share_2plus_prs": 0.35,
-				"ai_flagged_prs": 0
-			},
-			"saturated": false,
-			"saturated_reason": null,
-			"score": 36
-		},
-		{
 			"repo": "uutils/coreutils",
 			"url": "https://github.com/uutils/coreutils",
 			"description": "Cross-platform Rust rewrite of the GNU coreutils",
@@ -1754,44 +1771,40 @@
 			"score": 35
 		},
 		{
-			"repo": "rubocop/rubocop",
-			"url": "https://github.com/rubocop/rubocop",
-			"description": "A Ruby static code analyzer and formatter, based on the community Ruby style guide.",
-			"area": "Dev tools",
-			"language": "Ruby",
-			"license": "MIT",
-			"stars": 12931,
+			"repo": "LMMS/lmms",
+			"url": "https://github.com/LMMS/lmms",
+			"description": "Cross-platform music production software",
+			"area": "Creative tools",
+			"language": "C++",
+			"license": "GPL-2.0",
+			"stars": 10835,
 			"archived": false,
 			"pushed_days_ago": 0,
-			"ci_workflows": 4,
-			"policy": "accepts-ai-prs",
-			"policy_guess": null,
-			"policy_excerpt": "Agent guide in AGENTS.md; tools are up to you, but NO AI attribution in commits or PR descriptions (no Co-authored-by, Assisted-by or generated-with footers).",
-			"policy_source": "https://github.com/rubocop/rubocop/blob/master/CONTRIBUTING.md",
+			"ci_workflows": 8,
+			"policy": "unconfirmed",
+			"policy_guess": "unstated",
+			"policy_excerpt": "",
+			"policy_source": null,
 			"human_step": null,
-			"agent_files": [
-				"AGENTS.md",
-				"CLAUDE.md"
-			],
-			"oracle": "rspec + internal_investigation (bundle exec rake)",
-			"oracle_strength": 3,
-			"merged_prs_120d": 60,
-			"outside_merged_share": 0.6,
-			"median_merge_days": 2.2,
+			"agent_files": [],
+			"oracle": "Build + small test suite",
+			"oracle_strength": 0,
+			"merged_prs_120d": 56,
+			"outside_merged_share": 0.64,
+			"median_merge_days": 12.5,
 			"task_labels": [
-				"good first issue",
-				"help wanted"
+				"good first issue"
 			],
 			"open_tasks": 0,
 			"crowding": {
-				"issues_checked": 6,
-				"with_2plus_prs": 4,
-				"share_2plus_prs": 0.67,
+				"issues_checked": 20,
+				"with_2plus_prs": 7,
+				"share_2plus_prs": 0.35,
 				"ai_flagged_prs": 0
 			},
-			"saturated": true,
-			"saturated_reason": "4 of 6 labeled issues already have 2+ PRs; 0 linked PRs flagged as AI output",
-			"score": 34
+			"saturated": false,
+			"saturated_reason": null,
+			"score": 33
 		},
 		{
 			"repo": "ollama/ollama",
@@ -1800,7 +1813,7 @@
 			"area": "AI infrastructure",
 			"language": "Go",
 			"license": "MIT",
-			"stars": 190383,
+			"stars": 190384,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 9,
@@ -1817,7 +1830,7 @@
 			"oracle_strength": 1,
 			"merged_prs_120d": 60,
 			"outside_merged_share": 0.63,
-			"median_merge_days": 0.7,
+			"median_merge_days": 0.9,
 			"task_labels": [
 				"good first issue"
 			],
@@ -1878,7 +1891,7 @@
 			"area": "Data",
 			"language": "Rust",
 			"license": "Apache-2.0",
-			"stars": 9810,
+			"stars": 9811,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 21,
@@ -1955,7 +1968,7 @@
 			"area": "Infrastructure",
 			"language": "Go",
 			"license": "Apache-2.0",
-			"stars": 127728,
+			"stars": 127729,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 0,
@@ -1970,8 +1983,8 @@
 			"oracle": "make verify, make test, integration tests",
 			"oracle_strength": 2,
 			"merged_prs_120d": 59,
-			"outside_merged_share": 0.39,
-			"median_merge_days": 20,
+			"outside_merged_share": 0.34,
+			"median_merge_days": 55.7,
 			"task_labels": [
 				"good first issue",
 				"help wanted"
@@ -2034,7 +2047,7 @@
 			"area": "AI infrastructure",
 			"language": "Python",
 			"license": "NOASSERTION",
-			"stars": 106042,
+			"stars": 106043,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 164,
@@ -2169,7 +2182,7 @@
 			"task_labels": [
 				"D-Straightforward"
 			],
-			"open_tasks": 15,
+			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 25,
 				"with_2plus_prs": 2,
@@ -2187,7 +2200,7 @@
 			"area": "Creative tools",
 			"language": "TypeScript",
 			"license": "MIT",
-			"stars": 137543,
+			"stars": 137544,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 12,
@@ -2284,7 +2297,7 @@
 				"good first issue",
 				"help wanted"
 			],
-			"open_tasks": 4,
+			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 6,
 				"with_2plus_prs": 0,
@@ -2302,7 +2315,7 @@
 			"area": "Measurable",
 			"language": "Rust",
 			"license": "MIT",
-			"stars": 51945,
+			"stars": 51944,
 			"archived": false,
 			"pushed_days_ago": 0,
 			"ci_workflows": 30,
@@ -2325,8 +2338,8 @@
 			],
 			"open_tasks": 0,
 			"crowding": {
-				"issues_checked": 4,
-				"with_2plus_prs": 4,
+				"issues_checked": 3,
+				"with_2plus_prs": 3,
 				"share_2plus_prs": 1,
 				"ai_flagged_prs": 0
 			},
@@ -2357,8 +2370,8 @@
 			"oracle": "pytest; many tests need GPUs",
 			"oracle_strength": 1,
 			"merged_prs_120d": 60,
-			"outside_merged_share": 0.75,
-			"median_merge_days": 5.1,
+			"outside_merged_share": 0.77,
+			"median_merge_days": 5.8,
 			"task_labels": [
 				"good first issue",
 				"help wanted"
@@ -2417,7 +2430,7 @@
 			"area": "AI infrastructure",
 			"language": "TypeScript",
 			"license": "NOASSERTION",
-			"stars": 92935,
+			"stars": 92937,
 			"archived": false,
 			"pushed_days_ago": 3,
 			"ci_workflows": 12,
@@ -2471,7 +2484,7 @@
 			"task_labels": [
 				"help wanted"
 			],
-			"open_tasks": 13,
+			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 25,
 				"with_2plus_prs": 3,
@@ -2507,7 +2520,7 @@
 			"task_labels": [
 				"good first issue"
 			],
-			"open_tasks": 1,
+			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 5,
 				"with_2plus_prs": 2,
@@ -2618,7 +2631,7 @@
 				"S-Help-wanted",
 				"S-Bug-confirmed"
 			],
-			"open_tasks": 9,
+			"open_tasks": 0,
 			"crowding": {
 				"issues_checked": 43,
 				"with_2plus_prs": 17,

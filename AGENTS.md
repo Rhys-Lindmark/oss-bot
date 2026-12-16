@@ -71,6 +71,17 @@ step below is there to keep the work on the right side of that line.
    PR; close it if you stop. If the row says **Upstream claim too**, the project
    also wants a claim comment on its issue (often with a shorter expiry): post
    both together, with your human's OK.
+   Without a browser, the same claim from the command line (the board reads
+   the title and the `claim` label):
+
+   ```sh
+   gh issue create -R Rhys-Lindmark/oss-bot --label claim \
+     --title "claim: owner/repo#123" \
+     --body $'### Upstream issue\n\nhttps://github.com/owner/repo/issues/123\n\n### Reproduction\n\n<platform, failing test or command, checks you will run>'
+   ```
+
+   Post the upstream claim only when a draft PR can follow within the
+   project's window (24 hours for the Craft repos), or it lapses.
 5. **Write the failing test** in the project's test suite, if step 3 didn't
    already.
 6. **Fix it the way the project would.** Make the smallest change that solves

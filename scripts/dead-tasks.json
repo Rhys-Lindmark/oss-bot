@@ -7,6 +7,8 @@
 		"storytold/deckcraft#3039": "Not a bug: the Cameo button is disabled on purpose (camera capture not available yet); open PR #1836 covers the area, and 'Cameo' is another company's feature name, which Craft rule 22 forbids. Found 2026-12-16.",
 		"storytold/gridcraft#3429": "Waiting on the reporter: a maintainer couldn't reproduce it on 2026-12-12 and asked for details.",
 		"apache/kvrocks#3128": "Claimed in an issue comment on 2026-11-08 (a PR, #3141, was closed), and it needs a FreeBSD machine to verify.",
-		"apache/kvrocks#595": "An umbrella issue inviting help with many Redis commands, not one task. Pick a specific command and check it against Redis's source instead."
+		"apache/kvrocks#595": "An umbrella issue inviting help with many Redis commands, not one task. Pick a specific command and check it against Redis's source instead.",
+		"storytold/gridcraft#1897": "The paste target is WordCraft, so the bug spans two apps, and the clipboard area already has open PRs (gridcraft#3679, #4336, #1259) and a linked open regression (#4331). Found by the second outside check, 2026-12-16.",
+		"storytold/deckcraft#2982": "Belongs in storytold/craft-i18n (Craft rule 16); the string is already translatable and craft-i18n#282 adds the Swedish file."
 	}
 }

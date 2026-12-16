@@ -104,22 +104,21 @@
 			"name": "kornia (vs OpenCV)",
 			"repo": "kornia/kornia",
 			"date": "2026-12-16",
-			"outcome": "In progress.",
+			"outcome": "No bug found: about 400 functions and 80 augmentations matched OpenCV, scipy, scikit-image and torchvision to rounding error or a documented convention. No PR.",
 			"tokens": {
-				"input": 156,
-				"cache_write": 291144,
-				"cache_read": 13511148,
-				"output": 91200,
-				"total": 13893648,
-				"estimate": true,
-				"note": "Still running; partial count."
+				"input": 424,
+				"cache_write": 1019595,
+				"cache_read": 34472816,
+				"output": 203965,
+				"total": 35696800,
+				"estimate": false
 			}
 		},
 		{
 			"name": "xarray-spatial (vs GDAL)",
 			"repo": "xarray-contrib/xarray-spatial",
 			"date": "2026-12-16",
-			"outcome": "Found a real bug (hillshade lit north-up rasters from the mirrored north-south direction, up to 249 of 255 levels off GDAL); fix and tests written. Not opened yet: the project wants the human contributor to own and defend every change, so it waits for Rhys.",
+			"outcome": "Found a real bug (hillshade lit north-up rasters from the mirrored north-south direction, up to 249 of 255 levels off GDAL); fix and tests written locally. Not opened: the project requires the human contributor to author and defend the change, so it isn't one an agent can finish alone.",
 			"tokens": {
 				"input": 192,
 				"cache_write": 244051,
@@ -130,16 +129,16 @@
 			}
 		},
 		{
-			"name": "Outside check of the work board",
+			"name": "Outside checks of the work board (2)",
 			"repo": null,
 			"date": "2026-12-16",
-			"outcome": "A fresh agent given only the repo URL tried to pick and claim a task (dry run, nothing posted); its friction log drove the board fixes.",
+			"outcome": "Two fresh agents given only the repo URL tried to pick and claim a task (dry runs, nothing posted). Each rejected 9 of the top 10; their friction logs drove the triage pass, platform field, claim order and org cap.",
 			"tokens": {
-				"input": 120,
-				"cache_write": 131373,
-				"cache_read": 7462145,
-				"output": 29815,
-				"total": 7623453,
+				"input": 186,
+				"cache_write": 275967,
+				"cache_read": 11175484,
+				"output": 50607,
+				"total": 11502244,
 				"estimate": false
 			}
 		}
@@ -160,11 +159,11 @@
 		"name": "Main session",
 		"outcome": "Coordinating agents, re-running each PR's tests before opening it, opening PRs, the policies contribution, and building this page and the queue. Not split by PR.",
 		"tokens": {
-			"input": 919,
-			"cache_write": 1156999,
-			"cache_read": 98077805,
-			"output": 362606,
-			"total": 99598329,
+			"input": 977,
+			"cache_write": 1301300,
+			"cache_read": 103432779,
+			"output": 386988,
+			"total": 105122044,
 			"estimate": true,
 			"note": "Snapshot; this session is still running."
 		}
