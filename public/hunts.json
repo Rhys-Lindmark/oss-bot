@@ -1,0 +1,159 @@
+{
+	"_about": "Tokens the OSS bot spent looking for PRs: bug hunts and investigations that didn't become a PR, building the queue, and the main session that coordinates everything. Shown on ai.rhyslindmark.com/oss-bot next to each PR's own tokens. Numbers only, summed from the usage fields of each API call in the Claude Code transcripts, deduplicated by message id.",
+	"as_of": "2026-12-16",
+	"hunts": [
+		{
+			"name": "Telegraf",
+			"repo": "influxdata/telegraf",
+			"date": "2026-12-15",
+			"outcome": "Fix written (a data race); not opened because it needs Rhys to sign InfluxData's CLA.",
+			"tokens": {
+				"input": 140,
+				"cache_write": 197134,
+				"cache_read": 8587646,
+				"output": 44006,
+				"total": 8828926,
+				"estimate": false
+			}
+		},
+		{
+			"name": "InvokeAI",
+			"repo": "invoke-ai/InvokeAI",
+			"date": "2026-12-15",
+			"outcome": "Fix written; held until a maintainer's related PR merges.",
+			"tokens": {
+				"input": 238,
+				"cache_write": 235506,
+				"cache_read": 17970208,
+				"output": 52646,
+				"total": 18258598,
+				"estimate": false
+			}
+		},
+		{
+			"name": "RustPython",
+			"repo": "RustPython/RustPython",
+			"date": "2026-12-15",
+			"outcome": "Fix written; not opened because the project asks a human to verify AI PRs by using them.",
+			"tokens": {
+				"input": 265,
+				"cache_write": 381483,
+				"cache_read": 22811368,
+				"output": 63847,
+				"total": 23256963,
+				"estimate": false
+			}
+		},
+		{
+			"name": "Biome",
+			"repo": "biomejs/biome",
+			"date": "2026-12-15",
+			"outcome": "Every confirmed bug was already taken; on reading further, Biome wants human-written PR text, so it left the queue.",
+			"tokens": {
+				"input": 74,
+				"cache_write": 100227,
+				"cache_read": 3609460,
+				"output": 15596,
+				"total": 3725357,
+				"estimate": false
+			}
+		},
+		{
+			"name": "ArtCraft",
+			"repo": "storytold/artcraft",
+			"date": "2026-12-15",
+			"outcome": "Nothing free; every open issue already had agent PRs.",
+			"tokens": {
+				"input": 74,
+				"cache_write": 363503,
+				"cache_read": 3569886,
+				"output": 14471,
+				"total": 3947934,
+				"estimate": false
+			}
+		},
+		{
+			"name": "Bevy",
+			"repo": "bevyengine/bevy",
+			"date": "2026-12-14",
+			"outcome": "Fix done, not submitted: Bevy's PR guide bans AI-generated code.",
+			"tokens": {
+				"input": 130,
+				"cache_write": 202274,
+				"cache_read": 7399725,
+				"output": 40255,
+				"total": 7642384,
+				"estimate": false
+			}
+		},
+		{
+			"name": "pytest",
+			"repo": "pytest-dev/pytest",
+			"date": "2026-12-15",
+			"outcome": "Stopped before writing code: maintainers report a flood of AI PRs.",
+			"tokens": {
+				"input": 60,
+				"cache_write": 171848,
+				"cache_read": 3847113,
+				"output": 16014,
+				"total": 4035035,
+				"estimate": false
+			}
+		},
+		{
+			"name": "kornia (vs OpenCV)",
+			"repo": "kornia/kornia",
+			"date": "2026-12-16",
+			"outcome": "In progress.",
+			"tokens": {
+				"input": 66,
+				"cache_write": 147604,
+				"cache_read": 3378056,
+				"output": 25112,
+				"total": 3550838,
+				"estimate": true,
+				"note": "Still running; partial count."
+			}
+		},
+		{
+			"name": "xarray-spatial (vs GDAL)",
+			"repo": "xarray-contrib/xarray-spatial",
+			"date": "2026-12-16",
+			"outcome": "In progress.",
+			"tokens": {
+				"input": 68,
+				"cache_write": 139089,
+				"cache_read": 3318523,
+				"output": 15576,
+				"total": 3473256,
+				"estimate": true,
+				"note": "Still running; partial count."
+			}
+		}
+	],
+	"queue": {
+		"name": "Building the queue",
+		"outcome": "Scanning for uncrowded repos that accept AI PRs and reading their policies.",
+		"tokens": {
+			"input": 334,
+			"cache_write": 793582,
+			"cache_read": 24787308,
+			"output": 109016,
+			"total": 25690240,
+			"estimate": false
+		}
+	},
+	"coordination": {
+		"name": "Main session",
+		"outcome": "Coordinating agents, re-running each PR's tests before opening it, opening PRs, the policies contribution, and building this page and the queue. Not split by PR.",
+		"tokens": {
+			"input": 799,
+			"cache_write": 1054513,
+			"cache_read": 79911006,
+			"output": 299102,
+			"total": 81265420,
+			"estimate": true,
+			"note": "Snapshot; this session is still running."
+		}
+	}
+}

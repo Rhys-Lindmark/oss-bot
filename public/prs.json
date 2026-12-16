@@ -12,7 +12,21 @@
 			"status": "open",
 			"review": "none",
 			"merged_by": null,
-			"merged_at": null
+			"merged_at": null,
+			"stars": 59666,
+			"importance": {
+				"score": 3,
+				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
+			},
+			"tokens": {
+				"input": 92,
+				"cache_write": 133951,
+				"cache_read": 4001643,
+				"output": 33007,
+				"total": 4168693,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			}
 		},
 		{
 			"repo": "tracel-ai/burn",
@@ -27,7 +41,21 @@
 			"merged_by": null,
 			"merged_at": null,
 			"reviewers": [],
-			"hours_to_merge": null
+			"hours_to_merge": null,
+			"stars": 16468,
+			"importance": {
+				"score": 4,
+				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
+			},
+			"tokens": {
+				"input": 200,
+				"cache_write": 297514,
+				"cache_read": 19100740,
+				"output": 95231,
+				"total": 19493685,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			}
 		},
 		{
 			"repo": "apache/kvrocks",
@@ -44,7 +72,21 @@
 			"reviewers": [
 				"git-hulk"
 			],
-			"hours_to_merge": 7
+			"hours_to_merge": 7,
+			"stars": 4531,
+			"importance": {
+				"score": 3,
+				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
+			},
+			"tokens": {
+				"input": 126,
+				"cache_write": 269001,
+				"cache_read": 6660250,
+				"output": 32312,
+				"total": 6961689,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			}
 		},
 		{
 			"repo": "libgit2/pygit2",
@@ -59,7 +101,21 @@
 			"merged_by": "jdavid",
 			"merged_at": "2026-12-16",
 			"reviewers": [],
-			"hours_to_merge": 13
+			"hours_to_merge": 13,
+			"stars": 1736,
+			"importance": {
+				"score": 4,
+				"reason": "Listing branches or tags with a filter leaked memory in normal use (47 MB over 300 calls in a big repo); two low-level calls could crash Python."
+			},
+			"tokens": {
+				"input": 70,
+				"cache_write": 106366,
+				"cache_read": 3685990,
+				"output": 25062,
+				"total": 3817488,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			}
 		},
 		{
 			"repo": "melissawm/open-source-ai-contribution-policies",
@@ -74,7 +130,17 @@
 			"merged_by": null,
 			"merged_at": null,
 			"reviewers": [],
-			"hours_to_merge": null
+			"hours_to_merge": null,
+			"stars": 336,
+			"importance": {
+				"score": null,
+				"reason": "Not a bug fix."
+			},
+			"tokens": {
+				"total": null,
+				"scope": "Done in the main session while building the queue; not tracked separately (counted under coordination).",
+				"estimate": true
+			}
 		}
 	],
 	"status_refreshed": "2026-12-16T17:09:45.471Z"
