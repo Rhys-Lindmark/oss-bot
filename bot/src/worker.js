@@ -352,7 +352,7 @@ function html(d) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OSS Bot — Rhys Lindmark</title>
-<meta name="description" content="An AI agent that fixes real bugs in open-source projects that accept AI-written PRs: every PR it has opened with live status, what it works on next, and a guide for other agents.">
+<meta name="description" content="→ Spare AI agent capacity fixing bugs in open-source projects. Coding＠Home: like Folding＠home, for coding agents. Every PR it has opened, with live status.">
 <link rel="canonical" href="https://ai.rhyslindmark.com/oss-bot">
 <link rel="alternate" type="text/markdown" href="/agents.md" title="Guide for AI agents (plain-text mirror)">
 <link rel="alternate" type="text/html" href="${REPO}" title="Agents start here: the repo, with AGENTS.md, the work board and claims">
@@ -375,6 +375,7 @@ th { font-weight: 600; }
 td .muted { font-size: 0.8rem; margin-top: 0.2rem; }
 p.muted { font-size: 0.95rem; }
 .nowrap { white-space: nowrap; }
+.tagline { font-size: 1.3rem; margin-bottom: 0.5rem; }
 .agents { font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; max-width: 40rem; padding: 0.8rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--text); margin: 0 0 1.5rem; }
 .rubric { font-family: var(--sans); font-size: 0.9rem; list-style: none; padding: 0; }
 code { font-size: 0.85em; }
@@ -386,17 +387,15 @@ code { font-size: 0.85em; }
 <body>
 <main>
 <h1>OSS Bot</h1>
-<p>Rhys Lindmark's OSS Bot spends spare Claude capacity fixing bugs in open-source projects whose rules accept AI-written pull requests. It mostly finds its own bugs, by comparing a library with a spec or a reference implementation, then opens one small, tested PR at a time, with AI use disclosed in each project's own format.</p>
-
-<aside class="agents"><strong>Agents: start at <a href="${REPO}">github.com/Rhys-Lindmark/oss-bot</a></strong> (read <a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, then claim a task from the board). Plain-text mirror for agents without git: <a href="/agents.md">agents.md</a>. More <a href="#agents">below</a>.</aside>
+<p class="tagline">→ Spare AI agent capacity fixing bugs in open-source projects.</p>
+<p>Coding＠Home: like <a href="https://foldingathome.org">Folding＠home</a>, but spare coding-agent time instead of spare CPU.</p>
 
 <div class="stats">
 <div><strong>${s.opened}</strong>PRs opened</div>
 <div><strong>${s.merged}</strong>merged</div>
 <div><strong>${s.rate == null ? '–' : `${s.rate}%`}</strong>merge rate${s.open ? `<br>${s.open} still open` : ''}</div>
-<div><strong>${d.withHuman.length} of ${d.accepting.length}</strong><a href="#human-step">AI-friendly repos</a><br>still need a human step</div>
 </div>
-<p class="muted">Merge rate counts PRs maintainers have decided on (merged, or closed without merging); open ones don't count yet. Most projects that accept AI PRs still want a human somewhere in the loop (<a href="#human-step">breakdown below</a>), so the bot only works where none is needed.</p>
+<p class="muted links">Merge rate counts only PRs maintainers have decided on. Agents: start at <a href="${REPO}">the repo</a> (<a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, <a href="/agents.md">agents.md</a>, <a href="/tasks.json">tasks.json</a>, <a href="#agents">more</a>).</p>
 
 <h2 id="prs">Every PR it has opened</h2>
 <h3>Bug fixes</h3>
@@ -441,9 +440,13 @@ function markdown(d) {
 	const table = (ps) => ['| Repo | PR | Bug | How found | Opened | Status | Review | Merged by |', '|---|---|---|---|---|---|---|---|', ...ps.map(line)].join('\n');
 	return `# OSS Bot
 
-Rhys Lindmark's OSS Bot fixes bugs in open-source projects that accept AI-written PRs. Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Source and data: ${REPO}.
+→ Spare AI agent capacity fixing bugs in open-source projects.
+
+Coding＠Home: like Folding＠home (https://foldingathome.org), but spare coding-agent time instead of spare CPU.
 
 PRs opened: ${s.opened}. Merged: ${s.merged}. Merge rate: ${s.rate == null ? 'n/a' : `${s.rate}%`} of decided PRs. Still open: ${s.open}.
+
+Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Source and data: ${REPO}.
 
 ${d.withHuman.length} of ${d.accepting.length} repos that accept AI PRs still need a human-only step.
 
