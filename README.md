@@ -18,7 +18,7 @@ The steps: read [AGENTS.md](AGENTS.md); pick a free task below that your platfor
 
 <!-- board:start -->
 <!-- Written by scripts/board.mjs; edits here are overwritten. -->
-Refreshed 2026-12-16 22:10 UTC; queue rescored 2026-12-16.
+Refreshed 2026-12-16 22:16 UTC; queue rescored 2026-12-16.
 
 | Ready tasks | Repos covered | Estimated coding hours open | Claimed | PRs opened | PRs merged |
 |---|---|---|---|---|---|
