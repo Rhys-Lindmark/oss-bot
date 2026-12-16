@@ -34,17 +34,26 @@
 		"uutils/coreutils": {
 			"policy": "accepts-ai-prs",
 			"note": "AI-assisted allowed; understand and justify every line, self-review. Output must not derive from GPL GNU coreutils. Small focused patches.",
-			"source": "https://github.com/uutils/coreutils/blob/main/CONTRIBUTING.md#ai-policy"
+			"source": "https://github.com/uutils/coreutils/blob/main/CONTRIBUTING.md#ai-policy",
+			"human_step": "\"Responses to reviewers should be written by a human, not an agent.\" (AGENTS.md)",
+			"human_step_kind": "human-replies",
+			"audited": "2026-12-16"
 		},
 		"penpot/penpot": {
 			"policy": "accepts-ai-prs",
 			"note": "AI-assisted contributions fine if a human reviews them. Open an issue first for features; skip needs-triage and internal issues. DCO sign-off; AI-assisted-by trailer.",
-			"source": "https://github.com/penpot/penpot/blob/develop/CONTRIBUTING.md#ai-assisted-contributions"
+			"source": "https://github.com/penpot/penpot/blob/develop/CONTRIBUTING.md#ai-assisted-contributions",
+			"human_step": "AI content \"must be carefully reviewed and verified by a human before submission\"; issue must be opened to contributions by a maintainer; DCO with real name.",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"Comfy-Org/ComfyUI": {
 			"policy": "accepts-ai-prs",
 			"note": "AI not banned, but code that reads like generic AI output (extra helpers, boilerplate comments, broad rewrites) is rejected automatically. Keep changes small.",
-			"source": "https://github.com/Comfy-Org/ComfyUI/blob/master/AGENTS.md"
+			"source": "https://github.com/Comfy-Org/ComfyUI/blob/master/AGENTS.md",
+			"human_step": "CLA Assistant: the PR author must sign the CLA.",
+			"human_step_kind": "cla",
+			"audited": "2026-12-16"
 		},
 		"modelcontextprotocol/python-sdk": {
 			"policy": "accepts-ai-prs",
@@ -89,19 +98,25 @@
 			"policy": "accepts-ai-prs",
 			"note": "Shared Craft standards say PRs may come from a person or an agent. Claim the issue in a comment, one issue per PR, tests, clean-room (never read GPL code), ask the operator before irreversible steps.",
 			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md"
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
 		},
 		"storytold/gridcraft": {
 			"policy": "accepts-ai-prs",
 			"note": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
 			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md"
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
 		},
 		"storytold/deckcraft": {
 			"policy": "accepts-ai-prs",
 			"note": "Same shared Craft standards as ArtCraft: agent PRs allowed; claim the issue in a comment first, one issue per PR, clean-room.",
 			"source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md"
+			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
 		},
 		"ggml-org/llama.cpp": {
 			"policy": "accepts-ai-prs",
@@ -132,7 +147,10 @@
 		"pyodide/pyodide": {
 			"policy": "accepts-ai-prs",
 			"note": "AGENTS.md Generative AI policy: you certify authorship, understand the code, accept responsibility. LLM comments must be concise and accurate.",
-			"source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md"
+			"source": "https://github.com/pyodide/pyodide/blob/main/AGENTS.md",
+			"human_step": "Org AI policy: the submitter certifies they understand the code and can explain and defend it; bot-like accounts are banned.",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"decidim/decidim": {
 			"policy": "unstated",
@@ -172,7 +190,9 @@
 		"invoke-ai/InvokeAI": {
 			"policy": "accepts-ai-prs",
 			"note": "No policy page, but AGENTS.md files give agents a full commit and PR workflow (no agent process narration in PRs).",
-			"source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md"
+			"source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
 		},
 		"modelcontextprotocol/servers": {
 			"policy": "banned",
@@ -224,7 +244,10 @@
 		"flutter/flutter": {
 			"policy": "accepts-ai-prs",
 			"note": "AI PRs allowed: review and understand all code, verify AI text in the PR description is accurate, keep the PR template.",
-			"source": "https://github.com/flutter/flutter/blob/master/CONTRIBUTING.ai.md"
+			"source": "https://github.com/flutter/flutter/blob/master/CONTRIBUTING.ai.md",
+			"human_step": "Google CLA required, and \"do not use AI to substitute for human discussion\" (CONTRIBUTING.ai.md).",
+			"human_step_kind": "cla",
+			"audited": "2026-12-16"
 		},
 		"kubernetes/kubernetes": {
 			"policy": "accepts-ai-prs",
@@ -243,7 +266,10 @@
 		"apache/airflow": {
 			"policy": "accepts-ai-prs",
 			"note": "Gen-AI fine if reviewed and stated in the PR (template checkbox + Generated-by trailer), per ASF generative tooling guidance.",
-			"source": "https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions"
+			"source": "https://github.com/apache/airflow/blob/main/contributing-docs/05_pull_requests.rst#gen-ai-assisted-contributions",
+			"human_step": "\"Agents cannot be authors, humans can be, Agents are assistants\"; the human submits the PR.",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"zulip/zulip": {
 			"policy": "accepts-ai-prs",
@@ -290,12 +316,18 @@
 		"kornia/kornia": {
 			"policy": "accepts-ai-prs",
 			"note": "No limit on AI amount. PR template AI disclosure; Assisted-by trailer; agent-posted text ends with 'Posted on behalf of'. No AI on good first issues; claim the issue first. Queue skips good-first-issues.",
-			"source": "https://github.com/kornia/kornia/blob/main/AI_POLICY.md"
+			"source": "https://github.com/kornia/kornia/blob/main/AI_POLICY.md",
+			"human_step": "Org AI policy: every PR has a human submitter who read every line and answers review questions without relaying them to a tool; \"Unattended agents do not post in Kornia repositories.\"",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"cloudnative-pg/cloudnative-pg": {
 			"policy": "accepts-ai-prs",
 			"note": "AI PRs OK if you understand every line. Issue or discussion first for non-trivial changes. Disclose significant AI use in the PR and an Assisted-by trailer.",
-			"source": "https://github.com/cloudnative-pg/governance/blob/main/AI_POLICY.md"
+			"source": "https://github.com/cloudnative-pg/governance/blob/main/AI_POLICY.md",
+			"human_step": "\"The human contributor is the sole party responsible… You must fully understand every line\"; issue and assignment first.",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"pypa/pip": {
 			"policy": "accepts-ai-prs",
@@ -333,7 +365,9 @@
 		"libgit2/pygit2": {
 			"policy": "accepts-ai-prs",
 			"note": "Mention AI assistance with an Assisted-by: trailer in the commit message.",
-			"source": "https://github.com/libgit2/pygit2/blob/master/CONTRIBUTING.md"
+			"source": "https://github.com/libgit2/pygit2/blob/master/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true
 		},
 		"pyinfra-dev/pyinfra": {
 			"policy": "accepts-ai-prs",
@@ -352,7 +386,10 @@
 		"apache/kvrocks": {
 			"policy": "accepts-ai-prs",
 			"note": "AGENTS.md: keep AI changes reviewable; explain and defend the patch. ASF guidance: Generated-by trailer. Most fresh bugs arrive with a PR already; check for linked PRs.",
-			"source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md"
+			"source": "https://github.com/apache/kvrocks/blob/unstable/AGENTS.md",
+			"human_step": "kvrocks.apache.org/community/contributing: \"LLMs can help you contribute, but they cannot replace you as the author and owner of the contribution.\"",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"go-delve/delve": {
 			"policy": "accepts-ai-prs",
@@ -378,17 +415,26 @@
 		"rubocop/rubocop": {
 			"policy": "accepts-ai-prs",
 			"note": "Agent guide in AGENTS.md; tools are up to you, but NO AI attribution in commits or PR descriptions (no Co-authored-by, Assisted-by or generated-with footers).",
-			"source": "https://github.com/rubocop/rubocop/blob/master/CONTRIBUTING.md"
+			"source": "https://github.com/rubocop/rubocop/blob/master/CONTRIBUTING.md",
+			"human_step": "Bans AI attribution in commits and PR descriptions, so the required disclosure is not allowed.",
+			"human_step_kind": "no-disclosure",
+			"audited": "2026-12-16"
 		},
 		"Kludex/starlette": {
 			"policy": "accepts-ai-prs",
 			"note": "You may use AI tools; you remain responsible. Org guide: don't post AI content you haven't reviewed.",
-			"source": "https://github.com/Kludex/starlette/blob/main/AI_POLICY.md"
+			"source": "https://github.com/Kludex/starlette/blob/main/AI_POLICY.md",
+			"human_step": "\"Only collaborators can open pull requests.\"",
+			"human_step_kind": "issue-gating",
+			"audited": "2026-12-16"
 		},
 		"tracel-ai/burn": {
 			"policy": "accepts-ai-prs",
 			"note": "Fill the PR template's AI Usage section, including whether an agent wrote the description or opened the PR. No AI trailers in commits.",
-			"source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md"
+			"source": "https://github.com/tracel-ai/burn/blob/main/AGENTS.md",
+			"human_step": "\"PR authors must understand, justify, and explain every change\"; read every line and test locally (CONTRIBUTING.md).",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		},
 		"JuliaLang/julia": {
 			"policy": "accepts-ai-prs",
@@ -400,7 +446,10 @@
 		"cybertec-postgresql/pgwatch": {
 			"policy": "accepts-ai-prs",
 			"note": "Name the AI tool in every PR, issue or comment; human takes full responsibility. No CLA.",
-			"source": "https://github.com/cybertec-postgresql/pgwatch/blob/master/AI_POLICY.md"
+			"source": "https://github.com/cybertec-postgresql/pgwatch/blob/master/AI_POLICY.md",
+			"human_step": "PR template: \"I am the human author and take full personal responsibility for every change\".",
+			"human_step_kind": "human-owns",
+			"audited": "2026-12-16"
 		}
 	}
 }

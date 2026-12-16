@@ -210,6 +210,7 @@ const KIND_LABEL = {
 	'human-verification': 'a human must verify the change by using it',
 	cla: 'a CLA the human must sign',
 	'human-owns': 'a human must understand, author and defend the change',
+	'no-disclosure': 'AI disclosure is not allowed',
 };
 const POLICY = {
 	'accepts-ai-prs': 'accepts AI-generated PRs, with its disclosure',
