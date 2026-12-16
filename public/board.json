@@ -1,31 +1,31 @@
 {
-	"refreshed": "2026-12-16T22:54:53.760Z",
-	"queue_generated": "2026-12-16T22:21:40.722Z",
-	"tasks_in_queue": 68,
-	"ready_tasks": 7,
+	"refreshed": "2026-12-16T23:08:30.044Z",
+	"queue_generated": "2026-12-16T23:06:07.930Z",
+	"tasks_in_queue": 78,
+	"ready_tasks": 5,
 	"repos_covered": 2,
-	"est_hours_open": 17,
+	"est_hours_open": 14,
 	"claimed": 0,
 	"prs_opened": 8,
 	"prs_merged": 2,
 	"tokens_per_pr": 55536516,
 	"usd_per_pr_api_equivalent": 24,
 	"by_platform": {
-		"any": 4,
+		"any": 2,
 		"Linux": 3
 	},
 	"dropped_by_triage": {
 		"repro file behind an outside link": 1,
-		"needs a special machine": 14,
-		"not a bug (feature)": 11,
-		"someone is on it": 3,
-		"waiting on a decision, the reporter or another PR": 13,
+		"needs a special machine": 21,
+		"someone is on it": 4,
+		"not a bug (feature)": 13,
+		"waiting on a decision, the reporter or another PR": 15,
 		"belongs in another repo": 2,
 		"already fixed or duplicate": 1
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 52
+		"deepseek": 62
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -188,36 +188,6 @@
 			],
 			"upstream_claim": null,
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"claim": null
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2400",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2400,
-			"title": "[Bug]: reflected lit properties don't work in the manager electron application",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2400",
-			"est_hours": 1.5,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
-			"summary": "Lit reflected getter properties fail in Electron app due to @lit/reactive-element version mismatch.",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"claim": null
-		},
-		{
-			"id": "storytold/deckcraft#2947",
-			"repo": "storytold/deckcraft",
-			"number": 2947,
-			"title": "Edit Chart Design not working",
-			"url": "https://github.com/storytold/deckcraft/issues/2947",
-			"est_hours": 2,
-			"why": "Repro described · test suite · 97% of outside PRs merge in ~0.2 days",
-			"summary": "Chart design edits (color, format) do not update the chart",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": "Claim with a comment on the issue (\"Working on this.\"); a comment-only claim lapses after 24 hours without a draft PR or update. Rules: https://github.com/storytold/craft-contrib/blob/main/standards/claims.md",
-			"policy_source": "https://github.com/storytold/craft-contrib/blob/main/standards/app-agents.md",
 			"claim": null
 		},
 		{

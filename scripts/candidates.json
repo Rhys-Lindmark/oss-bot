@@ -527,6 +527,78 @@
 			"extra_labels": [
 				"bug"
 			]
+		},
+		{
+			"repo": "gitpython-developers/GitPython",
+			"area": "Developer tools",
+			"oracle": "pytest",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "GitoxideLabs/gitoxide",
+			"area": "Developer tools",
+			"oracle": "cargo test, plus the git CLI as a reference",
+			"oracle_strength": 3,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "pypa/pipenv",
+			"area": "Packaging",
+			"oracle": "pytest",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "qpdf/qpdf",
+			"area": "Documents",
+			"oracle": "ctest, plus the PDF spec",
+			"oracle_strength": 3,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "OpenSC/OpenSC",
+			"area": "Security",
+			"oracle": "make check",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "include-what-you-use/include-what-you-use",
+			"area": "Developer tools",
+			"oracle": "lit tests",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "zauberzeug/nicegui",
+			"area": "Web UI",
+			"oracle": "pytest",
+			"oracle_strength": 2,
+			"extra_labels": [
+				"bug"
+			]
+		},
+		{
+			"repo": "skfolio/skfolio",
+			"area": "Scientific computing",
+			"oracle": "pytest, plus closed-form results",
+			"oracle_strength": 3,
+			"extra_labels": [
+				"bug"
+			]
 		}
 	]
 }

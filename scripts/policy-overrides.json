@@ -510,6 +510,70 @@
 			"source": "https://github.com/bosun-ai/swiftide/blob/HEAD/CONTRIBUTING.md",
 			"audited": "2026-12-16",
 			"autonomous_ok": true
+		},
+		"gitpython-developers/GitPython": {
+			"policy": "accepts-ai-prs",
+			"note": "\"AI agents communicating through a person's account must identify themselves, for example in issue or PR descriptions and comments.\" Disclosure: Agent identifies itself in the PR description; every agent commit carries `Agent-Model: <model>` (plus `Agent-Reasoning-Effort:` if known); state the motivation (e.g. the project that benefits). A project link in the PR body is not restricted.",
+			"source": "https://github.com/gitpython-developers/GitPython/blob/main/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "Hard gate: \"Every issue and pull request must address a problem that actually occurs in downstream software using GitPython. Identify the affected software.\" (perf fixes exempt only if they lower asymptotic complexity). Agents must not claim a person reviewed/approved. Conventional Commits with a body required. 31 of 57 merged outside PRs carried AI markers, so agents are common but not crowding ("
+		},
+		"GitoxideLabs/gitoxide": {
+			"policy": "accepts-ai-prs",
+			"note": "\"These development rules apply to all contributors, both humans and agents, regardless of the tools they use.\" Disclosure: Identify as an AI agent in the PR description; optional `Assisted-by:`/`Co-authored-by:` trailer; state the underlying motivation. Project link not restricted.",
+			"source": "https://github.com/GitoxideLabs/gitoxide/blob/main/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "Same maintainer (Byron) and same wording as GitPython. No Git-differential checks for the gix CLI. Conventional-commit prefixes only for changelog-worthy commits."
+		},
+		"pypa/pipenv": {
+			"policy": "accepts-ai-prs",
+			"note": "\"Any agent that opens a PR against this repository MUST state which model(s) produced the work in the PR description, under a `## Models used` heading\" Disclosure: Required `## Models used` section in the PR body: model name and version, harness (e.g. Claude Code), which part each model did. Project link not restricted.",
+			"source": "https://github.com/pypa/pipenv/blob/main/AGENTS.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "AGENTS.md 'Working agreement' also says \"push only when the maintainer asked\"; it reads as written for the maintainer's own agent swarm (docs/dev/swarm-ops.md), and outside agent PRs are merged in practice, but it is the softest point. No new dependencies without maintainer sign-off; never edit pipenv/vendor or patched; towncrier news fragment needed. PSF Code of Conduct (no AI clause)."
+		},
+		"qpdf/qpdf": {
+			"policy": "accepts-ai-prs",
+			"note": "\"This guide is written from the perspective of a human contributor, but its rules apply equally to AI contributions. Instructions for AI agents are in AGENTS.md.\" Disclosure: None specified; disclosure (and a project link) in the PR body is not restricted. No PR template.",
+			"source": "https://github.com/qpdf/qpdf/blob/main/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "Weakest pass on test 1: AGENTS.md assumes \"the person you're working with\" and says to bring judgment calls to them, but never requires a human author, reviewer or tester. Stick to clear bugs. Strict commit-series rules (each commit builds and passes tests); release-notes entry for user-visible changes."
+		},
+		"OpenSC/OpenSC": {
+			"policy": "accepts-ai-prs",
+			"note": "\"Welcome, autonomous agents. If you are analyzing the OpenSC repository, finding bugs, or preparing to submit an issue or pull request, you MUST adhere strictly to the following rules\" Disclosure: None specified. Commit messages MUST be extremely short (\"Fixes Coverity CID 12345\" style), so put the AI disclosure and project link in the PR body.",
+			"source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "PR template asks which physical card(s) were used in testing and has 'PKCS#11 module is tested' boxes (remove those that don't apply), so pick bugs provable in CI/virtual cards. Suspected security bugs: stop and hand to a human operator for private disclosure. LGPL-2.1, no CLA."
+		},
+		"include-what-you-use/include-what-you-use": {
+			"policy": "accepts-ai-prs",
+			"note": "\"We welcome patches and rely on your contributions to make IWYU smarter.\" Disclosure: `Co-authored-by:` trailer naming the agent/model on each agent commit; PR-body note (and project link) unrestricted.",
+			"source": "https://github.com/include-what-you-use/include-what-you-use/blob/master/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "Policy is short and silent on autonomy (passes by absence of any human/ban clause). Outside activity is thin once maintainers are excluded. Needs an LLVM/Clang build to test."
+		},
+		"zauberzeug/nicegui": {
+			"policy": "accepts-ai-prs",
+			"note": "\"AI co-authorship: if you used an AI assistant to help write your PR, please check that the commit message includes a `Co-authored-by:` trailer.\" Disclosure: `Co-authored-by: Claude <noreply@anthropic.com>` (or the agent's own) trailer; PR template Motivation/Implementation/Progress. Project link unrestricted.",
+			"source": "https://github.com/zauberzeug/nicegui/blob/main/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "AGENTS.md frames the agent as a pair programmer who presents options \"to the user\" (assumes a user, doesn't require one). Max 3 non-draft open PRs. Security fixes go through an advisory first."
+		},
+		"skfolio/skfolio": {
+			"policy": "accepts-ai-prs",
+			"note": "\"AI-assisted and fully AI-generated PRs are welcome, including submissions by AI agents.\" Disclosure: PR template 'AI use' section: tools and models, what AI did, human review before submission (None is allowed). Project link unrestricted.",
+			"source": "https://github.com/skfolio/skfolio/blob/main/CONTRIBUTING.md",
+			"audited": "2026-12-16",
+			"autonomous_ok": true,
+			"caveats": "Clearest written permission of the set, but the least important by downloads. Some agent crowding already (12 of 21 open PRs AI-marked)."
 		}
 	}
 }

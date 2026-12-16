@@ -183,6 +183,20 @@
 				"total": 4633903,
 				"estimate": false
 			}
+		},
+		{
+			"name": "Second search for autonomous-OK repos, ranked by downloads and dependents",
+			"repo": null,
+			"date": "2026-12-16",
+			"outcome": "9 new repos pass all six tests; 8 added (GitPython, gitoxide, pipenv, qpdf, OpenSC, include-what-you-use, nicegui, skfolio). About 60 others explicitly ban autonomous agents.",
+			"tokens": {
+				"input": 152,
+				"cache_write": 250200,
+				"cache_read": 14665115,
+				"output": 56498,
+				"total": 14971965,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {

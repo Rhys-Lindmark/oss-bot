@@ -42,12 +42,12 @@
 			"repro": "partial",
 			"needs": null,
 			"awaiting": false,
-			"taken": false,
+			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Chart design edits (color, format) do not update the chart",
-			"updated": "2026-12-14T04:05:02Z"
+			"summary": "Chart design edits (color, format) have no effect on chart.",
+			"updated": "2026-12-16T22:39:33Z"
 		},
 		"storytold/gridcraft#5313": {
 			"kind": "bug",
@@ -577,18 +577,6 @@
 			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux",
 			"updated": "2025-12-18T23:50:39Z"
 		},
-		"OutlineFoundation/outline-apps#2400": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Lit reflected getter properties fail in Electron app due to @lit/reactive-element version mismatch.",
-			"updated": "2026-07-15T12:48:07Z"
-		},
 		"OutlineFoundation/outline-apps#1900": {
 			"kind": "feature",
 			"repro": "none",
@@ -816,6 +804,138 @@
 			"wrong_repo": false,
 			"summary": "No Connect button appears after entering key in Outline Client 1.5.0 on macOS Sierra",
 			"updated": "2025-12-18T23:50:39Z"
+		},
+		"include-what-you-use/include-what-you-use#633": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "--check_also=\"*\" crashes; glob patterns fail to match nested .hpp files.",
+			"updated": "2025-09-21T14:24:51Z"
+		},
+		"OpenSC/OpenSC#3992": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "Feitian entersafe smart card",
+			"awaiting": true,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Feitian entersafe card fails pkcs15-init with Security status not satisfied; investigation ongoing.",
+			"updated": "2026-12-12T15:01:58Z"
+		},
+		"OpenSC/OpenSC#3946": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "Italian TS-CNS ST 2022 smartcard",
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "New Italian TS-CNS ST 2022 card fails signature/verify with CKR_ATTRIBUTE_TYPE_INVALID.",
+			"updated": "2026-11-17T01:55:45Z"
+		},
+		"OpenSC/OpenSC#3963": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "smart card reader and card",
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Static retry counter in slot.c causes token loss on fourth card swap.",
+			"updated": "2026-11-26T11:33:43Z"
+		},
+		"qpdf/qpdf#672": {
+			"kind": "bug",
+			"repro": "partial",
+			"needs": null,
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": true,
+			"wrong_repo": false,
+			"summary": "qpdf --empty --pages drops /OCProperties and reveals hidden optional content",
+			"updated": "2024-01-04T18:31:26Z"
+		},
+		"OpenSC/OpenSC#3590": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "SafeNet eToken 5300 smartcard",
+			"awaiting": true,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "eToken 5300 idprime container retrieval fails with security status; fix in PR #3768",
+			"updated": "2026-08-10T12:55:35Z"
+		},
+		"OpenSC/OpenSC#3804": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "ACTALIS ACe 2025 smart card and reader",
+			"awaiting": true,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "New Italian CNS card fails login; candidate fix being tested.",
+			"updated": "2026-11-17T21:30:49Z"
+		},
+		"gitpython-developers/GitPython#2020": {
+			"kind": "feature",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Proposal for safe mode restricting Git config/env for untrusted repos; maintainer suggests GixPython.",
+			"updated": "2026-10-27T11:10:33Z"
+		},
+		"OpenSC/OpenSC#3553": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "Spanish DNIe card and ACS CCID reader",
+			"awaiting": true,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": true,
+			"summary": "Chrome client auth fails with DNIe via macOS CTK; PIN length issue in OpenSCToken.",
+			"updated": "2026-11-07T13:37:02Z"
+		},
+		"OpenSC/OpenSC#3463": {
+			"kind": "feature",
+			"repro": "none",
+			"needs": null,
+			"awaiting": false,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Migrate JavaCard tests from JCardSim to JCardEngine.",
+			"updated": "2026-06-26T08:44:39Z"
+		},
+		"OpenSC/OpenSC#3613": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "DNIe 4.0 card and smart-card reader",
+			"awaiting": true,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "DNIe 4.0 second C_Sign fails with CKR_USER_NOT_LOGGED_IN; PIN re-verification/cache issue",
+			"updated": "2026-11-07T13:40:39Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"
