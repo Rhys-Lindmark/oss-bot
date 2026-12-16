@@ -12,7 +12,9 @@
 			"status": "open",
 			"review": "none",
 			"merged_by": null,
-			"merged_at": null
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null
 		},
 		{
 			"repo": "apache/kvrocks",
@@ -25,7 +27,11 @@
 			"status": "merged",
 			"review": "approved",
 			"merged_by": "git-hulk",
-			"merged_at": "2026-12-16"
+			"merged_at": "2026-12-16",
+			"reviewers": [
+				"git-hulk"
+			],
+			"hours_to_merge": 7
 		},
 		{
 			"repo": "libgit2/pygit2",
@@ -38,7 +44,9 @@
 			"status": "merged",
 			"review": "none",
 			"merged_by": "jdavid",
-			"merged_at": "2026-12-16"
+			"merged_at": "2026-12-16",
+			"reviewers": [],
+			"hours_to_merge": 13
 		},
 		{
 			"repo": "melissawm/open-source-ai-contribution-policies",
@@ -51,7 +59,10 @@
 			"status": "open",
 			"review": "none",
 			"merged_by": null,
-			"merged_at": null
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null
 		}
-	]
+	],
+	"status_refreshed": "2026-12-16T17:09:45.471Z"
 }

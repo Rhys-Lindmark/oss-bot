@@ -4,7 +4,8 @@
 // The Worker reads it from GitHub at request time, so a new row goes live on
 // push with no redeploy, then asks the GitHub API for each PR's live status.
 // Anything it can't fetch (rate limit, outage) falls back to the copy bundled
-// at deploy time and the status stored in the file. Rendered pages are cached
+// at deploy time and the status stored in the file, which
+// .github/workflows/refresh-prs.yml keeps current every two hours. Rendered pages are cached
 // for 10 minutes, which keeps it to a few dozen API calls an hour.
 //
 // Links: the site proxy rewrites href="/x" to /oss-bot/x, so own files use
@@ -81,6 +82,7 @@ async function load(env) {
 	return {
 		fetched_at: new Date().toISOString(),
 		live: live === prs.length ? 'all' : live === 0 ? 'none' : 'some',
+		status_refreshed: prsFile.status_refreshed ?? null,
 		human_step: { need: accepting.filter((v) => v.human_step).length, of: accepting.length },
 		prs,
 	};
@@ -131,9 +133,9 @@ function html(d) {
 	const fixes = d.prs.filter((p) => p.kind !== 'contribution');
 	const contribs = d.prs.filter((p) => p.kind === 'contribution');
 	const head = '<thead><tr><th>Repo</th><th>PR</th><th>The bug</th><th>How it was found</th><th>Opened</th><th>Status</th><th>Review</th><th>Merged by</th></tr></thead>';
+	const saved = d.status_refreshed ? ` as of ${d.status_refreshed.slice(0, 16).replace('T', ' ')} UTC` : '';
 	const freshness = d.live === 'all' ? `Status live from GitHub, ${d.fetched_at.slice(0, 16).replace('T', ' ')} UTC.`
-		: d.live === 'none' ? 'GitHub didn\'t answer just now (likely its rate limit), so this shows the last stored status.'
-			: 'Some rows show stored status because GitHub didn\'t answer for them just now.';
+		: `GitHub's API didn't answer this server just now (its rate limit), so ${d.live === 'none' ? 'status' : 'some rows'} come from the saved copy${saved}, which a GitHub Action refreshes every two hours.`;
 	return `<!doctype html>
 <html lang="en">
 <head>

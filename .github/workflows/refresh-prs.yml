@@ -1,0 +1,43 @@
+name: Refresh PR status
+
+# Keeps the stored status in public/prs.json current, so /oss-bot is right
+# even when the Worker's own GitHub API calls get rate-limited. The Worker
+# reads prs.json from this repo, so a commit here needs no redeploy.
+on:
+  schedule:
+    - cron: '41 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-prs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-prs.mjs
+      - name: Commit
+        run: |
+          git config user.name "oss-bonus-cycles bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Only the status fields matter; skip commits that change nothing but the timestamp.
+          if git diff -U0 public/prs.json | grep '^[+-]\s' | grep -qv status_refreshed; then
+            git add public/prs.json
+            git commit -m "Refresh PR status"
+            git pull --rebase
+            git push
+          else
+            echo "no status changes"
+          fi
