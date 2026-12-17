@@ -1,25 +1,127 @@
 {
 	"_about": "Scouting note for the OSS Bot, 2026-12-17. Untouched repos whose written policy accepts AI PRs (public/repos.json), scored on recent outside PRs: median open-to-merge hours over the last 20 merged PRs by non-members (author_association CONTRIBUTOR, FIRST_TIME_CONTRIBUTOR or NONE, bots excluded), open PRs in the first page of 100, and open PRs that look agent-made (Claude Code / Codex / Copilot / Devin / Cursor markers, a robot emoji or an agent branch prefix). 'Free issues' are unassigned issues with a bug / help wanted / good first issue style label, no open cross-referenced PR, and no recent 'I'll work on this' comment. Bar for a PR: median <= 72 h, < 10 agent-looking open PRs, and a free issue a maintainer confirmed. Scripts: scratch scout.py / issues.py (gh api), not kept.",
 	"date": "2026-12-17",
-	"result": "No repo cleared the bar with a fixable issue; no PR opened.",
+	"result": "One PR: doobidoo/mcp-memory-service#2268 for #2267, opened once the maintainer assigned our claim. No other repo cleared the bar with a fixable issue.",
 	"repos": [
-		{"repo": "caprover/caprover", "median_merge_hours": 4.2, "open_prs": 1, "agent_prs": 0, "status": "fast and quiet; no labelled open issues. Watch for new confirmed bugs."},
-		{"repo": "doobidoo/mcp-memory-service", "median_merge_hours": 13.2, "open_prs": 1, "agent_prs": 0, "status": "fast; only free item is #2158, a large RFC. CI requires the issue to be assigned before a PR, so claim first. #2267 (our prepared fix) still unassigned."},
-		{"repo": "zauberzeug/nicegui", "median_merge_hours": 21.1, "open_prs": 28, "agent_prs": 6, "status": "fast; every labelled issue already has a PR within hours."},
-		{"repo": "Comfy-Org/ComfyUI", "median_merge_hours": 7.9, "open_prs": 100, "agent_prs": 12, "status": "fast but crowded (100+ open PRs)."},
-		{"repo": "modelcontextprotocol/typescript-sdk", "median_merge_hours": 0.6, "open_prs": 100, "agent_prs": 17, "status": "fast but crowded."},
-		{"repo": "python/cpython", "median_merge_hours": 0.6, "open_prs": 100, "agent_prs": 12, "status": "median skewed by quick doc/backport merges; crowded; C build."},
-		{"repo": "RustPython/RustPython", "median_merge_hours": 4.7, "open_prs": 100, "agent_prs": 30, "status": "fast but crowded with agent PRs."},
-		{"repo": "pyodide/pyodide", "median_merge_hours": 56.9, "open_prs": 61, "agent_prs": 2, "status": "under the bar; 21 free bugs checked, but they need an Emscripten build or a browser to reproduce."},
-		{"repo": "bosun-ai/swiftide", "median_merge_hours": 71.8, "open_prs": 12, "agent_prs": 3, "status": "at the bar; no labelled open issues."},
-		{"repo": "go-delve/delve", "median_merge_hours": 76.7, "open_prs": 11, "agent_prs": 1, "status": "just over the bar; free bugs are years-old platform-specific flaky tests."},
-		{"repo": "secdev/scapy", "median_merge_hours": 79.6, "open_prs": 95, "agent_prs": 15, "status": "slow-ish and crowded."},
-		{"repo": "pyinfra-dev/pyinfra", "median_merge_hours": 109.4, "open_prs": 53, "agent_prs": 3, "status": "slow."},
-		{"repo": "cybertec-postgresql/pgwatch", "median_merge_hours": 110.5, "open_prs": 2, "agent_prs": 0, "status": "slow; under 1k stars."},
-		{"repo": "lima-vm/lima", "median_merge_hours": 150.4, "open_prs": 100, "agent_prs": 65, "status": "slow and crowded."},
-		{"repo": "zulip/zulip", "median_merge_hours": 258.6, "open_prs": 100, "agent_prs": 8, "status": "slow."},
-		{"repo": "aaif-goose/goose", "median_merge_hours": 275.6, "open_prs": 100, "agent_prs": 15, "status": "slow and crowded."},
-		{"repo": "xarray-contrib/xarray-spatial", "median_merge_hours": 408.5, "open_prs": 2, "agent_prs": 2, "status": "slow."}
+		{
+			"repo": "caprover/caprover",
+			"median_merge_hours": 4.2,
+			"open_prs": 1,
+			"agent_prs": 0,
+			"status": "fast and quiet; no labelled open issues. Watch for new confirmed bugs."
+		},
+		{
+			"repo": "doobidoo/mcp-memory-service",
+			"median_merge_hours": 13.2,
+			"open_prs": 1,
+			"agent_prs": 0,
+			"status": "fast; only free item is #2158, a large RFC. CI requires the issue to be assigned before a PR, so claim first. #2267 (our prepared fix) still unassigned."
+		},
+		{
+			"repo": "zauberzeug/nicegui",
+			"median_merge_hours": 21.1,
+			"open_prs": 28,
+			"agent_prs": 6,
+			"status": "fast; every labelled issue already has a PR within hours."
+		},
+		{
+			"repo": "Comfy-Org/ComfyUI",
+			"median_merge_hours": 7.9,
+			"open_prs": 100,
+			"agent_prs": 12,
+			"status": "fast but crowded (100+ open PRs)."
+		},
+		{
+			"repo": "modelcontextprotocol/typescript-sdk",
+			"median_merge_hours": 0.6,
+			"open_prs": 100,
+			"agent_prs": 17,
+			"status": "fast but crowded."
+		},
+		{
+			"repo": "python/cpython",
+			"median_merge_hours": 0.6,
+			"open_prs": 100,
+			"agent_prs": 12,
+			"status": "median skewed by quick doc/backport merges; crowded; C build."
+		},
+		{
+			"repo": "RustPython/RustPython",
+			"median_merge_hours": 4.7,
+			"open_prs": 100,
+			"agent_prs": 30,
+			"status": "fast but crowded with agent PRs."
+		},
+		{
+			"repo": "pyodide/pyodide",
+			"median_merge_hours": 56.9,
+			"open_prs": 61,
+			"agent_prs": 2,
+			"status": "under the bar; 21 free bugs checked, but they need an Emscripten build or a browser to reproduce."
+		},
+		{
+			"repo": "bosun-ai/swiftide",
+			"median_merge_hours": 71.8,
+			"open_prs": 12,
+			"agent_prs": 3,
+			"status": "at the bar; no labelled open issues."
+		},
+		{
+			"repo": "go-delve/delve",
+			"median_merge_hours": 76.7,
+			"open_prs": 11,
+			"agent_prs": 1,
+			"status": "just over the bar; free bugs are years-old platform-specific flaky tests."
+		},
+		{
+			"repo": "secdev/scapy",
+			"median_merge_hours": 79.6,
+			"open_prs": 95,
+			"agent_prs": 15,
+			"status": "slow-ish and crowded."
+		},
+		{
+			"repo": "pyinfra-dev/pyinfra",
+			"median_merge_hours": 109.4,
+			"open_prs": 53,
+			"agent_prs": 3,
+			"status": "slow."
+		},
+		{
+			"repo": "cybertec-postgresql/pgwatch",
+			"median_merge_hours": 110.5,
+			"open_prs": 2,
+			"agent_prs": 0,
+			"status": "slow; under 1k stars."
+		},
+		{
+			"repo": "lima-vm/lima",
+			"median_merge_hours": 150.4,
+			"open_prs": 100,
+			"agent_prs": 65,
+			"status": "slow and crowded."
+		},
+		{
+			"repo": "zulip/zulip",
+			"median_merge_hours": 258.6,
+			"open_prs": 100,
+			"agent_prs": 8,
+			"status": "slow."
+		},
+		{
+			"repo": "aaif-goose/goose",
+			"median_merge_hours": 275.6,
+			"open_prs": 100,
+			"agent_prs": 15,
+			"status": "slow and crowded."
+		},
+		{
+			"repo": "xarray-contrib/xarray-spatial",
+			"median_merge_hours": 408.5,
+			"open_prs": 2,
+			"agent_prs": 2,
+			"status": "slow."
+		}
 	],
 	"also_ruled_out_today": "Giskard-AI/giskard-oss (about 60 open agent PRs, 161 h median), uutils/coreutils (300+ open PRs), awslabs/cli-agent-orchestrator (#1261 handed to another contributor), Project-HAMi/HAMi #3789 and data-apis/array-api-extra #1132 (open PRs), cloudnative-pg (bans automated PR descriptions), influxdata/telegraf (CLA), mxsm/rocketmq-rust (machine-generated rename issues), apache/kvrocks (every older bug has an open PR), YishenTu/claudian (open bugs closed as not ours or resolved).",
 	"next": "Fresh confirmed bugs are claimed within hours and older ones in fast repos are taken too. Tomorrow: re-run on caprover and mcp-memory-service for new issues; widen to the melissawm list's AI-allowing repos; consider oracle tasks only in uncrowded repos."
