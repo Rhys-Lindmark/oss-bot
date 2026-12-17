@@ -12,7 +12,11 @@
 // each repo's result is cached in --cache, so rerunning the same command picks up where it
 // stopped. Other flags: --concurrency 3 (parallel gh calls), --reserve 600 (GraphQL points to
 // leave for other tools sharing the token), --limit N (only the first N repos, for a smoke test),
-// --report-only (rebuild data/ai-prs.json and the report from the cache, no API calls).
+// --report-only (rebuild the outputs and the report from the cache, no API calls),
+// --search-delay 3000 (ms between search calls; use >= 3000 when another crawler shares the token),
+// --repos owner/a,owner/b (only these repos), --resume-from data/ai-prs.partial.json (rebuild the cache
+// from a saved partial run, then continue). While some repos are still missing, the outputs go to
+// data/ai-prs.partial.json (with per-repo progress and resume state) instead of data/ai-prs.json.
 //
 // Method in brief (the full text goes into the output's `method` field):
 //   1. Sample: every repo in candidates.json and policy-overrides.json, plus the most-starred repos
@@ -30,7 +34,7 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,6 +57,10 @@ const CONCURRENCY = Number(arg('concurrency', 3));
 const RESERVE = Number(arg('reserve', 600));
 const LIMIT = arg('limit', null) ? Number(arg('limit')) : null;
 const REPORT_ONLY = !!arg('report-only', false);
+const SEARCH_DELAY = Number(arg('search-delay', 0)); // ms between search calls (all GraphQL calls here are searches)
+const ONLY_REPOS = arg('repos', null) ? String(arg('repos')).split(',').map((x) => x.trim()) : null;
+const RESUME_FROM = arg('resume-from', null);
+const PARTIAL_OUT = join(root, 'data', 'ai-prs.partial.json');
 const OUT = join(root, 'data', 'ai-prs.json');
 const HITS_OUT = join(root, 'data', 'ai-prs-hits.jsonl.gz');
 const MONTH_CAP = 300; // max PRs read per repo per month
@@ -133,20 +141,35 @@ async function refreshRateLimit() {
 	rl = { remaining: g.remaining, resetAt: g.reset };
 }
 
-async function gql(query, vars = {}, tries = 7) {
+// Global spacing between search calls, shared by all workers (reserve a slot synchronously, then wait).
+let nextSearchAt = 0;
+async function spaceSearch() {
+	if (!SEARCH_DELAY) return;
+	const now = Date.now();
+	const at = Math.max(now, nextSearchAt);
+	nextSearchAt = at + SEARCH_DELAY;
+	if (at > now) await sleep(at - now);
+}
+
+async function gql(query, vars = {}, tries = 7, ctx = null) {
 	for (let attempt = 1; ; attempt++) {
 		await waitForBudget();
+		await spaceSearch();
 		const args = ['api', 'graphql', '-f', `query=${query}`];
 		for (const [k, v] of Object.entries(vars)) if (v !== undefined && v !== null) args.push('-f', `${k}=${v}`);
 		stats.calls++;
+		if (ctx) ctx.calls++;
 		const { err, stdout, stderr } = await ghRaw(args);
 		let json = null;
 		try { json = JSON.parse(stdout); } catch {}
 		if (json?.data?.rateLimit) {
 			rl = { remaining: json.data.rateLimit.remaining, resetAt: Date.parse(json.data.rateLimit.resetAt) / 1000 };
 			stats.graphql_cost += json.data.rateLimit.cost;
+			if (ctx) ctx.cost += json.data.rateLimit.cost;
 		}
 		if (!err && json?.data && !json.errors) return json.data;
+		// A deleted commit-author account gives NOT_FOUND on commit.author.user; the rest of the page is fine.
+		if (json?.data && json.errors?.every((e) => e.type === 'NOT_FOUND' && (e.path || []).includes('user'))) return json.data;
 		const msg = `${stderr || ''} ${JSON.stringify(json?.errors || '')}`.slice(0, 400);
 		if (attempt >= tries) throw new Error(`gql failed after ${attempt} tries: ${msg}`);
 		stats.retries++;
@@ -162,6 +185,7 @@ async function rest(path, fields) {
 	for (let attempt = 1; ; attempt++) {
 		const args = ['api', '-X', 'GET', path];
 		for (const [k, v] of Object.entries(fields)) args.push('-f', `${k}=${v}`);
+		await spaceSearch();
 		stats.rest_calls++;
 		const { err, stdout, stderr } = await ghRaw(args);
 		if (!err) return JSON.parse(stdout);
@@ -522,7 +546,7 @@ async function selectRepos(since90) {
 	}
 	const repos = [...included].filter((r) => meta[r]).map((r) => ({ ...meta[r], source: sources[r] }));
 	for (const r of included) if (!meta[r]) excluded.push({ repo: r, reason: 'required repo not found' });
-	const out = { repos, excluded };
+	const out = { repos, excluded, pool_size: all.length };
 	writeFileSync(cachePath, JSON.stringify(out, null, 1));
 	return out;
 }
@@ -590,12 +614,12 @@ async function planRepo(repo, months) {
 	return Object.fromEntries(months.map((m, i) => [m, { closed: d[`c${i}`].issueCount, open: d[`o${i}`].issueCount }]));
 }
 
-async function fetchSearch(q, max) {
+async function fetchSearch(q, max, ctx) {
 	const nodes = [];
 	let after = null;
 	let issueCount = 0;
 	do {
-		const d = await gql(PR_QUERY, { q, after });
+		const d = await gql(PR_QUERY, { q, after }, 7, ctx);
 		issueCount = d.search.issueCount;
 		nodes.push(...d.search.nodes.filter((n) => n && n.number));
 		after = d.search.pageInfo.hasNextPage ? d.search.pageInfo.endCursor : null;
@@ -654,11 +678,11 @@ function tally(m, pr, c) {
 async function processRepo(meta, months, plan) {
 	const repo = meta.repo;
 	const t0 = Date.now();
-	const calls0 = stats.calls;
-	const cost0 = stats.graphql_cost;
+	const ctx = { calls: 0, cost: 0 }; // per-repo API use (stats is shared by concurrent workers)
 	const prs_by_month = {};
 	const capped = [];
-	const flagged = [];
+	const flagged = []; // reservoir of marker PRs (uniform), for the hand-check sample
+	let flaggedSeen = 0;
 	const reservoir = [];
 	const extOnly = [];
 	let extOnlySeen = 0;
@@ -681,7 +705,7 @@ async function processRepo(meta, months, plan) {
 		for (const [a, b] of windows) {
 			const range = `${m}-${String(a).padStart(2, '0')}..${m}-${String(b).padStart(2, '0')}`;
 			const q = `repo:${repo} is:pr is:closed created:${range} sort:created-asc`;
-			const { nodes, issueCount } = await fetchSearch(q, pop <= MONTH_CAP ? MONTH_CAP : PAGE);
+			const { nodes, issueCount } = await fetchSearch(q, pop <= MONTH_CAP ? MONTH_CAP : PAGE, ctx);
 			const w = emptyWindow(range, issueCount);
 			const weight = agg.sampled ? Math.round((1000 * issueCount) / Math.max(1, nodes.length)) / 1000 : 1;
 			for (const pr of nodes) {
@@ -697,7 +721,11 @@ async function processRepo(meta, months, plan) {
 					url: pr.url, repo, month: m, title: pr.title.slice(0, 160), author: c.login + (c.isBot ? '[bot]' : ''), state: pr.state,
 					signals: c.signals, tools: c.tools, evidence: c.evidence, branch: pr.headRefName, commit_author: c.commitAuthor, body_snippet: (pr.body || '').slice(0, 500),
 				});
-				if (c.agent) flagged.push(rec());
+				if (c.agent) {
+					flaggedSeen++;
+					if (flagged.length < 20) flagged.push(rec());
+					else { const j = Math.floor(rand() * flaggedSeen); if (j < 20) flagged[j] = rec(); }
+				}
 				if (!c.agent && c.agentExt) {
 					extOnlySeen++;
 					if (extOnly.length < 20) extOnly.push(rec());
@@ -714,8 +742,8 @@ async function processRepo(meta, months, plan) {
 	}
 	return {
 		repo, stars: meta.stars, language: meta.language, ecosystem: meta.ecosystem, source: meta.source, merged_last_90d: meta.merged90,
-		prs_by_month, capped, flagged, reservoir, unflagged_seen: unflaggedSeen, ext_only: extOnly, ext_only_seen: extOnlySeen, hits, bot_authors: botAuthors,
-		api: { calls: stats.calls - calls0, graphql_cost: stats.graphql_cost - cost0, seconds: Math.round((Date.now() - t0) / 1000) },
+		prs_by_month, capped, flagged, flagged_seen: flaggedSeen, reservoir, unflagged_seen: unflaggedSeen, ext_only: extOnly, ext_only_seen: extOnlySeen, hits, bot_authors: botAuthors,
+		api: { calls: ctx.calls, graphql_cost: ctx.cost, per_repo_exact: true, seconds: Math.round((Date.now() - t0) / 1000) },
 	};
 }
 function hash(s) { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
@@ -759,7 +787,6 @@ function build(repoResults, selection, months, apiTotals) {
 
 	// Samples for hand-checking. Flagged: uniform over all PRs with a main marker that were read. Unflagged and
 	// ext-only: uniform over all such PRs read, drawn from per-repo reservoirs in proportion to each repo's count.
-	const sample_flagged = shuffle(repoResults.flatMap((r) => r.flagged)).slice(0, SAMPLE_N);
 	const drawFrom = (pools, n) => {
 		const out = [];
 		const ps = pools.map((p) => ({ left: p.seen, items: shuffle([...p.items]) }));
@@ -773,6 +800,7 @@ function build(repoResults, selection, months, apiTotals) {
 		}
 		return out;
 	};
+	const sample_flagged = drawFrom(repoResults.map((r) => ({ seen: r.flagged_seen ?? r.flagged.length, items: r.flagged })), SAMPLE_N);
 	const sample_unflagged = drawFrom(repoResults.map((r) => ({ seen: r.unflagged_seen, items: r.reservoir })), SAMPLE_N);
 	const sample_ext_only = drawFrom(repoResults.map((r) => ({ seen: r.ext_only_seen || 0, items: r.ext_only || [] })), 40);
 
@@ -955,15 +983,44 @@ const METHOD = {
 	samples: `sample_flagged: ${SAMPLE_N} PRs drawn uniformly from all marker PRs read. sample_unflagged: ${SAMPLE_N} drawn uniformly from all non-bot PRs without a main marker (they may carry lower-tier signals). sample_ext_only: 40 PRs with an agent_ext marker but no main marker. Seed ${SEED}.`,
 };
 
+// Rebuild the cache from data/ai-prs.partial.json + data/ai-prs-hits.jsonl.gz, so a stopped crawl can
+// continue on another day or machine. Existing cache files win.
+function seedCacheFromPartial(path) {
+	mkdirSync(CACHE, { recursive: true });
+	const p = JSON.parse(readFileSync(path, 'utf8'));
+	if (!existsSync(join(CACHE, 'repos.json'))) writeFileSync(join(CACHE, 'repos.json'), JSON.stringify(p.resume.selection));
+	if (!existsSync(join(CACHE, 'plan.json'))) writeFileSync(join(CACHE, 'plan.json'), JSON.stringify(p.resume.plan));
+	const hitsByRepo = {};
+	if (existsSync(HITS_OUT)) {
+		for (const line of gunzipSync(readFileSync(HITS_OUT)).toString('utf8').split('\n')) {
+			if (!line) continue;
+			const h = JSON.parse(line);
+			(hitsByRepo[h.repo] ||= []).push(h);
+		}
+	}
+	const byRepo = Object.fromEntries(p.repos.map((r) => [r.repo, r]));
+	let n = 0;
+	for (const st of p.resume.repo_state) {
+		const file = join(CACHE, `${safe(st.repo)}.json`);
+		if (existsSync(file)) continue;
+		const prs_by_month = Object.fromEntries(Object.entries(byRepo[st.repo].prs_by_month).map(([m, mo]) => [m, { ...emptyMonth(), ...mo }]));
+		writeFileSync(file, JSON.stringify({ ...st, prs_by_month, hits: hitsByRepo[st.repo] || [] }));
+		n++;
+	}
+	log(`seeded ${n} repo caches from ${path}`);
+}
+
 // =====================================================================================
 async function main() {
 	mkdirSync(CACHE, { recursive: true });
 	const months = monthsBack(END_MONTH, N_MONTHS);
 	const since90 = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
 	log(`window ${months[0]}..${months.at(-1)}, cache ${CACHE}`);
+	if (RESUME_FROM) seedCacheFromPartial(RESUME_FROM);
 	if (!REPORT_ONLY) await refreshRateLimit();
 	const selection = await selectRepos(since90);
 	let repos = selection.repos;
+	if (ONLY_REPOS) repos = repos.filter((r) => ONLY_REPOS.includes(r.repo));
 	if (LIMIT) repos = repos.slice(0, LIMIT);
 	log(`${repos.length} repos in sample (${selection.excluded.length} excluded)`);
 
@@ -995,15 +1052,55 @@ async function main() {
 	}
 
 	const results = repos.map((r) => join(CACHE, `${safe(r.repo)}.json`)).filter(existsSync).map((p) => JSON.parse(readFileSync(p, 'utf8')));
+	// API use. Per-repo counts are exact for repos fetched after the per-repo counter was added
+	// (per_repo_exact); earlier caches counted all concurrent workers' calls, so the planned page count
+	// (one call per page, ~2 points each, plus retries) is the reliable lower bound across resumed runs.
+	const ledgerPath = join(CACHE, 'api-ledger.json');
+	const ledger = existsSync(ledgerPath) ? JSON.parse(readFileSync(ledgerPath, 'utf8')) : [];
+	if (!REPORT_ONLY) ledger.push({ at: new Date().toISOString(), ...stats, minutes: Math.round((Date.now() - started) / 6000) / 10 });
+	writeFileSync(ledgerPath, JSON.stringify(ledger, null, 1));
+	const planCache = existsSync(join(CACHE, 'plan.json')) ? JSON.parse(readFileSync(join(CACHE, 'plan.json'), 'utf8')) : {};
+	let plannedPages = 0;
+	for (const r of results) for (const m of months) { const c = planCache[r.repo]?.[m]?.closed || 0; plannedPages += c > MONTH_CAP ? 3 : Math.ceil(c / PAGE); }
+	const exact = results.filter((r) => r.api.per_repo_exact);
 	const apiTotals = {
-		pr_fetch_calls: results.reduce((s, r) => s + r.api.calls, 0),
-		pr_fetch_graphql_points: results.reduce((s, r) => s + r.api.graphql_cost, 0),
-		this_invocation: { ...stats, minutes: Math.round((Date.now() - started) / 6000) / 10 },
-		note: 'pr_fetch_* sums over all (possibly resumed) runs; selection and planning add about 1 point per repo.',
+		pr_pages_planned: plannedPages, plan_calls: results.length, selection_calls: Math.ceil((selection.pool_size || 945) / 20) + Object.keys(LANG_QUOTA).length,
+		graphql_points_est: plannedPages * 2 + results.length + Math.ceil((selection.pool_size || 945) / 20),
+		exact_repos: { repos: exact.length, calls: exact.reduce((s, r) => s + r.api.calls, 0), points: exact.reduce((s, r) => s + r.api.graphql_cost, 0) },
+		invocations: ledger,
+		note: 'Calls in invocations[] include retries and the calls of repos interrupted by a restart; wall-clock runtime is the sum of invocation minutes (plus any sleep of the host).',
 	};
 	const { out, perRepo } = build(results, selection, months, apiTotals);
 	mkdirSync(dirname(OUT), { recursive: true });
-	writeFileSync(OUT, JSON.stringify(out));
+	const done = new Set(results.map((r) => r.repo));
+	if (done.size < repos.length) {
+		// Incomplete crawl: write a partial file that also carries everything needed to resume
+		// (node scripts/ai-prs.mjs ... --resume-from data/ai-prs.partial.json), and leave ai-prs.json alone.
+		const plan = existsSync(join(CACHE, 'plan.json')) ? JSON.parse(readFileSync(join(CACHE, 'plan.json'), 'utf8')) : {};
+		const partial = {
+			partial: true,
+			progress: { repos_done: done.size, repos_total: repos.length, done: [...done], todo: repos.filter((r) => !done.has(r.repo)).map((r) => r.repo) },
+			...out,
+			resume: {
+				args: { end: END_MONTH, months: N_MONTHS, seed: SEED },
+				selection, plan,
+				repo_state: results.map(({ prs_by_month, hits, ...rest }) => {
+					// Older caches kept every marker PR; keep a uniform 20 (flagged_seen keeps the true count).
+					if (rest.flagged.length > 20) {
+						const rnd = mulberry32(SEED ^ hash(rest.repo));
+						const f = [...rest.flagged];
+						for (let i = f.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [f[i], f[j]] = [f[j], f[i]]; }
+						rest = { ...rest, flagged: f.slice(0, 20), flagged_seen: rest.flagged_seen ?? rest.flagged.length };
+					}
+					return rest;
+				}), // prs_by_month is in repos[]; hits are in the hits file
+			},
+		};
+		writeFileSync(PARTIAL_OUT, JSON.stringify(partial));
+		log(`partial: ${done.size}/${repos.length} repos -> ${PARTIAL_OUT}`);
+	} else {
+		writeFileSync(OUT, JSON.stringify(out));
+	}
 	writeFileSync(HITS_OUT, gzipSync(results.flatMap((r) => r.hits || []).map((h) => JSON.stringify(h)).join('\n') + '\n'));
 	writeFileSync(join(CACHE, 'per-repo.json'), JSON.stringify(perRepo, null, 1));
 	report(out);

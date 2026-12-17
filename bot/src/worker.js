@@ -27,6 +27,7 @@ import bundledLedger from '../../public/ledger.json';
 import bundledHunts from '../../public/hunts.json';
 import bundledBoard from '../../public/board.json';
 import bundledOverrides from '../../scripts/policy-overrides.json';
+import bundledAiOss from '../../data/ai-oss-charts.json';
 import bundledGuide from '../../AGENTS.md';
 
 const REPO = 'https://github.com/Rhys-Lindmark/oss-bot';
@@ -43,6 +44,7 @@ const FILES = {
 	'/hunts.json': ['public/hunts.json', bundledHunts],
 	'/board.json': ['public/board.json', bundledBoard],
 	'/policy-overrides.json': ['scripts/policy-overrides.json', bundledOverrides],
+	'/ai-oss-charts.json': ['data/ai-oss-charts.json', bundledAiOss],
 };
 
 export default {
@@ -120,8 +122,8 @@ async function liveStatus(p, env, ctx) {
 }
 
 async function load(env, ctx) {
-	const [prsFile, tasksFile, reposFile, overridesFile, hunts, board] = await Promise.all(
-		['/prs.json', '/tasks.json', '/repos.json', '/policy-overrides.json', '/hunts.json', '/board.json'].map((k) => source(...FILES[k])),
+	const [prsFile, tasksFile, reposFile, overridesFile, hunts, board, aiOss] = await Promise.all(
+		['/prs.json', '/tasks.json', '/repos.json', '/policy-overrides.json', '/hunts.json', '/board.json', '/ai-oss-charts.json'].map((k) => source(...FILES[k])),
 	);
 	const prs = await Promise.all(prsFile.prs.map(async (p) => ({ ...p, ...((await liveStatus(p, env, ctx)) ?? { source: 'stored' }) })));
 	const live = prs.filter((p) => p.source === 'github').length;
@@ -139,6 +141,7 @@ async function load(env, ctx) {
 		queue: { generated: reposFile.generated, repos, tasks: tasksFile.tasks.slice(0, 30) },
 		hunts,
 		board,
+		aiOss,
 		accepting,
 		withHuman: accepting.filter(([, v]) => v.human_step),
 	};
@@ -443,6 +446,272 @@ ${row(esc(h.coordination.name), h.coordination.tokens, h.coordination.outcome)}
 </table>`;
 }
 
+// ---- AI and open source right now ----
+// Three static SVG charts, drawn here from data/ai-oss-charts.json (built by scripts/ai-oss-charts.mjs).
+// Each chart is drawn twice, wide and narrow, and CSS shows the one that fits, so text stays legible
+// on a phone. Hover uses SVG <title> tooltips; each chart has a data table under it.
+
+const SURVEY = 'https://ai.rhyslindmark.com/ai-dev-survey-2027';
+const num = (n) => Math.round(n).toLocaleString('en-US');
+const mil = (n) => `${(n / 1e6).toFixed(1)}M`;
+const kilo = (n) => `${(n / 1e3).toFixed(1)}k`;
+const p1 = (x) => (x == null ? '–' : `${x.toFixed(1)}%`);
+const p0 = (x) => (x == null ? '–' : `${Math.round(x)}%`);
+const signed = (x) => (x == null ? '–' : x > 0 ? `+${x.toFixed(1)}` : x < 0 ? `−${Math.abs(x).toFixed(1)}` : '0.0');
+const monthName = (m) => `${MONTHS[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`;
+const span = (a, b) => (a.slice(0, 4) === b.slice(0, 4) ? `${MONTHS[Number(a.slice(5, 7)) - 1]}–${monthName(b)}` : `${monthName(a)}–${monthName(b)}`);
+const f1 = (x) => Math.round(x * 10) / 10;
+const shortRepo = (r) => r.split('/')[1];
+const both = (draw) => `<div class="viz-w">${draw(720)}</div><div class="viz-n">${draw(360)}</div>`;
+const svgOpen = (W, H, label) => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}" xmlns="http://www.w3.org/2000/svg">`;
+const dataTable = (head, rows) => `<details class="viz-table"><summary>Data table</summary><table>
+<thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead>
+<tbody>
+${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
+</tbody>
+</table></details>`;
+const repoLink = (r) => `<a href="https://github.com/${esc(r)}">${esc(r)}</a>`;
+
+// (a) Monthly share of all public GitHub PRs: Claude Code's markers, and the other four tools' combined.
+function trendSvg(t, W) {
+	const narrow = W < 500;
+	const H = narrow ? 250 : 280;
+	const m = { l: 34, r: narrow ? 86 : 118, t: 16, b: 28 };
+	const pw = W - m.l - m.r, ph = H - m.t - m.b;
+	const n = t.months.length;
+	const yMax = 30;
+	const x = (i) => m.l + (i / (n - 1)) * pw;
+	const y = (v) => m.t + ph - (v / yMax) * ph;
+	const out = [svgOpen(W, H, `Line chart, ${monthName(t.months[0])} to ${monthName(t.months[n - 1])}: share of all public GitHub PRs with Claude Code's marker, rising to ${p1(t.last.claude_code_pct)}, and with another tool's marker (Codex, Copilot, Cursor or Devin), between ${p1(t.other4_since_jun2025_pct.min)} and ${p1(t.other4_since_jun2025_pct.max)} since Jun 2025.`)];
+	for (const v of [0, 10, 20, 30]) {
+		out.push(`<line class="${v ? 'grid' : 'axis'}" x1="${m.l}" x2="${m.l + pw}" y1="${f1(y(v))}" y2="${f1(y(v))}"/>`);
+		out.push(`<text class="tick" x="${m.l - 6}" y="${f1(y(v) + 4)}" text-anchor="end">${v}%</text>`);
+	}
+	t.months.forEach((mo, i) => {
+		if (mo.endsWith('-01') || (!narrow && mo.endsWith('-07'))) {
+			out.push(`<text class="tick" x="${f1(x(i))}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : 'middle'}">${mo.endsWith('-01') ? mo.slice(0, 4) : 'Jul'}</text>`);
+		}
+	});
+	const line = (vals, cls) => `<polyline class="line ${cls}" points="${vals.map((v, i) => `${f1(x(i))},${f1(y(v))}`).join(' ')}"/>`;
+	out.push(line(t.other4_pct, 's2'), line(t.claude_code_pct, 's1'));
+	if (!narrow) {
+		const ci = t.months.indexOf(t.codex_launch.months[1]);
+		out.push(`<text class="tick" x="${f1(x(ci) - 4)}" y="${f1(y(t.other4_pct[ci]) - 10)}" text-anchor="middle">Codex launch</text>`);
+	}
+	const ex = x(n - 1);
+	const end = (v, cls, name) => `<circle class="dot ${cls}" cx="${f1(ex)}" cy="${f1(y(v))}" r="4"/><text class="lab strong" x="${f1(ex + 10)}" y="${f1(y(v) + 4)}">${p1(v)}</text><text class="lab" x="${f1(ex + 10)}" y="${f1(y(v) - 11)}">${name}</text>`;
+	out.push(end(t.last.claude_code_pct, 's1', 'Claude Code'));
+	out.push(end(t.last.other4_pct, 's2', narrow ? 'Other four' : 'Other four tools'));
+	const colW = pw / (n - 1);
+	t.months.forEach((mo, i) => {
+		const tip = `${monthName(mo)}: Claude Code ${p1(t.claude_code_pct[i])} (${num(t.claude_code[i])}), other four tools ${p1(t.other4_pct[i])} (${num(t.other4[i])}), of ${num(t.all_prs[i])} public PRs`;
+		out.push(`<g class="hit"><title>${esc(tip)}</title><rect x="${f1(x(i) - colW / 2)}" y="${m.t}" width="${f1(colW)}" height="${ph}"/><line class="xh" x1="${f1(x(i))}" x2="${f1(x(i))}" y1="${m.t}" y2="${m.t + ph}"/><circle class="xh-dot s1" cx="${f1(x(i))}" cy="${f1(y(t.claude_code_pct[i]))}" r="4"/><circle class="xh-dot s2" cx="${f1(x(i))}" cy="${f1(y(t.other4_pct[i]))}" r="4"/></g>`);
+	});
+	out.push('</svg>');
+	return out.join('');
+}
+
+// Beeswarm: place each dot at the smallest vertical offset that doesn't overlap a dot already placed.
+function swarm(xs, D) {
+	const placed = [];
+	return xs.map((x) => {
+		for (let k = 0; ; k++) {
+			const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+			if (placed.every((p) => Math.abs(p.x - x) >= D || Math.abs(p.y - off) >= Math.sqrt(D * D - (p.x - x) ** 2))) {
+				placed.push({ x, y: off });
+				return off;
+			}
+		}
+	});
+}
+
+// Rows of dots on one shared x scale, one dot per repo, each row with its median.
+// rows: [{ name, sub, cls, med, items: [{ v, tip, label }] }]; refs: [{ v, label }] drawn as dashed lines.
+function dotRows({ W, rows, lo, hi, ticks, tickFmt, refs = [], label, labelEnds, axisNote }) {
+	const narrow = W < 500;
+	const R = 4, D = 2 * R + 1.5;
+	const m = { l: narrow ? 10 : 170, r: narrow ? 14 : 24, t: refs.length ? 20 : 6, b: 30 };
+	const pw = W - m.l - m.r;
+	const x = (v) => m.l + ((v - lo) / (hi - lo)) * pw;
+	let yCur = m.t;
+	const bands = rows.map((row) => {
+		const items = [...row.items].sort((a, b) => a.v - b.v);
+		const offs = swarm(items.map((it) => x(it.v)), D);
+		const top = yCur + (narrow ? 34 : 24);
+		const center = top - Math.min(...offs) + R + 2;
+		const bottom = center + Math.max(...offs) + R + 2;
+		yCur = bottom + (narrow ? 16 : 30);
+		return { ...row, items, offs, top, center, bottom };
+	});
+	const plotBottom = yCur - (narrow ? 4 : 12);
+	const H = plotBottom + m.b + (axisNote ? 18 : 0);
+	const out = [svgOpen(W, H, label)];
+	if (axisNote) out.push(`<text class="lab" x="${f1(x(lo))}" y="${H - 4}">${esc(axisNote[0])}</text><text class="lab" x="${f1(x(hi))}" y="${H - 4}" text-anchor="end">${esc(axisNote[1])}</text>`);
+	for (const v of ticks) {
+		out.push(`<line class="${v === lo ? 'axis' : 'grid'}" x1="${f1(x(v))}" x2="${f1(x(v))}" y1="${m.t}" y2="${plotBottom}"/>`);
+		out.push(`<text class="tick" x="${f1(x(v))}" y="${plotBottom + 16}" text-anchor="${v === hi ? 'end' : v === lo ? 'start' : 'middle'}">${tickFmt(v)}</text>`);
+	}
+	for (const r of refs) out.push(`<line class="ref" x1="${f1(x(r.v))}" x2="${f1(x(r.v))}" y1="${m.t - 6}" y2="${plotBottom}"/><text class="lab" x="${f1(x(r.v) + 5)}" y="${m.t - 8}">${esc(r.label)}</text>`);
+	for (const b of bands) {
+		if (narrow) out.push(`<text class="lab strong" x="${m.l}" y="${b.top - 18}">${esc(b.name)}</text><text class="lab" x="${m.l}" y="${b.top - 4}">${esc(b.sub)} · median ${esc(b.medLabel)}</text>`);
+		else out.push(`<text class="lab strong" x="0" y="${f1(b.center - 2)}">${esc(b.name)}</text><text class="lab" x="0" y="${f1(b.center + 13)}">${esc(b.sub)}</text>`);
+		const mx = x(b.med);
+		out.push(`<line class="med" x1="${f1(mx)}" x2="${f1(mx)}" y1="${f1(b.top - (narrow ? 0 : 12))}" y2="${f1(b.bottom)}"/>`);
+		// Median label to the right of its line, or to the left when a reference line is just to the right.
+		const left = refs.some((r) => x(r.v) > mx && x(r.v) - mx < 90);
+		if (!narrow) out.push(`<text class="lab" x="${f1(left ? mx - 5 : mx + 5)}" y="${f1(b.top - 3)}"${left ? ' text-anchor="end"' : ''}>median ${esc(b.medLabel)}</text>`);
+		b.items.forEach((it, i) => out.push(`<circle class="dot ${b.cls}" cx="${f1(x(it.v))}" cy="${f1(b.center + b.offs[i])}" r="${R}"><title>${esc(it.tip)}</title></circle>`));
+		// Name selected dots: the text ends at (or starts from) the dot, on a short leader.
+		const named = labelEnds(b, narrow);
+		named.forEach(({ i, dir, anchor, text }) => {
+			const cx = x(b.items[i].v), cy = b.center + b.offs[i];
+			out.push(`<line class="leader" x1="${f1(cx)}" x2="${f1(cx)}" y1="${f1(cy + dir * (R + 2))}" y2="${f1(cy + dir * 12)}"/>`);
+			out.push(`<text class="lab" x="${f1(anchor === 'end' ? cx + 3 : cx - 3)}" y="${f1(dir < 0 ? cy - 15 : cy + 24)}" text-anchor="${anchor}">${esc(text)}</text>`);
+		});
+	}
+	out.push('</svg>');
+	return out.join('');
+}
+
+// (b) Share of closed PRs with a marker, Sep-Nov, per repo, in like-for-like rows.
+function crowdSvg(c, W) {
+	const ROWS = [
+		{ key: 'queue_same_lang', name: "Bot's queue", sub: `JS/TS/Python, ${c.queue_same_lang.repos} repos`, cls: 's1', med: c.queue_same_lang.median_pct },
+		{ key: 'popular', name: 'Popular repos', sub: `JS/TS/Python, ${c.popular.repos} repos`, cls: 'ctx', med: c.popular.median_pct },
+		{ key: 'queue_other_lang', name: "Bot's queue", sub: `other languages, ${c.queue_other_lang.repos} repos`, cls: 's1-muted', med: c.queue_other_lang.median_pct },
+	];
+	const rows = ROWS.map((r) => ({
+		...r, medLabel: p1(r.med),
+		items: c.repos.filter((x) => x.row === r.key).map((x) => ({ v: x.share_pct, repo: x.repo, tip: `${x.repo}: ${p1(x.share_pct)} of ~${num(x.non_bot_est)} non-bot closed PRs had an AI-tool marker${x.maintainer_share_of_marker_pct != null ? `; maintainers opened ${p0(x.maintainer_share_of_marker_pct)} of them` : ''}` })),
+	}));
+	return dotRows({
+		W, rows, lo: 0, hi: 100, ticks: [0, 25, 50, 75, 100], tickFmt: (v) => `${v}%`,
+		label: `Dot plot, ${span(c.months[0], c.months.at(-1))}: share of each repo's non-bot closed PRs with an AI-tool marker. Bot's queue, JavaScript, TypeScript and Python: ${c.queue_same_lang.repos} repos, median ${p1(c.queue_same_lang.median_pct)}. Popular repos in the same languages: ${c.popular.repos}, median ${p1(c.popular.median_pct)}. Bot's queue, other languages: ${c.queue_other_lang.repos}, median ${p1(c.queue_other_lang.median_pct)}.`,
+		labelEnds: (b, narrow) => {
+			const n = b.items.length;
+			const top = narrow ? [n - 1] : [n - 2, n - 1];
+			return top.filter((i) => i >= 0 && b.items[i].v >= 25).map((i, j, arr) => { const first = j === arr.length - 1; return { i, dir: first ? -1 : 1, anchor: first ? 'end' : 'start', text: narrow ? shortRepo(b.items[i].repo) : b.items[i].repo }; });
+		},
+	});
+}
+
+// (c) Per-repo merge-rate gap (marker minus unmarked), for the two periods.
+function outcomeSvg(o, W) {
+	const keys = ['gap_early_pts', 'gap_recent_pts'];
+	const vals = o.repos.flatMap((r) => keys.map((k) => r[k]).filter((v) => v != null));
+	const lo = Math.floor(Math.min(...vals) / 20) * 20, hi = Math.ceil(Math.max(...vals) / 20) * 20;
+	const narrow = W < 500;
+	const step = narrow ? 40 : 20;
+	const ticks = [];
+	for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+	const rows = o.periods.map((p, k) => ({
+		name: span(p.from, p.to), sub: `${p.repos_compared} repos`, cls: k ? 's1' : 'ctx', med: p.median_gap_pts, medLabel: signed(p.median_gap_pts),
+		items: o.repos.filter((r) => r[keys[k]] != null).map((r) => ({ v: r[keys[k]], repo: r.repo, tip: `${r.repo}, ${span(p.from, p.to)}: marker PRs merged ${signed(r[keys[k]])} points vs unmarked PRs` })),
+	}));
+	return dotRows({
+		W, rows, lo, hi, ticks, tickFmt: (v) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0'),
+		refs: [{ v: 0, label: 'no gap' }],
+		label: `Dot plot of per-repo merge-rate gaps, PRs with an AI-tool marker minus unmarked PRs, in percentage points. ${o.periods.map((p) => `${span(p.from, p.to)}: ${p.repos_compared} repos, lower in ${p.marker_lower}, median ${signed(p.median_gap_pts)}`).join('. ')}.`,
+		labelEnds: (b, narrow) => (narrow ? [] : [{ i: 0, dir: -1, anchor: 'start', text: shortRepo(b.items[0].repo) }, { i: b.items.length - 1, dir: -1, anchor: 'end', text: shortRepo(b.items.at(-1).repo) }]),
+		axisNote: ['← marker PRs merged less (points)', 'merged more →'],
+	});
+}
+
+function aiOssText(c, prs) {
+	const t = c.trend, cr = c.crowding, o = c.outcome, cov = c.coverage;
+	const s = stats(prs);
+	const [early, recent] = o.periods;
+	const band = t.other4_since_jun2025_pct;
+	const hi25 = cr.at_least_25_pct;
+	const dropped = (p) => p.dropped;
+	const recentShare = Math.round((100 * recent.marker_prs_est) / o.marker_prs_est_total);
+	const openFirst = o.open_share_by_month.find((x) => x.month.endsWith('-01')) ?? o.open_share_by_month[0];
+	const openLast = o.open_share_by_month.at(-1);
+	return {
+		a: {
+			h: "Claude Code drives the jump in AI-marked GitHub PRs",
+			p: `In ${monthName(t.last.month)}, ${p1(t.last.any_pct)} of public GitHub PRs (${mil(t.last.ai_any)} of ${mil(t.last.all_prs)}, bots included) carried a marker from five AI coding tools. ${p0(t.last.claude_code_share_of_marker_pct)} of those were Claude Code's, which adds its footer by default; other tools' marked share has stayed between ${p1(band.min)} and ${p1(band.max)} since Jun 2025, though most of them leave no marker by default. In ${t.repo_sample.repos} established repos the share was ${p0(t.repo_sample.pooled_pct)} (median repo ${p0(t.repo_sample.median_repo_pct)}).`,
+			note: `From the Agent Developer Survey's GitHub search counts, collected ${t.collected}. The Claude Code line counts its footer, its co-author line or a <code>claude/</code> branch (${mil(t.last.claude_footer_prs)} of ${monthName(t.last.traces_month)}'s ${mil(t.claude_code.at(-1))} have the footer). The other line counts PRs with a Codex, Copilot, Cursor or Devin marker and no Claude Code marker, so each PR is counted once. The denominator, all public PRs, includes bot PRs, which understates the share, and grew ${p0(t.all_prs_growth_sep_nov_pct)} from Sep to Nov 2026. The Jun 2025 step is Codex launching (${num(t.codex_launch.codex_prs[0])} PRs in May, ${num(t.codex_launch.codex_prs[1])} in June). November's ${p1(t.last.other4_pct)} is the low end of that ${p1(band.min)}–${p1(band.max)} band, not a decline, and partly reflects a change in Copilot's traces: in ${monthName(t.last.month)} its app opened ${kilo(t.copilot.last_app_prs)} PRs against ${kilo(t.copilot.last_branch_prs)} on <code>copilot/</code> branches, and its count fell from ${num(t.copilot.peak_prs)} in ${monthName(t.copilot.peak_month)} to ${num(t.copilot.last_prs)}. The per-repo charts below treat <code>claude/</code> branches as low-confidence, while the survey's search counts them. After discounting markers that sampled PRs didn't corroborate, ${monthName(t.corroborated.month)}'s ${p1(t.last.any_pct)} is ${p1(t.corroborated.share_pct)}.`,
+		},
+		b: {
+			h: 'AI-marked PRs are a small share in most repos the bot works in',
+			p: `From ${span(cr.months[0], cr.months.at(-1))}, the median queue repo had ${p1(cr.queue.median_pct)} of closed PRs carry an AI-tool marker (${p1(cr.queue.median_non_maintainer_pct)} from non-maintainers). Against popular JavaScript, TypeScript and Python repos, queue repos in the same languages are about even (${p1(cr.queue_same_lang.median_pct)} vs ${p1(cr.popular.median_pct)}). Several of the highest shares reflect maintainers' own use.`,
+			note: `Each dot is one repo with at least ${cr.min_non_bot_prs_read} non-bot closed PRs read in those months; the queue's median covers all ${cr.queue.repos} of its repos. Maintainers are owners, org members and collaborators; the non-maintainer figure is each repo's marker share times the part of its marker PRs that others opened. Of the ${hi25.repos} repos at 25% or more, maintainers opened ${hi25.maintainers_opened_80plus_range_pct[0]}–${hi25.maintainers_opened_80plus_range_pct[1]}% of the marker PRs in ${hi25.maintainers_opened_80plus} and more than half in ${hi25.maintainers_opened_majority}. Queue repos in other languages sit lower (median ${p1(cr.queue_other_lang.median_pct)}), and no popular repos in those languages have been sampled yet.`,
+		},
+		c: {
+			h: 'No clear merge-rate gap for AI-marked PRs',
+			p: `Across ${o.all.repos_compared} repos, marker PRs merged less often than unmarked ones in ${o.all.marker_lower} (median ${signed(o.all.median_gap_pts).replace(/\.0$/, '')} points), but only in ${span(early.from, early.to)}. In ${span(recent.from, recent.to)}, when most marker PRs were opened, it was even (lower in ${recent.marker_lower} of ${recent.repos_compared}, median ${signed(recent.median_gap_pts)}). Gaps vary widely by repo and depend on who opens the PR: maintainers' marker PRs merged ${p0(o.by_opener.maintainer_marker_merge_pct)}, outsiders' ${p0(o.by_opener.non_maintainer_marker_merge_pct)}.`,
+			note: `Each dot is one repo: the merge rate of its PRs with a marker minus that of its unmarked PRs (no AI marker of any kind, not a bot), with at least ${o.min_closed_prs_read_each} closed PRs read in each group in that period. ${span(early.from, early.to)}: lower in ${early.marker_lower} of ${early.repos_compared}, median ${signed(early.median_gap_pts)}. ${span(recent.from, recent.to)} holds ${recentShare}% of the marker PRs. Open PRs are excluded, and the share still open rises from ${p0(openFirst.open_pct)} of ${MONTHS[Number(openFirst.month.slice(5)) - 1]}'s PRs to ${p0(openLast.open_pct)} of ${MONTHS[Number(openLast.month.slice(5)) - 1]}'s, so recent rates lean on PRs decided quickly. ${esc(o.largest_gap.repo)} closes most PRs by policy and gives the largest 12-month gap (${signed(o.largest_gap.gap_pts)}). Left out where unmarked PRs merged under 5% on GitHub: ${esc(dropped(early).filter((r) => dropped(recent).includes(r)).join(' and '))} in both periods (they merge outside the button), ${esc(dropped(early).filter((r) => !dropped(recent).includes(r)).join(', ') || 'none')} in the first and ${esc(dropped(recent).filter((r) => !dropped(early).includes(r)).join(', ') || 'none')} in the second. Merge rates by opener are across all ${cov.repos_done} repos; pooled, marker PRs merged ${p1(o.pooled.marker_merge_pct)} vs ${p1(o.pooled.unmarked_merge_pct)}. This compares outcomes; it doesn't show the marker causes them. The bot's own PRs are too few to place here: of its ${s.opened} fix PRs, ${s.merged} merged, ${s.closed} closed and ${s.open} are still open.`,
+		},
+		method: `A PR has an AI-tool marker if one of the survey's five main detectors fires: Claude Code (the body says "Generated with Claude Code"), Codex (a <code>codex/</code> branch without that footer; precision 50–93%), or Copilot, Devin or Cursor (each when its GitHub app opened the PR). See <a href="${SURVEY}#detect">how the survey detects AI PRs</a>. Shares are of non-bot closed PRs; open PRs are left out. ${cov.partial ? 'Partial coverage: ' : ''}${cov.repos_done} of ${cov.repos_total} sampled repos so far (the bot's ${cov.queue_repos} queue repos and ${cov.popular_repos} of the most-starred JavaScript, TypeScript and Python repos), so the sample is JS/TS/Python-heavy. Repo-months over 300 closed PRs were sampled at 300 and weighted back up.`,
+	};
+}
+
+function aiOssHtml(c, prs) {
+	if (!c?.trend?.other4_pct) return '';
+	const t = c.trend, cr = c.crowding, o = c.outcome;
+	const x = aiOssText(c, prs);
+	const [early, recent] = o.periods;
+	return `<h2 id="ai-oss">AI and open source right now</h2>
+<p>Why the bot is careful about where it sends PRs. Every share here counts <strong>PRs with an AI-tool marker</strong>: a footer, branch name or GitHub app that a coding tool leaves on the PR. It is a lower bound on AI use, since many tools and people leave no marker. Data as of ${esc(c.as_of)}.</p>
+
+<h3>${esc(x.a.h)}</h3>
+<figure class="viz">
+${both((W) => trendSvg(t, W))}
+</figure>
+<p>${esc(x.a.p)}</p>
+<p class="muted">${x.a.note}</p>
+${dataTable(['Month', 'Claude Code', 'Other four tools', 'All public PRs', 'Claude Code share', 'Other four share'], t.months.map((mo, i) => [monthName(mo), num(t.claude_code[i]), num(t.other4[i]), num(t.all_prs[i]), p1(t.claude_code_pct[i]), p1(t.other4_pct[i])]).reverse())}
+
+<h3>${esc(x.b.h)}</h3>
+<figure class="viz">
+${both((W) => crowdSvg(cr, W))}
+</figure>
+<p>${esc(x.b.p)}</p>
+<p class="muted">${esc(x.b.note)}</p>
+${dataTable(['Repo', 'Row', 'Share with a marker', 'Opened by maintainers', 'Non-bot closed PRs (est.)'], cr.repos.map((r) => [repoLink(r.repo), r.row === 'popular' ? 'popular' : r.row === 'queue_same_lang' ? 'queue, JS/TS/Python' : 'queue, other', p1(r.share_pct), p0(r.maintainer_share_of_marker_pct), num(r.non_bot_est)]))}
+
+<h3>${esc(x.c.h)}</h3>
+<figure class="viz">
+${both((W) => outcomeSvg(o, W))}
+</figure>
+<p>${esc(x.c.p)}</p>
+<p class="muted">${x.c.note}</p>
+${dataTable(['Repo', `Gap, ${span(early.from, early.to)}`, `Gap, ${span(recent.from, recent.to)}`, 'Gap, all 12 months'], o.repos.map((r) => [repoLink(r.repo), signed(r.gap_early_pts), signed(r.gap_recent_pts), signed(r.gap_all_pts)]))}
+
+<p class="muted"><strong>How the per-repo charts count.</strong> ${x.method} Numbers: <a href="/ai-oss-charts.json">ai-oss-charts.json</a>, built by <a href="${REPO}/blob/main/scripts/ai-oss-charts.mjs">ai-oss-charts.mjs</a>.</p>`;
+}
+
+function aiOssMarkdown(c, prs) {
+	if (!c?.trend?.other4_pct) return '';
+	const x = aiOssText(c, prs);
+	const plain = (h) => h.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, '$2 ($1)').replace(/<\/?code>/g, '`').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+	return `## AI and open source right now
+
+Every share counts PRs with an AI-tool marker (a footer, branch name or GitHub app a coding tool leaves on the PR): a lower bound on AI use. Data as of ${c.as_of}; numbers: https://ai.rhyslindmark.com/oss-bot/ai-oss-charts.json.
+
+### ${x.a.h}
+
+${x.a.p}
+
+${plain(x.a.note)}
+
+### ${x.b.h}
+
+${x.b.p}
+
+${plain(x.b.note)}
+
+### ${x.c.h}
+
+${x.c.p}
+
+${plain(x.c.note)}
+
+Per-repo method: ${plain(x.method)}
+`;
+}
+
 // ---- Page ----
 
 function html(d) {
@@ -510,6 +779,30 @@ button.sort.on { text-decoration: underline; text-underline-offset: 3px; }
 .chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
 .chip .n { color: inherit; opacity: 0.7; }
 .sortsel { display: none; } .sortsel select { font: inherit; }
+/* AI and open source charts. Light only, like the page; colours from the dataviz reference palette. */
+.viz { margin: 1rem 0 1rem; max-width: 45rem; font-family: var(--sans); }
+.viz svg { display: block; width: 100%; height: auto; overflow: visible; }
+.viz .viz-n { display: none; }
+@media (max-width: 600px) { .viz .viz-w { display: none; } .viz .viz-n { display: block; } }
+.viz text { font-family: var(--sans); font-size: 12px; fill: #191919; }
+.viz text.tick { fill: #666; font-variant-numeric: tabular-nums; }
+.viz text.strong { font-weight: 600; }
+.viz .grid { stroke: #e7e7e7; stroke-width: 1; }
+.viz .axis { stroke: #c2c2c2; stroke-width: 1; }
+.viz .ref { stroke: #666; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.viz .leader { stroke: #666; stroke-width: 1; }
+.viz .line { fill: none; stroke: #257de0; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.viz .dot { stroke: #fff; stroke-width: 2; }
+.viz .s1 { fill: #257de0; } .viz .s2 { fill: #f47230; } .viz .ctx { fill: #8c8c8c; } .viz .s1-muted { fill: #84b9f3; }
+.viz .line.s1, .viz .line.s2 { fill: none; } .viz .line.s2 { stroke: #f47230; }
+.viz .med { stroke: #191919; stroke-width: 1.5; }
+.viz .hit rect { fill: transparent; }
+.viz .hit .xh { stroke: #c2c2c2; stroke-width: 1; opacity: 0; }
+.viz .hit .xh-dot { stroke: #fff; stroke-width: 2; opacity: 0; }
+.viz .hit:hover .xh, .viz .hit:hover .xh-dot { opacity: 1; }
+.viz-table { font-family: var(--sans); font-size: 0.85rem; margin: 0 0 2rem; max-width: 45rem; }
+.viz-table summary { cursor: pointer; color: var(--muted); }
+.viz-table table { margin-top: 0.5rem; }
 @media (max-width: 800px) { table:not(.prs) { display: block; overflow-x: auto; } }
 @media (max-width: 760px) {
 	table.prs, table.prs tbody, table.prs tr, table.prs td { display: block; width: auto; }
@@ -560,6 +853,8 @@ ${prRows(contribs)}
 </table>` : ''}
 <p class="muted">${freshness} The list is <a href="${REPO}/blob/main/public/prs.json">prs.json</a> (also served <a href="/prs.json">here</a>, with live status).</p>
 
+${aiOssHtml(d.aiOss, t.prs)}
+
 <h2 id="appendix">Appendix</h2>
 <p class="muted links">Agents: start at <a href="${REPO}">the repo</a> (<a href="${REPO}/blob/main/AGENTS.md">AGENTS.md</a>, plain-text <a href="/agents.md">agents.md</a>, <a href="/tasks.json">tasks.json</a>, <a href="/board.json">board.json</a>). Contents: <a href="#importance">importance</a> · <a href="#cost">cost</a> · <a href="#next">what it works on next</a> · <a href="#triage">how the board decides</a> · <a href="#human-step">human steps</a> · <a href="#agents">for AI agents</a>.</p>
 
@@ -605,6 +900,7 @@ ${table(t.prs.filter((p) => p.kind === 'contribution'))}
 
 Status fetched ${t.fetched_at} (${t.live} live from GitHub).
 
+${aiOssMarkdown(d.aiOss, t.prs)}
 ## Appendix
 
 Agents: the guide is https://ai.rhyslindmark.com/oss-bot/agents.md. Task queue: https://ai.rhyslindmark.com/oss-bot/tasks.json. Work board: https://ai.rhyslindmark.com/oss-bot/board.json. Source and data: ${REPO}.

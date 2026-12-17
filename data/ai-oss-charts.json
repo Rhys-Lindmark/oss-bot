@@ -1,0 +1,2985 @@
+{
+	"as_of": "2026-12-16",
+	"built_by": "scripts/ai-oss-charts.mjs",
+	"sources": {
+		"survey": "data/survey-github.json",
+		"per_repo": "data/ai-prs.partial.json",
+		"hits": "data/ai-prs-hits.jsonl.gz",
+		"bot": "public/prs.json"
+	},
+	"coverage": {
+		"partial": true,
+		"repos_done": 138,
+		"repos_total": 251,
+		"queue_repos": 86,
+		"popular_repos": 52,
+		"popular_languages": {
+			"JavaScript": 18,
+			"TypeScript": 25,
+			"Python": 9
+		},
+		"window": {
+			"from": "2025-12-01",
+			"to": "2026-11-30",
+			"months": [
+				"2025-12",
+				"2026-01",
+				"2026-02",
+				"2026-03",
+				"2026-04",
+				"2026-05",
+				"2026-06",
+				"2026-07",
+				"2026-08",
+				"2026-09",
+				"2026-10",
+				"2026-11"
+			],
+			"pr_states": "closed (merged + closed-unmerged); open PRs excluded"
+		},
+		"note": "Repo-months over 300 closed PRs were sampled (100 PRs per ~10-day window) and weighted back up. Shares are of non-bot closed PRs; open PRs are excluded."
+	},
+	"detectors": {
+		"_source": "The Agent Developer Survey detector list (github_signals.py, AGENTS/VALIDATION dicts, github.com/Rhys-Lindmark/agent-dev-survey), as given on 2026-12-16; recompute from the hits file when it ships its final list.",
+		"claude_code": "Body contains \"Generated with Claude Code\" (also the markdown-link form \"Generated with [Claude Code]\").",
+		"codex": "Head branch starts with codex/ AND the body lacks \"Generated with Claude Code\". Survey-measured precision 50-93%.",
+		"copilot": "Author is the copilot-swe-agent app (GraphQL login copilot-swe-agent / Copilot, type Bot).",
+		"devin": "Author is the devin-ai-integration app.",
+		"cursor": "Author is the cursor app."
+	},
+	"trend": {
+		"source": "https://ai.rhyslindmark.com/ai-dev-survey-2027/data/github.json",
+		"collected": "2026-12-16",
+		"months": [
+			"2025-01",
+			"2025-02",
+			"2025-03",
+			"2025-04",
+			"2025-05",
+			"2025-06",
+			"2025-07",
+			"2025-08",
+			"2025-09",
+			"2025-10",
+			"2025-11",
+			"2025-12",
+			"2026-01",
+			"2026-02",
+			"2026-03",
+			"2026-04",
+			"2026-05",
+			"2026-06",
+			"2026-07",
+			"2026-08",
+			"2026-09",
+			"2026-10",
+			"2026-11"
+		],
+		"all_prs": [
+			4770030,
+			4934228,
+			5638142,
+			5472681,
+			5665605,
+			6218707,
+			6492019,
+			6862199,
+			7513900,
+			8149872,
+			8169085,
+			8096390,
+			8797088,
+			9852649,
+			12127381,
+			12195231,
+			13652690,
+			14658740,
+			16810550,
+			18391112,
+			22068494,
+			31745855,
+			37396880
+		],
+		"ai_any": [
+			2579,
+			3378,
+			4771,
+			6511,
+			74153,
+			418121,
+			361405,
+			509472,
+			496001,
+			657212,
+			755473,
+			654431,
+			801204,
+			1233884,
+			1809527,
+			1834682,
+			2476970,
+			2867224,
+			3571788,
+			3710534,
+			5557808,
+			9985504,
+			11478402
+		],
+		"claude_code": [
+			41,
+			258,
+			1136,
+			1251,
+			4708,
+			21956,
+			34245,
+			36621,
+			30796,
+			69820,
+			305073,
+			238120,
+			354091,
+			554448,
+			988874,
+			1080625,
+			1660436,
+			2178554,
+			2655464,
+			2587761,
+			4187045,
+			8153091,
+			9780826
+		],
+		"other4": [
+			2538,
+			3120,
+			3635,
+			5260,
+			69445,
+			396165,
+			327160,
+			472851,
+			465205,
+			587392,
+			450400,
+			416311,
+			447113,
+			679436,
+			820653,
+			754057,
+			816534,
+			688670,
+			916324,
+			1122773,
+			1370763,
+			1832413,
+			1697576
+		],
+		"claude_code_pct": [
+			0,
+			0,
+			0,
+			0,
+			0.1,
+			0.4,
+			0.5,
+			0.5,
+			0.4,
+			0.9,
+			3.7,
+			2.9,
+			4,
+			5.6,
+			8.2,
+			8.9,
+			12.2,
+			14.9,
+			15.8,
+			14.1,
+			19,
+			25.7,
+			26.2
+		],
+		"other4_pct": [
+			0.1,
+			0.1,
+			0.1,
+			0.1,
+			1.2,
+			6.4,
+			5,
+			6.9,
+			6.2,
+			7.2,
+			5.5,
+			5.1,
+			5.1,
+			6.9,
+			6.8,
+			6.2,
+			6,
+			4.7,
+			5.5,
+			6.1,
+			6.2,
+			5.8,
+			4.5
+		],
+		"any_pct": [
+			0.1,
+			0.1,
+			0.1,
+			0.1,
+			1.3,
+			6.7,
+			5.6,
+			7.4,
+			6.6,
+			8.1,
+			9.2,
+			8.1,
+			9.1,
+			12.5,
+			14.9,
+			15,
+			18.1,
+			19.6,
+			21.2,
+			20.2,
+			25.2,
+			31.5,
+			30.7
+		],
+		"other4_dedup": "Other four = ai_any minus Claude Code: PRs with a Codex, Copilot, Cursor or Devin marker and no Claude Code marker. A PR marked by Claude Code and another tool counts under Claude Code.",
+		"last": {
+			"month": "2026-11",
+			"ai_any": 11478402,
+			"all_prs": 37396880,
+			"any_pct": 30.7,
+			"claude_code_pct": 26.2,
+			"claude_code_share_of_marker_pct": 85.2,
+			"other4_pct": 4.5,
+			"claude_footer_prs": 7424184,
+			"claude_branch_prs": 3139024,
+			"traces_month": "2026-11"
+		},
+		"other4_mid2025_pct": {
+			"months": [
+				"2025-06",
+				"2025-07",
+				"2025-08"
+			],
+			"min": 5,
+			"max": 6.9
+		},
+		"other4_since_jun2025_pct": {
+			"min": 4.5,
+			"max": 7.2
+		},
+		"all_prs_growth_sep_nov_pct": 69.46,
+		"codex_launch": {
+			"months": [
+				"2025-05",
+				"2025-06"
+			],
+			"codex_prs": [
+				58656,
+				376051
+			]
+		},
+		"corroborated": {
+			"month": "2026-11",
+			"prs": 10148473,
+			"share_pct": 27.1,
+			"precision": {
+				"claude": 0.9428290511916143,
+				"codex": 0.32,
+				"copilot": 0.9459277964507758,
+				"cursor": 0.9998613805259569,
+				"devin": 1
+			}
+		},
+		"copilot": {
+			"peak_month": "2026-03",
+			"peak_prs": 314152,
+			"last_prs": 41796,
+			"last_branch_prs": 38811,
+			"last_app_prs": 15622,
+			"note": "Copilot is counted by its app OR its copilot/ branches. The two agreed within 7% in Mar, Jun and Oct 2026, but in Nov 2026 the app opened 15.6k PRs against 38.8k on copilot/ branches, and only 1 of 25 sampled app PRs used a copilot/ branch. Copilot's fall from 314k PRs in Mar 2026 may partly be a change in the traces it leaves, not only in use."
+		},
+		"codex_note": "Confirmed: opened through OpenAI's chatgpt-codex-connector GitHub app, or committed by Codex. Consistent: codex/ branch, human-authored commits, no other agent's marker (Codex CLI's default). Other tool: a Kimi cron job and a custom bot reusing the codex/ prefix.",
+		"repo_sample": {
+			"month": "2026-11",
+			"repos": 138,
+			"pooled_pct": 18.2,
+			"median_repo_pct": 5.2,
+			"repos_with_10plus": 128
+		}
+	},
+	"crowding": {
+		"months": [
+			"2026-09",
+			"2026-10",
+			"2026-11"
+		],
+		"min_non_bot_prs_read": 50,
+		"queue": {
+			"repos": 72,
+			"median_pct": 5.4,
+			"median_non_maintainer_pct": 2.5
+		},
+		"queue_same_lang": {
+			"repos": 31,
+			"median_pct": 8.3,
+			"median_non_maintainer_pct": 3.7
+		},
+		"queue_other_lang": {
+			"repos": 41,
+			"median_pct": 2.7,
+			"median_non_maintainer_pct": 2
+		},
+		"popular": {
+			"repos": 52,
+			"median_pct": 9.7,
+			"median_non_maintainer_pct": 6.4
+		},
+		"at_least_25_pct": {
+			"repos": 17,
+			"maintainers_opened_80plus": 6,
+			"maintainers_opened_80plus_range_pct": [
+				83,
+				100
+			],
+			"maintainers_opened_majority": 8,
+			"list": [
+				{
+					"repo": "compdemocracy/polis",
+					"share_pct": 95.8,
+					"maintainer_share_of_marker_pct": 100
+				},
+				{
+					"repo": "modelcontextprotocol/servers",
+					"share_pct": 80.7,
+					"maintainer_share_of_marker_pct": 98
+				},
+				{
+					"repo": "Significant-Gravitas/AutoGPT",
+					"share_pct": 74.5,
+					"maintainer_share_of_marker_pct": 83
+				},
+				{
+					"repo": "paperclipai/paperclip",
+					"share_pct": 63.3,
+					"maintainer_share_of_marker_pct": 3.3
+				},
+				{
+					"repo": "bosun-ai/swiftide",
+					"share_pct": 48.2,
+					"maintainer_share_of_marker_pct": 96.3
+				},
+				{
+					"repo": "career-ops-hq/career-ops",
+					"share_pct": 48.1,
+					"maintainer_share_of_marker_pct": 22.7
+				},
+				{
+					"repo": "Leonxlnx/taste-skill",
+					"share_pct": 45.5,
+					"maintainer_share_of_marker_pct": 53.3
+				},
+				{
+					"repo": "storytold/gridcraft",
+					"share_pct": 41.9,
+					"maintainer_share_of_marker_pct": 0.7
+				},
+				{
+					"repo": "morluto/rea",
+					"share_pct": 39,
+					"maintainer_share_of_marker_pct": 84.2
+				},
+				{
+					"repo": "n8n-io/n8n",
+					"share_pct": 36.8,
+					"maintainer_share_of_marker_pct": 21.1
+				},
+				{
+					"repo": "twbs/bootstrap",
+					"share_pct": 36.3,
+					"maintainer_share_of_marker_pct": 91.1
+				},
+				{
+					"repo": "modelcontextprotocol/typescript-sdk",
+					"share_pct": 36.2,
+					"maintainer_share_of_marker_pct": 0
+				},
+				{
+					"repo": "storytold/deckcraft",
+					"share_pct": 34.3,
+					"maintainer_share_of_marker_pct": 44.2
+				},
+				{
+					"repo": "pingdotgg/t3code",
+					"share_pct": 34.1,
+					"maintainer_share_of_marker_pct": 59
+				},
+				{
+					"repo": "pypa/pipenv",
+					"share_pct": 33.7,
+					"maintainer_share_of_marker_pct": 46.4
+				},
+				{
+					"repo": "YishenTu/claudian",
+					"share_pct": 30.7,
+					"maintainer_share_of_marker_pct": 16.9
+				},
+				{
+					"repo": "nexu-io/open-design",
+					"share_pct": 28.6,
+					"maintainer_share_of_marker_pct": 1.5
+				}
+			]
+		},
+		"maintainers": "Owners, org members and collaborators (GitHub author association), from the weighted hit records, main detectors only.",
+		"repos": [
+			{
+				"repo": "compdemocracy/polis",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "unstated",
+				"non_bot_read": 599,
+				"non_bot_est": 726,
+				"marker_est": 695,
+				"share_pct": 95.8,
+				"maintainer_share_of_marker_pct": 100,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "modelcontextprotocol/servers",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "TypeScript",
+				"policy": "banned",
+				"non_bot_read": 488,
+				"non_bot_est": 488,
+				"marker_est": 394,
+				"share_pct": 80.7,
+				"maintainer_share_of_marker_pct": 98,
+				"non_maintainer_marker_share_pct": 1.6
+			},
+			{
+				"repo": "Significant-Gravitas/AutoGPT",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 840,
+				"non_bot_est": 2299,
+				"marker_est": 1713,
+				"share_pct": 74.5,
+				"maintainer_share_of_marker_pct": 83,
+				"non_maintainer_marker_share_pct": 12.7
+			},
+			{
+				"repo": "paperclipai/paperclip",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 877,
+				"non_bot_est": 6471,
+				"marker_est": 4099,
+				"share_pct": 63.3,
+				"maintainer_share_of_marker_pct": 3.3,
+				"non_maintainer_marker_share_pct": 61.2
+			},
+			{
+				"repo": "bosun-ai/swiftide",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 56,
+				"non_bot_est": 56,
+				"marker_est": 27,
+				"share_pct": 48.2,
+				"maintainer_share_of_marker_pct": 96.3,
+				"non_maintainer_marker_share_pct": 1.8
+			},
+			{
+				"repo": "career-ops-hq/career-ops",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 882,
+				"non_bot_est": 3182,
+				"marker_est": 1531,
+				"share_pct": 48.1,
+				"maintainer_share_of_marker_pct": 22.7,
+				"non_maintainer_marker_share_pct": 37.2
+			},
+			{
+				"repo": "Leonxlnx/taste-skill",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 66,
+				"non_bot_est": 66,
+				"marker_est": 30,
+				"share_pct": 45.5,
+				"maintainer_share_of_marker_pct": 53.3,
+				"non_maintainer_marker_share_pct": 21.2
+			},
+			{
+				"repo": "storytold/gridcraft",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 556,
+				"non_bot_est": 1599,
+				"marker_est": 670,
+				"share_pct": 41.9,
+				"maintainer_share_of_marker_pct": 0.7,
+				"non_maintainer_marker_share_pct": 41.6
+			},
+			{
+				"repo": "morluto/rea",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 600,
+				"non_bot_est": 9651,
+				"marker_est": 3762,
+				"share_pct": 39,
+				"maintainer_share_of_marker_pct": 84.2,
+				"non_maintainer_marker_share_pct": 6.2
+			},
+			{
+				"repo": "n8n-io/n8n",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 730,
+				"non_bot_est": 5577,
+				"marker_est": 2050,
+				"share_pct": 36.8,
+				"maintainer_share_of_marker_pct": 21.1,
+				"non_maintainer_marker_share_pct": 29
+			},
+			{
+				"repo": "twbs/bootstrap",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 278,
+				"non_bot_est": 278,
+				"marker_est": 101,
+				"share_pct": 36.3,
+				"maintainer_share_of_marker_pct": 91.1,
+				"non_maintainer_marker_share_pct": 3.2
+			},
+			{
+				"repo": "modelcontextprotocol/typescript-sdk",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "TypeScript",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 130,
+				"non_bot_est": 130,
+				"marker_est": 47,
+				"share_pct": 36.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 36.2
+			},
+			{
+				"repo": "storytold/deckcraft",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 516,
+				"non_bot_est": 1184,
+				"marker_est": 406,
+				"share_pct": 34.3,
+				"maintainer_share_of_marker_pct": 44.2,
+				"non_maintainer_marker_share_pct": 19.1
+			},
+			{
+				"repo": "pingdotgg/t3code",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 889,
+				"non_bot_est": 22235,
+				"marker_est": 7588,
+				"share_pct": 34.1,
+				"maintainer_share_of_marker_pct": 59,
+				"non_maintainer_marker_share_pct": 14
+			},
+			{
+				"repo": "pypa/pipenv",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 83,
+				"non_bot_est": 83,
+				"marker_est": 28,
+				"share_pct": 33.7,
+				"maintainer_share_of_marker_pct": 46.4,
+				"non_maintainer_marker_share_pct": 18.1
+			},
+			{
+				"repo": "YishenTu/claudian",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "TypeScript",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 753,
+				"non_bot_est": 881,
+				"marker_est": 271,
+				"share_pct": 30.7,
+				"maintainer_share_of_marker_pct": 16.9,
+				"non_maintainer_marker_share_pct": 25.5
+			},
+			{
+				"repo": "nexu-io/open-design",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 455,
+				"non_bot_est": 678,
+				"marker_est": 194,
+				"share_pct": 28.6,
+				"maintainer_share_of_marker_pct": 1.5,
+				"non_maintainer_marker_share_pct": 28.2
+			},
+			{
+				"repo": "thedotmack/claude-mem",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 863,
+				"non_bot_est": 2114,
+				"marker_est": 525,
+				"share_pct": 24.8,
+				"maintainer_share_of_marker_pct": 57.5,
+				"non_maintainer_marker_share_pct": 10.5
+			},
+			{
+				"repo": "openclaw/openclaw",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 806,
+				"non_bot_est": 50479,
+				"marker_est": 12167,
+				"share_pct": 24.1,
+				"maintainer_share_of_marker_pct": 2,
+				"non_maintainer_marker_share_pct": 23.6
+			},
+			{
+				"repo": "mui/material-ui",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 425,
+				"non_bot_est": 425,
+				"marker_est": 97,
+				"share_pct": 22.8,
+				"maintainer_share_of_marker_pct": 80.4,
+				"non_maintainer_marker_share_pct": 4.5
+			},
+			{
+				"repo": "Giskard-AI/giskard-oss",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 93,
+				"non_bot_est": 93,
+				"marker_est": 21,
+				"share_pct": 22.6,
+				"maintainer_share_of_marker_pct": 61.9,
+				"non_maintainer_marker_share_pct": 8.6
+			},
+			{
+				"repo": "skfolio/skfolio",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 196,
+				"non_bot_est": 196,
+				"marker_est": 44,
+				"share_pct": 22.4,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 22.4
+			},
+			{
+				"repo": "heygen-com/hyperframes",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 837,
+				"non_bot_est": 4748,
+				"marker_est": 1057,
+				"share_pct": 22.3,
+				"maintainer_share_of_marker_pct": 74.2,
+				"non_maintainer_marker_share_pct": 5.8
+			},
+			{
+				"repo": "vllm-project/vllm",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 895,
+				"non_bot_est": 8536,
+				"marker_est": 1867,
+				"share_pct": 21.9,
+				"maintainer_share_of_marker_pct": 38,
+				"non_maintainer_marker_share_pct": 13.6
+			},
+			{
+				"repo": "firecrawl/firecrawl",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 878,
+				"non_bot_est": 1090,
+				"marker_est": 235,
+				"share_pct": 21.5,
+				"maintainer_share_of_marker_pct": 63.6,
+				"non_maintainer_marker_share_pct": 7.8
+			},
+			{
+				"repo": "loomio/loomio",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Ruby",
+				"policy": "unconfirmed",
+				"non_bot_read": 103,
+				"non_bot_est": 103,
+				"marker_est": 22,
+				"share_pct": 21.4,
+				"maintainer_share_of_marker_pct": 95.5,
+				"non_maintainer_marker_share_pct": 1
+			},
+			{
+				"repo": "vercel/next.js",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 808,
+				"non_bot_est": 2018,
+				"marker_est": 417,
+				"share_pct": 20.6,
+				"maintainer_share_of_marker_pct": 28.9,
+				"non_maintainer_marker_share_pct": 14.6
+			},
+			{
+				"repo": "langgenius/dify",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 845,
+				"non_bot_est": 3624,
+				"marker_est": 748,
+				"share_pct": 20.6,
+				"maintainer_share_of_marker_pct": 55,
+				"non_maintainer_marker_share_pct": 9.3
+			},
+			{
+				"repo": "pytorch/pytorch",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 864,
+				"non_bot_est": 6371,
+				"marker_est": 1147,
+				"share_pct": 18,
+				"maintainer_share_of_marker_pct": 7.1,
+				"non_maintainer_marker_share_pct": 16.7
+			},
+			{
+				"repo": "axios/axios",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 150,
+				"non_bot_est": 150,
+				"marker_est": 26,
+				"share_pct": 17.3,
+				"maintainer_share_of_marker_pct": 80.8,
+				"non_maintainer_marker_share_pct": 3.3
+			},
+			{
+				"repo": "JuliaLang/julia",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Julia",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 825,
+				"non_bot_est": 1493,
+				"marker_est": 252,
+				"share_pct": 16.9,
+				"maintainer_share_of_marker_pct": 96.3,
+				"non_maintainer_marker_share_pct": 0.6
+			},
+			{
+				"repo": "garrytan/gstack",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 682,
+				"non_bot_est": 1620,
+				"marker_est": 263,
+				"share_pct": 16.2,
+				"maintainer_share_of_marker_pct": 58.4,
+				"non_maintainer_marker_share_pct": 6.7
+			},
+			{
+				"repo": "bilawalsidhu/gods-eye-view",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 859,
+				"non_bot_est": 1280,
+				"marker_est": 201,
+				"share_pct": 15.7,
+				"maintainer_share_of_marker_pct": 37.9,
+				"non_maintainer_marker_share_pct": 9.7
+			},
+			{
+				"repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 91,
+				"non_bot_est": 91,
+				"marker_est": 14,
+				"share_pct": 15.4,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 15.4
+			},
+			{
+				"repo": "apache/datafusion",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 839,
+				"non_bot_est": 1608,
+				"marker_est": 244,
+				"share_pct": 15.2,
+				"maintainer_share_of_marker_pct": 15,
+				"non_maintainer_marker_share_pct": 12.9
+			},
+			{
+				"repo": "apache/kvrocks",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C++",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 120,
+				"non_bot_est": 120,
+				"marker_est": 18,
+				"share_pct": 15,
+				"maintainer_share_of_marker_pct": 72.2,
+				"non_maintainer_marker_share_pct": 4.2
+			},
+			{
+				"repo": "zauberzeug/nicegui",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 156,
+				"non_bot_est": 156,
+				"marker_est": 23,
+				"share_pct": 14.7,
+				"maintainer_share_of_marker_pct": 65.2,
+				"non_maintainer_marker_share_pct": 5.1
+			},
+			{
+				"repo": "DietrichGebert/ponytail",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 342,
+				"non_bot_est": 342,
+				"marker_est": 49,
+				"share_pct": 14.3,
+				"maintainer_share_of_marker_pct": 6.1,
+				"non_maintainer_marker_share_pct": 13.4
+			},
+			{
+				"repo": "shadcn-ui/ui",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 536,
+				"non_bot_est": 558,
+				"marker_est": 79,
+				"share_pct": 14.1,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 14.1
+			},
+			{
+				"repo": "invoke-ai/InvokeAI",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "TypeScript",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 510,
+				"non_bot_est": 510,
+				"marker_est": 68,
+				"share_pct": 13.3,
+				"maintainer_share_of_marker_pct": 86.8,
+				"non_maintainer_marker_share_pct": 1.8
+			},
+			{
+				"repo": "huggingface/transformers",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 849,
+				"non_bot_est": 1868,
+				"marker_est": 243,
+				"share_pct": 13,
+				"maintainer_share_of_marker_pct": 78.5,
+				"non_maintainer_marker_share_pct": 2.8
+			},
+			{
+				"repo": "affaan-m/ECC",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 701,
+				"non_bot_est": 701,
+				"marker_est": 81,
+				"share_pct": 11.6,
+				"maintainer_share_of_marker_pct": 6.2,
+				"non_maintainer_marker_share_pct": 10.9
+			},
+			{
+				"repo": "Kludex/starlette",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 218,
+				"non_bot_est": 218,
+				"marker_est": 25,
+				"share_pct": 11.5,
+				"maintainer_share_of_marker_pct": 68,
+				"non_maintainer_marker_share_pct": 3.7
+			},
+			{
+				"repo": "iptv-org/iptv",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 170,
+				"non_bot_est": 170,
+				"marker_est": 18,
+				"share_pct": 10.6,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 10.6
+			},
+			{
+				"repo": "aaif-goose/goose",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 668,
+				"non_bot_est": 713,
+				"marker_est": 73,
+				"share_pct": 10.2,
+				"maintainer_share_of_marker_pct": 39.6,
+				"non_maintainer_marker_share_pct": 6.2
+			},
+			{
+				"repo": "clash-verge-rev/clash-verge-rev",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 295,
+				"non_bot_est": 295,
+				"marker_est": 30,
+				"share_pct": 10.2,
+				"maintainer_share_of_marker_pct": 3.3,
+				"non_maintainer_marker_share_pct": 9.9
+			},
+			{
+				"repo": "supabase/supabase",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 865,
+				"non_bot_est": 2430,
+				"marker_est": 239,
+				"share_pct": 9.9,
+				"maintainer_share_of_marker_pct": 13.5,
+				"non_maintainer_marker_share_pct": 8.6
+			},
+			{
+				"repo": "doobidoo/mcp-memory-service",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 678,
+				"non_bot_est": 678,
+				"marker_est": 66,
+				"share_pct": 9.7,
+				"maintainer_share_of_marker_pct": 43.9,
+				"non_maintainer_marker_share_pct": 5.4
+			},
+			{
+				"repo": "mrdoob/three.js",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 796,
+				"non_bot_est": 1032,
+				"marker_est": 97,
+				"share_pct": 9.4,
+				"maintainer_share_of_marker_pct": 17.6,
+				"non_maintainer_marker_share_pct": 7.7
+			},
+			{
+				"repo": "kornia/kornia",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 868,
+				"non_bot_est": 1761,
+				"marker_est": 164,
+				"share_pct": 9.3,
+				"maintainer_share_of_marker_pct": 19.4,
+				"non_maintainer_marker_share_pct": 7.5
+			},
+			{
+				"repo": "apache/airflow",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 746,
+				"non_bot_est": 3570,
+				"marker_est": 316,
+				"share_pct": 8.9,
+				"maintainer_share_of_marker_pct": 55.7,
+				"non_maintainer_marker_share_pct": 3.9
+			},
+			{
+				"repo": "react/react",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 275,
+				"non_bot_est": 275,
+				"marker_est": 24,
+				"share_pct": 8.7,
+				"maintainer_share_of_marker_pct": 62.5,
+				"non_maintainer_marker_share_pct": 3.3
+			},
+			{
+				"repo": "penpot/penpot",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Clojure",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 857,
+				"non_bot_est": 985,
+				"marker_est": 83,
+				"share_pct": 8.4,
+				"maintainer_share_of_marker_pct": 7.3,
+				"non_maintainer_marker_share_pct": 7.8
+			},
+			{
+				"repo": "pyinfra-dev/pyinfra",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 96,
+				"non_bot_est": 96,
+				"marker_est": 8,
+				"share_pct": 8.3,
+				"maintainer_share_of_marker_pct": 25,
+				"non_maintainer_marker_share_pct": 6.2
+			},
+			{
+				"repo": "pytest-dev/pytest",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 245,
+				"non_bot_est": 245,
+				"marker_est": 20,
+				"share_pct": 8.2,
+				"maintainer_share_of_marker_pct": 50,
+				"non_maintainer_marker_share_pct": 4.1
+			},
+			{
+				"repo": "cloudflare/security-audit-skill",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 97,
+				"non_bot_est": 97,
+				"marker_est": 8,
+				"share_pct": 8.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 8.2
+			},
+			{
+				"repo": "github/spec-kit",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 650,
+				"non_bot_est": 650,
+				"marker_est": 53,
+				"share_pct": 8.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 8.2
+			},
+			{
+				"repo": "storytold/artcraft",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 148,
+				"non_bot_est": 148,
+				"marker_est": 12,
+				"share_pct": 8.1,
+				"maintainer_share_of_marker_pct": 33.3,
+				"non_maintainer_marker_share_pct": 5.4
+			},
+			{
+				"repo": "tailwindlabs/tailwindcss",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 113,
+				"non_bot_est": 113,
+				"marker_est": 9,
+				"share_pct": 8,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 8
+			},
+			{
+				"repo": "leanprover-community/mathlib4",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Lean",
+				"policy": "human-owned",
+				"non_bot_read": 818,
+				"non_bot_est": 2217,
+				"marker_est": 171,
+				"share_pct": 7.7,
+				"maintainer_share_of_marker_pct": 32.9,
+				"non_maintainer_marker_share_pct": 5.2
+			},
+			{
+				"repo": "RustPython/RustPython",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 711,
+				"non_bot_est": 1106,
+				"marker_est": 84,
+				"share_pct": 7.6,
+				"maintainer_share_of_marker_pct": 71.3,
+				"non_maintainer_marker_share_pct": 2.2
+			},
+			{
+				"repo": "GitoxideLabs/gitoxide",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 233,
+				"non_bot_est": 233,
+				"marker_est": 17,
+				"share_pct": 7.3,
+				"maintainer_share_of_marker_pct": 58.8,
+				"non_maintainer_marker_share_pct": 3
+			},
+			{
+				"repo": "tracel-ai/burn",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 796,
+				"non_bot_est": 855,
+				"marker_est": 61,
+				"share_pct": 7.2,
+				"maintainer_share_of_marker_pct": 65.1,
+				"non_maintainer_marker_share_pct": 2.5
+			},
+			{
+				"repo": "NousResearch/hermes-agent",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 868,
+				"non_bot_est": 27397,
+				"marker_est": 1745,
+				"share_pct": 6.4,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 6.4
+			},
+			{
+				"repo": "addyosmani/agent-skills",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 221,
+				"non_bot_est": 221,
+				"marker_est": 14,
+				"share_pct": 6.3,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 6.3
+			},
+			{
+				"repo": "louislam/uptime-kuma",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 223,
+				"non_bot_est": 223,
+				"marker_est": 14,
+				"share_pct": 6.3,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 6.3
+			},
+			{
+				"repo": "harry0703/MoneyPrinterTurbo",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 427,
+				"non_bot_est": 427,
+				"marker_est": 26,
+				"share_pct": 6.1,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 6.1
+			},
+			{
+				"repo": "modelcontextprotocol/python-sdk",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 287,
+				"non_bot_est": 287,
+				"marker_est": 17,
+				"share_pct": 5.9,
+				"maintainer_share_of_marker_pct": 47.1,
+				"non_maintainer_marker_share_pct": 3.1
+			},
+			{
+				"repo": "Comfy-Org/ComfyUI",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 790,
+				"non_bot_est": 814,
+				"marker_est": 47,
+				"share_pct": 5.7,
+				"maintainer_share_of_marker_pct": 26.1,
+				"non_maintainer_marker_share_pct": 4.2
+			},
+			{
+				"repo": "pyodide/pyodide",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 107,
+				"non_bot_est": 107,
+				"marker_est": 6,
+				"share_pct": 5.6,
+				"maintainer_share_of_marker_pct": 33.3,
+				"non_maintainer_marker_share_pct": 3.7
+			},
+			{
+				"repo": "netbox-community/netbox",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 291,
+				"non_bot_est": 291,
+				"marker_est": 16,
+				"share_pct": 5.5,
+				"maintainer_share_of_marker_pct": 93.8,
+				"non_maintainer_marker_share_pct": 0.3
+			},
+			{
+				"repo": "excalidraw/excalidraw",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "TypeScript",
+				"policy": "unstated",
+				"non_bot_read": 152,
+				"non_bot_est": 152,
+				"marker_est": 8,
+				"share_pct": 5.3,
+				"maintainer_share_of_marker_pct": 25,
+				"non_maintainer_marker_share_pct": 4
+			},
+			{
+				"repo": "ollama/ollama",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "unstated",
+				"non_bot_read": 410,
+				"non_bot_est": 410,
+				"marker_est": 20,
+				"share_pct": 4.9,
+				"maintainer_share_of_marker_pct": 20,
+				"non_maintainer_marker_share_pct": 3.9
+			},
+			{
+				"repo": "earendil-works/pi",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 738,
+				"non_bot_est": 819,
+				"marker_est": 39,
+				"share_pct": 4.7,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 4.7
+			},
+			{
+				"repo": "apache/arrow",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C++",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 466,
+				"non_bot_est": 466,
+				"marker_est": 19,
+				"share_pct": 4.1,
+				"maintainer_share_of_marker_pct": 31.6,
+				"non_maintainer_marker_share_pct": 2.8
+			},
+			{
+				"repo": "astral-sh/ruff",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "human-owned",
+				"non_bot_read": 783,
+				"non_bot_est": 1984,
+				"marker_est": 77,
+				"share_pct": 3.9,
+				"maintainer_share_of_marker_pct": 33.5,
+				"non_maintainer_marker_share_pct": 2.6
+			},
+			{
+				"repo": "google-gemini/gemini-cli",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 667,
+				"non_bot_est": 667,
+				"marker_est": 26,
+				"share_pct": 3.9,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 3.9
+			},
+			{
+				"repo": "ml-explore/mlx",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C++",
+				"policy": "human-owned",
+				"non_bot_read": 416,
+				"non_bot_est": 416,
+				"marker_est": 15,
+				"share_pct": 3.6,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 3.6
+			},
+			{
+				"repo": "sveltejs/svelte",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 338,
+				"non_bot_est": 338,
+				"marker_est": 12,
+				"share_pct": 3.6,
+				"maintainer_share_of_marker_pct": 8.3,
+				"non_maintainer_marker_share_pct": 3.3
+			},
+			{
+				"repo": "pypa/pip",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 88,
+				"non_bot_est": 88,
+				"marker_est": 3,
+				"share_pct": 3.4,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 3.4
+			},
+			{
+				"repo": "Ebony-Vinyl/dsh-our-free-model",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 245,
+				"non_bot_est": 245,
+				"marker_est": 8,
+				"share_pct": 3.3,
+				"maintainer_share_of_marker_pct": 37.5,
+				"non_maintainer_marker_share_pct": 2.1
+			},
+			{
+				"repo": "ant-design/ant-design",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 517,
+				"non_bot_est": 517,
+				"marker_est": 17,
+				"share_pct": 3.3,
+				"maintainer_share_of_marker_pct": 23.5,
+				"non_maintainer_marker_share_pct": 2.5
+			},
+			{
+				"repo": "microsoft/markitdown",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 121,
+				"non_bot_est": 121,
+				"marker_est": 4,
+				"share_pct": 3.3,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 3.3
+			},
+			{
+				"repo": "python/cpython",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 900,
+				"non_bot_est": 3757,
+				"marker_est": 122,
+				"share_pct": 3.2,
+				"maintainer_share_of_marker_pct": 46.2,
+				"non_maintainer_marker_share_pct": 1.7
+			},
+			{
+				"repo": "go-gitea/gitea",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 676,
+				"non_bot_est": 779,
+				"marker_est": 24,
+				"share_pct": 3.1,
+				"maintainer_share_of_marker_pct": 18.2,
+				"non_maintainer_marker_share_pct": 2.5
+			},
+			{
+				"repo": "Mintplex-Labs/anything-llm",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 542,
+				"non_bot_est": 542,
+				"marker_est": 16,
+				"share_pct": 3,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 3
+			},
+			{
+				"repo": "stablyai/orca",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 897,
+				"non_bot_est": 22893,
+				"marker_est": 647,
+				"share_pct": 2.8,
+				"maintainer_share_of_marker_pct": 12.7,
+				"non_maintainer_marker_share_pct": 2.4
+			},
+			{
+				"repo": "OpenSC/OpenSC",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 113,
+				"non_bot_est": 113,
+				"marker_est": 3,
+				"share_pct": 2.7,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2.7
+			},
+			{
+				"repo": "secdev/scapy",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 158,
+				"non_bot_est": 158,
+				"marker_est": 4,
+				"share_pct": 2.5,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2.5
+			},
+			{
+				"repo": "biomejs/biome",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "human-owned",
+				"non_bot_read": 832,
+				"non_bot_est": 1248,
+				"marker_est": 30,
+				"share_pct": 2.4,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2.4
+			},
+			{
+				"repo": "gitpython-developers/GitPython",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 123,
+				"non_bot_est": 123,
+				"marker_est": 3,
+				"share_pct": 2.4,
+				"maintainer_share_of_marker_pct": 66.7,
+				"non_maintainer_marker_share_pct": 0.8
+			},
+			{
+				"repo": "godotengine/godot",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C++",
+				"policy": "unconfirmed",
+				"non_bot_read": 900,
+				"non_bot_est": 1173,
+				"marker_est": 27,
+				"share_pct": 2.3,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2.3
+			},
+			{
+				"repo": "kubernetes/kubernetes",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 847,
+				"non_bot_est": 1601,
+				"marker_est": 35,
+				"share_pct": 2.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2.2
+			},
+			{
+				"repo": "microsoft/vscode",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 832,
+				"non_bot_est": 7415,
+				"marker_est": 166,
+				"share_pct": 2.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2.2
+			},
+			{
+				"repo": "zulip/zulip",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 535,
+				"non_bot_est": 535,
+				"marker_est": 11,
+				"share_pct": 2.1,
+				"maintainer_share_of_marker_pct": 54.5,
+				"non_maintainer_marker_share_pct": 1
+			},
+			{
+				"repo": "uutils/coreutils",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 819,
+				"non_bot_est": 1334,
+				"marker_est": 26,
+				"share_pct": 2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 2
+			},
+			{
+				"repo": "langflow-ai/langflow",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 775,
+				"non_bot_est": 1015,
+				"marker_est": 19,
+				"share_pct": 1.9,
+				"maintainer_share_of_marker_pct": 41.6,
+				"non_maintainer_marker_share_pct": 1.1
+			},
+			{
+				"repo": "typst/typst",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "banned",
+				"non_bot_read": 111,
+				"non_bot_est": 111,
+				"marker_est": 2,
+				"share_pct": 1.8,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.8
+			},
+			{
+				"repo": "nodejs/node",
+				"group": "popular",
+				"row": "popular",
+				"language": "JavaScript",
+				"policy": null,
+				"non_bot_read": 763,
+				"non_bot_est": 1253,
+				"marker_est": 21,
+				"share_pct": 1.7,
+				"maintainer_share_of_marker_pct": 44.5,
+				"non_maintainer_marker_share_pct": 0.9
+			},
+			{
+				"repo": "ggml-org/llama.cpp",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C++",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 900,
+				"non_bot_est": 2795,
+				"marker_est": 41,
+				"share_pct": 1.5,
+				"maintainer_share_of_marker_pct": 14.5,
+				"non_maintainer_marker_share_pct": 1.3
+			},
+			{
+				"repo": "caprover/caprover",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "TypeScript",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 65,
+				"non_bot_est": 65,
+				"marker_est": 1,
+				"share_pct": 1.5,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.5
+			},
+			{
+				"repo": "yt-dlp/yt-dlp",
+				"group": "popular",
+				"row": "popular",
+				"language": "Python",
+				"policy": null,
+				"non_bot_read": 134,
+				"non_bot_est": 134,
+				"marker_est": 2,
+				"share_pct": 1.5,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.5
+			},
+			{
+				"repo": "ghostty-org/ghostty",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Zig",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 493,
+				"non_bot_est": 493,
+				"marker_est": 7,
+				"share_pct": 1.4,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.4
+			},
+			{
+				"repo": "angular/angular",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 757,
+				"non_bot_est": 1234,
+				"marker_est": 16,
+				"share_pct": 1.3,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.3
+			},
+			{
+				"repo": "decidim/decidim",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Ruby",
+				"policy": "unstated",
+				"non_bot_read": 344,
+				"non_bot_est": 344,
+				"marker_est": 4,
+				"share_pct": 1.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.2
+			},
+			{
+				"repo": "influxdata/telegraf",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 276,
+				"non_bot_est": 276,
+				"marker_est": 3,
+				"share_pct": 1.1,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.1
+			},
+			{
+				"repo": "immich-app/immich",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 620,
+				"non_bot_est": 899,
+				"marker_est": 10,
+				"share_pct": 1.1,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1.1
+			},
+			{
+				"repo": "microsoft/playwright",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 677,
+				"non_bot_est": 900,
+				"marker_est": 9,
+				"share_pct": 1,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 1
+			},
+			{
+				"repo": "Homebrew/brew",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Ruby",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 708,
+				"non_bot_est": 846,
+				"marker_est": 7,
+				"share_pct": 0.9,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.9
+			},
+			{
+				"repo": "freeCodeCamp/freeCodeCamp",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 760,
+				"non_bot_est": 1302,
+				"marker_est": 12,
+				"share_pct": 0.9,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.9
+			},
+			{
+				"repo": "flutter/flutter",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Dart",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 864,
+				"non_bot_est": 3033,
+				"marker_est": 24,
+				"share_pct": 0.8,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.8
+			},
+			{
+				"repo": "bevyengine/bevy",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "banned",
+				"non_bot_read": 610,
+				"non_bot_est": 610,
+				"marker_est": 4,
+				"share_pct": 0.7,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.7
+			},
+			{
+				"repo": "openstreetmap/iD",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "JavaScript",
+				"policy": "human-owned",
+				"non_bot_read": 143,
+				"non_bot_est": 143,
+				"marker_est": 1,
+				"share_pct": 0.7,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.7
+			},
+			{
+				"repo": "cloudnative-pg/cloudnative-pg",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 176,
+				"non_bot_est": 176,
+				"marker_est": 1,
+				"share_pct": 0.6,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.6
+			},
+			{
+				"repo": "rubocop/rubocop",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Ruby",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 688,
+				"non_bot_est": 827,
+				"marker_est": 2,
+				"share_pct": 0.2,
+				"maintainer_share_of_marker_pct": 0,
+				"non_maintainer_marker_share_pct": 0.2
+			},
+			{
+				"repo": "GraphiteEditor/Graphite",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "banned",
+				"non_bot_read": 457,
+				"non_bot_est": 457,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "LMMS/lmms",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "C++",
+				"policy": "unconfirmed",
+				"non_bot_read": 51,
+				"non_bot_est": 51,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "servo/servo",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "banned",
+				"non_bot_read": 719,
+				"non_bot_est": 1559,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "dlt-hub/dlt",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 130,
+				"non_bot_est": 130,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "lima-vm/lima",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 201,
+				"non_bot_est": 201,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "n0-computer/iroh",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Rust",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 90,
+				"non_bot_est": 90,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "cybertec-postgresql/pgwatch",
+				"group": "queue",
+				"row": "queue_other_lang",
+				"language": "Go",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 62,
+				"non_bot_est": 62,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "mistralai/mistral-common",
+				"group": "queue",
+				"row": "queue_same_lang",
+				"language": "Python",
+				"policy": "accepts-ai-prs",
+				"non_bot_read": 151,
+				"non_bot_est": 151,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			},
+			{
+				"repo": "anthropics/claude-code",
+				"group": "popular",
+				"row": "popular",
+				"language": "TypeScript",
+				"policy": null,
+				"non_bot_read": 56,
+				"non_bot_est": 56,
+				"marker_est": 0,
+				"share_pct": 0,
+				"maintainer_share_of_marker_pct": null,
+				"non_maintainer_marker_share_pct": 0
+			}
+		]
+	},
+	"outcome": {
+		"months": [
+			"2025-12",
+			"2026-01",
+			"2026-02",
+			"2026-03",
+			"2026-04",
+			"2026-05",
+			"2026-06",
+			"2026-07",
+			"2026-08",
+			"2026-09",
+			"2026-10",
+			"2026-11"
+		],
+		"min_closed_prs_read_each": 20,
+		"excluded_rule": "unmarked PRs merged under 5% on GitHub (merged outside the button)",
+		"all": {
+			"repos_compared": 94,
+			"marker_lower": 59,
+			"median_gap_pts": -4,
+			"dropped": [
+				"leanprover-community/mathlib4",
+				"pytorch/pytorch"
+			]
+		},
+		"periods": [
+			{
+				"from": "2025-12",
+				"to": "2026-08",
+				"repos_compared": 72,
+				"marker_lower": 51,
+				"marker_higher": 21,
+				"median_gap_pts": -13.3,
+				"dropped": [
+					"leanprover-community/mathlib4",
+					"pytorch/pytorch",
+					"garrytan/gstack"
+				],
+				"marker_prs_est": 36322
+			},
+			{
+				"from": "2026-09",
+				"to": "2026-11",
+				"repos_compared": 62,
+				"marker_lower": 28,
+				"marker_higher": 34,
+				"median_gap_pts": 0.9,
+				"dropped": [
+					"leanprover-community/mathlib4",
+					"modelcontextprotocol/servers",
+					"pytorch/pytorch"
+				],
+				"marker_prs_est": 48580
+			}
+		],
+		"marker_prs_est_total": 84901,
+		"pooled": {
+			"marker_merge_pct": 63.1,
+			"unmarked_merge_pct": 57.9
+		},
+		"by_opener": {
+			"maintainer_marker_merge_pct": 86.1,
+			"non_maintainer_marker_merge_pct": 55,
+			"maintainer_share_of_marker_pct": 26.2
+		},
+		"open_share_by_month": [
+			{
+				"month": "2025-12",
+				"open_pct": 3.6
+			},
+			{
+				"month": "2026-01",
+				"open_pct": 3.2
+			},
+			{
+				"month": "2026-02",
+				"open_pct": 3.2
+			},
+			{
+				"month": "2026-03",
+				"open_pct": 3.4
+			},
+			{
+				"month": "2026-04",
+				"open_pct": 5.7
+			},
+			{
+				"month": "2026-05",
+				"open_pct": 7.5
+			},
+			{
+				"month": "2026-06",
+				"open_pct": 9.7
+			},
+			{
+				"month": "2026-07",
+				"open_pct": 10.4
+			},
+			{
+				"month": "2026-08",
+				"open_pct": 13.7
+			},
+			{
+				"month": "2026-09",
+				"open_pct": 14.3
+			},
+			{
+				"month": "2026-10",
+				"open_pct": 14.4
+			},
+			{
+				"month": "2026-11",
+				"open_pct": 18.6
+			}
+		],
+		"largest_gap": {
+			"repo": "modelcontextprotocol/servers",
+			"group": "queue",
+			"marker_read": 469,
+			"unmarked_read": 851,
+			"marker_merge_pct": 79.3,
+			"unmarked_merge_pct": 8.8,
+			"gap_pts": 70.5
+		},
+		"repos": [
+			{
+				"repo": "aaif-goose/goose",
+				"group": "queue",
+				"gap_all_pts": -13.5,
+				"marker_read": 236,
+				"unmarked_read": 2334,
+				"gap_early_pts": -13.9,
+				"gap_recent_pts": -11.1
+			},
+			{
+				"repo": "addyosmani/agent-skills",
+				"group": "popular",
+				"gap_all_pts": -3.7,
+				"marker_read": 50,
+				"unmarked_read": 417,
+				"gap_early_pts": -9.1
+			},
+			{
+				"repo": "affaan-m/ECC",
+				"group": "popular",
+				"gap_all_pts": -7.9,
+				"marker_read": 289,
+				"unmarked_read": 1466,
+				"gap_early_pts": -6,
+				"gap_recent_pts": -13.9
+			},
+			{
+				"repo": "ant-design/ant-design",
+				"group": "popular",
+				"gap_all_pts": -17.3,
+				"marker_read": 145,
+				"unmarked_read": 1999,
+				"gap_early_pts": -18.8
+			},
+			{
+				"repo": "anthropics/claude-code",
+				"group": "popular",
+				"gap_all_pts": -18.8,
+				"marker_read": 77,
+				"unmarked_read": 312,
+				"gap_early_pts": -8.9
+			},
+			{
+				"repo": "apache/airflow",
+				"group": "queue",
+				"gap_all_pts": 7.9,
+				"marker_read": 90,
+				"unmarked_read": 1512,
+				"gap_early_pts": -20.3,
+				"gap_recent_pts": 17.1
+			},
+			{
+				"repo": "apache/arrow",
+				"group": "queue",
+				"gap_all_pts": -5.6,
+				"marker_read": 32,
+				"unmarked_read": 1342
+			},
+			{
+				"repo": "apache/datafusion",
+				"group": "queue",
+				"gap_all_pts": -14.4,
+				"marker_read": 331,
+				"unmarked_read": 2650,
+				"gap_early_pts": -21.8,
+				"gap_recent_pts": -5.9
+			},
+			{
+				"repo": "apache/kvrocks",
+				"group": "queue",
+				"gap_all_pts": -5.8,
+				"marker_read": 28,
+				"unmarked_read": 239
+			},
+			{
+				"repo": "astral-sh/ruff",
+				"group": "queue",
+				"gap_all_pts": -12.3,
+				"marker_read": 75,
+				"unmarked_read": 2940,
+				"gap_early_pts": -21.6,
+				"gap_recent_pts": -3.5
+			},
+			{
+				"repo": "axios/axios",
+				"group": "popular",
+				"gap_all_pts": 22.1,
+				"marker_read": 51,
+				"unmarked_read": 538,
+				"gap_early_pts": 7.3,
+				"gap_recent_pts": 63.8
+			},
+			{
+				"repo": "bilawalsidhu/gods-eye-view",
+				"group": "popular",
+				"gap_all_pts": -13.7,
+				"marker_read": 154,
+				"unmarked_read": 694,
+				"gap_recent_pts": -11.9
+			},
+			{
+				"repo": "biomejs/biome",
+				"group": "queue",
+				"gap_all_pts": -49.5,
+				"marker_read": 53,
+				"unmarked_read": 2091,
+				"gap_early_pts": -41.5,
+				"gap_recent_pts": -61.1
+			},
+			{
+				"repo": "bosun-ai/swiftide",
+				"group": "queue",
+				"gap_all_pts": 13.3,
+				"marker_read": 37,
+				"unmarked_read": 64,
+				"gap_recent_pts": 14.3
+			},
+			{
+				"repo": "career-ops-hq/career-ops",
+				"group": "popular",
+				"gap_all_pts": 1.9,
+				"marker_read": 769,
+				"unmarked_read": 1165,
+				"gap_early_pts": -7.5,
+				"gap_recent_pts": 0.4
+			},
+			{
+				"repo": "clash-verge-rev/clash-verge-rev",
+				"group": "popular",
+				"gap_all_pts": -41.7,
+				"marker_read": 43,
+				"unmarked_read": 458,
+				"gap_recent_pts": -48.5
+			},
+			{
+				"repo": "Comfy-Org/ComfyUI",
+				"group": "queue",
+				"gap_all_pts": -37.1,
+				"marker_read": 86,
+				"unmarked_read": 2596,
+				"gap_early_pts": -25.1,
+				"gap_recent_pts": -46.9
+			},
+			{
+				"repo": "compdemocracy/polis",
+				"group": "queue",
+				"gap_all_pts": 46.8,
+				"marker_read": 670,
+				"unmarked_read": 113,
+				"gap_early_pts": -15.8
+			},
+			{
+				"repo": "DietrichGebert/ponytail",
+				"group": "popular",
+				"gap_all_pts": 16.7,
+				"marker_read": 109,
+				"unmarked_read": 632,
+				"gap_early_pts": 39.6,
+				"gap_recent_pts": -12.1
+			},
+			{
+				"repo": "doobidoo/mcp-memory-service",
+				"group": "queue",
+				"gap_all_pts": 5.3,
+				"marker_read": 285,
+				"unmarked_read": 644,
+				"gap_early_pts": 18.6,
+				"gap_recent_pts": 1.2
+			},
+			{
+				"repo": "earendil-works/pi",
+				"group": "popular",
+				"gap_all_pts": -26.3,
+				"marker_read": 145,
+				"unmarked_read": 2830,
+				"gap_early_pts": -32.5,
+				"gap_recent_pts": -7.1
+			},
+			{
+				"repo": "excalidraw/excalidraw",
+				"group": "queue",
+				"gap_all_pts": -31.6,
+				"marker_read": 31,
+				"unmarked_read": 603,
+				"gap_early_pts": -34.3
+			},
+			{
+				"repo": "firecrawl/firecrawl",
+				"group": "popular",
+				"gap_all_pts": -1.5,
+				"marker_read": 471,
+				"unmarked_read": 1478,
+				"gap_early_pts": -4.7,
+				"gap_recent_pts": 2.7
+			},
+			{
+				"repo": "freeCodeCamp/freeCodeCamp",
+				"group": "popular",
+				"gap_all_pts": -45.3,
+				"marker_read": 25,
+				"unmarked_read": 3093
+			},
+			{
+				"repo": "garrytan/gstack",
+				"group": "popular",
+				"gap_all_pts": -8.4,
+				"marker_read": 713,
+				"unmarked_read": 1133,
+				"gap_recent_pts": -29.9
+			},
+			{
+				"repo": "ggml-org/llama.cpp",
+				"group": "queue",
+				"gap_all_pts": -57,
+				"marker_read": 48,
+				"unmarked_read": 2074,
+				"gap_early_pts": -66.9
+			},
+			{
+				"repo": "ghostty-org/ghostty",
+				"group": "queue",
+				"gap_all_pts": -73.7,
+				"marker_read": 38,
+				"unmarked_read": 1358,
+				"gap_early_pts": -75
+			},
+			{
+				"repo": "Giskard-AI/giskard-oss",
+				"group": "queue",
+				"gap_all_pts": 17.4,
+				"marker_read": 74,
+				"unmarked_read": 274,
+				"gap_early_pts": 22.5,
+				"gap_recent_pts": 3.8
+			},
+			{
+				"repo": "github/spec-kit",
+				"group": "popular",
+				"gap_all_pts": -0.5,
+				"marker_read": 266,
+				"unmarked_read": 717,
+				"gap_early_pts": -5.3,
+				"gap_recent_pts": 19.6
+			},
+			{
+				"repo": "GitoxideLabs/gitoxide",
+				"group": "queue",
+				"gap_all_pts": -10.8,
+				"marker_read": 62,
+				"unmarked_read": 280,
+				"gap_early_pts": -22.4
+			},
+			{
+				"repo": "go-gitea/gitea",
+				"group": "queue",
+				"gap_all_pts": -9,
+				"marker_read": 88,
+				"unmarked_read": 1684,
+				"gap_early_pts": -5.3,
+				"gap_recent_pts": -19.9
+			},
+			{
+				"repo": "godotengine/godot",
+				"group": "queue",
+				"gap_all_pts": -75.9,
+				"marker_read": 35,
+				"unmarked_read": 3419,
+				"gap_recent_pts": -80.6
+			},
+			{
+				"repo": "google-gemini/gemini-cli",
+				"group": "popular",
+				"gap_all_pts": -42.9,
+				"marker_read": 55,
+				"unmarked_read": 2680,
+				"gap_early_pts": -43.7,
+				"gap_recent_pts": -35.2
+			},
+			{
+				"repo": "harry0703/MoneyPrinterTurbo",
+				"group": "popular",
+				"gap_all_pts": -10.4,
+				"marker_read": 56,
+				"unmarked_read": 529,
+				"gap_early_pts": 6.6,
+				"gap_recent_pts": -10.5
+			},
+			{
+				"repo": "heygen-com/hyperframes",
+				"group": "popular",
+				"gap_all_pts": -0.7,
+				"marker_read": 608,
+				"unmarked_read": 1640,
+				"gap_early_pts": 3.2,
+				"gap_recent_pts": -2
+			},
+			{
+				"repo": "Homebrew/brew",
+				"group": "queue",
+				"gap_all_pts": -48.5,
+				"marker_read": 37,
+				"unmarked_read": 2221,
+				"gap_early_pts": -50.5
+			},
+			{
+				"repo": "huggingface/transformers",
+				"group": "queue",
+				"gap_all_pts": -8.8,
+				"marker_read": 181,
+				"unmarked_read": 2733,
+				"gap_early_pts": -32.4,
+				"gap_recent_pts": 4.7
+			},
+			{
+				"repo": "immich-app/immich",
+				"group": "popular",
+				"gap_all_pts": -74.1,
+				"marker_read": 29,
+				"unmarked_read": 2714,
+				"gap_early_pts": -73
+			},
+			{
+				"repo": "invoke-ai/InvokeAI",
+				"group": "queue",
+				"gap_all_pts": -7.5,
+				"marker_read": 146,
+				"unmarked_read": 866,
+				"gap_early_pts": -14,
+				"gap_recent_pts": 0.1
+			},
+			{
+				"repo": "iptv-org/iptv",
+				"group": "popular",
+				"gap_all_pts": -7.7,
+				"marker_read": 20,
+				"unmarked_read": 584
+			},
+			{
+				"repo": "JuliaLang/julia",
+				"group": "queue",
+				"gap_all_pts": -3.2,
+				"marker_read": 192,
+				"unmarked_read": 1304,
+				"gap_early_pts": -9.6,
+				"gap_recent_pts": -4.5
+			},
+			{
+				"repo": "Kludex/starlette",
+				"group": "queue",
+				"gap_all_pts": 22.4,
+				"marker_read": 40,
+				"unmarked_read": 389,
+				"gap_recent_pts": 39.7
+			},
+			{
+				"repo": "kornia/kornia",
+				"group": "queue",
+				"gap_all_pts": 5.8,
+				"marker_read": 169,
+				"unmarked_read": 730,
+				"gap_early_pts": 22.1,
+				"gap_recent_pts": 3.7
+			},
+			{
+				"repo": "kubernetes/kubernetes",
+				"group": "queue",
+				"gap_all_pts": -10.7,
+				"marker_read": 23,
+				"unmarked_read": 2980
+			},
+			{
+				"repo": "langflow-ai/langflow",
+				"group": "popular",
+				"gap_all_pts": -18.3,
+				"marker_read": 119,
+				"unmarked_read": 2812,
+				"gap_early_pts": -17.5
+			},
+			{
+				"repo": "langgenius/dify",
+				"group": "popular",
+				"gap_all_pts": 12.1,
+				"marker_read": 505,
+				"unmarked_read": 2691,
+				"gap_early_pts": 8.6,
+				"gap_recent_pts": 16.3
+			},
+			{
+				"repo": "Leonxlnx/taste-skill",
+				"group": "popular",
+				"gap_all_pts": 32.6,
+				"marker_read": 44,
+				"unmarked_read": 42
+			},
+			{
+				"repo": "loomio/loomio",
+				"group": "queue",
+				"gap_all_pts": -0.5,
+				"marker_read": 60,
+				"unmarked_read": 186,
+				"gap_early_pts": 4.1,
+				"gap_recent_pts": -7.7
+			},
+			{
+				"repo": "louislam/uptime-kuma",
+				"group": "popular",
+				"gap_all_pts": 3.1,
+				"marker_read": 52,
+				"unmarked_read": 661,
+				"gap_early_pts": 5
+			},
+			{
+				"repo": "microsoft/markitdown",
+				"group": "popular",
+				"gap_all_pts": -6.6,
+				"marker_read": 27,
+				"unmarked_read": 402,
+				"gap_early_pts": -10.3
+			},
+			{
+				"repo": "microsoft/playwright",
+				"group": "popular",
+				"gap_all_pts": -24.5,
+				"marker_read": 52,
+				"unmarked_read": 2711,
+				"gap_early_pts": -19.1
+			},
+			{
+				"repo": "microsoft/vscode",
+				"group": "popular",
+				"gap_all_pts": -37.1,
+				"marker_read": 234,
+				"unmarked_read": 2065,
+				"gap_early_pts": -37.9,
+				"gap_recent_pts": -30.2
+			},
+			{
+				"repo": "Mintplex-Labs/anything-llm",
+				"group": "popular",
+				"gap_all_pts": -33.3,
+				"marker_read": 42,
+				"unmarked_read": 1131,
+				"gap_early_pts": -43.1
+			},
+			{
+				"repo": "ml-explore/mlx",
+				"group": "queue",
+				"gap_all_pts": -20.3,
+				"marker_read": 48,
+				"unmarked_read": 1125,
+				"gap_early_pts": -27.4
+			},
+			{
+				"repo": "modelcontextprotocol/python-sdk",
+				"group": "queue",
+				"gap_all_pts": -18.3,
+				"marker_read": 118,
+				"unmarked_read": 1226,
+				"gap_early_pts": -29
+			},
+			{
+				"repo": "modelcontextprotocol/servers",
+				"group": "queue",
+				"gap_all_pts": 70.5,
+				"marker_read": 469,
+				"unmarked_read": 851,
+				"gap_early_pts": 11.8
+			},
+			{
+				"repo": "modelcontextprotocol/typescript-sdk",
+				"group": "queue",
+				"gap_all_pts": 1.8,
+				"marker_read": 108,
+				"unmarked_read": 893,
+				"gap_early_pts": -24.7,
+				"gap_recent_pts": 46.4
+			},
+			{
+				"repo": "morluto/rea",
+				"group": "popular",
+				"gap_all_pts": 6.7,
+				"marker_read": 271,
+				"unmarked_read": 448,
+				"gap_early_pts": 0.7,
+				"gap_recent_pts": 6.9
+			},
+			{
+				"repo": "mrdoob/three.js",
+				"group": "popular",
+				"gap_all_pts": -1.1,
+				"marker_read": 88,
+				"unmarked_read": 1897,
+				"gap_recent_pts": 2.7
+			},
+			{
+				"repo": "mui/material-ui",
+				"group": "popular",
+				"gap_all_pts": 0.9,
+				"marker_read": 132,
+				"unmarked_read": 1088,
+				"gap_early_pts": -12.6,
+				"gap_recent_pts": 1.7
+			},
+			{
+				"repo": "n8n-io/n8n",
+				"group": "popular",
+				"gap_all_pts": 6.1,
+				"marker_read": 455,
+				"unmarked_read": 2223,
+				"gap_early_pts": -1.9,
+				"gap_recent_pts": 6.8
+			},
+			{
+				"repo": "netbox-community/netbox",
+				"group": "queue",
+				"gap_all_pts": 3.7,
+				"marker_read": 59,
+				"unmarked_read": 1070,
+				"gap_early_pts": 1.1
+			},
+			{
+				"repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+				"group": "popular",
+				"gap_all_pts": 6,
+				"marker_read": 71,
+				"unmarked_read": 217,
+				"gap_early_pts": 12
+			},
+			{
+				"repo": "nexu-io/open-design",
+				"group": "popular",
+				"gap_all_pts": 8.2,
+				"marker_read": 368,
+				"unmarked_read": 1078,
+				"gap_early_pts": 5.5,
+				"gap_recent_pts": 25.2
+			},
+			{
+				"repo": "nodejs/node",
+				"group": "popular",
+				"gap_all_pts": -40.1,
+				"marker_read": 56,
+				"unmarked_read": 2502,
+				"gap_early_pts": -52.3
+			},
+			{
+				"repo": "NousResearch/hermes-agent",
+				"group": "popular",
+				"gap_all_pts": -16.6,
+				"marker_read": 193,
+				"unmarked_read": 2542,
+				"gap_early_pts": -23.4,
+				"gap_recent_pts": 0.6
+			},
+			{
+				"repo": "ollama/ollama",
+				"group": "queue",
+				"gap_all_pts": -42.2,
+				"marker_read": 72,
+				"unmarked_read": 1643,
+				"gap_early_pts": -52.5,
+				"gap_recent_pts": -16.4
+			},
+			{
+				"repo": "openclaw/openclaw",
+				"group": "popular",
+				"gap_all_pts": 16.5,
+				"marker_read": 587,
+				"unmarked_read": 2176,
+				"gap_early_pts": 17.2,
+				"gap_recent_pts": 10.2
+			},
+			{
+				"repo": "OutlineFoundation/outline-apps",
+				"group": "queue",
+				"gap_all_pts": 5,
+				"marker_read": 50,
+				"unmarked_read": 56
+			},
+			{
+				"repo": "paperclipai/paperclip",
+				"group": "popular",
+				"gap_all_pts": 29.5,
+				"marker_read": 923,
+				"unmarked_read": 1462,
+				"gap_early_pts": -14.1,
+				"gap_recent_pts": 41.3
+			},
+			{
+				"repo": "penpot/penpot",
+				"group": "queue",
+				"gap_all_pts": -3.5,
+				"marker_read": 78,
+				"unmarked_read": 2337,
+				"gap_recent_pts": 3.6
+			},
+			{
+				"repo": "pingdotgg/t3code",
+				"group": "popular",
+				"gap_all_pts": 18.5,
+				"marker_read": 665,
+				"unmarked_read": 1493,
+				"gap_early_pts": 6.5,
+				"gap_recent_pts": 17.7
+			},
+			{
+				"repo": "pypa/pipenv",
+				"group": "queue",
+				"gap_all_pts": 2.8,
+				"marker_read": 44,
+				"unmarked_read": 178,
+				"gap_recent_pts": 7.7
+			},
+			{
+				"repo": "pytest-dev/pytest",
+				"group": "queue",
+				"gap_all_pts": 20.6,
+				"marker_read": 43,
+				"unmarked_read": 462,
+				"gap_early_pts": 4.1,
+				"gap_recent_pts": 48.1
+			},
+			{
+				"repo": "python/cpython",
+				"group": "queue",
+				"gap_all_pts": 0.4,
+				"marker_read": 77,
+				"unmarked_read": 3265,
+				"gap_early_pts": -2.2,
+				"gap_recent_pts": 4.3
+			},
+			{
+				"repo": "react/react",
+				"group": "popular",
+				"gap_all_pts": -17.9,
+				"marker_read": 65,
+				"unmarked_read": 1353,
+				"gap_early_pts": -32.3,
+				"gap_recent_pts": -3
+			},
+			{
+				"repo": "RustPython/RustPython",
+				"group": "queue",
+				"gap_all_pts": -12.6,
+				"marker_read": 178,
+				"unmarked_read": 1411,
+				"gap_early_pts": -23.9,
+				"gap_recent_pts": 5.2
+			},
+			{
+				"repo": "shadcn-ui/ui",
+				"group": "popular",
+				"gap_all_pts": -26.7,
+				"marker_read": 140,
+				"unmarked_read": 1400,
+				"gap_early_pts": -22.5,
+				"gap_recent_pts": -17.5
+			},
+			{
+				"repo": "Significant-Gravitas/AutoGPT",
+				"group": "popular",
+				"gap_all_pts": 17.5,
+				"marker_read": 904,
+				"unmarked_read": 1452,
+				"gap_early_pts": -1.2,
+				"gap_recent_pts": 22.3
+			},
+			{
+				"repo": "skfolio/skfolio",
+				"group": "queue",
+				"gap_all_pts": -29.6,
+				"marker_read": 45,
+				"unmarked_read": 155,
+				"gap_recent_pts": -28.5
+			},
+			{
+				"repo": "stablyai/orca",
+				"group": "popular",
+				"gap_all_pts": -51.9,
+				"marker_read": 202,
+				"unmarked_read": 2174,
+				"gap_early_pts": -30.3,
+				"gap_recent_pts": -71.6
+			},
+			{
+				"repo": "storytold/deckcraft",
+				"group": "queue",
+				"gap_all_pts": 7.3,
+				"marker_read": 113,
+				"unmarked_read": 356,
+				"gap_recent_pts": 7.3
+			},
+			{
+				"repo": "storytold/gridcraft",
+				"group": "queue",
+				"gap_all_pts": 17.6,
+				"marker_read": 164,
+				"unmarked_read": 343,
+				"gap_recent_pts": 17.6
+			},
+			{
+				"repo": "supabase/supabase",
+				"group": "popular",
+				"gap_all_pts": -3.4,
+				"marker_read": 153,
+				"unmarked_read": 2998,
+				"gap_early_pts": -21.3,
+				"gap_recent_pts": 5.9
+			},
+			{
+				"repo": "sveltejs/svelte",
+				"group": "popular",
+				"gap_all_pts": -4.3,
+				"marker_read": 34,
+				"unmarked_read": 1026,
+				"gap_early_pts": -3.6
+			},
+			{
+				"repo": "thedotmack/claude-mem",
+				"group": "popular",
+				"gap_all_pts": 6.4,
+				"marker_read": 838,
+				"unmarked_read": 835,
+				"gap_early_pts": 15.9,
+				"gap_recent_pts": 11.2
+			},
+			{
+				"repo": "tracel-ai/burn",
+				"group": "queue",
+				"gap_all_pts": -3.8,
+				"marker_read": 61,
+				"unmarked_read": 1413,
+				"gap_recent_pts": -6.5
+			},
+			{
+				"repo": "twbs/bootstrap",
+				"group": "popular",
+				"gap_all_pts": 11,
+				"marker_read": 113,
+				"unmarked_read": 680,
+				"gap_recent_pts": 27.5
+			},
+			{
+				"repo": "uutils/coreutils",
+				"group": "queue",
+				"gap_all_pts": -0.7,
+				"marker_read": 28,
+				"unmarked_read": 3116
+			},
+			{
+				"repo": "vercel/next.js",
+				"group": "popular",
+				"gap_all_pts": -1.9,
+				"marker_read": 302,
+				"unmarked_read": 2686,
+				"gap_early_pts": -4.3,
+				"gap_recent_pts": -3.1
+			},
+			{
+				"repo": "vllm-project/vllm",
+				"group": "queue",
+				"gap_all_pts": -4.8,
+				"marker_read": 351,
+				"unmarked_read": 2515,
+				"gap_early_pts": -26.1,
+				"gap_recent_pts": -0.8
+			},
+			{
+				"repo": "YishenTu/claudian",
+				"group": "queue",
+				"gap_all_pts": -5.8,
+				"marker_read": 309,
+				"unmarked_read": 917,
+				"gap_early_pts": -20.5,
+				"gap_recent_pts": -4.9
+			},
+			{
+				"repo": "zauberzeug/nicegui",
+				"group": "queue",
+				"gap_all_pts": 16.8,
+				"marker_read": 68,
+				"unmarked_read": 207,
+				"gap_early_pts": 12.6
+			},
+			{
+				"repo": "zulip/zulip",
+				"group": "queue",
+				"gap_all_pts": 7.1,
+				"marker_read": 46,
+				"unmarked_read": 2139,
+				"gap_early_pts": 9.3
+			}
+		]
+	},
+	"bot": {
+		"opened": 11,
+		"merged": 2,
+		"closed": 0,
+		"open": 9,
+		"note": "Stored statuses from public/prs.json; the page uses live status."
+	}
+}
