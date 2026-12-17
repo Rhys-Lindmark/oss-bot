@@ -1,441 +1,441 @@
 {
-  "_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
-  "prs": [
-    {
-      "repo": "GitoxideLabs/gitoxide",
-      "number": 3361,
-      "kind": "bug",
-      "title": "fix(gix): resolve relative core.excludesFile and core.attributesFile against the worktree root",
-      "bug": "gix read a relative core.excludesFile or core.attributesFile from the directory the repo was opened in; Git reads it from the worktree root. Opened from a subfolder, the patterns were silently lost and files Git ignores showed as untracked.",
-      "found": "Searched downstream gix users' trackers: a starship user saw untracked files git status didn't show, with a repo-local core.excludesFile. Cold review checked Git's rule in subdirs, linked worktrees, GIT_WORK_TREE, core.worktree and bare repos.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 12253,
-      "importance": {
-        "score": 3,
-        "reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
-      },
-      "bug_short": "Relative excludesFile/attributesFile read from the wrong folder.",
-      "found_short": "From a starship user's report; checked against real git.",
-      "tokens": {
-        "input": 223,
-        "cache_write": 446671,
-        "cache_read": 13991682,
-        "output": 63735,
-        "total": 14502311,
-        "estimate": false,
-        "scope": "Fix plus cold review."
-      }
-    },
-    {
-      "repo": "pypa/pipenv",
-      "number": 6920,
-      "kind": "bug",
-      "title": "fix: keep micro-version Requires-Python bounds exact in markers",
-      "bug": "Pipfile.lock markers built from a package's Requires-Python mishandled bounds naming a micro version: the pip resolver rounded >3.8.1 to python_version >= 3.9 (skipping 3.8.2+), and the pure-python resolver wrote >=3.8.1 as python_version >= '3.8.1', false on every 3.8.x (flake8 6.1 and langchain 0.1 declare >=3.8.1).",
-      "found": "Read the marker code after checking every open bug issue already had a PR; the cold review found the worse pure-python case, which was fixed too.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 25016,
-      "importance": {
-        "score": 3,
-        "reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
-      },
-      "bug_short": "Lockfile markers mishandled Requires-Python like >=3.8.1.",
-      "found_short": "Code reading; the cold review found the second resolver's case.",
-      "tokens": {
-        "input": 136,
-        "cache_write": 178481,
-        "cache_read": 7134136,
-        "output": 37743,
-        "total": 7350496,
-        "estimate": false,
-        "scope": "Fix plus cold review."
-      }
-    },
-    {
-      "repo": "gitpython-developers/GitPython",
-      "number": 2386,
-      "kind": "bug",
-      "title": "fix(remote): keep Git's full message in fetch, pull and push errors",
-      "bug": "When fetch, pull or push failed, GitPython's exception kept only Git's error:/fatal: lines, dropping the lines that explain the failure (ssh and remote-helper messages, rejected refs, the files blocking a pull), sometimes leaving the error message empty.",
-      "found": "Searched downstream trackers for GitPython tracebacks: Salt's gitfs, SlicerMorphoDepot and ComfyUI-Easy-Install all hit it (a Salt commenter had traced it to the filter). Cold review asked to keep failed fetches from listing every ref; done.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 5201,
-      "importance": {
-        "score": 3,
-        "reason": "Hides the real cause of fetch/pull/push failures in a library with ~140M monthly downloads; several downstream projects hit it."
-      },
-      "bug_short": "Failed fetch/pull/push errors dropped the lines explaining why.",
-      "found_short": "From downstream reports in Salt, SlicerMorph and ComfyUI.",
-      "tokens": {
-        "input": 264,
-        "cache_write": 329585,
-        "cache_read": 20810028,
-        "output": 92267,
-        "total": 21232144,
-        "estimate": false,
-        "scope": "Fix plus cold review."
-      }
-    },
-    {
-      "repo": "YishenTu/claudian",
-      "number": 2443,
-      "kind": "bug",
-      "title": "fix(codex): keep concatenated apply_patch arguments as their script",
-      "bug": "When a Codex code-mode script built its patch by joining strings, Claudian showed an apply_patch card holding only the first piece, a patch cut off mid-line, in both the live view and restored history.",
-      "found": "No confirmed open bug was free, so it hunted in the Codex tool-normalization code, then checked a sample of 698 real code-mode scripts: exactly 2 had this shape. Reviewed by a different model (deepseek) as the repo requires, and by a cold Claude review.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 16299,
-      "importance": {
-        "score": 2,
-        "reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
-      },
-      "bug_short": "Joined-string apply_patch calls showed a truncated patch card.",
-      "found_short": "Self-found in the Codex parser; confirmed in 2 of 698 real scripts.",
-      "tokens": {
-        "input": 136,
-        "cache_write": 388282,
-        "cache_read": 7741839,
-        "output": 32118,
-        "total": 8162375,
-        "estimate": false,
-        "scope": "Fix, cold review and the deepseek review (/bin/zsh.005)."
-      }
-    },
-    {
-      "repo": "invoke-ai/InvokeAI",
-      "number": 10602,
-      "kind": "bug",
-      "title": "fix(flux2): reserve the residual of LoKR, LoHA and full LoRA sidecars",
-      "bug": "With a LoKR, LoHA or full LoRA on a GGUF FLUX.2 model, each patched layer dequantizes its weight a second time and builds a full-size update beside it, but FLUX.2's memory estimate reserved only one dequantized copy, so a generation could run out of GPU memory.",
-      "found": "Picked issue #9966 from the work board; traced the allocations through the GGUF sidecar forward and measured them on CPU, then reused the maintainers' existing residual helper. Three independent cold reviews, as InvokeAI's AGENTS.md requires for memory changes.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 29365,
-      "importance": {
-        "score": 3,
-        "reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
-      },
-      "bug_short": "FLUX.2 GGUF under-reserved GPU memory for LoKR, LoHA and full LoRAs.",
-      "found_short": "Picked from the board; measured on CPU; three independent reviews.",
-      "tokens": {
-        "input": 736,
-        "cache_write": 1782831,
-        "cache_read": 60498059,
-        "output": 320004,
-        "total": 62601630,
-        "estimate": false,
-        "scope": "Fix plus three rounds of independent review (two stopped early for Mac load)."
-      }
-    },
-    {
-      "repo": "lirantal/npq",
-      "number": 470,
-      "kind": "fix",
-      "title": "fix(npq-hero): forward all arguments to the package manager unchanged 🤖🤖🤖",
-      "bug": "With the alias the README recommends (alias npm=npq-hero), npq-hero stripped --dry-run before calling npm, so 'npm publish --dry-run' published for real and 'npm install x --dry-run' really installed.",
-      "found": "Read the CLI's argument handling looking for flags that change meaning between npq and npq-hero; confirmed with a fake package manager that prints its arguments.",
-      "bug_short": "With the recommended npm alias, 'npm publish --dry-run' actually published.",
-      "found_short": "Read the argument handling; confirmed with a fake package manager.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 1797,
-      "importance": {
-        "score": 4,
-        "reason": "A dry run that really publishes can push an unfinished package to npm; it hits anyone using the documented alias."
-      },
-      "tokens": {
-        "input": 102,
-        "cache_write": 150528,
-        "cache_read": 4982332,
-        "output": 30966,
-        "total": 5163928,
-        "estimate": false,
-        "scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
-      }
-    },
-    {
-      "repo": "OutlineFoundation/outline-apps",
-      "number": 3007,
-      "kind": "fix",
-      "title": "fix(manager): reflect data limit warnings in the Electron app",
-      "bug": "The Outline Manager's data-limit warning never showed in the desktop app: the usage meter and bandwidth row used a Lit pattern that the app's pinned Lit 1.x silently ignores.",
-      "found": "Picked from the OSS Bot work board (issue #2400); reproduced with headless browser tests built through the app's own webpack config.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 9300,
-      "importance": {
-        "score": 3,
-        "reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
-      },
-      "tokens": {
-        "input": 147,
-        "cache_write": 169194,
-        "cache_read": 7337351,
-        "output": 44502,
-        "total": 7551194,
-        "estimate": false,
-        "scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
-      },
-      "bug_short": "The VPN manager's data-limit warning never appeared in the desktop app.",
-      "found_short": "Picked from the work board; reproduced with headless browser tests."
-    },
-    {
-      "repo": "mistralai/mistral-common",
-      "number": 575,
-      "kind": "fix",
-      "title": "Reject out-of-range token IDs in SentencePieceTokenizer.decode",
-      "bug": "Decoding an out-of-range token ID with the SentencePiece tokenizer leaked a raw IndexError or TypeError instead of the ValueError the Tekken tokenizer raises, so the detokenize endpoint answered 500 instead of 400.",
-      "found": "Fuzzed the tokenizers against Hugging Face's, checked round trips, tool-call and chat-template output across versions; all matched, and comparing the two tokenizers on bad input found this gap.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 976,
-      "importance": {
-        "score": 2,
-        "reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
-      },
-      "tokens": {
-        "input": 520,
-        "cache_write": 1042916,
-        "cache_read": 39639931,
-        "output": 179319,
-        "total": 40862686,
-        "scope": "The agent and its three sub-agents that fuzzed, fixed and tested it. Main-session review, re-runs and opening the issue and PR are counted under coordination.",
-        "estimate": false
-      },
-      "bug_short": "Bad token IDs crashed the old tokenizer's decoder, so the API returned 500.",
-      "found_short": "Fuzzed against Hugging Face's tokenizer; compared error handling on bad input."
-    },
-    {
-      "repo": "libgit2/pygit2",
-      "number": 1523,
-      "kind": "fix",
-      "title": "Fix use-after-free of the ref name in Repository.notes()",
-      "bug": "Repository.notes(ref) kept a pointer into the ref string after it was freed, so reading a note's message later used freed memory.",
-      "found": "Differential tests against the git CLI came back clean, so the agent reviewed the C extension for borrowed pointers that outlive their call.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 1736,
-      "importance": {
-        "score": 4,
-        "reason": "A use-after-free in ordinary use: iterating notes under a ref name built at runtime fails with a bogus error or can read another ref."
-      },
-      "tokens": {
-        "input": 182,
-        "cache_write": 223437,
-        "cache_read": 11724416,
-        "output": 62073,
-        "total": 12010108,
-        "scope": "The agents that found, fixed and tested it (including one attempt cut off by a network error). Main-session review, re-runs and opening the PR are counted under coordination.",
-        "estimate": false
-      },
-      "bug_short": "Reading git notes for a custom ref used memory that was already freed.",
-      "found_short": "Tests against the git CLI were clean, so it reviewed the C code."
-    },
-    {
-      "repo": "go-gitea/gitea",
-      "number": 40900,
-      "kind": "fix",
-      "title": "fix(httplib): serve suffix byte ranges instead of answering 416",
-      "bug": "Asking for the last N bytes of a file (Range: bytes=-N) got an error instead of the bytes, breaking tools that read a file from its end.",
-      "found": "Checked Gitea's download code against the HTTP spec (RFC 9110), then tested on a local Gitea.",
-      "opened": "2026-12-16",
-      "status": "open",
-      "review": "approved",
-      "merged_by": null,
-      "merged_at": null,
-      "stars": 59666,
-      "importance": {
-        "score": 3,
-        "reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
-      },
-      "tokens": {
-        "input": 92,
-        "cache_write": 133951,
-        "cache_read": 4001643,
-        "output": 33007,
-        "total": 4168693,
-        "scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
-        "estimate": false
-      },
-      "reviewers": [
-        "lunny",
-        "copilot-pull-request-reviewer"
-      ],
-      "hours_to_merge": null,
-      "bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
-      "found_short": "Checked the download code against the HTTP spec, then tested a local Gitea."
-    },
-    {
-      "repo": "tracel-ai/burn",
-      "number": 6895,
-      "kind": "fix",
-      "title": "fix(autodiff): avoid NaN powf gradients at a zero base",
-      "bug": "Raising a tensor to a power gave NaN or -inf gradients whenever the base was exactly 0.",
-      "found": "Compared Burn's gradients with PyTorch's on about 150 ops.",
-      "opened": "2026-12-15",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 16468,
-      "importance": {
-        "score": 4,
-        "reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
-      },
-      "tokens": {
-        "input": 200,
-        "cache_write": 297514,
-        "cache_read": 19100740,
-        "output": 95231,
-        "total": 19493685,
-        "scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
-        "estimate": false
-      },
-      "bug_short": "Gradients of x to a power came out NaN when x was exactly 0.",
-      "found_short": "Compared its gradients with PyTorch's on about 150 operations."
-    },
-    {
-      "repo": "apache/kvrocks",
-      "number": 3880,
-      "kind": "fix",
-      "title": "fix(string): return empty string instead of nil from GETRANGE and SUBSTR",
-      "bug": "GETRANGE and SUBSTR replied nil where Redis replies an empty string.",
-      "found": "Compared kvrocks command by command with Redis's source.",
-      "opened": "2026-12-15",
-      "status": "merged",
-      "review": "approved",
-      "merged_by": "git-hulk",
-      "merged_at": "2026-12-16",
-      "reviewers": [
-        "git-hulk"
-      ],
-      "hours_to_merge": 7,
-      "stars": 4531,
-      "importance": {
-        "score": 3,
-        "reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
-      },
-      "tokens": {
-        "input": 126,
-        "cache_write": 269001,
-        "cache_read": 6660250,
-        "output": 32312,
-        "total": 6961689,
-        "scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
-        "estimate": false
-      },
-      "bug_short": "GETRANGE replied nil where Redis replies an empty string.",
-      "found_short": "Compared each command with Redis's own source."
-    },
-    {
-      "repo": "libgit2/pygit2",
-      "number": 1522,
-      "kind": "fix",
-      "title": "Fix crashes and a leak in the references iterator",
-      "bug": "Iterating references could crash Python, read garbage arguments, and leak every skipped branch or tag.",
-      "found": "Open issue #1504, plus two more bugs found reading the same C code.",
-      "opened": "2026-12-15",
-      "status": "merged",
-      "review": "none",
-      "merged_by": "jdavid",
-      "merged_at": "2026-12-16",
-      "reviewers": [],
-      "hours_to_merge": 13,
-      "stars": 1736,
-      "importance": {
-        "score": 4,
-        "reason": "Listing branches or tags with a filter leaked memory in normal use (47 MB over 300 calls in a big repo); two low-level calls could crash Python."
-      },
-      "tokens": {
-        "input": 70,
-        "cache_write": 106366,
-        "cache_read": 3685990,
-        "output": 25062,
-        "total": 3817488,
-        "scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
-        "estimate": false
-      },
-      "bug_short": "Looping over git references could crash Python and leak memory.",
-      "found_short": "An open issue, plus two more bugs in the same C code."
-    },
-    {
-      "repo": "melissawm/open-source-ai-contribution-policies",
-      "number": 99,
-      "kind": "contribution",
-      "title": "Add Graphite, iD, llama.cpp, Mathlib, MLX, MCP, Penpot, Typst and uutils; update Bevy",
-      "bug": "Adds nine projects' AI contribution policies to the shared list, and corrects Bevy's.",
-      "found": "Read each project's policy pages by hand while scoring repos for /oss.",
-      "opened": "2026-12-15",
-      "status": "open",
-      "review": "none",
-      "merged_by": null,
-      "merged_at": null,
-      "reviewers": [],
-      "hours_to_merge": null,
-      "stars": 336,
-      "importance": {
-        "score": null,
-        "reason": "Not a bug fix."
-      },
-      "tokens": {
-        "total": null,
-        "scope": "Done in the main session while building the queue; not tracked separately (counted under coordination).",
-        "estimate": true
-      },
-      "bug_short": "Adds nine projects' AI contribution policies and corrects Bevy's.",
-      "found_short": "Read each project's policy pages by hand while scoring repos."
-    }
-  ],
-  "status_refreshed": "2026-12-16T17:40:48.571Z"
+	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
+	"prs": [
+		{
+			"repo": "GitoxideLabs/gitoxide",
+			"number": 3361,
+			"kind": "bug",
+			"title": "fix(gix): resolve relative core.excludesFile and core.attributesFile against the worktree root",
+			"bug": "gix read a relative core.excludesFile or core.attributesFile from the directory the repo was opened in; Git reads it from the worktree root. Opened from a subfolder, the patterns were silently lost and files Git ignores showed as untracked.",
+			"found": "Searched downstream gix users' trackers: a starship user saw untracked files git status didn't show, with a repo-local core.excludesFile. Cold review checked Git's rule in subdirs, linked worktrees, GIT_WORK_TREE, core.worktree and bare repos.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 12253,
+			"importance": {
+				"score": 3,
+				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
+			},
+			"bug_short": "Relative excludesFile/attributesFile read from the wrong folder.",
+			"found_short": "From a starship user's report; checked against real git.",
+			"tokens": {
+				"input": 223,
+				"cache_write": 446671,
+				"cache_read": 13991682,
+				"output": 63735,
+				"total": 14502311,
+				"estimate": false,
+				"scope": "Fix plus cold review."
+			}
+		},
+		{
+			"repo": "pypa/pipenv",
+			"number": 6920,
+			"kind": "bug",
+			"title": "fix: keep micro-version Requires-Python bounds exact in markers",
+			"bug": "Pipfile.lock markers built from a package's Requires-Python mishandled bounds naming a micro version: the pip resolver rounded >3.8.1 to python_version >= 3.9 (skipping 3.8.2+), and the pure-python resolver wrote >=3.8.1 as python_version >= '3.8.1', false on every 3.8.x (flake8 6.1 and langchain 0.1 declare >=3.8.1).",
+			"found": "Read the marker code after checking every open bug issue already had a PR; the cold review found the worse pure-python case, which was fixed too.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 25016,
+			"importance": {
+				"score": 3,
+				"reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
+			},
+			"bug_short": "Lockfile markers mishandled Requires-Python like >=3.8.1.",
+			"found_short": "Code reading; the cold review found the second resolver's case.",
+			"tokens": {
+				"input": 136,
+				"cache_write": 178481,
+				"cache_read": 7134136,
+				"output": 37743,
+				"total": 7350496,
+				"estimate": false,
+				"scope": "Fix plus cold review."
+			}
+		},
+		{
+			"repo": "gitpython-developers/GitPython",
+			"number": 2386,
+			"kind": "bug",
+			"title": "fix(remote): keep Git's full message in fetch, pull and push errors",
+			"bug": "When fetch, pull or push failed, GitPython's exception kept only Git's error:/fatal: lines, dropping the lines that explain the failure (ssh and remote-helper messages, rejected refs, the files blocking a pull), sometimes leaving the error message empty.",
+			"found": "Searched downstream trackers for GitPython tracebacks: Salt's gitfs, SlicerMorphoDepot and ComfyUI-Easy-Install all hit it (a Salt commenter had traced it to the filter). Cold review asked to keep failed fetches from listing every ref; done.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 5201,
+			"importance": {
+				"score": 3,
+				"reason": "Hides the real cause of fetch/pull/push failures in a library with ~140M monthly downloads; several downstream projects hit it."
+			},
+			"bug_short": "Failed fetch/pull/push errors dropped the lines explaining why.",
+			"found_short": "From downstream reports in Salt, SlicerMorph and ComfyUI.",
+			"tokens": {
+				"input": 264,
+				"cache_write": 329585,
+				"cache_read": 20810028,
+				"output": 92267,
+				"total": 21232144,
+				"estimate": false,
+				"scope": "Fix plus cold review."
+			}
+		},
+		{
+			"repo": "YishenTu/claudian",
+			"number": 2443,
+			"kind": "bug",
+			"title": "fix(codex): keep concatenated apply_patch arguments as their script",
+			"bug": "When a Codex code-mode script built its patch by joining strings, Claudian showed an apply_patch card holding only the first piece, a patch cut off mid-line, in both the live view and restored history.",
+			"found": "No confirmed open bug was free, so it hunted in the Codex tool-normalization code, then checked a sample of 698 real code-mode scripts: exactly 2 had this shape. Reviewed by a different model (deepseek) as the repo requires, and by a cold Claude review.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 16299,
+			"importance": {
+				"score": 2,
+				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
+			},
+			"bug_short": "Joined-string apply_patch calls showed a truncated patch card.",
+			"found_short": "Self-found in the Codex parser; confirmed in 2 of 698 real scripts.",
+			"tokens": {
+				"input": 136,
+				"cache_write": 388282,
+				"cache_read": 7741839,
+				"output": 32118,
+				"total": 8162375,
+				"estimate": false,
+				"scope": "Fix, cold review and the deepseek review (/bin/zsh.005)."
+			}
+		},
+		{
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10602,
+			"kind": "bug",
+			"title": "fix(flux2): reserve the residual of LoKR, LoHA and full LoRA sidecars",
+			"bug": "With a LoKR, LoHA or full LoRA on a GGUF FLUX.2 model, each patched layer dequantizes its weight a second time and builds a full-size update beside it, but FLUX.2's memory estimate reserved only one dequantized copy, so a generation could run out of GPU memory.",
+			"found": "Picked issue #9966 from the work board; traced the allocations through the GGUF sidecar forward and measured them on CPU, then reused the maintainers' existing residual helper. Three independent cold reviews, as InvokeAI's AGENTS.md requires for memory changes.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 29365,
+			"importance": {
+				"score": 3,
+				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
+			},
+			"bug_short": "FLUX.2 GGUF under-reserved GPU memory for LoKR, LoHA and full LoRAs.",
+			"found_short": "Picked from the board; measured on CPU; three independent reviews.",
+			"tokens": {
+				"input": 736,
+				"cache_write": 1782831,
+				"cache_read": 60498059,
+				"output": 320004,
+				"total": 62601630,
+				"estimate": false,
+				"scope": "Fix plus three rounds of independent review (two stopped early for Mac load)."
+			}
+		},
+		{
+			"repo": "lirantal/npq",
+			"number": 470,
+			"kind": "fix",
+			"title": "fix(npq-hero): forward all arguments to the package manager unchanged 🤖🤖🤖",
+			"bug": "With the alias the README recommends (alias npm=npq-hero), npq-hero stripped --dry-run before calling npm, so 'npm publish --dry-run' published for real and 'npm install x --dry-run' really installed.",
+			"found": "Read the CLI's argument handling looking for flags that change meaning between npq and npq-hero; confirmed with a fake package manager that prints its arguments.",
+			"bug_short": "With the recommended npm alias, 'npm publish --dry-run' actually published.",
+			"found_short": "Read the argument handling; confirmed with a fake package manager.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 1797,
+			"importance": {
+				"score": 4,
+				"reason": "A dry run that really publishes can push an unfinished package to npm; it hits anyone using the documented alias."
+			},
+			"tokens": {
+				"input": 102,
+				"cache_write": 150528,
+				"cache_read": 4982332,
+				"output": 30966,
+				"total": 5163928,
+				"estimate": false,
+				"scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
+			}
+		},
+		{
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 3007,
+			"kind": "fix",
+			"title": "fix(manager): reflect data limit warnings in the Electron app",
+			"bug": "The Outline Manager's data-limit warning never showed in the desktop app: the usage meter and bandwidth row used a Lit pattern that the app's pinned Lit 1.x silently ignores.",
+			"found": "Picked from the OSS Bot work board (issue #2400); reproduced with headless browser tests built through the app's own webpack config.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 9300,
+			"importance": {
+				"score": 3,
+				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
+			},
+			"tokens": {
+				"input": 147,
+				"cache_write": 169194,
+				"cache_read": 7337351,
+				"output": 44502,
+				"total": 7551194,
+				"estimate": false,
+				"scope": "The fixing agent and the cold-review agent. Main-session work is counted under coordination."
+			},
+			"bug_short": "The VPN manager's data-limit warning never appeared in the desktop app.",
+			"found_short": "Picked from the work board; reproduced with headless browser tests."
+		},
+		{
+			"repo": "mistralai/mistral-common",
+			"number": 575,
+			"kind": "fix",
+			"title": "Reject out-of-range token IDs in SentencePieceTokenizer.decode",
+			"bug": "Decoding an out-of-range token ID with the SentencePiece tokenizer leaked a raw IndexError or TypeError instead of the ValueError the Tekken tokenizer raises, so the detokenize endpoint answered 500 instead of 400.",
+			"found": "Fuzzed the tokenizers against Hugging Face's, checked round trips, tool-call and chat-template output across versions; all matched, and comparing the two tokenizers on bad input found this gap.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 976,
+			"importance": {
+				"score": 2,
+				"reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
+			},
+			"tokens": {
+				"input": 520,
+				"cache_write": 1042916,
+				"cache_read": 39639931,
+				"output": 179319,
+				"total": 40862686,
+				"scope": "The agent and its three sub-agents that fuzzed, fixed and tested it. Main-session review, re-runs and opening the issue and PR are counted under coordination.",
+				"estimate": false
+			},
+			"bug_short": "Bad token IDs crashed the old tokenizer's decoder, so the API returned 500.",
+			"found_short": "Fuzzed against Hugging Face's tokenizer; compared error handling on bad input."
+		},
+		{
+			"repo": "libgit2/pygit2",
+			"number": 1523,
+			"kind": "fix",
+			"title": "Fix use-after-free of the ref name in Repository.notes()",
+			"bug": "Repository.notes(ref) kept a pointer into the ref string after it was freed, so reading a note's message later used freed memory.",
+			"found": "Differential tests against the git CLI came back clean, so the agent reviewed the C extension for borrowed pointers that outlive their call.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 1736,
+			"importance": {
+				"score": 4,
+				"reason": "A use-after-free in ordinary use: iterating notes under a ref name built at runtime fails with a bogus error or can read another ref."
+			},
+			"tokens": {
+				"input": 182,
+				"cache_write": 223437,
+				"cache_read": 11724416,
+				"output": 62073,
+				"total": 12010108,
+				"scope": "The agents that found, fixed and tested it (including one attempt cut off by a network error). Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			},
+			"bug_short": "Reading git notes for a custom ref used memory that was already freed.",
+			"found_short": "Tests against the git CLI were clean, so it reviewed the C code."
+		},
+		{
+			"repo": "go-gitea/gitea",
+			"number": 40900,
+			"kind": "fix",
+			"title": "fix(httplib): serve suffix byte ranges instead of answering 416",
+			"bug": "Asking for the last N bytes of a file (Range: bytes=-N) got an error instead of the bytes, breaking tools that read a file from its end.",
+			"found": "Checked Gitea's download code against the HTTP spec (RFC 9110), then tested on a local Gitea.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "approved",
+			"merged_by": null,
+			"merged_at": null,
+			"stars": 59666,
+			"importance": {
+				"score": 3,
+				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
+			},
+			"tokens": {
+				"input": 92,
+				"cache_write": 133951,
+				"cache_read": 4001643,
+				"output": 33007,
+				"total": 4168693,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			},
+			"reviewers": [
+				"lunny",
+				"copilot-pull-request-reviewer"
+			],
+			"hours_to_merge": null,
+			"bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
+			"found_short": "Checked the download code against the HTTP spec, then tested a local Gitea."
+		},
+		{
+			"repo": "tracel-ai/burn",
+			"number": 6895,
+			"kind": "fix",
+			"title": "fix(autodiff): avoid NaN powf gradients at a zero base",
+			"bug": "Raising a tensor to a power gave NaN or -inf gradients whenever the base was exactly 0.",
+			"found": "Compared Burn's gradients with PyTorch's on about 150 ops.",
+			"opened": "2026-12-15",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 16468,
+			"importance": {
+				"score": 4,
+				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
+			},
+			"tokens": {
+				"input": 200,
+				"cache_write": 297514,
+				"cache_read": 19100740,
+				"output": 95231,
+				"total": 19493685,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			},
+			"bug_short": "Gradients of x to a power came out NaN when x was exactly 0.",
+			"found_short": "Compared its gradients with PyTorch's on about 150 operations."
+		},
+		{
+			"repo": "apache/kvrocks",
+			"number": 3880,
+			"kind": "fix",
+			"title": "fix(string): return empty string instead of nil from GETRANGE and SUBSTR",
+			"bug": "GETRANGE and SUBSTR replied nil where Redis replies an empty string.",
+			"found": "Compared kvrocks command by command with Redis's source.",
+			"opened": "2026-12-15",
+			"status": "merged",
+			"review": "approved",
+			"merged_by": "git-hulk",
+			"merged_at": "2026-12-16",
+			"reviewers": [
+				"git-hulk"
+			],
+			"hours_to_merge": 7,
+			"stars": 4531,
+			"importance": {
+				"score": 3,
+				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
+			},
+			"tokens": {
+				"input": 126,
+				"cache_write": 269001,
+				"cache_read": 6660250,
+				"output": 32312,
+				"total": 6961689,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			},
+			"bug_short": "GETRANGE replied nil where Redis replies an empty string.",
+			"found_short": "Compared each command with Redis's own source."
+		},
+		{
+			"repo": "libgit2/pygit2",
+			"number": 1522,
+			"kind": "fix",
+			"title": "Fix crashes and a leak in the references iterator",
+			"bug": "Iterating references could crash Python, read garbage arguments, and leak every skipped branch or tag.",
+			"found": "Open issue #1504, plus two more bugs found reading the same C code.",
+			"opened": "2026-12-15",
+			"status": "merged",
+			"review": "none",
+			"merged_by": "jdavid",
+			"merged_at": "2026-12-16",
+			"reviewers": [],
+			"hours_to_merge": 13,
+			"stars": 1736,
+			"importance": {
+				"score": 4,
+				"reason": "Listing branches or tags with a filter leaked memory in normal use (47 MB over 300 calls in a big repo); two low-level calls could crash Python."
+			},
+			"tokens": {
+				"input": 70,
+				"cache_write": 106366,
+				"cache_read": 3685990,
+				"output": 25062,
+				"total": 3817488,
+				"scope": "The agents that found, fixed and tested it. Main-session review, re-runs and opening the PR are counted under coordination.",
+				"estimate": false
+			},
+			"bug_short": "Looping over git references could crash Python and leak memory.",
+			"found_short": "An open issue, plus two more bugs in the same C code."
+		},
+		{
+			"repo": "melissawm/open-source-ai-contribution-policies",
+			"number": 99,
+			"kind": "contribution",
+			"title": "Add Graphite, iD, llama.cpp, Mathlib, MLX, MCP, Penpot, Typst and uutils; update Bevy",
+			"bug": "Adds nine projects' AI contribution policies to the shared list, and corrects Bevy's.",
+			"found": "Read each project's policy pages by hand while scoring repos for /oss.",
+			"opened": "2026-12-15",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 336,
+			"importance": {
+				"score": null,
+				"reason": "Not a bug fix."
+			},
+			"tokens": {
+				"total": null,
+				"scope": "Done in the main session while building the queue; not tracked separately (counted under coordination).",
+				"estimate": true
+			},
+			"bug_short": "Adds nine projects' AI contribution policies and corrects Bevy's.",
+			"found_short": "Read each project's policy pages by hand while scoring repos."
+		}
+	],
+	"status_refreshed": "2026-12-16T17:40:48.571Z"
 }
