@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "pypa/pipenv",
+			"number": 6920,
+			"kind": "bug",
+			"title": "fix: keep micro-version Requires-Python bounds exact in markers",
+			"bug": "Pipfile.lock markers built from a package's Requires-Python mishandled bounds naming a micro version: the pip resolver rounded >3.8.1 to python_version >= 3.9 (skipping 3.8.2+), and the pure-python resolver wrote >=3.8.1 as python_version >= '3.8.1', false on every 3.8.x (flake8 6.1 and langchain 0.1 declare >=3.8.1).",
+			"found": "Read the marker code after checking every open bug issue already had a PR; the cold review found the worse pure-python case, which was fixed too.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 25016,
+			"importance": {
+				"score": 3,
+				"reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
+			},
+			"bug_short": "Lockfile markers mishandled Requires-Python like >=3.8.1.",
+			"found_short": "Code reading; the cold review found the second resolver's case.",
+			"tokens": {
+				"input": 136,
+				"cache_write": 178481,
+				"cache_read": 7134136,
+				"output": 37743,
+				"total": 7350496,
+				"estimate": false,
+				"scope": "Fix plus cold review."
+			}
+		},
+		{
 			"repo": "gitpython-developers/GitPython",
 			"number": 2386,
 			"kind": "bug",
