@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "YishenTu/claudian",
+			"number": 2443,
+			"kind": "bug",
+			"title": "fix(codex): keep concatenated apply_patch arguments as their script",
+			"bug": "When a Codex code-mode script built its patch by joining strings, Claudian showed an apply_patch card holding only the first piece, a patch cut off mid-line, in both the live view and restored history.",
+			"found": "No confirmed open bug was free, so it hunted in the Codex tool-normalization code, then checked a sample of 698 real code-mode scripts: exactly 2 had this shape. Reviewed by a different model (deepseek) as the repo requires, and by a cold Claude review.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 16299,
+			"importance": {
+				"score": 2,
+				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
+			},
+			"bug_short": "Joined-string apply_patch calls showed a truncated patch card.",
+			"found_short": "Self-found in the Codex parser; confirmed in 2 of 698 real scripts.",
+			"tokens": {
+				"input": 136,
+				"cache_write": 388282,
+				"cache_read": 7741839,
+				"output": 32118,
+				"total": 8162375,
+				"estimate": false,
+				"scope": "Fix, cold review and the deepseek review (/bin/zsh.005)."
+			}
+		},
+		{
 			"repo": "invoke-ai/InvokeAI",
 			"number": 10602,
 			"kind": "bug",
