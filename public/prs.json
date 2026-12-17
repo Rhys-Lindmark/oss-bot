@@ -5,16 +5,19 @@
 			"repo": "GitoxideLabs/gitoxide",
 			"number": 3361,
 			"kind": "bug",
-			"title": "fix(gix): resolve relative core.excludesFile and core.attributesFile against the worktree root",
+			"title": "fix(gix): resolve relative `core.excludesFile` and `core.attributesFile` against the worktree root",
 			"bug": "gix read a relative core.excludesFile or core.attributesFile from the directory the repo was opened in; Git reads it from the worktree root. Opened from a subfolder, the patterns were silently lost and files Git ignores showed as untracked.",
 			"found": "Searched downstream gix users' trackers: a starship user saw untracked files git status didn't show, with a repo-local core.excludesFile. Cold review checked Git's rule in subdirs, linked worktrees, GIT_WORK_TREE, core.worktree and bare repos.",
 			"opened": "2026-12-16",
-			"status": "open",
-			"review": "none",
-			"merged_by": null,
-			"merged_at": null,
-			"reviewers": [],
-			"hours_to_merge": null,
+			"status": "merged",
+			"review": "commented",
+			"merged_by": "Byron",
+			"merged_at": "2026-12-17",
+			"reviewers": [
+				"chatgpt-codex-connector[bot]",
+				"Rhys-Lindmark"
+			],
+			"hours_to_merge": 2,
 			"stars": 12253,
 			"importance": {
 				"score": 3,
@@ -41,12 +44,14 @@
 			"found": "Read the marker code after checking every open bug issue already had a PR; the cold review found the worse pure-python case, which was fixed too.",
 			"opened": "2026-12-16",
 			"status": "open",
-			"review": "none",
+			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"reviewers": [],
+			"reviewers": [
+				"matteius"
+			],
 			"hours_to_merge": null,
-			"stars": 25016,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
@@ -71,13 +76,16 @@
 			"bug": "When fetch, pull or push failed, GitPython's exception kept only Git's error:/fatal: lines, dropping the lines that explain the failure (ssh and remote-helper messages, rejected refs, the files blocking a pull), sometimes leaving the error message empty.",
 			"found": "Searched downstream trackers for GitPython tracebacks: Salt's gitfs, SlicerMorphoDepot and ComfyUI-Easy-Install all hit it (a Salt commenter had traced it to the filter). Cold review asked to keep failed fetches from listing every ref; done.",
 			"opened": "2026-12-16",
-			"status": "open",
-			"review": "none",
-			"merged_by": null,
-			"merged_at": null,
-			"reviewers": [],
-			"hours_to_merge": null,
-			"stars": 5201,
+			"status": "merged",
+			"review": "commented",
+			"merged_by": "Byron",
+			"merged_at": "2026-12-17",
+			"reviewers": [
+				"copilot-pull-request-reviewer[bot]",
+				"Byron"
+			],
+			"hours_to_merge": 3,
+			"stars": 5202,
 			"importance": {
 				"score": 3,
 				"reason": "Hides the real cause of fetch/pull/push failures in a library with ~140M monthly downloads; several downstream projects hit it."
@@ -108,7 +116,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16299,
+			"stars": 16305,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -139,7 +147,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 29365,
+			"stars": 29369,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -167,10 +175,12 @@
 			"found_short": "Read the argument handling; confirmed with a fake package manager.",
 			"opened": "2026-12-16",
 			"status": "open",
-			"review": "none",
+			"review": "commented",
 			"merged_by": null,
 			"merged_at": null,
-			"reviewers": [],
+			"reviewers": [
+				"cubic-dev-ai[bot]"
+			],
 			"hours_to_merge": null,
 			"stars": 1797,
 			"importance": {
@@ -201,7 +211,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 9300,
+			"stars": 9308,
 			"importance": {
 				"score": 3,
 				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
@@ -292,7 +302,7 @@
 			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"stars": 59666,
+			"stars": 59674,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -308,7 +318,7 @@
 			},
 			"reviewers": [
 				"lunny",
-				"copilot-pull-request-reviewer"
+				"copilot-pull-request-reviewer[bot]"
 			],
 			"hours_to_merge": null,
 			"bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
@@ -328,7 +338,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16468,
+			"stars": 16472,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -361,7 +371,7 @@
 				"git-hulk"
 			],
 			"hours_to_merge": 7,
-			"stars": 4531,
+			"stars": 4532,
 			"importance": {
 				"score": 3,
 				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
@@ -437,5 +447,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-16T17:40:48.571Z"
+	"status_refreshed": "2026-12-17T06:33:08.323Z"
 }
