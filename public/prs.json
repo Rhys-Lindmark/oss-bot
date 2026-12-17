@@ -18,7 +18,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12253,
+			"stars": 12255,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -269,12 +269,12 @@
 			"bug": "Repository.notes(ref) kept a pointer into the ref string after it was freed, so reading a note's message later used freed memory.",
 			"found": "Differential tests against the git CLI came back clean, so the agent reviewed the C extension for borrowed pointers that outlive their call.",
 			"opened": "2026-12-16",
-			"status": "open",
+			"status": "merged",
 			"review": "none",
-			"merged_by": null,
-			"merged_at": null,
+			"merged_by": "jdavid",
+			"merged_at": "2026-12-17",
 			"reviewers": [],
-			"hours_to_merge": null,
+			"hours_to_merge": 19,
 			"stars": 1736,
 			"importance": {
 				"score": 4,
@@ -304,7 +304,7 @@
 			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"stars": 59683,
+			"stars": 59686,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -449,5 +449,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-17T13:44:16.506Z"
+	"status_refreshed": "2026-12-17T16:22:48.609Z"
 }
