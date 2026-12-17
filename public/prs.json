@@ -10,10 +10,12 @@
 			"found": "Read the time parser while scouting; claimed #2267 per the repo's assign-first rule and opened once the maintainer assigned it. Cold review: ship.",
 			"opened": "2026-12-17",
 			"status": "open",
-			"review": "none",
+			"review": "commented",
 			"merged_by": null,
 			"merged_at": null,
-			"reviewers": [],
+			"reviewers": [
+				"greptile-apps[bot]"
+			],
 			"hours_to_merge": null,
 			"stars": 2216,
 			"importance": {
@@ -41,12 +43,14 @@
 			"found": "A maintainer-filed 'Contributor Candidate' issue (#6909). Cold review found three ways the output could differ from today's; two fixed, one documented as an existing resolver gap.",
 			"opened": "2026-12-17",
 			"status": "open",
-			"review": "none",
+			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"reviewers": [],
+			"reviewers": [
+				"matteius"
+			],
 			"hours_to_merge": null,
-			"stars": 25017,
+			"stars": 25018,
 			"importance": {
 				"score": 3,
 				"reason": "About 150 sequential requests per lock for a mid-size project; pylock.toml can't be written offline. Maintainer-requested."
@@ -113,7 +117,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 4,
-			"stars": 25017,
+			"stars": 25018,
 			"importance": {
 				"score": 3,
 				"reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
@@ -178,7 +182,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16318,
+			"stars": 16320,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -366,7 +370,7 @@
 			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"stars": 59686,
+			"stars": 59688,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -402,7 +406,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16477,
+			"stars": 16479,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -511,5 +515,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-17T16:22:48.609Z"
+	"status_refreshed": "2026-12-17T18:48:59.625Z"
 }
