@@ -15,7 +15,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 25017,
+			"stars": 25018,
 			"importance": {
 				"score": 3,
 				"reason": "A step in pipenv's 2027 plan to move to the PEP 751 standard lock file; removes the two-lock-file drift for every project that opts in."
@@ -116,7 +116,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12255,
+			"stars": 12259,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -214,7 +214,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16322,
+			"stars": 16323,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -247,7 +247,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29372,
+			"stars": 29373,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -402,7 +402,7 @@
 			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"stars": 59689,
+			"stars": 59690,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -548,5 +548,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-17T21:16:41.784Z"
+	"status_refreshed": "2026-12-17T23:51:40.692Z"
 }
