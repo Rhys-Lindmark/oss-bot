@@ -1,15 +1,15 @@
 {
-	"refreshed": "2026-12-16T23:28:50.750Z",
+	"refreshed": "2026-12-17T00:35:32.250Z",
 	"queue_generated": "2026-12-16T23:28:12.655Z",
 	"tasks_in_queue": 61,
 	"ready_tasks": 3,
 	"repos_covered": 1,
 	"est_hours_open": 8,
 	"claimed": 0,
-	"prs_opened": 8,
+	"prs_opened": 9,
 	"prs_merged": 2,
-	"tokens_per_pr": 57408012,
-	"usd_per_pr_api_equivalent": 25,
+	"tokens_per_pr": 59321301,
+	"usd_per_pr_api_equivalent": 26,
 	"by_platform": {
 		"Linux": 2,
 		"any": 1

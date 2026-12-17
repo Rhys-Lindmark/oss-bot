@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10602,
+			"kind": "bug",
+			"title": "fix(flux2): reserve the residual of LoKR, LoHA and full LoRA sidecars",
+			"bug": "With a LoKR, LoHA or full LoRA on a GGUF FLUX.2 model, each patched layer dequantizes its weight a second time and builds a full-size update beside it, but FLUX.2's memory estimate reserved only one dequantized copy, so a generation could run out of GPU memory.",
+			"found": "Picked issue #9966 from the work board; traced the allocations through the GGUF sidecar forward and measured them on CPU, then reused the maintainers' existing residual helper. Three independent cold reviews, as InvokeAI's AGENTS.md requires for memory changes.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 29365,
+			"importance": {
+				"score": 3,
+				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
+			},
+			"bug_short": "FLUX.2 GGUF under-reserved GPU memory for LoKR, LoHA and full LoRAs.",
+			"found_short": "Picked from the board; measured on CPU; three independent reviews.",
+			"tokens": {
+				"input": 736,
+				"cache_write": 1782831,
+				"cache_read": 60498059,
+				"output": 320004,
+				"total": 62601630,
+				"estimate": false,
+				"scope": "Fix plus three rounds of independent review (two stopped early for Mac load)."
+			}
+		},
+		{
 			"repo": "lirantal/npq",
 			"number": 470,
 			"kind": "fix",
