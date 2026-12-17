@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2268,
+			"kind": "bug",
+			"title": "fix(time-parser): extract \"last N weeks\" in recall queries",
+			"bug": "recall_memory had no extraction pattern for \"last N days/weeks/months/years\", so another time word in the query set the window: \"recent notes from the last 2 weeks\" searched 7 days, and \"summer ... in the last 2 weeks\" searched last summer.",
+			"found": "Read the time parser while scouting; claimed #2267 per the repo's assign-first rule and opened once the maintainer assigned it. Cold review: ship.",
+			"opened": "2026-12-17",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 2216,
+			"importance": {
+				"score": 2,
+				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
+			},
+			"bug_short": "\"last N weeks\" in a recall query was ignored.",
+			"found_short": "Claimed issue #2267; opened after assignment.",
+			"tokens": {
+				"input": 10,
+				"cache_write": 79131,
+				"cache_read": 285429,
+				"output": 3144,
+				"total": 367714,
+				"estimate": false,
+				"scope": "Cold review only; the fix was written in the main session on 2026-12-16 (counted under coordination)."
+			}
+		},
+		{
 			"repo": "pypa/pipenv",
 			"number": 6922,
 			"kind": "feature",
