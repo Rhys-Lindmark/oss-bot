@@ -43,14 +43,14 @@
 			"bug": "Pipfile.lock markers built from a package's Requires-Python mishandled bounds naming a micro version: the pip resolver rounded >3.8.1 to python_version >= 3.9 (skipping 3.8.2+), and the pure-python resolver wrote >=3.8.1 as python_version >= '3.8.1', false on every 3.8.x (flake8 6.1 and langchain 0.1 declare >=3.8.1).",
 			"found": "Read the marker code after checking every open bug issue already had a PR; the cold review found the worse pure-python case, which was fixed too.",
 			"opened": "2026-12-16",
-			"status": "open",
+			"status": "merged",
 			"review": "approved",
-			"merged_by": null,
-			"merged_at": null,
+			"merged_by": "matteius",
+			"merged_at": "2026-12-17",
 			"reviewers": [
 				"matteius"
 			],
-			"hours_to_merge": null,
+			"hours_to_merge": 4,
 			"stars": 25017,
 			"importance": {
 				"score": 3,
@@ -110,13 +110,13 @@
 			"bug": "When a Codex code-mode script built its patch by joining strings, Claudian showed an apply_patch card holding only the first piece, a patch cut off mid-line, in both the live view and restored history.",
 			"found": "No confirmed open bug was free, so it hunted in the Codex tool-normalization code, then checked a sample of 698 real code-mode scripts: exactly 2 had this shape. Reviewed by a different model (deepseek) as the repo requires, and by a cold Claude review.",
 			"opened": "2026-12-16",
-			"status": "open",
+			"status": "merged",
 			"review": "none",
-			"merged_by": null,
-			"merged_at": null,
+			"merged_by": "YishenTu",
+			"merged_at": "2026-12-17",
 			"reviewers": [],
-			"hours_to_merge": null,
-			"stars": 16305,
+			"hours_to_merge": 10,
+			"stars": 16318,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -142,12 +142,14 @@
 			"found": "Picked issue #9966 from the work board; traced the allocations through the GGUF sidecar forward and measured them on CPU, then reused the maintainers' existing residual helper. Three independent cold reviews, as InvokeAI's AGENTS.md requires for memory changes.",
 			"opened": "2026-12-16",
 			"status": "open",
-			"review": "none",
+			"review": "changes requested",
 			"merged_by": null,
 			"merged_at": null,
-			"reviewers": [],
+			"reviewers": [
+				"JPPhoto"
+			],
 			"hours_to_merge": null,
-			"stars": 29369,
+			"stars": 29372,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -302,7 +304,7 @@
 			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"stars": 59674,
+			"stars": 59683,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -338,7 +340,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16472,
+			"stars": 16477,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -447,5 +449,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-17T06:33:08.323Z"
+	"status_refreshed": "2026-12-17T13:44:16.506Z"
 }
