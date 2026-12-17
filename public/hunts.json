@@ -225,6 +225,20 @@
 				"total": 7918644,
 				"estimate": false
 			}
+		},
+		{
+			"repo": "zauberzeug/nicegui",
+			"date": "2026-12-16",
+			"result": "no-bug",
+			"note": "All 7 open issues already had PRs (maintainers triage within hours); ~50 downstream issues mentioning nicegui were app bugs or native-mode only; core helpers read clean.",
+			"tokens": {
+				"input": 40,
+				"cache_write": 84762,
+				"cache_read": 1836908,
+				"output": 8341,
+				"total": 1930051,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {
