@@ -653,7 +653,7 @@ function aiOssHtml(c, prs) {
 	const x = aiOssText(c, prs);
 	const [early, recent] = o.periods;
 	return `<h2 id="ai-oss">AI and open source right now</h2>
-<p>Why the bot is careful about where it sends PRs. Every share here counts <strong>PRs with an AI-tool marker</strong>: a footer, branch name or GitHub app that a coding tool leaves on the PR. It is a lower bound on AI use, since many tools and people leave no marker. Data as of ${esc(c.as_of)}.</p>
+<p>Why the bot is careful about where it sends PRs. Every share here counts <strong>PRs with an AI-tool marker</strong>: a footer, branch name or GitHub app that a coding tool leaves on the PR. It misses AI work that leaves no marker, and a share of hits (most for Codex) can't be corroborated, so it is not a strict lower bound. Data as of ${esc(c.as_of)}.</p>
 
 <h3>${esc(x.a.h)}</h3>
 <figure class="viz">
@@ -688,7 +688,7 @@ function aiOssMarkdown(c, prs) {
 	const plain = (h) => h.replace(/<a href="([^"]+)">([^<]+)<\/a>/g, '$2 ($1)').replace(/<\/?code>/g, '`').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 	return `## AI and open source right now
 
-Every share counts PRs with an AI-tool marker (a footer, branch name or GitHub app a coding tool leaves on the PR): a lower bound on AI use. Data as of ${c.as_of}; numbers: https://ai.rhyslindmark.com/oss-bot/ai-oss-charts.json.
+Every share counts PRs with an AI-tool marker (a footer, branch name or GitHub app a coding tool leaves on the PR). It misses AI work that leaves no marker, and a share of hits (most for Codex) can't be corroborated, so it is not a strict lower bound. Data as of ${c.as_of}; numbers: https://ai.rhyslindmark.com/oss-bot/ai-oss-charts.json.
 
 ### ${x.a.h}
 
