@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "pypa/pipenv",
+			"number": 6925,
+			"kind": "feature",
+			"title": "feat: add lock_format to make pylock.toml the only lock file",
+			"bug": "A pipenv project could not use pylock.toml as its only lock file: pipenv lock always wrote Pipfile.lock, so users committed two lock files that drift apart. Adds [pipenv] lock_format (pipfile / both / pylock); with pylock, Pipfile.lock is never written and install, sync, update, upgrade, uninstall, verify, requirements, check, scan and audit read pylock.toml.",
+			"found": "Maintainer-filed Contributor Candidate #6910, held until #6922 (which it builds on) merged. Cold review found check/scan/audit skipping pylock-only projects; fixed before opening.",
+			"opened": "2026-12-17",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 25017,
+			"importance": {
+				"score": 3,
+				"reason": "A step in pipenv's 2027 plan to move to the PEP 751 standard lock file; removes the two-lock-file drift for every project that opts in."
+			},
+			"bug_short": "pylock.toml couldn't be a project's only lock file.",
+			"found_short": "Maintainer-filed issue #6910, follow-on to #6922.",
+			"tokens": {
+				"input": 18,
+				"cache_write": 104519,
+				"cache_read": 723170,
+				"output": 7094,
+				"total": 834801,
+				"estimate": false,
+				"scope": "Cold review only; the change was written in the main session (counted under coordination)."
+			}
+		},
+		{
 			"repo": "doobidoo/mcp-memory-service",
 			"number": 2268,
 			"kind": "bug",
