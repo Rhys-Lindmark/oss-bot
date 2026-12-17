@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "GitoxideLabs/gitoxide",
+			"number": 3361,
+			"kind": "bug",
+			"title": "fix(gix): resolve relative core.excludesFile and core.attributesFile against the worktree root",
+			"bug": "gix read a relative core.excludesFile or core.attributesFile from the directory the repo was opened in; Git reads it from the worktree root. Opened from a subfolder, the patterns were silently lost and files Git ignores showed as untracked.",
+			"found": "Searched downstream gix users' trackers: a starship user saw untracked files git status didn't show, with a repo-local core.excludesFile. Cold review checked Git's rule in subdirs, linked worktrees, GIT_WORK_TREE, core.worktree and bare repos.",
+			"opened": "2026-12-17",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 12253,
+			"importance": {
+				"score": 3,
+				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
+			},
+			"bug_short": "Relative excludesFile/attributesFile read from the wrong folder.",
+			"found_short": "From a starship user's report; checked against real git.",
+			"tokens": {
+				"input": 223,
+				"cache_write": 446671,
+				"cache_read": 13991682,
+				"output": 63735,
+				"total": 14502311,
+				"estimate": false,
+				"scope": "Fix plus cold review."
+			}
+		},
+		{
 			"repo": "pypa/pipenv",
 			"number": 6920,
 			"kind": "bug",
