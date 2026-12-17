@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "pypa/pipenv",
+			"number": 6922,
+			"kind": "feature",
+			"title": "feat: build pylock.toml from the pure-python resolver's files",
+			"bug": "With use_pylock = true, pipenv lock fetched every locked package's Simple API page again after resolving, one at a time, to write pylock.toml, though the pure-python resolver had just seen those files.",
+			"found": "A maintainer-filed 'Contributor Candidate' issue (#6909). Cold review found three ways the output could differ from today's; two fixed, one documented as an existing resolver gap.",
+			"opened": "2026-12-17",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 25017,
+			"importance": {
+				"score": 3,
+				"reason": "About 150 sequential requests per lock for a mid-size project; pylock.toml can't be written offline. Maintainer-requested."
+			},
+			"bug_short": "pylock.toml re-fetched every package page after resolving.",
+			"found_short": "Maintainer-requested issue #6909.",
+			"tokens": {
+				"input": 241,
+				"cache_write": 349313,
+				"cache_read": 18317297,
+				"output": 91407,
+				"total": 18758258,
+				"estimate": false,
+				"scope": "Implementation plus cold review; the main session's follow-up fixes are counted under coordination."
+			}
+		},
+		{
 			"repo": "GitoxideLabs/gitoxide",
 			"number": 3361,
 			"kind": "bug",
