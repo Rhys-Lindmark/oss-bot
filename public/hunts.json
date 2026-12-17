@@ -211,6 +211,20 @@
 				"total": 12025988,
 				"estimate": false
 			}
+		},
+		{
+			"name": "skfolio: differential and closed-form check of risk measures and optimizers",
+			"repo": "skfolio/skfolio",
+			"date": "2026-12-16",
+			"outcome": "No bug. Risk measures matched numpy textbook versions on 200 series; min-variance, max-Sharpe, risk parity and HRP matched closed forms; covariance estimators matched scikit-learn; the optimizer matched or beat brute force for every measure. The math is heavily worked over already.",
+			"tokens": {
+				"input": 102,
+				"cache_write": 342210,
+				"cache_read": 7540847,
+				"output": 35485,
+				"total": 7918644,
+				"estimate": false
+			}
 		}
 	],
 	"queue": {
