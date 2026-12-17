@@ -1,7 +1,7 @@
 {
-	"refreshed": "2026-12-17T17:55:06.637Z",
-	"queue_generated": "2026-12-16T23:28:12.655Z",
-	"tasks_in_queue": 61,
+	"refreshed": "2026-12-17T18:34:14.345Z",
+	"queue_generated": "2026-12-17T18:33:11.036Z",
+	"tasks_in_queue": 59,
 	"ready_tasks": 3,
 	"repos_covered": 1,
 	"est_hours_open": 8,
@@ -15,7 +15,7 @@
 		"any": 1
 	},
 	"dropped_by_triage": {
-		"needs a special machine": 18,
+		"needs a special machine": 17,
 		"not a bug (feature)": 13,
 		"waiting on a decision, the reporter or another PR": 12,
 		"belongs in another repo": 2,
@@ -23,7 +23,7 @@
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 49
+		"deepseek": 48
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -146,7 +146,7 @@
 			"title": "\"Quit\" does not close the app in Ubuntu when running the app for the first time",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1132",
 			"est_hours": 2.5,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~6.1 days",
 			"summary": "Quit menu item fails to exit app on first Ubuntu run before service install",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -163,7 +163,7 @@
 			"title": "[Bug]: Manager app image not showing on Linux",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
 			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~6.1 days",
 			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -180,7 +180,7 @@
 			"title": "connection jerks - add logs and fix?",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2611",
 			"est_hours": 2,
-			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.9 days",
+			"why": "Repro described · test suite · 95% of outside PRs merge in ~6.1 days",
 			"summary": "iOS/macOS Outline client toggles on/off after network disruption; logs provided.",
 			"triaged_by": "deepseek",
 			"platform": [],

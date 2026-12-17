@@ -1,45 +1,5 @@
 {
 	"tasks": {
-		"storytold/deckcraft#2978": {
-			"decision": "out",
-			"reason": "repro file behind an outside link",
-			"kind": "bug",
-			"repro": 2.17,
-			"p": {
-				"defect": 0.96,
-				"steps": 0.76,
-				"awaiting_info": 0.17,
-				"awaiting_decision": 0.16,
-				"blocked_by_other": 0.03,
-				"taken": 0.08,
-				"fixed": 0.15,
-				"external_file": 0.92,
-				"other_repo": 0.28,
-				"special_hardware": 0.08
-			},
-			"updated": "2026-12-14T04:05:15Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#2947": {
-			"decision": "out",
-			"reason": "no steps to reproduce",
-			"kind": "bug",
-			"repro": 1.04,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.09,
-				"awaiting_info": 0.03,
-				"awaiting_decision": 0.05,
-				"blocked_by_other": 0.02,
-				"taken": 0.98,
-				"fixed": 0.02,
-				"external_file": 0.06,
-				"other_repo": 0.08,
-				"special_hardware": 0.06
-			},
-			"updated": "2026-12-16T22:39:33Z",
-			"version": "tq-2"
-		},
 		"OutlineFoundation/outline-apps#2814": {
 			"decision": "out",
 			"reason": "needs a special machine",
@@ -100,26 +60,6 @@
 			"updated": "2026-12-10T06:34:58Z",
 			"version": "tq-2"
 		},
-		"storytold/gridcraft#5313": {
-			"decision": "look",
-			"reason": "unsettled: special_hardware",
-			"kind": "bug",
-			"repro": 2.83,
-			"p": {
-				"defect": 0.96,
-				"steps": 0.96,
-				"awaiting_info": 0.13,
-				"awaiting_decision": 0.08,
-				"blocked_by_other": 0.02,
-				"taken": 0.25,
-				"fixed": 0.2,
-				"external_file": 0.06,
-				"other_repo": 0.13,
-				"special_hardware": 0.65
-			},
-			"updated": "2026-12-10T15:33:51Z",
-			"version": "tq-2"
-		},
 		"YishenTu/claudian#2244": {
 			"decision": "out",
 			"reason": "waiting on more information",
@@ -138,26 +78,6 @@
 				"special_hardware": 0.07
 			},
 			"updated": "2026-11-19T01:02:51Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#2789": {
-			"decision": "out",
-			"reason": "someone is on it",
-			"kind": "bug",
-			"repro": 3,
-			"p": {
-				"defect": 0.98,
-				"steps": 0.99,
-				"awaiting_info": 0.03,
-				"awaiting_decision": 0.06,
-				"blocked_by_other": 0.04,
-				"taken": 0.98,
-				"fixed": 0.02,
-				"external_file": 0.05,
-				"other_repo": 0.07,
-				"special_hardware": 0.05
-			},
-			"updated": "2026-12-14T06:05:14Z",
 			"version": "tq-2"
 		},
 		"OutlineFoundation/outline-apps#2811": {
@@ -180,46 +100,6 @@
 			"updated": "2026-07-11T06:27:02Z",
 			"version": "tq-2"
 		},
-		"storytold/gridcraft#4446": {
-			"decision": "out",
-			"reason": "someone is on it",
-			"kind": "bug",
-			"repro": 2.95,
-			"p": {
-				"defect": 0.99,
-				"steps": 0.97,
-				"awaiting_info": 0.02,
-				"awaiting_decision": 0.05,
-				"blocked_by_other": 0.03,
-				"taken": 0.97,
-				"fixed": 0.02,
-				"external_file": 0.04,
-				"other_repo": 0.13,
-				"special_hardware": 0.17
-			},
-			"updated": "2026-12-07T20:42:11Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#2169": {
-			"decision": "look",
-			"reason": "unsettled: awaiting_decision",
-			"kind": "bug",
-			"repro": 2.95,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.97,
-				"awaiting_info": 0.04,
-				"awaiting_decision": 0.36,
-				"blocked_by_other": 0.02,
-				"taken": 0.03,
-				"fixed": 0.04,
-				"external_file": 0.1,
-				"other_repo": 0.12,
-				"special_hardware": 0.05
-			},
-			"updated": "2026-12-14T07:13:59Z",
-			"version": "tq-2"
-		},
 		"libgit2/pygit2#832": {
 			"decision": "look",
 			"reason": "unsettled: awaiting_info, awaiting_decision, other_repo",
@@ -238,26 +118,6 @@
 				"special_hardware": 0.04
 			},
 			"updated": "2021-10-23T12:29:21Z",
-			"version": "tq-2"
-		},
-		"storytold/gridcraft#5238": {
-			"decision": "out",
-			"reason": "needs a special machine",
-			"kind": "bug",
-			"repro": 2.93,
-			"p": {
-				"defect": 0.95,
-				"steps": 0.97,
-				"awaiting_info": 0.08,
-				"awaiting_decision": 0.07,
-				"blocked_by_other": 0.01,
-				"taken": 0.05,
-				"fixed": 0.06,
-				"external_file": 0.05,
-				"other_repo": 0.16,
-				"special_hardware": 0.91
-			},
-			"updated": "2026-12-08T04:13:51Z",
 			"version": "tq-2"
 		},
 		"YishenTu/claudian#2269": {
@@ -300,26 +160,6 @@
 			"updated": "2026-07-11T06:21:41Z",
 			"version": "tq-2"
 		},
-		"storytold/deckcraft#2929": {
-			"decision": "out",
-			"reason": "no steps to reproduce",
-			"kind": "bug",
-			"repro": 1.59,
-			"p": {
-				"defect": 0.93,
-				"steps": 0.22,
-				"awaiting_info": 0.03,
-				"awaiting_decision": 0.03,
-				"blocked_by_other": 0.04,
-				"taken": 0.35,
-				"fixed": 0.99,
-				"external_file": 0.03,
-				"other_repo": 0.07,
-				"special_hardware": 0.05
-			},
-			"updated": "2026-12-13T15:16:25Z",
-			"version": "tq-2"
-		},
 		"OutlineFoundation/outline-apps#2786": {
 			"decision": "out",
 			"reason": "no steps to reproduce",
@@ -360,26 +200,6 @@
 			"updated": "2026-11-29T20:55:29Z",
 			"version": "tq-2"
 		},
-		"storytold/deckcraft#2526": {
-			"decision": "ready",
-			"reason": null,
-			"kind": "bug",
-			"repro": 2.97,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.98,
-				"awaiting_info": 0.06,
-				"awaiting_decision": 0.19,
-				"blocked_by_other": 0.02,
-				"taken": 0.03,
-				"fixed": 0.02,
-				"external_file": 0.05,
-				"other_repo": 0.08,
-				"special_hardware": 0.07
-			},
-			"updated": "2026-12-10T14:13:20Z",
-			"version": "tq-2"
-		},
 		"YishenTu/claudian#1306": {
 			"decision": "out",
 			"reason": "waiting on more information",
@@ -418,26 +238,6 @@
 				"special_hardware": 0.06
 			},
 			"updated": "2026-09-08T10:00:18Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#1995": {
-			"decision": "out",
-			"reason": "waiting on another PR or issue",
-			"kind": "bug",
-			"repro": 2.32,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.91,
-				"awaiting_info": 0.16,
-				"awaiting_decision": 0.13,
-				"blocked_by_other": 0.86,
-				"taken": 0.1,
-				"fixed": 0.34,
-				"external_file": 0.06,
-				"other_repo": 0.12,
-				"special_hardware": 0.22
-			},
-			"updated": "2026-11-24T06:41:53Z",
 			"version": "tq-2"
 		},
 		"OutlineFoundation/outline-apps#2691": {
@@ -500,26 +300,6 @@
 			"updated": "2026-09-14T07:03:40Z",
 			"version": "tq-2"
 		},
-		"storytold/deckcraft#2125": {
-			"decision": "out",
-			"reason": "someone is on it",
-			"kind": "bug",
-			"repro": 2.93,
-			"p": {
-				"defect": 0.94,
-				"steps": 0.97,
-				"awaiting_info": 0.05,
-				"awaiting_decision": 0.2,
-				"blocked_by_other": 0.07,
-				"taken": 0.97,
-				"fixed": 0.04,
-				"external_file": 0.06,
-				"other_repo": 0.06,
-				"special_hardware": 0.06
-			},
-			"updated": "2026-12-02T07:20:29Z",
-			"version": "tq-2"
-		},
 		"invoke-ai/InvokeAI#10545": {
 			"decision": "look",
 			"reason": "unsettled: awaiting_info, awaiting_decision, taken",
@@ -580,26 +360,6 @@
 			"updated": "2025-12-18T23:50:39Z",
 			"version": "tq-2"
 		},
-		"storytold/deckcraft#1822": {
-			"decision": "out",
-			"reason": "waiting on more information",
-			"kind": "bug",
-			"repro": 2.76,
-			"p": {
-				"defect": 0.98,
-				"steps": 0.97,
-				"awaiting_info": 0.87,
-				"awaiting_decision": 0.52,
-				"blocked_by_other": 0.03,
-				"taken": 0.04,
-				"fixed": 0.04,
-				"external_file": 0.12,
-				"other_repo": 0.31,
-				"special_hardware": 0.1
-			},
-			"updated": "2026-12-01T05:27:43Z",
-			"version": "tq-2"
-		},
 		"invoke-ai/InvokeAI#5606": {
 			"decision": "out",
 			"reason": "not a defect (reads as feature)",
@@ -658,26 +418,6 @@
 				"special_hardware": 0.07
 			},
 			"updated": "2025-12-18T23:50:39Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#1652": {
-			"decision": "out",
-			"reason": "no steps to reproduce",
-			"kind": "bug",
-			"repro": 1.14,
-			"p": {
-				"defect": 0.98,
-				"steps": 0.13,
-				"awaiting_info": 0.04,
-				"awaiting_decision": 0.16,
-				"blocked_by_other": 0.03,
-				"taken": 0.02,
-				"fixed": 0.05,
-				"external_file": 0.1,
-				"other_repo": 0.45,
-				"special_hardware": 0.09
-			},
-			"updated": "2026-11-30T12:27:27Z",
 			"version": "tq-2"
 		},
 		"YishenTu/claudian#1229": {
@@ -800,46 +540,6 @@
 			"updated": "2026-12-01T03:11:44Z",
 			"version": "tq-2"
 		},
-		"invoke-ai/InvokeAI#9966": {
-			"decision": "look",
-			"reason": "unsettled: steps, special_hardware",
-			"kind": "bug",
-			"repro": 2.11,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.43,
-				"awaiting_info": 0.23,
-				"awaiting_decision": 0.21,
-				"blocked_by_other": 0.09,
-				"taken": 0.05,
-				"fixed": 0.04,
-				"external_file": 0.05,
-				"other_repo": 0.05,
-				"special_hardware": 0.54
-			},
-			"updated": "2026-11-27T04:09:17Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#2934": {
-			"decision": "out",
-			"reason": "no steps to reproduce",
-			"kind": "umbrella",
-			"repro": 1.31,
-			"p": {
-				"defect": 0.85,
-				"steps": 0.14,
-				"awaiting_info": 0.18,
-				"awaiting_decision": 0.22,
-				"blocked_by_other": 0.02,
-				"taken": 0.23,
-				"fixed": 0.21,
-				"external_file": 0.08,
-				"other_repo": 0.19,
-				"special_hardware": 0.22
-			},
-			"updated": "2026-12-14T04:05:00Z",
-			"version": "tq-2"
-		},
 		"OutlineFoundation/outline-apps#2260": {
 			"decision": "out",
 			"reason": "no steps to reproduce",
@@ -858,26 +558,6 @@
 				"special_hardware": 0.07
 			},
 			"updated": "2025-12-18T23:50:39Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#2936": {
-			"decision": "ready",
-			"reason": null,
-			"kind": "bug",
-			"repro": 3,
-			"p": {
-				"defect": 0.98,
-				"steps": 0.99,
-				"awaiting_info": 0.09,
-				"awaiting_decision": 0.05,
-				"blocked_by_other": 0.02,
-				"taken": 0.24,
-				"fixed": 0.16,
-				"external_file": 0.05,
-				"other_repo": 0.16,
-				"special_hardware": 0.08
-			},
-			"updated": "2026-12-14T04:05:01Z",
 			"version": "tq-2"
 		},
 		"OutlineFoundation/outline-apps#2670": {
@@ -960,26 +640,6 @@
 			"updated": "2025-12-18T23:50:39Z",
 			"version": "tq-2"
 		},
-		"storytold/deckcraft#2752": {
-			"decision": "look",
-			"reason": "unsettled: steps",
-			"kind": "bug",
-			"repro": 1.88,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.38,
-				"awaiting_info": 0.06,
-				"awaiting_decision": 0.18,
-				"blocked_by_other": 0.01,
-				"taken": 0.03,
-				"fixed": 0.02,
-				"external_file": 0.07,
-				"other_repo": 0.13,
-				"special_hardware": 0.07
-			},
-			"updated": "2026-12-07T00:12:44Z",
-			"version": "tq-2"
-		},
 		"YishenTu/claudian#2301": {
 			"decision": "out",
 			"reason": "no steps to reproduce",
@@ -998,26 +658,6 @@
 				"special_hardware": 0.05
 			},
 			"updated": "2026-12-04T22:47:26Z",
-			"version": "tq-2"
-		},
-		"storytold/deckcraft#3038": {
-			"decision": "look",
-			"reason": "unsettled: other_repo, special_hardware",
-			"kind": "bug",
-			"repro": 2.09,
-			"p": {
-				"defect": 0.94,
-				"steps": 0.79,
-				"awaiting_info": 0.09,
-				"awaiting_decision": 0.08,
-				"blocked_by_other": 0.01,
-				"taken": 0.05,
-				"fixed": 0.05,
-				"external_file": 0.04,
-				"other_repo": 0.36,
-				"special_hardware": 0.64
-			},
-			"updated": "2026-12-14T23:07:57Z",
 			"version": "tq-2"
 		},
 		"OutlineFoundation/outline-apps#1900": {
@@ -1058,26 +698,6 @@
 				"special_hardware": 0.16
 			},
 			"updated": "2025-12-18T23:50:39Z",
-			"version": "tq-2"
-		},
-		"YishenTu/claudian#1178": {
-			"decision": "look",
-			"reason": "unsettled: steps, awaiting_info",
-			"kind": "bug",
-			"repro": 1.98,
-			"p": {
-				"defect": 0.96,
-				"steps": 0.53,
-				"awaiting_info": 0.53,
-				"awaiting_decision": 0.22,
-				"blocked_by_other": 0.07,
-				"taken": 0.07,
-				"fixed": 0.06,
-				"external_file": 0.09,
-				"other_repo": 0.16,
-				"special_hardware": 0.29
-			},
-			"updated": "2026-10-12T11:06:25Z",
 			"version": "tq-2"
 		},
 		"OutlineFoundation/outline-apps#2880": {
@@ -1420,26 +1040,6 @@
 			"updated": "2026-10-27T11:10:33Z",
 			"version": "tq-2"
 		},
-		"OpenSC/OpenSC#3946": {
-			"decision": "look",
-			"reason": "unsettled: defect, awaiting_info, awaiting_decision",
-			"kind": "bug",
-			"repro": 2.7,
-			"p": {
-				"defect": 0.67,
-				"steps": 0.92,
-				"awaiting_info": 0.68,
-				"awaiting_decision": 0.7,
-				"blocked_by_other": 0.03,
-				"taken": 0.07,
-				"fixed": 0.02,
-				"external_file": 0.14,
-				"other_repo": 0.1,
-				"special_hardware": 0.24
-			},
-			"updated": "2026-11-17T01:55:45Z",
-			"version": "tq-2"
-		},
 		"OpenSC/OpenSC#3613": {
 			"decision": "look",
 			"reason": "unsettled: awaiting_info",
@@ -1469,15 +1069,15 @@
 				"defect": 0.97,
 				"steps": 0.94,
 				"awaiting_info": 0.41,
-				"awaiting_decision": 0.36,
-				"blocked_by_other": 0.04,
-				"taken": 0.7,
-				"fixed": 0.13,
+				"awaiting_decision": 0.42,
+				"blocked_by_other": 0.06,
+				"taken": 0.55,
+				"fixed": 0.09,
 				"external_file": 0.13,
-				"other_repo": 0.08,
-				"special_hardware": 0.26
+				"other_repo": 0.07,
+				"special_hardware": 0.29
 			},
-			"updated": "2026-12-12T15:01:58Z",
+			"updated": "2026-12-17T10:53:20Z",
 			"version": "tq-2"
 		},
 		"OpenSC/OpenSC#3553": {
@@ -1558,6 +1158,26 @@
 				"special_hardware": 0.49
 			},
 			"updated": "2026-08-10T12:55:35Z",
+			"version": "tq-2"
+		},
+		"invoke-ai/InvokeAI#10604": {
+			"decision": "out",
+			"reason": "needs a special machine",
+			"kind": "bug",
+			"repro": 2.8,
+			"p": {
+				"defect": 0.92,
+				"steps": 0.98,
+				"awaiting_info": 0.12,
+				"awaiting_decision": 0.68,
+				"blocked_by_other": 0.17,
+				"taken": 0.09,
+				"fixed": 0.08,
+				"external_file": 0.03,
+				"other_repo": 0.09,
+				"special_hardware": 0.95
+			},
+			"updated": "2026-12-17T05:04:11Z",
 			"version": "tq-2"
 		}
 	},

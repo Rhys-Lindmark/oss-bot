@@ -97,18 +97,6 @@
 			"summary": "Adopting shared weights reserves full size, evicts peer cache; GGUF still affected.",
 			"updated": "2026-12-13T04:10:16Z"
 		},
-		"invoke-ai/InvokeAI#9966": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "GGUF transient memory estimate omits aggregated sidecar patch copies, risking OOM.",
-			"updated": "2026-11-27T04:09:17Z"
-		},
 		"doobidoo/mcp-memory-service#2158": {
 			"kind": "feature",
 			"repro": "none",
@@ -421,18 +409,6 @@
 			"summary": "Add context menu option to copy VPN share URL to clipboard.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
-		"YishenTu/claudian#1178": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "DeepSeek thinking spinner never stops; Esc cannot interrupt; duplicate input boxes appear.",
-			"updated": "2026-10-12T11:06:25Z"
-		},
 		"OutlineFoundation/outline-apps#2659": {
 			"kind": "feature",
 			"repro": "none",
@@ -618,24 +594,12 @@
 			"repro": "concrete",
 			"needs": "Feitian entersafe smart card",
 			"awaiting": true,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Feitian entersafe card fails pkcs15-init with Security status not satisfied; investigation ongoing.",
-			"updated": "2026-12-12T15:01:58Z"
-		},
-		"OpenSC/OpenSC#3946": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "Italian TS-CNS ST 2022 smartcard",
-			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "New Italian TS-CNS ST 2022 card fails signature/verify with CKR_ATTRIBUTE_TYPE_INVALID.",
-			"updated": "2026-11-17T01:55:45Z"
+			"summary": "Feitian entersafe card cannot initialize PKCS#15; security status not satisfied after erase.",
+			"updated": "2026-12-17T10:53:20Z"
 		},
 		"OpenSC/OpenSC#3963": {
 			"kind": "bug",
@@ -732,6 +696,18 @@
 			"wrong_repo": false,
 			"summary": "DNIe 4.0 second C_Sign fails with CKR_USER_NOT_LOGGED_IN; PIN re-verification/cache issue",
 			"updated": "2026-11-07T13:40:39Z"
+		},
+		"invoke-ai/InvokeAI#10604": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "Windows with ROCm PyTorch",
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "CPU float32 text encoders slow on Windows ROCm due to missing MKL",
+			"updated": "2026-12-17T05:04:11Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

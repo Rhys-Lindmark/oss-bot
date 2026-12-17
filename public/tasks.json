@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-16T23:28:12.655Z",
+	"generated": "2026-12-17T18:33:11.036Z",
 	"tasks": [
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -25,8 +25,35 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 91
+		},
+		{
+			"id": "doobidoo/mcp-memory-service#2158",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2158,
+			"title": "[Feature]: Declarative Graph Change Management & Invariant Validation via Open Ontologies (Blast Radius, SHACL, Lean 4)",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2158",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"research",
+				"rfc"
+			],
+			"comments": 0,
+			"created": "2026-11-29",
+			"updated": "2026-12-10",
+			"oracle": "pytest tests/",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"human_step": null,
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 7,
+			"why": "Maintainers labeled it \"help wanted\"; no discussion yet; repo's machine check: pytest tests/; 68% of outside PRs merge, median 0.3 days",
+			"fit": 88
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2812",
@@ -53,34 +80,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 86
-		},
-		{
-			"id": "doobidoo/mcp-memory-service#2158",
-			"repo": "doobidoo/mcp-memory-service",
-			"number": 2158,
-			"title": "[Feature]: Declarative Graph Change Management & Invariant Validation via Open Ontologies (Blast Radius, SHACL, Lean 4)",
-			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2158",
-			"labels": [
-				"enhancement",
-				"help wanted",
-				"research",
-				"rfc"
-			],
-			"comments": 0,
-			"created": "2026-11-29",
-			"updated": "2026-12-10",
-			"oracle": "pytest tests/",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
-			"human_step": null,
-			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 7,
-			"why": "Maintainers labeled it \"help wanted\"; no discussion yet; repo's machine check: pytest tests/; 72% of outside PRs merge, median 0.3 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 86
 		},
 		{
@@ -106,7 +106,7 @@
 			"thin_bot_report": false,
 			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 85
+			"fit": 84
 		},
 		{
 			"id": "YishenTu/claudian#2244",
@@ -129,7 +129,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 83
 		},
 		{
@@ -157,7 +157,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 81
 		},
 		{
@@ -206,7 +206,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 3.1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 4 days",
 			"fit": 79
 		},
 		{
@@ -230,7 +230,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 77
 		},
 		{
@@ -282,7 +282,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 76
 		},
 		{
@@ -295,9 +295,9 @@
 				"bug",
 				"Input needed"
 			],
-			"comments": 17,
+			"comments": 18,
 			"created": "2026-12-06",
-			"updated": "2026-12-12",
+			"updated": "2026-12-17",
 			"oracle": "make check",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
@@ -308,7 +308,7 @@
 			"thin_bot_report": false,
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 76
+			"fit": 75
 		},
 		{
 			"id": "YishenTu/claudian#1306",
@@ -331,7 +331,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 71
 		},
 		{
@@ -358,21 +358,22 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 70
 		},
 		{
-			"id": "OpenSC/OpenSC#3946",
+			"id": "OpenSC/OpenSC#3613",
 			"repo": "OpenSC/OpenSC",
-			"number": 3946,
-			"title": "Signature and verification fail with CKR_ATTRIBUTE_TYPE_INVALID on new ST 2022 italian TS-CNS",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3946",
+			"number": 3613,
+			"title": "DNIe 4.0: `C_Sign` fails with `CKR_USER_NOT_LOGGED_IN` after successful login",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3613",
 			"labels": [
-				"bug"
+				"bug",
+				"Input needed"
 			],
-			"comments": 12,
-			"created": "2026-11-11",
-			"updated": "2026-11-17",
+			"comments": 4,
+			"created": "2026-03-22",
+			"updated": "2026-11-07",
 			"oracle": "make check",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
@@ -381,9 +382,9 @@
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 5,
+			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 70
+			"fit": 67
 		},
 		{
 			"id": "YishenTu/claudian#2054",
@@ -406,7 +407,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 66
 		},
 		{
@@ -455,33 +456,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
 			"fit": 64
-		},
-		{
-			"id": "OpenSC/OpenSC#3613",
-			"repo": "OpenSC/OpenSC",
-			"number": 3613,
-			"title": "DNIe 4.0: `C_Sign` fails with `CKR_USER_NOT_LOGGED_IN` after successful login",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3613",
-			"labels": [
-				"bug",
-				"Input needed"
-			],
-			"comments": 4,
-			"created": "2026-03-22",
-			"updated": "2026-11-07",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 63
 		},
 		{
 			"id": "YishenTu/claudian#1275",
@@ -504,7 +480,31 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
+			"fit": 61
+		},
+		{
+			"id": "OpenSC/OpenSC#3463",
+			"repo": "OpenSC/OpenSC",
+			"number": 3463,
+			"title": "Migrate javacard tests using JCardSim to JCardEngine",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3463",
+			"labels": [
+				"help wanted"
+			],
+			"comments": 2,
+			"created": "2025-08-05",
+			"updated": "2026-06-26",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
 			"fit": 61
 		},
 		{
@@ -529,7 +529,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 1,
-			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 59
 		},
 		{
@@ -559,28 +559,35 @@
 			"fit": 59
 		},
 		{
-			"id": "OpenSC/OpenSC#3463",
-			"repo": "OpenSC/OpenSC",
-			"number": 3463,
-			"title": "Migrate javacard tests using JCardSim to JCardEngine",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3463",
+			"id": "invoke-ai/InvokeAI#10604",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10604,
+			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
 			"labels": [
-				"help wanted"
+				"bug",
+				"windows",
+				"backend",
+				"amd"
 			],
-			"comments": 2,
-			"created": "2025-08-05",
-			"updated": "2026-06-26",
-			"oracle": "make check",
+			"comments": 0,
+			"created": "2026-12-17",
+			"updated": "2026-12-17",
+			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
+			"platform": [
+				"windows"
+			],
+			"partly_fixed_by": [
+				10344
+			],
 			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 57
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
+			"fit": 58
 		},
 		{
 			"id": "caprover/caprover#385",
@@ -608,29 +615,27 @@
 			"fit": 57
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10545",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10545,
-			"title": "[bug]: Qwen3-VL encoder recorded in image metadata as full model config, including local file path",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10545",
+			"id": "OpenSC/OpenSC#3804",
+			"repo": "OpenSC/OpenSC",
+			"number": 3804,
+			"title": "ACTALIS (ACe 2025) Italian CNS card not working",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3804",
 			"labels": [
 				"bug"
 			],
-			"comments": 2,
-			"created": "2026-12-10",
-			"updated": "2026-12-12",
-			"oracle": "pytest + frontend tests",
+			"comments": 23,
+			"created": "2026-08-29",
+			"updated": "2026-11-17",
+			"oracle": "make check",
 			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [
-				10543
-			],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
 			"fit": 56
 		},
 		{
@@ -654,7 +659,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 55
 		},
 		{
@@ -683,58 +688,34 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 54
 		},
 		{
-			"id": "OpenSC/OpenSC#3804",
-			"repo": "OpenSC/OpenSC",
-			"number": 3804,
-			"title": "ACTALIS (ACe 2025) Italian CNS card not working",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3804",
+			"id": "invoke-ai/InvokeAI#10545",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10545,
+			"title": "[bug]: Qwen3-VL encoder recorded in image metadata as full model config, including local file path",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10545",
 			"labels": [
 				"bug"
 			],
-			"comments": 23,
-			"created": "2026-08-29",
-			"updated": "2026-11-17",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 52
-		},
-		{
-			"id": "invoke-ai/InvokeAI#5606",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5606,
-			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"web ui"
-			],
-			"comments": 1,
-			"created": "2024-01-30",
-			"updated": "2024-01-31",
+			"comments": 2,
+			"created": "2026-12-10",
+			"updated": "2026-12-12",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [],
+			"partly_fixed_by": [
+				10543
+			],
 			"thin_bot_report": false,
-			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
-			"fit": 50
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
+			"fit": 51
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1867",
@@ -759,32 +740,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 49
-		},
-		{
-			"id": "YishenTu/claudian#1229",
-			"repo": "YishenTu/claudian",
-			"number": 1229,
-			"title": "[Bug]: `edit_object_content` MCP tool call fails with generic \"Error: unknown\" (Heptabase MCP)",
-			"url": "https://github.com/YishenTu/claudian/issues/1229",
-			"labels": [
-				"bug"
-			],
-			"comments": 4,
-			"created": "2026-09-01",
-			"updated": "2026-09-05",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
-			"fit": 47
 		},
 		{
 			"id": "OpenSC/OpenSC#3553",
@@ -811,35 +768,56 @@
 			"thin_bot_report": false,
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 45
+			"fit": 49
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10196",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10196,
-			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"id": "YishenTu/claudian#1229",
+			"repo": "YishenTu/claudian",
+			"number": 1229,
+			"title": "[Bug]: `edit_object_content` MCP tool call fails with generic \"Error: unknown\" (Heptabase MCP)",
+			"url": "https://github.com/YishenTu/claudian/issues/1229",
 			"labels": [
-				"bug",
-				"model manager",
-				"backend"
+				"bug"
 			],
-			"comments": 2,
-			"created": "2026-11-07",
-			"updated": "2026-12-13",
+			"comments": 4,
+			"created": "2026-09-01",
+			"updated": "2026-09-05",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
+			"fit": 47
+		},
+		{
+			"id": "invoke-ai/InvokeAI#5606",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 5606,
+			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"web ui"
+			],
+			"comments": 1,
+			"created": "2024-01-30",
+			"updated": "2024-01-31",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [
-				9967,
-				10252
-			],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
+			"est_hours": 4.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
 			"fit": 45
 		},
 		{
@@ -867,7 +845,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 44
 		},
 		{
@@ -891,8 +869,61 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 41
+		},
+		{
+			"id": "OpenSC/OpenSC#3590",
+			"repo": "OpenSC/OpenSC",
+			"number": 3590,
+			"title": "SafeNet eToken 5300 [eToken 5300] (FFFFFFFFFFFF) 00 00 not working",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3590",
+			"labels": [
+				"bug"
+			],
+			"comments": 10,
+			"created": "2026-03-02",
+			"updated": "2026-08-10",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"fit": 40
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10196",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10196,
+			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"labels": [
+				"bug",
+				"model manager",
+				"backend"
+			],
+			"comments": 2,
+			"created": "2026-11-07",
+			"updated": "2026-12-13",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [
+				9967,
+				10252
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
+			"fit": 40
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2396",
@@ -919,58 +950,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 39
-		},
-		{
-			"id": "invoke-ai/InvokeAI#5468",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5468,
-			"title": "[enhancement]: Refiner Controls ",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"ui/ux overhaul"
-			],
-			"comments": 2,
-			"created": "2024-01-10",
-			"updated": "2024-01-16",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
-			"fit": 39
-		},
-		{
-			"id": "OpenSC/OpenSC#3590",
-			"repo": "OpenSC/OpenSC",
-			"number": 3590,
-			"title": "SafeNet eToken 5300 [eToken 5300] (FFFFFFFFFFFF) 00 00 not working",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3590",
-			"labels": [
-				"bug"
-			],
-			"comments": 10,
-			"created": "2026-03-02",
-			"updated": "2026-08-10",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
-			"fit": 36
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2260",
@@ -998,35 +979,33 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 34
 		},
 		{
-			"id": "invoke-ai/InvokeAI#9966",
+			"id": "invoke-ai/InvokeAI#5468",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 9966,
-			"title": "[bug]: GGUF working-memory estimate misses the copies of aggregated sidecar patches (LoKr, LoHA, Full, DoRA, merged LoRA)",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/9966",
+			"number": 5468,
+			"title": "[enhancement]: Refiner Controls ",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
 			"labels": [
-				"bug"
+				"enhancement",
+				"good first issue",
+				"ui/ux overhaul"
 			],
 			"comments": 2,
-			"created": "2026-10-21",
-			"updated": "2026-11-27",
+			"created": "2024-01-10",
+			"updated": "2024-01-16",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [
-				10085,
-				10245,
-				10422
-			],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
 			"fit": 34
 		},
 		{
@@ -1054,7 +1033,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 31
 		},
 		{
@@ -1092,7 +1071,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 28
 		},
 		{
@@ -1118,7 +1097,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 22% of outside PRs merge, median 4.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
 			"fit": 28
 		},
 		{
@@ -1142,7 +1121,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 23
 		},
 		{
@@ -1169,7 +1148,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 23
 		},
 		{
@@ -1195,34 +1174,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 18
-		},
-		{
-			"id": "YishenTu/claudian#1178",
-			"repo": "YishenTu/claudian",
-			"number": 1178,
-			"title": "[Bug]: \"During use, it got stuck. The thinking won't stop! It keeps spinning. Pressing Esc doesn't work, and there's no send button to stop the output!\"",
-			"url": "https://github.com/YishenTu/claudian/issues/1178",
-			"labels": [
-				"bug"
-			],
-			"comments": 6,
-			"created": "2026-08-26",
-			"updated": "2026-10-12",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [
-				1189
-			],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 10% of outside PRs merge, median 1 days",
-			"fit": 15
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1686",
@@ -1247,7 +1200,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 13
 		},
 		{
@@ -1272,7 +1225,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 8
 		},
 		{
@@ -1297,7 +1250,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 3
 		},
 		{
@@ -1327,7 +1280,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -3
 		},
 		{
@@ -1355,7 +1308,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -8
 		},
 		{
@@ -1381,7 +1334,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -13
 		},
 		{
@@ -1406,7 +1359,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -19
 		},
 		{
@@ -1434,7 +1387,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -25
 		},
 		{
@@ -1458,7 +1411,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -30
 		},
 		{
@@ -1487,7 +1440,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -37
 		},
 		{
@@ -1515,7 +1468,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -46
 		},
 		{
@@ -1542,7 +1495,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -51
 		},
 		{
@@ -1573,7 +1526,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -56
 		},
 		{
@@ -1601,7 +1554,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": -63
 		}
 	]
