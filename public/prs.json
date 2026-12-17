@@ -10,11 +10,12 @@
 			"found": "Read the time parser while scouting; claimed #2267 per the repo's assign-first rule and opened once the maintainer assigned it. Cold review: ship.",
 			"opened": "2026-12-17",
 			"status": "open",
-			"review": "commented",
+			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
 			"reviewers": [
-				"greptile-apps[bot]"
+				"greptile-apps[bot]",
+				"Rhys-Lindmark"
 			],
 			"hours_to_merge": null,
 			"stars": 2216,
@@ -182,7 +183,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16320,
+			"stars": 16321,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -515,5 +516,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-17T18:48:59.625Z"
+	"status_refreshed": "2026-12-17T19:16:50.962Z"
 }
