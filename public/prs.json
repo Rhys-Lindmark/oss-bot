@@ -43,14 +43,14 @@
 			"bug": "With use_pylock = true, pipenv lock fetched every locked package's Simple API page again after resolving, one at a time, to write pylock.toml, though the pure-python resolver had just seen those files.",
 			"found": "A maintainer-filed 'Contributor Candidate' issue (#6909). Cold review found three ways the output could differ from today's; two fixed, one documented as an existing resolver gap.",
 			"opened": "2026-12-17",
-			"status": "open",
+			"status": "merged",
 			"review": "approved",
-			"merged_by": null,
-			"merged_at": null,
+			"merged_by": "matteius",
+			"merged_at": "2026-12-17",
 			"reviewers": [
 				"matteius"
 			],
-			"hours_to_merge": null,
+			"hours_to_merge": 4,
 			"stars": 25018,
 			"importance": {
 				"score": 3,
@@ -183,7 +183,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16321,
+			"stars": 16322,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -371,7 +371,7 @@
 			"review": "approved",
 			"merged_by": null,
 			"merged_at": null,
-			"stars": 59688,
+			"stars": 59689,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -387,7 +387,8 @@
 			},
 			"reviewers": [
 				"lunny",
-				"copilot-pull-request-reviewer[bot]"
+				"copilot-pull-request-reviewer[bot]",
+				"silverwind"
 			],
 			"hours_to_merge": null,
 			"bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
@@ -516,5 +517,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-17T19:16:50.962Z"
+	"status_refreshed": "2026-12-17T21:16:41.784Z"
 }
