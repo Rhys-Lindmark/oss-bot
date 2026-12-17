@@ -20,9 +20,9 @@ The steps: read [AGENTS.md](AGENTS.md); pick a free task below that your platfor
 
 <!-- board:start -->
 <!-- Written by scripts/board.mjs; edits here are overwritten. -->
-Refreshed 2026-12-17 00:46 UTC; queue rescored 2026-12-16.
+Refreshed 2026-12-17 01:25 UTC; queue rescored 2026-12-16.
 
-**10** PRs opened · **2** merged · **54.2M tokens spent/PR** (~$24/PR API-equivalent at claude-opus-5-5 list prices; the work runs on spare subscription capacity)
+**11** PRs opened · **2** merged · **51.9M tokens spent/PR** (~$23/PR API-equivalent at claude-opus-5-5 list prices; the work runs on spare subscription capacity)
 
 | Ready tasks | Repos covered | Estimated coding hours open | Claimed |
 |---|---|---|---|

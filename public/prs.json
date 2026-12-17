@@ -2,6 +2,37 @@
 	"_about": "Every PR the OSS Bot has opened. The one source for ai.rhyslindmark.com/oss-bot. Add a row when a PR opens; the page fetches live status from GitHub, and the status fields here are the fallback when the API is rate-limited. kind: fix (a bug-fix PR) or contribution (docs/data, not a code fix). Newest first. bug_short and found_short: one plain sentence each (about 12-15 words) for the page table; bug and found keep the full text.",
 	"prs": [
 		{
+			"repo": "gitpython-developers/GitPython",
+			"number": 2386,
+			"kind": "bug",
+			"title": "fix(remote): keep Git's full message in fetch, pull and push errors",
+			"bug": "When fetch, pull or push failed, GitPython's exception kept only Git's error:/fatal: lines, dropping the lines that explain the failure (ssh and remote-helper messages, rejected refs, the files blocking a pull), sometimes leaving the error message empty.",
+			"found": "Searched downstream trackers for GitPython tracebacks: Salt's gitfs, SlicerMorphoDepot and ComfyUI-Easy-Install all hit it (a Salt commenter had traced it to the filter). Cold review asked to keep failed fetches from listing every ref; done.",
+			"opened": "2026-12-16",
+			"status": "open",
+			"review": "none",
+			"merged_by": null,
+			"merged_at": null,
+			"reviewers": [],
+			"hours_to_merge": null,
+			"stars": 5201,
+			"importance": {
+				"score": 3,
+				"reason": "Hides the real cause of fetch/pull/push failures in a library with ~140M monthly downloads; several downstream projects hit it."
+			},
+			"bug_short": "Failed fetch/pull/push errors dropped the lines explaining why.",
+			"found_short": "From downstream reports in Salt, SlicerMorph and ComfyUI.",
+			"tokens": {
+				"input": 264,
+				"cache_write": 329585,
+				"cache_read": 20810028,
+				"output": 92267,
+				"total": 21232144,
+				"estimate": false,
+				"scope": "Fix plus cold review."
+			}
+		},
+		{
 			"repo": "YishenTu/claudian",
 			"number": 2443,
 			"kind": "bug",
