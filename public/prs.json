@@ -9,14 +9,14 @@
 			"bug": "A pipenv project could not use pylock.toml as its only lock file: pipenv lock always wrote Pipfile.lock, so users committed two lock files that drift apart. Adds [pipenv] lock_format (pipfile / both / pylock); with pylock, Pipfile.lock is never written and install, sync, update, upgrade, uninstall, verify, requirements, check, scan and audit read pylock.toml.",
 			"found": "Maintainer-filed Contributor Candidate #6910, held until #6922 (which it builds on) merged. Cold review found check/scan/audit skipping pylock-only projects; fixed before opening.",
 			"opened": "2026-12-17",
-			"status": "open",
+			"status": "merged",
 			"review": "commented",
-			"merged_by": null,
-			"merged_at": null,
+			"merged_by": "matteius",
+			"merged_at": "2026-12-18",
 			"reviewers": [
 				"matteius"
 			],
-			"hours_to_merge": null,
+			"hours_to_merge": 9,
 			"stars": 25019,
 			"importance": {
 				"score": 3,
@@ -42,15 +42,15 @@
 			"bug": "recall_memory had no extraction pattern for \"last N days/weeks/months/years\", so another time word in the query set the window: \"recent notes from the last 2 weeks\" searched 7 days, and \"summer ... in the last 2 weeks\" searched last summer.",
 			"found": "Read the time parser while scouting; claimed #2267 per the repo's assign-first rule and opened once the maintainer assigned it. Cold review: ship.",
 			"opened": "2026-12-17",
-			"status": "open",
+			"status": "merged",
 			"review": "approved",
-			"merged_by": null,
-			"merged_at": null,
+			"merged_by": "doobidoo",
+			"merged_at": "2026-12-18",
 			"reviewers": [
 				"greptile-apps[bot]",
 				"Rhys-Lindmark"
 			],
-			"hours_to_merge": null,
+			"hours_to_merge": 14,
 			"stars": 2216,
 			"importance": {
 				"score": 2,
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12259,
+			"stars": 12261,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16324,
+			"stars": 16322,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29375,
+			"stars": 29381,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -313,7 +313,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 9308,
+			"stars": 9307,
 			"importance": {
 				"score": 3,
 				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
@@ -400,11 +400,11 @@
 			"bug": "Asking for the last N bytes of a file (Range: bytes=-N) got an error instead of the bytes, breaking tools that read a file from its end.",
 			"found": "Checked Gitea's download code against the HTTP spec (RFC 9110), then tested on a local Gitea.",
 			"opened": "2026-12-16",
-			"status": "open",
+			"status": "merged",
 			"review": "approved",
-			"merged_by": null,
-			"merged_at": null,
-			"stars": 59690,
+			"merged_by": "silverwind",
+			"merged_at": "2026-12-18",
+			"stars": 59697,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -421,9 +421,10 @@
 			"reviewers": [
 				"lunny",
 				"copilot-pull-request-reviewer[bot]",
-				"silverwind"
+				"silverwind",
+				"wxiaoguang"
 			],
-			"hours_to_merge": null,
+			"hours_to_merge": 39,
 			"bug_short": "Asking for a file's last N bytes returned an error instead of the bytes.",
 			"found_short": "Checked the download code against the HTTP spec, then tested a local Gitea."
 		},
@@ -441,7 +442,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16480,
+			"stars": 16483,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -474,7 +475,7 @@
 				"git-hulk"
 			],
 			"hours_to_merge": 7,
-			"stars": 4534,
+			"stars": 4535,
 			"importance": {
 				"score": 3,
 				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
@@ -550,5 +551,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-18T05:52:16.187Z"
+	"status_refreshed": "2026-12-18T13:18:46.135Z"
 }
