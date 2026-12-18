@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-17T18:33:11.036Z",
+	"generated": "2026-12-18T18:13:09.997Z",
 	"tasks": [
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -27,33 +27,6 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 91
-		},
-		{
-			"id": "doobidoo/mcp-memory-service#2158",
-			"repo": "doobidoo/mcp-memory-service",
-			"number": 2158,
-			"title": "[Feature]: Declarative Graph Change Management & Invariant Validation via Open Ontologies (Blast Radius, SHACL, Lean 4)",
-			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2158",
-			"labels": [
-				"enhancement",
-				"help wanted",
-				"research",
-				"rfc"
-			],
-			"comments": 0,
-			"created": "2026-11-29",
-			"updated": "2026-12-10",
-			"oracle": "pytest tests/",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
-			"human_step": null,
-			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 7,
-			"why": "Maintainers labeled it \"help wanted\"; no discussion yet; repo's machine check: pytest tests/; 68% of outside PRs merge, median 0.3 days",
-			"fit": 88
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2812",
@@ -295,9 +268,9 @@
 				"bug",
 				"Input needed"
 			],
-			"comments": 18,
+			"comments": 22,
 			"created": "2026-12-06",
-			"updated": "2026-12-17",
+			"updated": "2026-12-18",
 			"oracle": "make check",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
@@ -411,6 +384,30 @@
 			"fit": 66
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10505",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10505,
+			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
+			"labels": [
+				"bug"
+			],
+			"comments": 9,
+			"created": "2026-12-06",
+			"updated": "2026-12-09",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 66
+		},
+		{
 			"id": "gitpython-developers/GitPython#2020",
 			"repo": "gitpython-developers/GitPython",
 			"number": 2020,
@@ -434,30 +431,6 @@
 			"est_hours": 5,
 			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: pytest; 58% of outside PRs merge, median 0.4 days",
 			"fit": 65
-		},
-		{
-			"id": "invoke-ai/InvokeAI#10505",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10505,
-			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
-			"labels": [
-				"bug"
-			],
-			"comments": 9,
-			"created": "2026-12-06",
-			"updated": "2026-12-09",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
-			"fit": 64
 		},
 		{
 			"id": "YishenTu/claudian#1275",
@@ -506,6 +479,37 @@
 			"est_hours": 3,
 			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
 			"fit": 61
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10604",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10604,
+			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
+			"labels": [
+				"bug",
+				"windows",
+				"backend",
+				"amd"
+			],
+			"comments": 0,
+			"created": "2026-12-17",
+			"updated": "2026-12-17",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"windows"
+			],
+			"partly_fixed_by": [
+				10344
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 60
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2691",
@@ -557,37 +561,6 @@
 			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 100% of outside PRs merge, median 0.9 days",
 			"fit": 59
-		},
-		{
-			"id": "invoke-ai/InvokeAI#10604",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10604,
-			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
-			"labels": [
-				"bug",
-				"windows",
-				"backend",
-				"amd"
-			],
-			"comments": 0,
-			"created": "2026-12-17",
-			"updated": "2026-12-17",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"windows"
-			],
-			"partly_fixed_by": [
-				10344
-			],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
-			"fit": 58
 		},
 		{
 			"id": "caprover/caprover#385",
@@ -714,8 +687,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
-			"fit": 51
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 53
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1867",
@@ -817,8 +790,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
-			"fit": 45
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 47
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1132",
@@ -847,6 +820,35 @@
 			"est_hours": 2.5,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 44
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10196",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10196,
+			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"labels": [
+				"bug",
+				"model manager",
+				"backend"
+			],
+			"comments": 2,
+			"created": "2026-11-07",
+			"updated": "2026-12-13",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [
+				9967,
+				10252
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 42
 		},
 		{
 			"id": "YishenTu/claudian#1190",
@@ -897,35 +899,6 @@
 			"fit": 40
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10196",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10196,
-			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
-			"labels": [
-				"bug",
-				"model manager",
-				"backend"
-			],
-			"comments": 2,
-			"created": "2026-11-07",
-			"updated": "2026-12-13",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [
-				9967,
-				10252
-			],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
-			"fit": 40
-		},
-		{
 			"id": "OutlineFoundation/outline-apps#2396",
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 2396,
@@ -952,6 +925,32 @@
 			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
 			"fit": 39
+		},
+		{
+			"id": "invoke-ai/InvokeAI#5468",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 5468,
+			"title": "[enhancement]: Refiner Controls ",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"ui/ux overhaul"
+			],
+			"comments": 2,
+			"created": "2024-01-10",
+			"updated": "2024-01-16",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 36
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2260",
@@ -983,32 +982,6 @@
 			"fit": 34
 		},
 		{
-			"id": "invoke-ai/InvokeAI#5468",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5468,
-			"title": "[enhancement]: Refiner Controls ",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"ui/ux overhaul"
-			],
-			"comments": 2,
-			"created": "2024-01-10",
-			"updated": "2024-01-16",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
-			"fit": 34
-		},
-		{
 			"id": "YishenTu/claudian#1548",
 			"repo": "YishenTu/claudian",
 			"number": 1548,
@@ -1035,6 +1008,32 @@
 			"est_hours": 5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
 			"fit": 31
+		},
+		{
+			"id": "invoke-ai/InvokeAI#4208",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 4208,
+			"title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/4208",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"unified canvas"
+			],
+			"comments": 3,
+			"created": "2023-08-09",
+			"updated": "2026-10-09",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 30% of outside PRs merge, median 6.8 days",
+			"fit": 30
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2670",
@@ -1072,32 +1071,6 @@
 			"thin_bot_report": false,
 			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
-			"fit": 28
-		},
-		{
-			"id": "invoke-ai/InvokeAI#4208",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 4208,
-			"title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/4208",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"unified canvas"
-			],
-			"comments": 3,
-			"created": "2023-08-09",
-			"updated": "2026-10-09",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 23% of outside PRs merge, median 5.9 days",
 			"fit": 28
 		},
 		{

@@ -97,18 +97,6 @@
 			"summary": "Adopting shared weights reserves full size, evicts peer cache; GGUF still affected.",
 			"updated": "2026-12-13T04:10:16Z"
 		},
-		"doobidoo/mcp-memory-service#2158": {
-			"kind": "feature",
-			"repro": "none",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "RFC for graph impact preview, SHACL validation, and Lean 4 proofs",
-			"updated": "2026-12-10T06:34:58Z"
-		},
 		"OutlineFoundation/outline-apps#2814": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -592,14 +580,14 @@
 		"OpenSC/OpenSC#3992": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "Feitian entersafe smart card",
+			"needs": "Feitian entersafe smart card and reader",
 			"awaiting": true,
-			"taken": false,
+			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Feitian entersafe card cannot initialize PKCS#15; security status not satisfied after erase.",
-			"updated": "2026-12-17T10:53:20Z"
+			"summary": "Feitian entersafe card fails pkcs15-init; patch fixes init, key generation still broken.",
+			"updated": "2026-12-18T11:59:09Z"
 		},
 		"OpenSC/OpenSC#3963": {
 			"kind": "bug",

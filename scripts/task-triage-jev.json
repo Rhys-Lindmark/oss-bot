@@ -40,26 +40,6 @@
 			"updated": "2026-07-16T20:24:50Z",
 			"version": "tq-2"
 		},
-		"doobidoo/mcp-memory-service#2158": {
-			"decision": "out",
-			"reason": "not a defect (reads as feature)",
-			"kind": "feature",
-			"repro": 0.09,
-			"p": {
-				"defect": 0.05,
-				"steps": 0.04,
-				"awaiting_info": 0.1,
-				"awaiting_decision": 0.54,
-				"blocked_by_other": 0.03,
-				"taken": 0.09,
-				"fixed": 0.05,
-				"external_file": 0.08,
-				"other_repo": 0.26,
-				"special_hardware": 0.05
-			},
-			"updated": "2026-12-10T06:34:58Z",
-			"version": "tq-2"
-		},
 		"YishenTu/claudian#2244": {
 			"decision": "out",
 			"reason": "waiting on more information",
@@ -1061,23 +1041,23 @@
 			"version": "tq-2"
 		},
 		"OpenSC/OpenSC#3992": {
-			"decision": "look",
-			"reason": "unsettled: awaiting_info, awaiting_decision, taken",
+			"decision": "out",
+			"reason": "waiting on more information",
 			"kind": "bug",
 			"repro": 2.93,
 			"p": {
 				"defect": 0.97,
-				"steps": 0.94,
-				"awaiting_info": 0.41,
-				"awaiting_decision": 0.42,
-				"blocked_by_other": 0.06,
-				"taken": 0.55,
-				"fixed": 0.09,
-				"external_file": 0.13,
-				"other_repo": 0.07,
-				"special_hardware": 0.29
+				"steps": 0.95,
+				"awaiting_info": 0.78,
+				"awaiting_decision": 0.23,
+				"blocked_by_other": 0.05,
+				"taken": 0.94,
+				"fixed": 0.12,
+				"external_file": 0.14,
+				"other_repo": 0.05,
+				"special_hardware": 0.31
 			},
-			"updated": "2026-12-17T10:53:20Z",
+			"updated": "2026-12-18T11:59:09Z",
 			"version": "tq-2"
 		},
 		"OpenSC/OpenSC#3553": {
