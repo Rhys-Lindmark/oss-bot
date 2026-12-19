@@ -586,8 +586,8 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Feitian entersafe card fails pkcs15-init; patch fixes init, key generation still broken.",
-			"updated": "2026-12-18T11:59:09Z"
+			"summary": "Feitian entersafe card fails pkcs15-init; patches fix init/keys, SSH key lookup still broken",
+			"updated": "2026-12-19T08:17:54Z"
 		},
 		"OpenSC/OpenSC#3963": {
 			"kind": "bug",
