@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16326,
+			"stars": 16329,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29382,
+			"stars": 29386,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -284,7 +284,7 @@
 				"cubic-dev-ai[bot]"
 			],
 			"hours_to_merge": null,
-			"stars": 1797,
+			"stars": 1798,
 			"importance": {
 				"score": 4,
 				"reason": "A dry run that really publishes can push an unfinished package to npm; it hits anyone using the documented alias."
@@ -344,7 +344,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 977,
+			"stars": 978,
 			"importance": {
 				"score": 2,
 				"reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
@@ -375,7 +375,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 19,
-			"stars": 1736,
+			"stars": 1737,
 			"importance": {
 				"score": 4,
 				"reason": "A use-after-free in ordinary use: iterating notes under a ref name built at runtime fails with a bogus error or can read another ref."
@@ -404,7 +404,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59705,
+			"stars": 59710,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -442,7 +442,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16486,
+			"stars": 16487,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -506,7 +506,7 @@
 			"merged_at": "2026-12-16",
 			"reviewers": [],
 			"hours_to_merge": 13,
-			"stars": 1736,
+			"stars": 1737,
 			"importance": {
 				"score": 4,
 				"reason": "Listing branches or tags with a filter leaked memory in normal use (47 MB over 300 calls in a big repo); two low-level calls could crash Python."
@@ -551,5 +551,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-19T05:41:50.330Z"
+	"status_refreshed": "2026-12-19T12:43:42.980Z"
 }
