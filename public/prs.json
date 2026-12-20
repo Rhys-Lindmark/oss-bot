@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2217,
+			"stars": 2216,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12264,
+			"stars": 12266,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16333,
+			"stars": 16335,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29393,
+			"stars": 29395,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -344,7 +344,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 978,
+			"stars": 979,
 			"importance": {
 				"score": 2,
 				"reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
@@ -404,7 +404,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59714,
+			"stars": 59717,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -551,5 +551,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-20T05:37:05.521Z"
+	"status_refreshed": "2026-12-20T12:49:59.883Z"
 }
