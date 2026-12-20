@@ -696,6 +696,18 @@
 			"wrong_repo": false,
 			"summary": "CPU float32 text encoders slow on Windows ROCm due to missing MKL",
 			"updated": "2026-12-17T05:04:11Z"
+		},
+		"invoke-ai/InvokeAI#10638": {
+			"kind": "bug",
+			"repro": "partial",
+			"needs": "Nvidia GPU with large VRAM",
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "MiniMax-H3 models unload from VRAM/RAM after each generation; cache sizing disputed.",
+			"updated": "2026-12-20T16:47:01Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

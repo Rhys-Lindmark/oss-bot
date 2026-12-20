@@ -1159,6 +1159,26 @@
 			},
 			"updated": "2026-12-17T05:04:11Z",
 			"version": "tq-2"
+		},
+		"invoke-ai/InvokeAI#10638": {
+			"decision": "out",
+			"reason": "no steps to reproduce",
+			"kind": "bug",
+			"repro": 1.64,
+			"p": {
+				"defect": 0.88,
+				"steps": 0.17,
+				"awaiting_info": 0.11,
+				"awaiting_decision": 0.26,
+				"blocked_by_other": 0.03,
+				"taken": 0.04,
+				"fixed": 0.15,
+				"external_file": 0.09,
+				"other_repo": 0.21,
+				"special_hardware": 0.62
+			},
+			"updated": "2026-12-20T16:47:01Z",
+			"version": "tq-2"
 		}
 	},
 	"_about": "Per-task triage by jev-1.14.0: typed questions in scripts/triage-questions.mjs (version tq-2), decision in code. decision: ready | look (an answer is unsettled) | out (reason given). p: each yes/no answer's probability. Written by scripts/triage-jev.mjs.",

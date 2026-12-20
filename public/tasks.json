@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-19T17:43:34.732Z",
+	"generated": "2026-12-20T17:52:18.488Z",
 	"tasks": [
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -102,8 +102,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 83
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 82
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2811",
@@ -158,55 +158,6 @@
 			"fit": 79
 		},
 		{
-			"id": "qpdf/qpdf#672",
-			"repo": "qpdf/qpdf",
-			"number": 672,
-			"title": "PDF shows previously hidden data",
-			"url": "https://github.com/qpdf/qpdf/issues/672",
-			"labels": [
-				"bug",
-				"pages"
-			],
-			"comments": 6,
-			"created": "2022-03-11",
-			"updated": "2024-01-04",
-			"oracle": "ctest, plus the PDF spec",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/qpdf/qpdf/blob/main/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 4 days",
-			"fit": 79
-		},
-		{
-			"id": "YishenTu/claudian#2269",
-			"repo": "YishenTu/claudian",
-			"number": 2269,
-			"title": "[Bug]: Gmail MCP search_threads results miss snippet, date, labelIds and nextPageToken inside Claudian (works in the Claude app)",
-			"url": "https://github.com/YishenTu/claudian/issues/2269",
-			"labels": [
-				"bug"
-			],
-			"comments": 2,
-			"created": "2026-11-23",
-			"updated": "2026-11-24",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 77
-		},
-		{
 			"id": "include-what-you-use/include-what-you-use#633",
 			"repo": "include-what-you-use/include-what-you-use",
 			"number": 633,
@@ -259,6 +210,30 @@
 			"fit": 76
 		},
 		{
+			"id": "YishenTu/claudian#2269",
+			"repo": "YishenTu/claudian",
+			"number": 2269,
+			"title": "[Bug]: Gmail MCP search_threads results miss snippet, date, labelIds and nextPageToken inside Claudian (works in the Claude app)",
+			"url": "https://github.com/YishenTu/claudian/issues/2269",
+			"labels": [
+				"bug"
+			],
+			"comments": 2,
+			"created": "2026-11-23",
+			"updated": "2026-11-24",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 76
+		},
+		{
 			"id": "OpenSC/OpenSC#3992",
 			"repo": "OpenSC/OpenSC",
 			"number": 3992,
@@ -282,30 +257,6 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
 			"fit": 75
-		},
-		{
-			"id": "YishenTu/claudian#1306",
-			"repo": "YishenTu/claudian",
-			"number": 1306,
-			"title": "[Bug]: `/compact` works from the CLI in 34s but stalls past 237s inside Claudian, and the result is never surfaced",
-			"url": "https://github.com/YishenTu/claudian/issues/1306",
-			"labels": [
-				"bug"
-			],
-			"comments": 1,
-			"created": "2026-09-10",
-			"updated": "2026-12-01",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 71
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2786",
@@ -335,6 +286,30 @@
 			"fit": 70
 		},
 		{
+			"id": "YishenTu/claudian#1306",
+			"repo": "YishenTu/claudian",
+			"number": 1306,
+			"title": "[Bug]: `/compact` works from the CLI in 34s but stalls past 237s inside Claudian, and the result is never surfaced",
+			"url": "https://github.com/YishenTu/claudian/issues/1306",
+			"labels": [
+				"bug"
+			],
+			"comments": 1,
+			"created": "2026-09-10",
+			"updated": "2026-12-01",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 70
+		},
+		{
 			"id": "OpenSC/OpenSC#3613",
 			"repo": "OpenSC/OpenSC",
 			"number": 3613,
@@ -360,6 +335,30 @@
 			"fit": 67
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10638",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10638,
+			"title": "[bug]: Models getting unloaded automatically from VRAM and RAM after each generation",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10638",
+			"labels": [
+				"bug"
+			],
+			"comments": 5,
+			"created": "2026-12-20",
+			"updated": "2026-12-20",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 66
+		},
+		{
 			"id": "YishenTu/claudian#2054",
 			"repo": "YishenTu/claudian",
 			"number": 2054,
@@ -380,8 +379,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 66
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 65
 		},
 		{
 			"id": "gitpython-developers/GitPython#2020",
@@ -409,30 +408,6 @@
 			"fit": 65
 		},
 		{
-			"id": "YishenTu/claudian#1275",
-			"repo": "YishenTu/claudian",
-			"number": 1275,
-			"title": "[Bug]: Obsidian 1.13.7, Claudian 2.2.6, default theme, no snippets, picker renders as an unstyled stacked list instead of buttons in both the sidebar and a full-width tab",
-			"url": "https://github.com/YishenTu/claudian/issues/1275",
-			"labels": [
-				"bug"
-			],
-			"comments": 1,
-			"created": "2026-09-07",
-			"updated": "2026-09-08",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 61
-		},
-		{
 			"id": "OpenSC/OpenSC#3463",
 			"repo": "OpenSC/OpenSC",
 			"number": 3463,
@@ -457,28 +432,28 @@
 			"fit": 61
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10505",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10505,
-			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
+			"id": "YishenTu/claudian#1275",
+			"repo": "YishenTu/claudian",
+			"number": 1275,
+			"title": "[Bug]: Obsidian 1.13.7, Claudian 2.2.6, default theme, no snippets, picker renders as an unstyled stacked list instead of buttons in both the sidebar and a full-width tab",
+			"url": "https://github.com/YishenTu/claudian/issues/1275",
 			"labels": [
 				"bug"
 			],
-			"comments": 9,
-			"created": "2026-12-06",
-			"updated": "2026-12-09",
-			"oracle": "pytest + frontend tests",
+			"comments": 1,
+			"created": "2026-09-07",
+			"updated": "2026-09-08",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
 			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
-			"upstream_claim": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 61
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 60
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2691",
@@ -532,6 +507,30 @@
 			"fit": 59
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10505",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10505,
+			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
+			"labels": [
+				"bug"
+			],
+			"comments": 9,
+			"created": "2026-12-06",
+			"updated": "2026-12-09",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 57
+		},
+		{
 			"id": "caprover/caprover#385",
 			"repo": "caprover/caprover",
 			"number": 385,
@@ -581,6 +580,35 @@
 			"fit": 56
 		},
 		{
+			"id": "OutlineFoundation/outline-apps#2397",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 2397,
+			"title": "[Bug]: Manager window's menu bar is shown",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2397",
+			"labels": [
+				"bug",
+				"good first issue",
+				"os/linux",
+				"manager"
+			],
+			"comments": 0,
+			"created": "2025-02-18",
+			"updated": "2025-12-18",
+			"oracle": "npm run action client/web/test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"linux"
+			],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 2.5,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
+			"fit": 54
+		},
+		{
 			"id": "YishenTu/claudian#1627",
 			"repo": "YishenTu/claudian",
 			"number": 1627,
@@ -601,8 +629,33 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 55
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 54
+		},
+		{
+			"id": "qpdf/qpdf#672",
+			"repo": "qpdf/qpdf",
+			"number": 672,
+			"title": "PDF shows previously hidden data",
+			"url": "https://github.com/qpdf/qpdf/issues/672",
+			"labels": [
+				"bug",
+				"pages"
+			],
+			"comments": 6,
+			"created": "2022-03-11",
+			"updated": "2024-01-04",
+			"oracle": "ctest, plus the PDF spec",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/qpdf/qpdf/blob/main/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 0% of outside PRs merge",
+			"fit": 53
 		},
 		{
 			"id": "invoke-ai/InvokeAI#10604",
@@ -633,36 +686,7 @@
 			"thin_bot_report": false,
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 55
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2397",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2397,
-			"title": "[Bug]: Manager window's menu bar is shown",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2397",
-			"labels": [
-				"bug",
-				"good first issue",
-				"os/linux",
-				"manager"
-			],
-			"comments": 0,
-			"created": "2025-02-18",
-			"updated": "2025-12-18",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"linux"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
-			"fit": 54
+			"fit": 51
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1867",
@@ -718,32 +742,6 @@
 			"fit": 49
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10545",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10545,
-			"title": "[bug]: Qwen3-VL encoder recorded in image metadata as full model config, including local file path",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10545",
-			"labels": [
-				"bug"
-			],
-			"comments": 2,
-			"created": "2026-12-10",
-			"updated": "2026-12-12",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [
-				10543
-			],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 48
-		},
-		{
 			"id": "YishenTu/claudian#1229",
 			"repo": "YishenTu/claudian",
 			"number": 1229,
@@ -764,8 +762,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 47
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 46
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1132",
@@ -796,30 +794,30 @@
 			"fit": 44
 		},
 		{
-			"id": "invoke-ai/InvokeAI#5606",
+			"id": "invoke-ai/InvokeAI#10545",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 5606,
-			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
+			"number": 10545,
+			"title": "[bug]: Qwen3-VL encoder recorded in image metadata as full model config, including local file path",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10545",
 			"labels": [
-				"enhancement",
-				"good first issue",
-				"web ui"
+				"bug"
 			],
-			"comments": 1,
-			"created": "2024-01-30",
-			"updated": "2024-01-31",
+			"comments": 2,
+			"created": "2026-12-10",
+			"updated": "2026-12-12",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [],
+			"partly_fixed_by": [
+				10543
+			],
 			"thin_bot_report": false,
-			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 42
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 44
 		},
 		{
 			"id": "YishenTu/claudian#1190",
@@ -842,8 +840,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 41
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 40
 		},
 		{
 			"id": "OpenSC/OpenSC#3590",
@@ -898,33 +896,30 @@
 			"fit": 39
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10196",
+			"id": "invoke-ai/InvokeAI#5606",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 10196,
-			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"number": 5606,
+			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
 			"labels": [
-				"bug",
-				"model manager",
-				"backend"
+				"enhancement",
+				"good first issue",
+				"web ui"
 			],
-			"comments": 2,
-			"created": "2026-11-07",
-			"updated": "2026-12-13",
+			"comments": 1,
+			"created": "2024-01-30",
+			"updated": "2024-01-31",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [
-				9967,
-				10252
-			],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 37
+			"est_hours": 4.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 38
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2260",
@@ -956,6 +951,35 @@
 			"fit": 34
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10196",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10196,
+			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"labels": [
+				"bug",
+				"model manager",
+				"backend"
+			],
+			"comments": 2,
+			"created": "2026-11-07",
+			"updated": "2026-12-13",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [
+				9967,
+				10252
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 33
+		},
+		{
 			"id": "YishenTu/claudian#1548",
 			"repo": "YishenTu/claudian",
 			"number": 1548,
@@ -980,34 +1004,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 31
-		},
-		{
-			"id": "invoke-ai/InvokeAI#5468",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5468,
-			"title": "[enhancement]: Refiner Controls ",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"ui/ux overhaul"
-			],
-			"comments": 2,
-			"created": "2024-01-10",
-			"updated": "2024-01-16",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 31
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 30
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2670",
@@ -1048,19 +1046,19 @@
 			"fit": 28
 		},
 		{
-			"id": "invoke-ai/InvokeAI#4208",
+			"id": "invoke-ai/InvokeAI#5468",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 4208,
-			"title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/4208",
+			"number": 5468,
+			"title": "[enhancement]: Refiner Controls ",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
 			"labels": [
 				"enhancement",
 				"good first issue",
-				"unified canvas"
+				"ui/ux overhaul"
 			],
-			"comments": 3,
-			"created": "2023-08-09",
-			"updated": "2026-10-09",
+			"comments": 2,
+			"created": "2024-01-10",
+			"updated": "2024-01-16",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
@@ -1069,9 +1067,9 @@
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4.5,
+			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 25
+			"fit": 27
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2659",
@@ -1121,8 +1119,34 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 12% of outside PRs merge, median 1 days",
-			"fit": 23
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
+			"fit": 22
+		},
+		{
+			"id": "invoke-ai/InvokeAI#4208",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 4208,
+			"title": "[enhancement]: Unified Canvas/Mask mode - change \"Erase bounding box\" to \"Erase masked content\"",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/4208",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"unified canvas"
+			],
+			"comments": 3,
+			"created": "2023-08-09",
+			"updated": "2026-10-09",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 21
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1900",
@@ -1227,6 +1251,60 @@
 			"fit": 3
 		},
 		{
+			"id": "OutlineFoundation/outline-apps#2907",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 2907,
+			"title": "macOS: overlay scrollbar paints over the right edge of the server cards",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2907",
+			"labels": [
+				"good first issue"
+			],
+			"comments": 2,
+			"created": "2026-10-21",
+			"updated": "2026-10-21",
+			"oracle": "npm run action client/web/test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"macos"
+			],
+			"partly_fixed_by": [
+				2903
+			],
+			"thin_bot_report": false,
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
+			"fit": -3
+		},
+		{
+			"id": "OutlineFoundation/outline-apps#1898",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 1898,
+			"title": "Save the server list in Manager as fallback in case cloud provider is inaccessible",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1898",
+			"labels": [
+				"feature request",
+				"good first issue",
+				"manager"
+			],
+			"comments": 2,
+			"created": "2022-12-28",
+			"updated": "2025-12-18",
+			"oracle": "npm run action client/web/test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
+			"fit": -8
+		},
+		{
 			"id": "OutlineFoundation/outline-apps#2880",
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 2880,
@@ -1254,61 +1332,7 @@
 			"thin_bot_report": false,
 			"est_hours": 4.5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
-			"fit": -3
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2907",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2907,
-			"title": "macOS: overlay scrollbar paints over the right edge of the server cards",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2907",
-			"labels": [
-				"good first issue"
-			],
-			"comments": 2,
-			"created": "2026-10-21",
-			"updated": "2026-10-21",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"macos"
-			],
-			"partly_fixed_by": [
-				2903
-			],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
-			"fit": -8
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#1898",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 1898,
-			"title": "Save the server list in Manager as fallback in case cloud provider is inaccessible",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1898",
-			"labels": [
-				"feature request",
-				"good first issue",
-				"manager"
-			],
-			"comments": 2,
-			"created": "2022-12-28",
-			"updated": "2025-12-18",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 6.1 days",
-			"fit": -13
+			"fit": -14
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1056",
