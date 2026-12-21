@@ -25,18 +25,6 @@
 			"summary": "Add clearer enable/disable or remove control for SDXL refiner model.",
 			"updated": "2024-01-16T20:17:27Z"
 		},
-		"invoke-ai/InvokeAI#4208": {
-			"kind": "feature",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": true,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Repurpose Erase Bounding Box to erase masked content in Unified Canvas.",
-			"updated": "2026-10-09T03:44:20Z"
-		},
 		"libgit2/pygit2#832": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -72,18 +60,6 @@
 			"wrong_repo": false,
 			"summary": "Big-endian s390x test failures in patch/diff context line counts",
 			"updated": "2026-09-14T07:03:40Z"
-		},
-		"invoke-ai/InvokeAI#10545": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": true,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Qwen3-VL encoder metadata stores full model config incl. local path; more keys affected.",
-			"updated": "2026-12-12T08:24:24Z"
 		},
 		"invoke-ai/InvokeAI#10196": {
 			"kind": "bug",
@@ -708,6 +684,18 @@
 			"wrong_repo": false,
 			"summary": "MiniMax-H3 models unload from VRAM/RAM after each generation; cache sizing disputed.",
 			"updated": "2026-12-20T16:47:01Z"
+		},
+		"OutlineFoundation/outline-apps#969": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": false,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Empty client's website link points to old site mirror; update URL.",
+			"updated": "2025-12-18T23:50:39Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

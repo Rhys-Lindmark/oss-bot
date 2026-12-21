@@ -280,26 +280,6 @@
 			"updated": "2026-09-14T07:03:40Z",
 			"version": "tq-2"
 		},
-		"invoke-ai/InvokeAI#10545": {
-			"decision": "look",
-			"reason": "unsettled: awaiting_info, awaiting_decision, taken",
-			"kind": "bug",
-			"repro": 2.51,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.89,
-				"awaiting_info": 0.46,
-				"awaiting_decision": 0.48,
-				"blocked_by_other": 0.28,
-				"taken": 0.68,
-				"fixed": 0.07,
-				"external_file": 0.04,
-				"other_repo": 0.06,
-				"special_hardware": 0.16
-			},
-			"updated": "2026-12-12T08:24:24Z",
-			"version": "tq-2"
-		},
 		"caprover/caprover#385": {
 			"decision": "out",
 			"reason": "waiting on more information",
@@ -558,26 +538,6 @@
 				"special_hardware": 0.94
 			},
 			"updated": "2025-12-18T23:50:39Z",
-			"version": "tq-2"
-		},
-		"invoke-ai/InvokeAI#4208": {
-			"decision": "out",
-			"reason": "not a defect (reads as feature)",
-			"kind": "feature",
-			"repro": 1.33,
-			"p": {
-				"defect": 0.11,
-				"steps": 0.23,
-				"awaiting_info": 0.05,
-				"awaiting_decision": 0.12,
-				"blocked_by_other": 0.03,
-				"taken": 0.07,
-				"fixed": 0.97,
-				"external_file": 0.05,
-				"other_repo": 0.09,
-				"special_hardware": 0.07
-			},
-			"updated": "2026-10-09T03:44:20Z",
 			"version": "tq-2"
 		},
 		"YishenTu/claudian#1548": {
@@ -1178,6 +1138,26 @@
 				"special_hardware": 0.62
 			},
 			"updated": "2026-12-20T16:47:01Z",
+			"version": "tq-2"
+		},
+		"OutlineFoundation/outline-apps#969": {
+			"decision": "ready",
+			"reason": null,
+			"kind": "bug",
+			"repro": 2.29,
+			"p": {
+				"defect": 0.97,
+				"steps": 0.86,
+				"awaiting_info": 0.07,
+				"awaiting_decision": 0.29,
+				"blocked_by_other": 0.02,
+				"taken": 0.05,
+				"fixed": 0.07,
+				"external_file": 0.07,
+				"other_repo": 0.21,
+				"special_hardware": 0.07
+			},
+			"updated": "2025-12-18T23:50:39Z",
 			"version": "tq-2"
 		}
 	},
