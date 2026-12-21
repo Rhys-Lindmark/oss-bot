@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2216,
+			"stars": 2215,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12267,
+			"stars": 12268,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16341,
+			"stars": 16347,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29401,
+			"stars": 29403,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -313,7 +313,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 9310,
+			"stars": 9312,
 			"importance": {
 				"score": 3,
 				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
@@ -404,7 +404,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59724,
+			"stars": 59730,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -442,7 +442,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16494,
+			"stars": 16495,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -551,5 +551,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-20T23:49:22.808Z"
+	"status_refreshed": "2026-12-21T06:15:23.762Z"
 }
