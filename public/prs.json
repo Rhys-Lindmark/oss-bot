@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2218,
+			"stars": 2219,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12272,
+			"stars": 12277,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16352,
+			"stars": 16354,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29418,
+			"stars": 29432,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -340,7 +340,7 @@
 			"bug": "Decoding an out-of-range token ID with the SentencePiece tokenizer leaked a raw IndexError or TypeError instead of the ValueError the Tekken tokenizer raises, so the detokenize endpoint answered 500 instead of 400.",
 			"found": "Fuzzed the tokenizers against Hugging Face's, checked round trips, tool-call and chat-template output across versions; all matched, and comparing the two tokenizers on bad input found this gap.",
 			"opened": "2026-12-16",
-			"status": "open",
+			"status": "closed",
 			"review": "none",
 			"merged_by": null,
 			"merged_at": null,
@@ -406,7 +406,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59739,
+			"stars": 59743,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -444,7 +444,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16498,
+			"stars": 16500,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -553,5 +553,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-21T16:08:03.791Z"
+	"status_refreshed": "2026-12-21T23:14:35.324Z"
 }
