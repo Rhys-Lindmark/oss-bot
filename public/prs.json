@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2215,
+			"stars": 2218,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12268,
+			"stars": 12272,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -185,7 +185,7 @@
 				"Byron"
 			],
 			"hours_to_merge": 3,
-			"stars": 5203,
+			"stars": 5204,
 			"importance": {
 				"score": 3,
 				"reason": "Hides the real cause of fetch/pull/push failures in a library with ~140M monthly downloads; several downstream projects hit it."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16347,
+			"stars": 16352,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29403,
+			"stars": 29418,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -307,13 +307,15 @@
 			"bug": "The Outline Manager's data-limit warning never showed in the desktop app: the usage meter and bandwidth row used a Lit pattern that the app's pinned Lit 1.x silently ignores.",
 			"found": "Picked from the OSS Bot work board (issue #2400); reproduced with headless browser tests built through the app's own webpack config.",
 			"opened": "2026-12-16",
-			"status": "open",
-			"review": "none",
-			"merged_by": null,
-			"merged_at": null,
-			"reviewers": [],
-			"hours_to_merge": null,
-			"stars": 9312,
+			"status": "merged",
+			"review": "approved",
+			"merged_by": "ohnorobo",
+			"merged_at": "2026-12-21",
+			"reviewers": [
+				"ohnorobo"
+			],
+			"hours_to_merge": 111,
+			"stars": 9313,
 			"importance": {
 				"score": 3,
 				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
@@ -404,7 +406,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59730,
+			"stars": 59739,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -442,7 +444,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16495,
+			"stars": 16498,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -551,5 +553,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-21T06:15:23.762Z"
+	"status_refreshed": "2026-12-21T16:08:03.791Z"
 }

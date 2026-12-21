@@ -1,5 +1,5 @@
 {
-	"refreshed": "2026-12-21T06:15:24.848Z",
+	"refreshed": "2026-12-21T16:08:04.718Z",
 	"queue_generated": "2026-12-20T17:52:18.488Z",
 	"tasks_in_queue": 59,
 	"ready_tasks": 3,
@@ -7,7 +7,7 @@
 	"est_hours_open": 8,
 	"claimed": 0,
 	"prs_opened": 16,
-	"prs_merged": 11,
+	"prs_merged": 12,
 	"tokens_per_pr": 38434282,
 	"usd_per_pr_api_equivalent": 17,
 	"by_platform": {
