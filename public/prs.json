@@ -17,7 +17,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 9,
-			"stars": 25018,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "A step in pipenv's 2027 plan to move to the PEP 751 standard lock file; removes the two-lock-file drift for every project that opts in."
@@ -84,7 +84,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 4,
-			"stars": 25018,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "About 150 sequential requests per lock for a mid-size project; pylock.toml can't be written offline. Maintainer-requested."
@@ -151,7 +151,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 4,
-			"stars": 25018,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29432,
+			"stars": 29445,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -406,7 +406,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59743,
+			"stars": 59765,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -444,7 +444,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 16500,
+			"stars": 16505,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -477,7 +477,7 @@
 				"git-hulk"
 			],
 			"hours_to_merge": 7,
-			"stars": 4538,
+			"stars": 4539,
 			"importance": {
 				"score": 3,
 				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
@@ -553,5 +553,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-21T23:14:35.324Z"
+	"status_refreshed": "2026-12-22T07:00:14.368Z"
 }
