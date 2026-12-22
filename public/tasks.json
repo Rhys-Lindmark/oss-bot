@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-21T21:45:53.396Z",
+	"generated": "2026-12-22T20:00:11.921Z",
 	"tasks": [
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -78,7 +78,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
 			"fit": 84
 		},
 		{
@@ -130,8 +130,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 82
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 81
 		},
 		{
 			"id": "libgit2/pygit2#832",
@@ -255,8 +255,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 76
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 75
 		},
 		{
 			"id": "OpenSC/OpenSC#3992",
@@ -268,9 +268,9 @@
 				"bug",
 				"Input needed"
 			],
-			"comments": 24,
+			"comments": 25,
 			"created": "2026-12-06",
-			"updated": "2026-12-19",
+			"updated": "2026-12-22",
 			"oracle": "make check",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
@@ -280,7 +280,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
 			"fit": 74
 		},
 		{
@@ -331,8 +331,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 70
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 69
 		},
 		{
 			"id": "OpenSC/OpenSC#3613",
@@ -356,7 +356,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
 			"fit": 67
 		},
 		{
@@ -405,32 +405,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 64
-		},
-		{
-			"id": "invoke-ai/InvokeAI#10638",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10638,
-			"title": "[bug]: Models getting unloaded automatically from VRAM and RAM after each generation",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10638",
-			"labels": [
-				"bug"
-			],
-			"comments": 5,
-			"created": "2026-12-20",
-			"updated": "2026-12-20",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 64
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 63
 		},
 		{
 			"id": "OpenSC/OpenSC#3463",
@@ -453,7 +429,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
 			"fit": 61
 		},
 		{
@@ -482,30 +458,6 @@
 			"fit": 60
 		},
 		{
-			"id": "YishenTu/claudian#1627",
-			"repo": "YishenTu/claudian",
-			"number": 1627,
-			"title": "[Bug]: Codex CLI 0.162.1 已登录，但 Claudian 中调用 Codex 返回 401 Unauthorized",
-			"url": "https://github.com/YishenTu/claudian/issues/1627",
-			"labels": [
-				"bug"
-			],
-			"comments": 3,
-			"created": "2026-10-14",
-			"updated": "2026-10-19",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 59
-		},
-		{
 			"id": "libgit2/pygit2#812",
 			"repo": "libgit2/pygit2",
 			"number": 812,
@@ -532,29 +484,59 @@
 			"fit": 59
 		},
 		{
-			"id": "caprover/caprover#385",
-			"repo": "caprover/caprover",
-			"number": 385,
-			"title": "Safari Only: Cannot deploy one-click-apps",
-			"url": "https://github.com/caprover/caprover/issues/385",
+			"id": "YishenTu/claudian#1627",
+			"repo": "YishenTu/claudian",
+			"number": 1627,
+			"title": "[Bug]: Codex CLI 0.162.1 已登录，但 Claudian 中调用 Codex 返回 401 Unauthorized",
+			"url": "https://github.com/YishenTu/claudian/issues/1627",
 			"labels": [
-				"bug",
-				"contributor-needed"
+				"bug"
 			],
-			"comments": 29,
-			"created": "2019-03-14",
-			"updated": "2024-07-14",
-			"oracle": "npm test, npm run lint",
+			"comments": 3,
+			"created": "2026-10-14",
+			"updated": "2026-10-19",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
 			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/caprover/caprover/blob/HEAD/CONTRIBUTING.md",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
-			"upstream_claim": "CONTRIBUTING asks to discuss proposed changes with maintainers first: comment on the issue before the PR.",
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm test, npm run lint; 23% of outside PRs merge, median 0.2 days",
-			"fit": 57
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 58
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10604",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10604,
+			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
+			"labels": [
+				"bug",
+				"windows",
+				"backend",
+				"amd"
+			],
+			"comments": 0,
+			"created": "2026-12-17",
+			"updated": "2026-12-17",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"windows"
+			],
+			"partly_fixed_by": [
+				10344
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 58
 		},
 		{
 			"id": "OpenSC/OpenSC#3804",
@@ -577,7 +559,32 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"fit": 56
+		},
+		{
+			"id": "caprover/caprover#385",
+			"repo": "caprover/caprover",
+			"number": 385,
+			"title": "Safari Only: Cannot deploy one-click-apps",
+			"url": "https://github.com/caprover/caprover/issues/385",
+			"labels": [
+				"bug",
+				"contributor-needed"
+			],
+			"comments": 29,
+			"created": "2019-03-14",
+			"updated": "2024-07-14",
+			"oracle": "npm test, npm run lint",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/caprover/caprover/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "CONTRIBUTING asks to discuss proposed changes with maintainers first: comment on the issue before the PR.",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm test, npm run lint; 18% of outside PRs merge, median 0.2 days",
 			"fit": 56
 		},
 		{
@@ -630,39 +637,32 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 54
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 53
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10604",
+			"id": "invoke-ai/InvokeAI#10505",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 10604,
-			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
+			"number": 10505,
+			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
 			"labels": [
-				"bug",
-				"windows",
-				"backend",
-				"amd"
+				"bug"
 			],
-			"comments": 0,
-			"created": "2026-12-17",
-			"updated": "2026-12-17",
+			"comments": 9,
+			"created": "2026-12-06",
+			"updated": "2026-12-09",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [
-				"windows"
-			],
-			"partly_fixed_by": [
-				10344
-			],
+			"platform": [],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 54
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 53
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1867",
@@ -714,56 +714,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
 			"fit": 49
-		},
-		{
-			"id": "invoke-ai/InvokeAI#10505",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10505,
-			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
-			"labels": [
-				"bug"
-			],
-			"comments": 9,
-			"created": "2026-12-06",
-			"updated": "2026-12-09",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 49
-		},
-		{
-			"id": "YishenTu/claudian#1229",
-			"repo": "YishenTu/claudian",
-			"number": 1229,
-			"title": "[Bug]: `edit_object_content` MCP tool call fails with generic \"Error: unknown\" (Heptabase MCP)",
-			"url": "https://github.com/YishenTu/claudian/issues/1229",
-			"labels": [
-				"bug"
-			],
-			"comments": 4,
-			"created": "2026-09-01",
-			"updated": "2026-09-05",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 46
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1132",
@@ -794,6 +746,30 @@
 			"fit": 45
 		},
 		{
+			"id": "YishenTu/claudian#1229",
+			"repo": "YishenTu/claudian",
+			"number": 1229,
+			"title": "[Bug]: `edit_object_content` MCP tool call fails with generic \"Error: unknown\" (Heptabase MCP)",
+			"url": "https://github.com/YishenTu/claudian/issues/1229",
+			"labels": [
+				"bug"
+			],
+			"comments": 4,
+			"created": "2026-09-01",
+			"updated": "2026-09-05",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 45
+		},
+		{
 			"id": "invoke-ai/InvokeAI#5606",
 			"repo": "invoke-ai/InvokeAI",
 			"number": 5606,
@@ -817,7 +793,7 @@
 			"thin_bot_report": false,
 			"est_hours": 4.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 41
+			"fit": 45
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#969",
@@ -845,30 +821,6 @@
 			"fit": 40
 		},
 		{
-			"id": "YishenTu/claudian#1190",
-			"repo": "YishenTu/claudian",
-			"number": 1190,
-			"title": "[Bug]: Open conversation reverts `providerState.leafEntryId` changed on the pi side — meta rewritten from stale in-memory state, `get_tree` never queried",
-			"url": "https://github.com/YishenTu/claudian/issues/1190",
-			"labels": [
-				"bug"
-			],
-			"comments": 5,
-			"created": "2026-08-28",
-			"updated": "2026-12-01",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 40
-		},
-		{
 			"id": "OpenSC/OpenSC#3590",
 			"repo": "OpenSC/OpenSC",
 			"number": 3590,
@@ -889,37 +841,58 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 64% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
 			"fit": 40
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10196",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10196,
-			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"id": "YishenTu/claudian#1190",
+			"repo": "YishenTu/claudian",
+			"number": 1190,
+			"title": "[Bug]: Open conversation reverts `providerState.leafEntryId` changed on the pi side — meta rewritten from stale in-memory state, `get_tree` never queried",
+			"url": "https://github.com/YishenTu/claudian/issues/1190",
 			"labels": [
-				"bug",
-				"model manager",
-				"backend"
+				"bug"
+			],
+			"comments": 5,
+			"created": "2026-08-28",
+			"updated": "2026-12-01",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 39
+		},
+		{
+			"id": "invoke-ai/InvokeAI#5468",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 5468,
+			"title": "[enhancement]: Refiner Controls ",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"ui/ux overhaul"
 			],
 			"comments": 2,
-			"created": "2026-11-07",
-			"updated": "2026-12-13",
+			"created": "2024-01-10",
+			"updated": "2024-01-16",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [
-				9967,
-				10252
-			],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 36
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 39
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2396",
@@ -948,6 +921,35 @@
 			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
 			"fit": 35
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10196",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10196,
+			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"labels": [
+				"bug",
+				"model manager",
+				"backend"
+			],
+			"comments": 2,
+			"created": "2026-11-07",
+			"updated": "2026-12-13",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [
+				9967,
+				10252
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 34
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2260",
@@ -979,32 +981,6 @@
 			"fit": 30
 		},
 		{
-			"id": "invoke-ai/InvokeAI#5468",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5468,
-			"title": "[enhancement]: Refiner Controls ",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"ui/ux overhaul"
-			],
-			"comments": 2,
-			"created": "2024-01-10",
-			"updated": "2024-01-16",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 30
-		},
-		{
 			"id": "YishenTu/claudian#1548",
 			"repo": "YishenTu/claudian",
 			"number": 1548,
@@ -1029,8 +1005,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 29
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 28
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2670",
@@ -1094,8 +1070,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 7% of outside PRs merge, median 1 days",
-			"fit": 22
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
+			"fit": 21
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2659",
