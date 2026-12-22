@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2219,
+			"stars": 2223,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16354,
+			"stars": 16356,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29445,
+			"stars": 29461,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -315,7 +315,7 @@
 				"ohnorobo"
 			],
 			"hours_to_merge": 111,
-			"stars": 9313,
+			"stars": 9315,
 			"importance": {
 				"score": 3,
 				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
@@ -406,7 +406,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59765,
+			"stars": 59785,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -439,12 +439,14 @@
 			"found": "Compared Burn's gradients with PyTorch's on about 150 ops.",
 			"opened": "2026-12-15",
 			"status": "open",
-			"review": "none",
+			"review": "commented",
 			"merged_by": null,
 			"merged_at": null,
-			"reviewers": [],
+			"reviewers": [
+				"dzungphieuluuky"
+			],
 			"hours_to_merge": null,
-			"stars": 16505,
+			"stars": 16507,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -477,7 +479,7 @@
 				"git-hulk"
 			],
 			"hours_to_merge": 7,
-			"stars": 4539,
+			"stars": 4540,
 			"importance": {
 				"score": 3,
 				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
@@ -553,5 +555,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-22T07:00:14.368Z"
+	"status_refreshed": "2026-12-22T16:08:09.275Z"
 }
