@@ -289,18 +289,6 @@
 			"summary": "Empty white window and crash on macOS Sequoia 1.15.2; no repro steps.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
-		"OutlineFoundation/outline-apps#2670": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "iOS device with VoiceOver",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "VoiceOver cannot activate or locate Outline iOS buttons; labels missing.",
-			"updated": "2025-12-18T23:50:39Z"
-		},
 		"YishenTu/claudian#1548": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -348,18 +336,6 @@
 			"wrong_repo": false,
 			"summary": "Add copy/export and bulk import/export of server configurations in Server Manager.",
 			"updated": "2025-12-18T23:50:39Z"
-		},
-		"YishenTu/claudian#2301": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": true,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "False-positive refusal after background turns; fixed in 2.3.50 via #2314.",
-			"updated": "2026-12-04T22:47:26Z"
 		},
 		"OutlineFoundation/outline-apps#1686": {
 			"kind": "feature",
@@ -556,14 +532,14 @@
 		"OpenSC/OpenSC#3992": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "Feitian entersafe smart card and reader",
-			"awaiting": true,
+			"needs": "Feitian smart card and reader",
+			"awaiting": false,
 			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Feitian entersafe init/keygen fixed by patches; SSH key lookup still pending reporter logs",
-			"updated": "2026-12-22T19:33:13Z"
+			"summary": "Feitian entersafe init fails; SSH key lookup issues remain",
+			"updated": "2026-12-23T11:26:25Z"
 		},
 		"OpenSC/OpenSC#3963": {
 			"kind": "bug",
@@ -684,6 +660,30 @@
 			"wrong_repo": false,
 			"summary": "Empty client's website link points to old site mirror; update URL.",
 			"updated": "2025-12-18T23:50:39Z"
+		},
+		"doobidoo/mcp-memory-service#2333": {
+			"kind": "feature",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Add server-set origin to memory_search hits so agents can distinguish writers.",
+			"updated": "2026-12-23T15:08:42Z"
+		},
+		"invoke-ai/InvokeAI#10667": {
+			"kind": "bug",
+			"repro": "none",
+			"needs": null,
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Adding SDXL/Illustrious model from path reports errors; no reproduction details.",
+			"updated": "2026-12-23T18:05:51Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

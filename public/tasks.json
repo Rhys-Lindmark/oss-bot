@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-22T20:00:11.921Z",
+	"generated": "2026-12-23T19:41:23.372Z",
 	"tasks": [
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -78,7 +78,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
 			"fit": 84
 		},
 		{
@@ -107,7 +107,7 @@
 			"thin_bot_report": false,
 			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 82
+			"fit": 81
 		},
 		{
 			"id": "YishenTu/claudian#2244",
@@ -130,8 +130,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 81
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 80
 		},
 		{
 			"id": "libgit2/pygit2#832",
@@ -158,6 +158,32 @@
 			"fit": 79
 		},
 		{
+			"id": "doobidoo/mcp-memory-service#2333",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2333,
+			"title": "[Feature]: memory_search does not tell the agent where a memory came from",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2333",
+			"labels": [
+				"enhancement",
+				"help wanted",
+				"triage"
+			],
+			"comments": 3,
+			"created": "2026-12-22",
+			"updated": "2026-12-23",
+			"oracle": "pytest tests/",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"human_step": null,
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 7,
+			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: pytest tests/; 38% of outside PRs merge, median 0.3 days",
+			"fit": 79
+		},
+		{
 			"id": "qpdf/qpdf#672",
 			"repo": "qpdf/qpdf",
 			"number": 672,
@@ -179,35 +205,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 3.4 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 4.8 days",
 			"fit": 79
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2810",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2810,
-			"title": "App does not switch to landscape orientation",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2810",
-			"labels": [
-				"bug",
-				"os/android"
-			],
-			"comments": 0,
-			"created": "2026-07-11",
-			"updated": "2026-07-11",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"android"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 77
 		},
 		{
 			"id": "include-what-you-use/include-what-you-use#633",
@@ -235,6 +234,33 @@
 			"fit": 77
 		},
 		{
+			"id": "OutlineFoundation/outline-apps#2810",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 2810,
+			"title": "App does not switch to landscape orientation",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2810",
+			"labels": [
+				"bug",
+				"os/android"
+			],
+			"comments": 0,
+			"created": "2026-07-11",
+			"updated": "2026-07-11",
+			"oracle": "npm run action client/web/test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"android"
+			],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"fit": 76
+		},
+		{
 			"id": "YishenTu/claudian#2269",
 			"repo": "YishenTu/claudian",
 			"number": 2269,
@@ -255,8 +281,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 75
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 74
 		},
 		{
 			"id": "OpenSC/OpenSC#3992",
@@ -268,9 +294,9 @@
 				"bug",
 				"Input needed"
 			],
-			"comments": 25,
+			"comments": 27,
 			"created": "2026-12-06",
-			"updated": "2026-12-22",
+			"updated": "2026-12-23",
 			"oracle": "make check",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
@@ -280,7 +306,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
 			"fit": 74
 		},
 		{
@@ -331,8 +357,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 69
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 68
 		},
 		{
 			"id": "OpenSC/OpenSC#3613",
@@ -356,8 +382,32 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
 			"fit": 67
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10667",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10667,
+			"title": "[bug]: Ad model from a path has several errors/inconsistencies.",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10667",
+			"labels": [
+				"bug"
+			],
+			"comments": 3,
+			"created": "2026-12-23",
+			"updated": "2026-12-23",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 65
 		},
 		{
 			"id": "gitpython-developers/GitPython#2020",
@@ -405,8 +455,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 63
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 62
 		},
 		{
 			"id": "OpenSC/OpenSC#3463",
@@ -429,7 +479,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
 			"fit": 61
 		},
 		{
@@ -504,39 +554,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 58
-		},
-		{
-			"id": "invoke-ai/InvokeAI#10604",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10604,
-			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
-			"labels": [
-				"bug",
-				"windows",
-				"backend",
-				"amd"
-			],
-			"comments": 0,
-			"created": "2026-12-17",
-			"updated": "2026-12-17",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"windows"
-			],
-			"partly_fixed_by": [
-				10344
-			],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 58
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 57
 		},
 		{
 			"id": "OpenSC/OpenSC#3804",
@@ -559,7 +578,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
 			"fit": 56
 		},
 		{
@@ -617,6 +636,37 @@
 			"fit": 55
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10604",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10604,
+			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
+			"labels": [
+				"bug",
+				"windows",
+				"backend",
+				"amd"
+			],
+			"comments": 0,
+			"created": "2026-12-17",
+			"updated": "2026-12-17",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"windows"
+			],
+			"partly_fixed_by": [
+				10344
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 53
+		},
+		{
 			"id": "YishenTu/claudian#1275",
 			"repo": "YishenTu/claudian",
 			"number": 1275,
@@ -637,32 +687,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 53
-		},
-		{
-			"id": "invoke-ai/InvokeAI#10505",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10505,
-			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
-			"labels": [
-				"bug"
-			],
-			"comments": 9,
-			"created": "2026-12-06",
-			"updated": "2026-12-09",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 53
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 52
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1867",
@@ -714,8 +740,32 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
 			"fit": 49
+		},
+		{
+			"id": "invoke-ai/InvokeAI#10505",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10505,
+			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
+			"labels": [
+				"bug"
+			],
+			"comments": 9,
+			"created": "2026-12-06",
+			"updated": "2026-12-09",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 48
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1132",
@@ -766,34 +816,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 45
-		},
-		{
-			"id": "invoke-ai/InvokeAI#5606",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5606,
-			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"web ui"
-			],
-			"comments": 1,
-			"created": "2024-01-30",
-			"updated": "2024-01-31",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 45
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 44
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#969",
@@ -841,7 +865,33 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 65% of outside PRs merge, median 9.5 days",
+			"fit": 40
+		},
+		{
+			"id": "invoke-ai/InvokeAI#5606",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 5606,
+			"title": "[enhancement]: Attach \"Queue handling\" button to the left collapsed side pane.",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5606",
+			"labels": [
+				"enhancement",
+				"good first issue",
+				"web ui"
+			],
+			"comments": 1,
+			"created": "2024-01-30",
+			"updated": "2024-01-31",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
 			"fit": 40
 		},
 		{
@@ -865,34 +915,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 39
-		},
-		{
-			"id": "invoke-ai/InvokeAI#5468",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 5468,
-			"title": "[enhancement]: Refiner Controls ",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
-			"labels": [
-				"enhancement",
-				"good first issue",
-				"ui/ux overhaul"
-			],
-			"comments": 2,
-			"created": "2024-01-10",
-			"updated": "2024-01-16",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
-			"fit": 39
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 38
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2396",
@@ -923,32 +947,29 @@
 			"fit": 35
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10196",
+			"id": "invoke-ai/InvokeAI#5468",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 10196,
-			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"number": 5468,
+			"title": "[enhancement]: Refiner Controls ",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/5468",
 			"labels": [
-				"bug",
-				"model manager",
-				"backend"
+				"enhancement",
+				"good first issue",
+				"ui/ux overhaul"
 			],
 			"comments": 2,
-			"created": "2026-11-07",
-			"updated": "2026-12-13",
+			"created": "2024-01-10",
+			"updated": "2024-01-16",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
-			"partly_fixed_by": [
-				9967,
-				10252
-			],
+			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
 			"fit": 34
 		},
 		{
@@ -981,6 +1002,35 @@
 			"fit": 30
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10196",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10196,
+			"title": "fix(model-cache): adopting shared weights reserves full size and can evict the peer device's copy",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10196",
+			"labels": [
+				"bug",
+				"model manager",
+				"backend"
+			],
+			"comments": 2,
+			"created": "2026-11-07",
+			"updated": "2026-12-13",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [
+				9967,
+				10252
+			],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 17.5 days",
+			"fit": 29
+		},
+		{
 			"id": "YishenTu/claudian#1548",
 			"repo": "YishenTu/claudian",
 			"number": 1548,
@@ -1005,73 +1055,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 28
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2670",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2670,
-			"title": "iOS outline app is not accessible for the blind!",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2670",
-			"labels": [
-				"bug",
-				"good first issue",
-				"os/windows",
-				"os/android",
-				"os/linux",
-				"os/ios",
-				"javascript",
-				"has workaround",
-				"os/maccatalyst",
-				"client"
-			],
-			"comments": 1,
-			"created": "2025-11-20",
-			"updated": "2025-12-18",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"windows",
-				"linux",
-				"ios",
-				"android"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 24
-		},
-		{
-			"id": "YishenTu/claudian#2301",
-			"repo": "YishenTu/claudian",
-			"number": 2301,
-			"title": "[Bug]: On 2.3.48 a send is still refused as \"continued outside Claudian\" after back-to-back task-notification turns (follow-up to #2266)",
-			"url": "https://github.com/YishenTu/claudian/issues/2301",
-			"labels": [
-				"bug"
-			],
-			"comments": 6,
-			"created": "2026-11-27",
-			"updated": "2026-12-04",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [
-				2314,
-				2340
-			],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 3% of outside PRs merge, median 1 days",
-			"fit": 21
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 2% of outside PRs merge, median 0.4 days",
+			"fit": 27
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2659",
@@ -1095,7 +1080,7 @@
 			"thin_bot_report": false,
 			"est_hours": 1.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 19
+			"fit": 24
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1900",
@@ -1121,7 +1106,7 @@
 			"thin_bot_report": false,
 			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 14
+			"fit": 19
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1686",
@@ -1147,7 +1132,7 @@
 			"thin_bot_report": false,
 			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 9
+			"fit": 14
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1093",
@@ -1172,7 +1157,7 @@
 			"thin_bot_report": false,
 			"est_hours": 2.5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 4
+			"fit": 9
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2372",
@@ -1197,7 +1182,7 @@
 			"thin_bot_report": false,
 			"est_hours": 2,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -1
+			"fit": 4
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2907",
@@ -1225,7 +1210,7 @@
 			"thin_bot_report": false,
 			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -7
+			"fit": -2
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1898",
@@ -1251,7 +1236,7 @@
 			"thin_bot_report": false,
 			"est_hours": 3.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -12
+			"fit": -7
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2880",
@@ -1281,7 +1266,7 @@
 			"thin_bot_report": false,
 			"est_hours": 4.5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -18
+			"fit": -13
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1056",
@@ -1306,7 +1291,7 @@
 			"thin_bot_report": false,
 			"est_hours": 1.5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -23
+			"fit": -18
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2559",
@@ -1334,7 +1319,7 @@
 			"thin_bot_report": false,
 			"est_hours": 5.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -29
+			"fit": -24
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2611",
@@ -1358,7 +1343,7 @@
 			"thin_bot_report": false,
 			"est_hours": 2,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -34
+			"fit": -29
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2314",
@@ -1387,7 +1372,7 @@
 			"thin_bot_report": false,
 			"est_hours": 5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -41
+			"fit": -36
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2393",
@@ -1415,7 +1400,7 @@
 			"thin_bot_report": false,
 			"est_hours": 1.5,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -50
+			"fit": -45
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1889",
@@ -1442,7 +1427,7 @@
 			"thin_bot_report": false,
 			"est_hours": 2.5,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -55
+			"fit": -50
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2416",
@@ -1473,7 +1458,7 @@
 			"thin_bot_report": false,
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -60
+			"fit": -55
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2645",
@@ -1501,7 +1486,7 @@
 			"thin_bot_report": false,
 			"est_hours": 2.5,
 			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -67
+			"fit": -62
 		}
 	]
 }
