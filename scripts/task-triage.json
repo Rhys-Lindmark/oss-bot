@@ -661,29 +661,29 @@
 			"summary": "Empty client's website link points to old site mirror; update URL.",
 			"updated": "2025-12-18T23:50:39Z"
 		},
-		"doobidoo/mcp-memory-service#2333": {
-			"kind": "feature",
+		"OpenSC/OpenSC#4032": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "PC/SC smart card reader and PIV card",
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Concurrent pkcs11-tool --test runs: second process cannot access PC/SC reader",
+			"updated": "2026-12-24T02:53:48Z"
+		},
+		"invoke-ai/InvokeAI#10684": {
+			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
-			"awaiting": true,
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add server-set origin to memory_search hits so agents can distinguish writers.",
-			"updated": "2026-12-23T15:08:42Z"
-		},
-		"invoke-ai/InvokeAI#10667": {
-			"kind": "bug",
-			"repro": "none",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Adding SDXL/Illustrious model from path reports errors; no reproduction details.",
-			"updated": "2026-12-23T18:05:51Z"
+			"summary": "Canvas bitmap snapshots accumulate in outputs/images and persist after project deletion and cleanup.",
+			"updated": "2026-12-24T17:51:02Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

@@ -1100,44 +1100,44 @@
 			"updated": "2025-12-18T23:50:39Z",
 			"version": "tq-2"
 		},
-		"invoke-ai/InvokeAI#10667": {
+		"OpenSC/OpenSC#4032": {
 			"decision": "look",
-			"reason": "unsettled: awaiting_info, special_hardware",
+			"reason": "unsettled: awaiting_info, awaiting_decision",
+			"kind": "bug",
+			"repro": 2.4,
+			"p": {
+				"defect": 0.93,
+				"steps": 0.71,
+				"awaiting_info": 0.44,
+				"awaiting_decision": 0.42,
+				"blocked_by_other": 0.02,
+				"taken": 0.05,
+				"fixed": 0.04,
+				"external_file": 0.05,
+				"other_repo": 0.26,
+				"special_hardware": 0.09
+			},
+			"updated": "2026-12-24T02:53:48Z",
+			"version": "tq-2"
+		},
+		"invoke-ai/InvokeAI#10684": {
+			"decision": "ready",
+			"reason": null,
 			"kind": "bug",
 			"repro": 2.52,
 			"p": {
-				"defect": 0.95,
-				"steps": 0.86,
-				"awaiting_info": 0.31,
-				"awaiting_decision": 0.2,
+				"defect": 0.98,
+				"steps": 0.95,
+				"awaiting_info": 0.09,
+				"awaiting_decision": 0.15,
 				"blocked_by_other": 0.02,
-				"taken": 0.04,
-				"fixed": 0.02,
-				"external_file": 0.05,
-				"other_repo": 0.15,
-				"special_hardware": 0.34
+				"taken": 0.06,
+				"fixed": 0.05,
+				"external_file": 0.04,
+				"other_repo": 0.11,
+				"special_hardware": 0.05
 			},
-			"updated": "2026-12-23T18:05:51Z",
-			"version": "tq-2"
-		},
-		"doobidoo/mcp-memory-service#2333": {
-			"decision": "out",
-			"reason": "not a defect (reads as feature)",
-			"kind": "feature",
-			"repro": 1.71,
-			"p": {
-				"defect": 0.28,
-				"steps": 0.2,
-				"awaiting_info": 0.06,
-				"awaiting_decision": 0.79,
-				"blocked_by_other": 0.06,
-				"taken": 0.04,
-				"fixed": 0.04,
-				"external_file": 0.07,
-				"other_repo": 0.08,
-				"special_hardware": 0.04
-			},
-			"updated": "2026-12-23T15:08:42Z",
+			"updated": "2026-12-24T17:51:02Z",
 			"version": "tq-2"
 		}
 	},
