@@ -46,8 +46,8 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Black images, inpainting failures, OOM on Intel Arc XPU; awaiting BF16 VAE PR release",
-			"updated": "2026-12-09T02:12:15Z"
+			"summary": "Black images, inpainting failures and OOM on Intel Arc 140V XPU, awaiting bf16 VAE PR",
+			"updated": "2026-12-25T10:11:37Z"
 		},
 		"libgit2/pygit2#812": {
 			"kind": "bug",
@@ -653,25 +653,25 @@
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
-			"awaiting": false,
-			"taken": false,
+			"awaiting": true,
+			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Empty client's website link points to old site mirror; update URL.",
-			"updated": "2025-12-18T23:50:39Z"
+			"summary": "Empty client's website link points to old S3 mirror; needs updated URL.",
+			"updated": "2026-12-25T00:36:04Z"
 		},
 		"OpenSC/OpenSC#4032": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "PC/SC smart card reader and PIV card",
+			"needs": "smart card reader and PIV token",
 			"awaiting": true,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Concurrent pkcs11-tool --test runs: second process cannot access PC/SC reader",
-			"updated": "2026-12-24T02:53:48Z"
+			"summary": "Concurrent pkcs11-tool --test runs; second process blocks accessing PC/SC reader.",
+			"updated": "2026-12-24T20:52:48Z"
 		},
 		"invoke-ai/InvokeAI#10684": {
 			"kind": "bug",

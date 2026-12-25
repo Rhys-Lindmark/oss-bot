@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-24T19:37:20.652Z",
+	"generated": "2026-12-25T19:24:31.044Z",
 	"tasks": [
 		{
 			"id": "OpenSC/OpenSC#4032",
@@ -10,7 +10,7 @@
 			"labels": [
 				"bug"
 			],
-			"comments": 0,
+			"comments": 1,
 			"created": "2026-12-24",
 			"updated": "2026-12-24",
 			"oracle": "make check",
@@ -22,8 +22,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: make check; 73% of outside PRs merge, median 6.6 days",
-			"fit": 93
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 73% of outside PRs merge, median 6.6 days",
+			"fit": 92
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -79,6 +79,31 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.4 days",
 			"fit": 86
+		},
+		{
+			"id": "qpdf/qpdf#672",
+			"repo": "qpdf/qpdf",
+			"number": 672,
+			"title": "PDF shows previously hidden data",
+			"url": "https://github.com/qpdf/qpdf/issues/672",
+			"labels": [
+				"bug",
+				"pages"
+			],
+			"comments": 6,
+			"created": "2022-03-11",
+			"updated": "2024-01-04",
+			"oracle": "ctest, plus the PDF spec",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/qpdf/qpdf/blob/main/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 0.1 days",
+			"fit": 83
 		},
 		{
 			"id": "OpenSC/OpenSC#3963",
@@ -179,31 +204,6 @@
 			"thin_bot_report": false,
 			"est_hours": 2,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 97% of outside PRs merge, median 0.6 days",
-			"fit": 79
-		},
-		{
-			"id": "qpdf/qpdf#672",
-			"repo": "qpdf/qpdf",
-			"number": 672,
-			"title": "PDF shows previously hidden data",
-			"url": "https://github.com/qpdf/qpdf/issues/672",
-			"labels": [
-				"bug",
-				"pages"
-			],
-			"comments": 6,
-			"created": "2022-03-11",
-			"updated": "2024-01-04",
-			"oracle": "ctest, plus the PDF spec",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/qpdf/qpdf/blob/main/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: ctest, plus the PDF spec; 100% of outside PRs merge, median 4.8 days",
 			"fit": 79
 		},
 		{
@@ -328,7 +328,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 13% of outside PRs merge, median 2.1 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 15% of outside PRs merge, median 2.1 days",
 			"fit": 72
 		},
 		{
@@ -583,7 +583,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 13% of outside PRs merge, median 2.1 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 15% of outside PRs merge, median 2.1 days",
 			"fit": 57
 		},
 		{
@@ -697,9 +697,9 @@
 			"labels": [
 				"bug"
 			],
-			"comments": 9,
+			"comments": 10,
 			"created": "2026-12-06",
-			"updated": "2026-12-09",
+			"updated": "2026-12-25",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
@@ -709,8 +709,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 13% of outside PRs merge, median 2.1 days",
-			"fit": 52
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 15% of outside PRs merge, median 2.1 days",
+			"fit": 51
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1867",
@@ -840,31 +840,34 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 13% of outside PRs merge, median 2.1 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 15% of outside PRs merge, median 2.1 days",
 			"fit": 44
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#969",
+			"id": "OutlineFoundation/outline-apps#2396",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 969,
-			"title": "Link in empty client leads to the old website",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/969",
+			"number": 2396,
+			"title": "[Bug]: Manager app image not showing on Linux",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
 			"labels": [
 				"bug",
-				"good first issue"
+				"os/linux",
+				"manager"
 			],
 			"comments": 0,
-			"created": "2021-02-16",
+			"created": "2025-02-18",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [],
+			"platform": [
+				"linux"
+			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 1.5,
+			"est_hours": 3,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.4 days",
 			"fit": 39
 		},
@@ -939,22 +942,23 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 13% of outside PRs merge, median 2.1 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 15% of outside PRs merge, median 2.1 days",
 			"fit": 38
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2396",
+			"id": "OutlineFoundation/outline-apps#2260",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 2396,
-			"title": "[Bug]: Manager app image not showing on Linux",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
+			"number": 2260,
+			"title": "Empty white window on macOS Sequoia with 1.15.2 version. App crashes.",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2260",
 			"labels": [
 				"bug",
-				"os/linux",
+				"os/macos",
+				"needs test",
 				"manager"
 			],
 			"comments": 0,
-			"created": "2025-02-18",
+			"created": "2024-10-29",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
@@ -962,7 +966,7 @@
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [
-				"linux"
+				"macos"
 			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
@@ -996,37 +1000,33 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 13% of outside PRs merge, median 2.1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 15% of outside PRs merge, median 2.1 days",
 			"fit": 33
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2260",
+			"id": "OutlineFoundation/outline-apps#969",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 2260,
-			"title": "Empty white window on macOS Sequoia with 1.15.2 version. App crashes.",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2260",
+			"number": 969,
+			"title": "Link in empty client leads to the old website",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/969",
 			"labels": [
 				"bug",
-				"os/macos",
-				"needs test",
-				"manager"
+				"good first issue"
 			],
-			"comments": 0,
-			"created": "2024-10-29",
-			"updated": "2025-12-18",
+			"comments": 1,
+			"created": "2021-02-16",
+			"updated": "2026-12-25",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [
-				"macos"
-			],
+			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.4 days",
-			"fit": 29
+			"est_hours": 1.5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.4 days",
+			"fit": 28
 		},
 		{
 			"id": "YishenTu/claudian#1548",

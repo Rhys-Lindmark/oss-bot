@@ -1,17 +1,17 @@
 {
-	"refreshed": "2026-12-25T15:57:52.533Z",
-	"queue_generated": "2026-12-24T19:37:20.652Z",
+	"refreshed": "2026-12-25T19:25:27.462Z",
+	"queue_generated": "2026-12-25T19:24:31.044Z",
 	"tasks_in_queue": 57,
-	"ready_tasks": 5,
+	"ready_tasks": 4,
 	"repos_covered": 2,
-	"est_hours_open": 12,
+	"est_hours_open": 11,
 	"claimed": 0,
 	"prs_opened": 16,
 	"prs_merged": 12,
 	"tokens_per_pr": 38434282,
 	"usd_per_pr_api_equivalent": 17,
 	"by_platform": {
-		"any": 3,
+		"any": 2,
 		"Linux": 2
 	},
 	"dropped_by_triage": {
@@ -19,7 +19,7 @@
 		"waiting on a decision, the reporter or another PR": 12,
 		"belongs in another repo": 2,
 		"not a bug (feature)": 11,
-		"someone is on it": 1
+		"someone is on it": 2
 	},
 	"needs_a_look": [],
 	"triaged_by": {
@@ -146,7 +146,7 @@
 			"title": "[bug]: Canvas bitmap snapshots accumulate during active editing and remain even after all projects are deleted",
 			"url": "https://github.com/invoke-ai/InvokeAI/issues/10684",
 			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 13% of outside PRs merge in ~2.1 days",
+			"why": "Clear repro steps · test suite · 15% of outside PRs merge in ~2.1 days",
 			"summary": "Canvas bitmap snapshots accumulate in outputs/images and persist after project deletion and cleanup.",
 			"triaged_by": "deepseek",
 			"platform": [],
@@ -167,21 +167,6 @@
 			"platform": [
 				"linux"
 			],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"claim": null
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#969",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 969,
-			"title": "Link in empty client leads to the old website",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/969",
-			"est_hours": 1.5,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.4 days",
-			"summary": "Empty client's website link points to old site mirror; update URL.",
-			"triaged_by": "deepseek",
-			"platform": [],
 			"upstream_claim": null,
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"claim": null
