@@ -1,10 +1,10 @@
 {
-	"refreshed": "2026-12-26T16:38:17.409Z",
-	"queue_generated": "2026-12-25T19:24:31.044Z",
-	"tasks_in_queue": 57,
+	"refreshed": "2026-12-26T18:12:49.608Z",
+	"queue_generated": "2026-12-26T18:11:59.178Z",
+	"tasks_in_queue": 55,
 	"ready_tasks": 4,
 	"repos_covered": 2,
-	"est_hours_open": 11,
+	"est_hours_open": 12,
 	"claimed": 0,
 	"prs_opened": 16,
 	"prs_merged": 12,
@@ -15,15 +15,15 @@
 		"Linux": 2
 	},
 	"dropped_by_triage": {
-		"needs a special machine": 17,
+		"needs a special machine": 16,
 		"waiting on a decision, the reporter or another PR": 12,
 		"belongs in another repo": 2,
-		"not a bug (feature)": 11,
+		"not a bug (feature)": 10,
 		"someone is on it": 2
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 48
+		"deepseek": 46
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -140,18 +140,18 @@
 	},
 	"start_here": [
 		{
-			"id": "invoke-ai/InvokeAI#10684",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10684,
-			"title": "[bug]: Canvas bitmap snapshots accumulate during active editing and remain even after all projects are deleted",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10684",
-			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 15% of outside PRs merge in ~2.1 days",
-			"summary": "Canvas bitmap snapshots accumulate in outputs/images and persist after project deletion and cleanup.",
+			"id": "doobidoo/mcp-memory-service#2427",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2427,
+			"title": "[Bug]: Hybrid search drops the best semantic match since 13.4.0 when its keyword score is left at 0.0",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2427",
+			"est_hours": 4,
+			"why": "Clear repro steps · test suite · 52% of outside PRs merge in ~0.2 days",
+			"summary": "Hybrid search regression drops top semantic matches when keyword score is 0.0.",
 			"triaged_by": "deepseek",
 			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
 			"claim": null
 		},
 		{

@@ -880,26 +880,6 @@
 			"updated": "2025-09-21T14:24:51Z",
 			"version": "tq-2"
 		},
-		"OpenSC/OpenSC#3963": {
-			"decision": "out",
-			"reason": "waiting on more information",
-			"kind": "bug",
-			"repro": 2.92,
-			"p": {
-				"defect": 0.96,
-				"steps": 0.95,
-				"awaiting_info": 0.91,
-				"awaiting_decision": 0.7,
-				"blocked_by_other": 0.04,
-				"taken": 0.08,
-				"fixed": 0.17,
-				"external_file": 0.13,
-				"other_repo": 0.05,
-				"special_hardware": 0.07
-			},
-			"updated": "2026-11-26T11:33:43Z",
-			"version": "tq-2"
-		},
 		"qpdf/qpdf#672": {
 			"decision": "look",
 			"reason": "unsettled: awaiting_decision, taken, external_file",
@@ -998,26 +978,6 @@
 				"special_hardware": 0.11
 			},
 			"updated": "2026-11-07T13:37:02Z",
-			"version": "tq-2"
-		},
-		"OpenSC/OpenSC#3463": {
-			"decision": "out",
-			"reason": "not a defect (reads as feature)",
-			"kind": "feature",
-			"repro": 0.2,
-			"p": {
-				"defect": 0.07,
-				"steps": 0.07,
-				"awaiting_info": 0.05,
-				"awaiting_decision": 0.2,
-				"blocked_by_other": 0.03,
-				"taken": 0.03,
-				"fixed": 0.02,
-				"external_file": 0.07,
-				"other_repo": 0.32,
-				"special_hardware": 0.16
-			},
-			"updated": "2026-06-26T08:44:39Z",
 			"version": "tq-2"
 		},
 		"OpenSC/OpenSC#3804": {
@@ -1120,24 +1080,24 @@
 			"updated": "2026-12-24T20:52:48Z",
 			"version": "tq-2"
 		},
-		"invoke-ai/InvokeAI#10684": {
-			"decision": "ready",
-			"reason": null,
+		"doobidoo/mcp-memory-service#2427": {
+			"decision": "look",
+			"reason": "unsettled: awaiting_decision",
 			"kind": "bug",
-			"repro": 2.52,
+			"repro": 2.99,
 			"p": {
 				"defect": 0.98,
-				"steps": 0.95,
-				"awaiting_info": 0.09,
-				"awaiting_decision": 0.15,
-				"blocked_by_other": 0.02,
-				"taken": 0.06,
-				"fixed": 0.05,
-				"external_file": 0.04,
-				"other_repo": 0.11,
-				"special_hardware": 0.05
+				"steps": 0.99,
+				"awaiting_info": 0.1,
+				"awaiting_decision": 0.4,
+				"blocked_by_other": 0.04,
+				"taken": 0.08,
+				"fixed": 0.06,
+				"external_file": 0.16,
+				"other_repo": 0.06,
+				"special_hardware": 0.03
 			},
-			"updated": "2026-12-24T17:51:02Z",
+			"updated": "2026-12-26T17:55:40Z",
 			"version": "tq-2"
 		}
 	},

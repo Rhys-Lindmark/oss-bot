@@ -541,18 +541,6 @@
 			"summary": "Feitian entersafe init fails; SSH key lookup issues remain",
 			"updated": "2026-12-23T11:26:25Z"
 		},
-		"OpenSC/OpenSC#3963": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "smart card reader and card",
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Static retry counter in slot.c causes token loss on fourth card swap.",
-			"updated": "2026-11-26T11:33:43Z"
-		},
 		"qpdf/qpdf#672": {
 			"kind": "bug",
 			"repro": "partial",
@@ -613,18 +601,6 @@
 			"summary": "Chrome client auth fails with DNIe via macOS CTK; PIN length issue in OpenSCToken.",
 			"updated": "2026-11-07T13:37:02Z"
 		},
-		"OpenSC/OpenSC#3463": {
-			"kind": "feature",
-			"repro": "none",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Migrate JavaCard tests from JCardSim to JCardEngine.",
-			"updated": "2026-06-26T08:44:39Z"
-		},
 		"OpenSC/OpenSC#3613": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -673,7 +649,7 @@
 			"summary": "Concurrent pkcs11-tool --test runs; second process blocks accessing PC/SC reader.",
 			"updated": "2026-12-24T20:52:48Z"
 		},
-		"invoke-ai/InvokeAI#10684": {
+		"doobidoo/mcp-memory-service#2427": {
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
@@ -682,8 +658,8 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Canvas bitmap snapshots accumulate in outputs/images and persist after project deletion and cleanup.",
-			"updated": "2026-12-24T17:51:02Z"
+			"summary": "Hybrid search regression drops top semantic matches when keyword score is 0.0.",
+			"updated": "2026-12-26T17:55:40Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"
