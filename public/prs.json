@@ -17,7 +17,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 9,
-			"stars": 25016,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "A step in pipenv's 2027 plan to move to the PEP 751 standard lock file; removes the two-lock-file drift for every project that opts in."
@@ -84,7 +84,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 4,
-			"stars": 25016,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "About 150 sequential requests per lock for a mid-size project; pylock.toml can't be written offline. Maintainer-requested."
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12286,
+			"stars": 12288,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -151,7 +151,7 @@
 				"matteius"
 			],
 			"hours_to_merge": 4,
-			"stars": 25016,
+			"stars": 25017,
 			"importance": {
 				"score": 3,
 				"reason": "Wrong lockfile markers silently skip packages on some Python versions; the pure-python resolver is slated to become the default."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16387,
+			"stars": 16389,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29489,
+			"stars": 29496,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -315,7 +315,7 @@
 				"ohnorobo"
 			],
 			"hours_to_merge": 111,
-			"stars": 9316,
+			"stars": 9315,
 			"importance": {
 				"score": 3,
 				"reason": "Server operators of a widely used anti-censorship VPN don't see the warning that a key is near its data limit."
@@ -346,7 +346,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 984,
+			"stars": 985,
 			"importance": {
 				"score": 2,
 				"reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
@@ -406,7 +406,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59853,
+			"stars": 59858,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -555,5 +555,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-26T16:38:16.775Z"
+	"status_refreshed": "2026-12-26T20:25:35.906Z"
 }
