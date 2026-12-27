@@ -568,14 +568,14 @@
 		"OpenSC/OpenSC#3804": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "ACTALIS ACe 2025 smart card and reader",
+			"needs": "ACTALIS ACe 2025 card and reader",
 			"awaiting": true,
 			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "New Italian CNS card fails login; candidate fix being tested.",
-			"updated": "2026-11-17T21:30:49Z"
+			"summary": "New ACTALIS ACe 2025 CNS card fails login; candidate fix awaits Firefox test",
+			"updated": "2026-12-27T10:11:46Z"
 		},
 		"gitpython-developers/GitPython#2020": {
 			"kind": "feature",
@@ -648,18 +648,6 @@
 			"wrong_repo": false,
 			"summary": "Concurrent pkcs11-tool --test runs; second process blocks accessing PC/SC reader.",
 			"updated": "2026-12-24T20:52:48Z"
-		},
-		"doobidoo/mcp-memory-service#2427": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Hybrid search regression drops top semantic matches when keyword score is 0.0.",
-			"updated": "2026-12-26T17:55:40Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"
