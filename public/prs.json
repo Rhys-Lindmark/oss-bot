@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12292,
+			"stars": 12294,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -185,7 +185,7 @@
 				"Byron"
 			],
 			"hours_to_merge": 3,
-			"stars": 5203,
+			"stars": 5204,
 			"importance": {
 				"score": 3,
 				"reason": "Hides the real cause of fetch/pull/push failures in a library with ~140M monthly downloads; several downstream projects hit it."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16396,
+			"stars": 16403,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29515,
+			"stars": 29518,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -378,7 +378,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 19,
-			"stars": 1739,
+			"stars": 1740,
 			"importance": {
 				"score": 4,
 				"reason": "A use-after-free in ordinary use: iterating notes under a ref name built at runtime fails with a bogus error or can read another ref."
@@ -407,7 +407,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59886,
+			"stars": 59892,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -447,7 +447,7 @@
 				"dzungphieuluuky"
 			],
 			"hours_to_merge": null,
-			"stars": 16522,
+			"stars": 16523,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -480,7 +480,7 @@
 				"git-hulk"
 			],
 			"hours_to_merge": 7,
-			"stars": 4544,
+			"stars": 4545,
 			"importance": {
 				"score": 3,
 				"reason": "Clients expecting Redis's empty string got nil for a missing key or an empty range."
@@ -511,7 +511,7 @@
 			"merged_at": "2026-12-16",
 			"reviewers": [],
 			"hours_to_merge": 13,
-			"stars": 1739,
+			"stars": 1740,
 			"importance": {
 				"score": 4,
 				"reason": "Listing branches or tags with a filter leaked memory in normal use (47 MB over 300 calls in a big repo); two low-level calls could crash Python."
@@ -556,5 +556,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-28T00:13:30.928Z"
+	"status_refreshed": "2026-12-28T07:20:49.083Z"
 }
