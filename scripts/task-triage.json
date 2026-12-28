@@ -97,18 +97,6 @@
 			"summary": "Windows desktop OIDC sign-in completes in browser but outline:// redirect never returns to app",
 			"updated": "2026-07-16T20:24:50Z"
 		},
-		"OutlineFoundation/outline-apps#2811": {
-			"kind": "bug",
-			"repro": "partial",
-			"needs": "Android device/emulator",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Android Outline Client ignores system light/dark theme changes and stays dark.",
-			"updated": "2026-07-11T06:27:02Z"
-		},
 		"YishenTu/claudian#2269": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -529,18 +517,6 @@
 			"summary": "--check_also=\"*\" crashes; glob patterns fail to match nested .hpp files.",
 			"updated": "2025-09-21T14:24:51Z"
 		},
-		"OpenSC/OpenSC#3992": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "Feitian smart card and reader",
-			"awaiting": false,
-			"taken": true,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Feitian entersafe init fails; SSH key lookup issues remain",
-			"updated": "2026-12-23T11:26:25Z"
-		},
 		"qpdf/qpdf#672": {
 			"kind": "bug",
 			"repro": "partial",
@@ -648,6 +624,18 @@
 			"wrong_repo": false,
 			"summary": "Concurrent pkcs11-tool --test runs; second process blocks accessing PC/SC reader.",
 			"updated": "2026-12-24T20:52:48Z"
+		},
+		"doobidoo/mcp-memory-service#2474": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Hybrid backend exits without Cloudflare creds despite SQLite-only fallback promises",
+			"updated": "2026-12-28T11:18:37Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

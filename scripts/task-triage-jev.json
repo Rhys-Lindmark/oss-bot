@@ -60,26 +60,6 @@
 			"updated": "2026-11-19T01:02:51Z",
 			"version": "tq-2"
 		},
-		"OutlineFoundation/outline-apps#2811": {
-			"decision": "out",
-			"reason": "needs a special machine",
-			"kind": "bug",
-			"repro": 2.08,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.66,
-				"awaiting_info": 0.1,
-				"awaiting_decision": 0.09,
-				"blocked_by_other": 0.02,
-				"taken": 0.06,
-				"fixed": 0.07,
-				"external_file": 0.06,
-				"other_repo": 0.24,
-				"special_hardware": 0.94
-			},
-			"updated": "2026-07-11T06:27:02Z",
-			"version": "tq-2"
-		},
 		"libgit2/pygit2#832": {
 			"decision": "look",
 			"reason": "unsettled: awaiting_info, awaiting_decision, other_repo",
@@ -940,26 +920,6 @@
 			"updated": "2026-11-07T13:40:39Z",
 			"version": "tq-2"
 		},
-		"OpenSC/OpenSC#3992": {
-			"decision": "out",
-			"reason": "someone is on it",
-			"kind": "bug",
-			"repro": 2.91,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.96,
-				"awaiting_info": 0.6,
-				"awaiting_decision": 0.32,
-				"blocked_by_other": 0.05,
-				"taken": 0.96,
-				"fixed": 0.12,
-				"external_file": 0.12,
-				"other_repo": 0.05,
-				"special_hardware": 0.26
-			},
-			"updated": "2026-12-23T11:26:25Z",
-			"version": "tq-2"
-		},
 		"OpenSC/OpenSC#3553": {
 			"decision": "out",
 			"reason": "someone is on it",
@@ -1078,6 +1038,26 @@
 				"special_hardware": 0.08
 			},
 			"updated": "2026-12-24T20:52:48Z",
+			"version": "tq-2"
+		},
+		"doobidoo/mcp-memory-service#2474": {
+			"decision": "out",
+			"reason": "waiting on a maintainer decision",
+			"kind": "bug",
+			"repro": 2.92,
+			"p": {
+				"defect": 0.94,
+				"steps": 0.98,
+				"awaiting_info": 0.11,
+				"awaiting_decision": 0.93,
+				"blocked_by_other": 0.02,
+				"taken": 0.07,
+				"fixed": 0.05,
+				"external_file": 0.03,
+				"other_repo": 0.05,
+				"special_hardware": 0.04
+			},
+			"updated": "2026-12-28T11:18:37Z",
 			"version": "tq-2"
 		}
 	},
