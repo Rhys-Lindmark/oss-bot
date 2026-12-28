@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2239,
+			"stars": 2242,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16393,
+			"stars": 16396,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29513,
+			"stars": 29515,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -276,14 +276,15 @@
 			"bug_short": "With the recommended npm alias, 'npm publish --dry-run' actually published.",
 			"found_short": "Read the argument handling; confirmed with a fake package manager.",
 			"opened": "2026-12-16",
-			"status": "open",
-			"review": "commented",
-			"merged_by": null,
-			"merged_at": null,
+			"status": "merged",
+			"review": "approved",
+			"merged_by": "lirantal",
+			"merged_at": "2026-12-27",
 			"reviewers": [
-				"cubic-dev-ai[bot]"
+				"cubic-dev-ai[bot]",
+				"lirantal"
 			],
-			"hours_to_merge": null,
+			"hours_to_merge": 261,
 			"stars": 1800,
 			"importance": {
 				"score": 4,
@@ -406,7 +407,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59880,
+			"stars": 59886,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -446,7 +447,7 @@
 				"dzungphieuluuky"
 			],
 			"hours_to_merge": null,
-			"stars": 16520,
+			"stars": 16522,
 			"importance": {
 				"score": 4,
 				"reason": "NaN gradients can silently ruin a training step when a learnable exponent meets exact zeros, e.g. after a ReLU."
@@ -555,5 +556,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-27T19:06:52.355Z"
+	"status_refreshed": "2026-12-28T00:13:30.928Z"
 }
