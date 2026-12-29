@@ -1,29 +1,29 @@
 {
-	"refreshed": "2026-12-29T13:00:42.260Z",
-	"queue_generated": "2026-12-28T23:27:58.263Z",
-	"tasks_in_queue": 53,
-	"ready_tasks": 3,
-	"repos_covered": 1,
-	"est_hours_open": 8,
+	"refreshed": "2026-12-29T20:54:55.480Z",
+	"queue_generated": "2026-12-29T20:53:51.763Z",
+	"tasks_in_queue": 55,
+	"ready_tasks": 4,
+	"repos_covered": 2,
+	"est_hours_open": 12,
 	"claimed": 0,
 	"prs_opened": 16,
 	"prs_merged": 13,
 	"tokens_per_pr": 38434282,
 	"usd_per_pr_api_equivalent": 17,
 	"by_platform": {
-		"Linux": 2,
-		"any": 1
+		"any": 2,
+		"Linux": 2
 	},
 	"dropped_by_triage": {
-		"needs a special machine": 14,
-		"waiting on a decision, the reporter or another PR": 13,
+		"needs a special machine": 15,
+		"waiting on a decision, the reporter or another PR": 12,
 		"not a bug (feature)": 10,
 		"belongs in another repo": 2,
 		"someone is on it": 2
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 44
+		"deepseek": 45
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -140,13 +140,28 @@
 	},
 	"start_here": [
 		{
+			"id": "invoke-ai/InvokeAI#10750",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10750,
+			"title": "[bug]: Model sizing reads *.index.json before memory admission and trusts its total_size over the files",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10750",
+			"est_hours": 4,
+			"why": "Clear repro steps · test suite · 20% of outside PRs merge in ~4.9 days",
+			"summary": "Model sizing parses index.json before admission, trusts total_size, swallows MemoryError.",
+			"triaged_by": "deepseek",
+			"platform": [],
+			"upstream_claim": null,
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"claim": null
+		},
+		{
 			"id": "OutlineFoundation/outline-apps#1132",
 			"repo": "OutlineFoundation/outline-apps",
 			"number": 1132,
 			"title": "\"Quit\" does not close the app in Ubuntu when running the app for the first time",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1132",
 			"est_hours": 2.5,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.4 days",
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
 			"summary": "Quit menu item fails to exit app on first Ubuntu run before service install",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -163,7 +178,7 @@
 			"title": "[Bug]: Manager app image not showing on Linux",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
 			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.4 days",
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
 			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -180,7 +195,7 @@
 			"title": "connection jerks - add logs and fix?",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2611",
 			"est_hours": 2,
-			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.4 days",
+			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.9 days",
 			"summary": "iOS/macOS Outline client toggles on/off after network disruption; logs provided.",
 			"triaged_by": "deepseek",
 			"platform": [],

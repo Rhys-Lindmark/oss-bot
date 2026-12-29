@@ -613,29 +613,53 @@
 			"summary": "Empty client's website link points to old S3 mirror; needs updated URL.",
 			"updated": "2026-12-25T00:36:04Z"
 		},
-		"OpenSC/OpenSC#4032": {
+		"invoke-ai/InvokeAI#10740": {
 			"kind": "bug",
-			"repro": "concrete",
-			"needs": "smart card reader and PIV token",
-			"awaiting": true,
+			"repro": "partial",
+			"needs": "AMD ROCm GPU",
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Concurrent pkcs11-tool --test runs; second process blocks accessing PC/SC reader.",
-			"updated": "2026-12-24T20:52:48Z"
+			"summary": "Anima inpaint adapter plus sketch ControlNet-LLLite yields black output/NaN latents on ROCm",
+			"updated": "2026-12-29T00:33:43Z"
 		},
-		"doobidoo/mcp-memory-service#2474": {
+		"invoke-ai/InvokeAI#4208": {
+			"kind": "feature",
+			"repro": "none",
+			"needs": null,
+			"awaiting": false,
+			"taken": false,
+			"resolved": true,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Request to erase masked content instead of bounding box; reporter says already implemented.",
+			"updated": "2026-10-09T03:44:20Z"
+		},
+		"invoke-ai/InvokeAI#10750": {
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
-			"awaiting": true,
+			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Hybrid backend exits without Cloudflare creds despite SQLite-only fallback promises",
-			"updated": "2026-12-28T11:18:37Z"
+			"summary": "Model sizing parses index.json before admission, trusts total_size, swallows MemoryError.",
+			"updated": "2026-12-29T14:47:27Z"
+		},
+		"OpenSC/OpenSC#4073": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "PIV card or applet",
+			"awaiting": false,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "PIV read_binary underflows when idx > rbuflen; add CAC-style guard.",
+			"updated": "2026-12-29T15:46:52Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"
