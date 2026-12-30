@@ -145,18 +145,6 @@
 			"summary": "Composer model/effort/thinking pickers render unstyled stacked list; maintainer asks reporter to restart Obsidian",
 			"updated": "2026-09-08T10:00:18Z"
 		},
-		"OutlineFoundation/outline-apps#2810": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Android Outline Client stays portrait after device rotation to landscape.",
-			"updated": "2026-07-11T06:21:41Z"
-		},
 		"YishenTu/claudian#1306": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -637,7 +625,7 @@
 			"summary": "Request to erase masked content instead of bounding box; reporter says already implemented.",
 			"updated": "2026-10-09T03:44:20Z"
 		},
-		"invoke-ai/InvokeAI#10750": {
+		"doobidoo/mcp-memory-service#2548": {
 			"kind": "bug",
 			"repro": "concrete",
 			"needs": null,
@@ -646,20 +634,44 @@
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Model sizing parses index.json before admission, trusts total_size, swallows MemoryError.",
-			"updated": "2026-12-29T14:47:27Z"
+			"summary": "Three Milvus drain helpers lack duplicate guard, causing stale count/page duplicates.",
+			"updated": "2026-12-30T19:31:23Z"
 		},
-		"OpenSC/OpenSC#4073": {
+		"doobidoo/mcp-memory-service#2552": {
 			"kind": "bug",
 			"repro": "concrete",
-			"needs": "PIV card or applet",
+			"needs": null,
 			"awaiting": false,
 			"taken": false,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "PIV read_binary underflows when idx > rbuflen; add CAC-style guard.",
-			"updated": "2026-12-29T15:46:52Z"
+			"summary": "Test fixture reloads auth module, causing order-dependent 401 failures.",
+			"updated": "2026-12-30T20:14:12Z"
+		},
+		"OpenSC/OpenSC#4084": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "MyEID smart card",
+			"awaiting": false,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Zero algorithm reference stops iteration; PKCS#15 token info parsing wrong",
+			"updated": "2026-12-30T19:59:43Z"
+		},
+		"invoke-ai/InvokeAI#10766": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": "native Windows 11; CUDA GPU for CUDA path",
+			"awaiting": true,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "High host memory retained after model eviction on Windows; allocator retention suspected.",
+			"updated": "2026-12-30T15:57:49Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

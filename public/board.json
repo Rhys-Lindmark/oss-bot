@@ -1,17 +1,17 @@
 {
-	"refreshed": "2026-12-30T19:53:19.464Z",
-	"queue_generated": "2026-12-29T20:53:51.763Z",
-	"tasks_in_queue": 55,
-	"ready_tasks": 4,
+	"refreshed": "2026-12-30T20:22:08.482Z",
+	"queue_generated": "2026-12-30T20:20:54.720Z",
+	"tasks_in_queue": 56,
+	"ready_tasks": 5,
 	"repos_covered": 2,
-	"est_hours_open": 12,
+	"est_hours_open": 15,
 	"claimed": 0,
 	"prs_opened": 16,
 	"prs_merged": 13,
 	"tokens_per_pr": 38434282,
 	"usd_per_pr_api_equivalent": 17,
 	"by_platform": {
-		"any": 2,
+		"any": 3,
 		"Linux": 2
 	},
 	"dropped_by_triage": {
@@ -23,7 +23,7 @@
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 45
+		"deepseek": 46
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -140,18 +140,33 @@
 	},
 	"start_here": [
 		{
-			"id": "invoke-ai/InvokeAI#10750",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10750,
-			"title": "[bug]: Model sizing reads *.index.json before memory admission and trusts its total_size over the files",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10750",
+			"id": "doobidoo/mcp-memory-service#2552",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2552,
+			"title": "tests: test_middleware.py reloads the auth module, so later tests can fail with 401",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2552",
 			"est_hours": 4,
-			"why": "Clear repro steps · test suite · 20% of outside PRs merge in ~4.9 days",
-			"summary": "Model sizing parses index.json before admission, trusts total_size, swallows MemoryError.",
+			"why": "Clear repro steps · test suite · 52% of outside PRs merge in ~0.2 days",
+			"summary": "Test fixture reloads auth module, causing order-dependent 401 failures.",
 			"triaged_by": "deepseek",
 			"platform": [],
-			"upstream_claim": null,
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"claim": null
+		},
+		{
+			"id": "doobidoo/mcp-memory-service#2548",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2548,
+			"title": "[Bug]: Milvus stale-memory reads can count a row twice, three drain helpers lack the duplicate guard",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2548",
+			"est_hours": 3,
+			"why": "Clear repro steps · test suite · 52% of outside PRs merge in ~0.2 days",
+			"summary": "Three Milvus drain helpers lack duplicate guard, causing stale count/page duplicates.",
+			"triaged_by": "deepseek",
+			"platform": [],
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
 			"claim": null
 		},
 		{
@@ -161,7 +176,7 @@
 			"title": "\"Quit\" does not close the app in Ubuntu when running the app for the first time",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1132",
 			"est_hours": 2.5,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.2 days",
 			"summary": "Quit menu item fails to exit app on first Ubuntu run before service install",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -178,7 +193,7 @@
 			"title": "[Bug]: Manager app image not showing on Linux",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
 			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.9 days",
+			"why": "Clear repro steps · test suite · 95% of outside PRs merge in ~5.2 days",
 			"summary": "Outline Manager AppImage shows default icon instead of app icon on Linux",
 			"triaged_by": "deepseek",
 			"platform": [
@@ -195,7 +210,7 @@
 			"title": "connection jerks - add logs and fix?",
 			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2611",
 			"est_hours": 2,
-			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.9 days",
+			"why": "Repro described · test suite · 95% of outside PRs merge in ~5.2 days",
 			"summary": "iOS/macOS Outline client toggles on/off after network disruption; logs provided.",
 			"triaged_by": "deepseek",
 			"platform": [],

@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-29T20:53:51.763Z",
+	"generated": "2026-12-30T20:20:54.720Z",
 	"tasks": [
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
@@ -25,21 +25,21 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 91
 		},
 		{
-			"id": "OpenSC/OpenSC#4073",
+			"id": "OpenSC/OpenSC#4084",
 			"repo": "OpenSC/OpenSC",
-			"number": 4073,
-			"title": "piv_read_binary() underflows and over-reads the cache when idx > rbuflen (CAC/Coolkey got e1579aa, PIV did not)",
-			"url": "https://github.com/OpenSC/OpenSC/issues/4073",
+			"number": 4084,
+			"title": "Zero-valued references in PKCS#15 token info handled incorrectly",
+			"url": "https://github.com/OpenSC/OpenSC/issues/4084",
 			"labels": [
 				"bug"
 			],
-			"comments": 1,
-			"created": "2026-12-29",
-			"updated": "2026-12-29",
+			"comments": 0,
+			"created": "2026-12-30",
+			"updated": "2026-12-30",
 			"oracle": "make check",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
@@ -49,8 +49,33 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 76% of outside PRs merge, median 7.3 days",
-			"fit": 87
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: make check; 76% of outside PRs merge, median 7.3 days",
+			"fit": 88
+		},
+		{
+			"id": "doobidoo/mcp-memory-service#2552",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2552,
+			"title": "tests: test_middleware.py reloads the auth module, so later tests can fail with 401",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2552",
+			"labels": [
+				"bug",
+				"maintenance"
+			],
+			"comments": 0,
+			"created": "2026-12-30",
+			"updated": "2026-12-30",
+			"oracle": "pytest tests/",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"human_step": null,
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest tests/; 52% of outside PRs merge, median 0.2 days",
+			"fit": 86
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2812",
@@ -77,22 +102,48 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 85
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2810",
+			"id": "doobidoo/mcp-memory-service#2548",
+			"repo": "doobidoo/mcp-memory-service",
+			"number": 2548,
+			"title": "[Bug]: Milvus stale-memory reads can count a row twice, three drain helpers lack the duplicate guard",
+			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2548",
+			"labels": [
+				"bug",
+				"refactoring",
+				"backend:milvus"
+			],
+			"comments": 0,
+			"created": "2026-12-30",
+			"updated": "2026-12-30",
+			"oracle": "pytest tests/",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
+			"human_step": null,
+			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest tests/; 52% of outside PRs merge, median 0.2 days",
+			"fit": 81
+		},
+		{
+			"id": "OutlineFoundation/outline-apps#2786",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 2810,
-			"title": "App does not switch to landscape orientation",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2810",
+			"number": 2786,
+			"title": "There are potential time-consuming operations on the UI thread.",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2786",
 			"labels": [
 				"bug",
 				"os/android"
 			],
 			"comments": 0,
-			"created": "2026-07-11",
-			"updated": "2026-07-11",
+			"created": "2026-06-16",
+			"updated": "2026-06-16",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
@@ -103,9 +154,9 @@
 			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 80
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 79
 		},
 		{
 			"id": "libgit2/pygit2#832",
@@ -128,7 +179,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 97% of outside PRs merge, median 0.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 98% of outside PRs merge, median 0.5 days",
 			"fit": 79
 		},
 		{
@@ -182,31 +233,30 @@
 			"fit": 77
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2786",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2786,
-			"title": "There are potential time-consuming operations on the UI thread.",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2786",
+			"id": "invoke-ai/InvokeAI#10766",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10766,
+			"title": "[bug]: Investigate high host memory retained after model eviction on Windows",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10766",
 			"labels": [
-				"bug",
-				"os/android"
+				"bug"
 			],
 			"comments": 0,
-			"created": "2026-06-16",
-			"updated": "2026-06-16",
-			"oracle": "npm run action client/web/test",
+			"created": "2026-12-30",
+			"updated": "2026-12-30",
+			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [
-				"android"
+				"windows"
 			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 74
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 71
 		},
 		{
 			"id": "OpenSC/OpenSC#3613",
@@ -234,30 +284,29 @@
 			"fit": 70
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10750",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10750,
-			"title": "[bug]: Model sizing reads *.index.json before memory admission and trusts its total_size over the files",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10750",
+			"id": "OutlineFoundation/outline-apps#2691",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 2691,
+			"title": "[Docs] Add screenshots to `README.md`",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2691",
 			"labels": [
-				"bug",
-				"model manager",
-				"backend"
+				"good first issue",
+				"documentation"
 			],
 			"comments": 0,
-			"created": "2026-12-29",
-			"updated": "2026-12-29",
-			"oracle": "pytest + frontend tests",
+			"created": "2025-12-30",
+			"updated": "2026-01-20",
+			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
 			"upstream_claim": null,
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 70
+			"est_hours": 1,
+			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 69
 		},
 		{
 			"id": "YishenTu/claudian#2244",
@@ -304,8 +353,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 65
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 66
 		},
 		{
 			"id": "gitpython-developers/GitPython#2020",
@@ -333,28 +382,32 @@
 			"fit": 65
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2691",
+			"id": "OutlineFoundation/outline-apps#2397",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 2691,
-			"title": "[Docs] Add screenshots to `README.md`",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2691",
+			"number": 2397,
+			"title": "[Bug]: Manager window's menu bar is shown",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2397",
 			"labels": [
+				"bug",
 				"good first issue",
-				"documentation"
+				"os/linux",
+				"manager"
 			],
 			"comments": 0,
-			"created": "2025-12-30",
-			"updated": "2026-01-20",
+			"created": "2025-02-18",
+			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [],
+			"platform": [
+				"linux"
+			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 1,
-			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"est_hours": 2.5,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 64
 		},
 		{
@@ -406,32 +459,29 @@
 			"fit": 63
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2397",
+			"id": "OutlineFoundation/outline-apps#1867",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 2397,
-			"title": "[Bug]: Manager window's menu bar is shown",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2397",
+			"number": 1867,
+			"title": "Better Traffic Info",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1867",
 			"labels": [
-				"bug",
+				"feature request",
 				"good first issue",
-				"os/linux",
 				"manager"
 			],
 			"comments": 0,
-			"created": "2025-02-18",
+			"created": "2018-04-12",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [
-				"linux"
-			],
+			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 59
 		},
 		{
@@ -457,7 +507,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 97% of outside PRs merge, median 0.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest suite against bundled libgit2; 98% of outside PRs merge, median 0.5 days",
 			"fit": 59
 		},
 		{
@@ -537,29 +587,31 @@
 			"fit": 56
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#1867",
+			"id": "OutlineFoundation/outline-apps#1132",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 1867,
-			"title": "Better Traffic Info",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1867",
+			"number": 1132,
+			"title": "\"Quit\" does not close the app in Ubuntu when running the app for the first time",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1132",
 			"labels": [
-				"feature request",
+				"bug",
 				"good first issue",
-				"manager"
+				"os/linux"
 			],
 			"comments": 0,
-			"created": "2018-04-12",
+			"created": "2021-12-16",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [],
+			"platform": [
+				"linux"
+			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"est_hours": 2.5,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 54
 		},
 		{
@@ -614,22 +666,22 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 50
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 51
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#1132",
+			"id": "OutlineFoundation/outline-apps#2396",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 1132,
-			"title": "\"Quit\" does not close the app in Ubuntu when running the app for the first time",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1132",
+			"number": 2396,
+			"title": "[Bug]: Manager app image not showing on Linux",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
 			"labels": [
 				"bug",
-				"good first issue",
-				"os/linux"
+				"os/linux",
+				"manager"
 			],
 			"comments": 0,
-			"created": "2021-12-16",
+			"created": "2025-02-18",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
@@ -641,8 +693,8 @@
 			],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 49
 		},
 		{
@@ -694,34 +746,6 @@
 			"fit": 46
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2396",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2396,
-			"title": "[Bug]: Manager app image not showing on Linux",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2396",
-			"labels": [
-				"bug",
-				"os/linux",
-				"manager"
-			],
-			"comments": 0,
-			"created": "2025-02-18",
-			"updated": "2025-12-18",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"linux"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 44
-		},
-		{
 			"id": "invoke-ai/InvokeAI#10505",
 			"repo": "invoke-ai/InvokeAI",
 			"number": 10505,
@@ -742,32 +766,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 44
-		},
-		{
-			"id": "YishenTu/claudian#1627",
-			"repo": "YishenTu/claudian",
-			"number": 1627,
-			"title": "[Bug]: Codex CLI 0.162.1 已登录，但 Claudian 中调用 Codex 返回 401 Unauthorized",
-			"url": "https://github.com/YishenTu/claudian/issues/1627",
-			"labels": [
-				"bug"
-			],
-			"comments": 3,
-			"created": "2026-10-14",
-			"updated": "2026-10-19",
-			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 0% of outside PRs merge",
-			"fit": 40
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 45
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2260",
@@ -795,8 +795,57 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 39
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 44
+		},
+		{
+			"id": "YishenTu/claudian#1627",
+			"repo": "YishenTu/claudian",
+			"number": 1627,
+			"title": "[Bug]: Codex CLI 0.162.1 已登录，但 Claudian 中调用 Codex 返回 401 Unauthorized",
+			"url": "https://github.com/YishenTu/claudian/issues/1627",
+			"labels": [
+				"bug"
+			],
+			"comments": 3,
+			"created": "2026-10-14",
+			"updated": "2026-10-19",
+			"oracle": "npm run typecheck && npm run lint && npm run test && npm run build",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/YishenTu/claudian/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": "Fix only issues the maintainer has confirmed (or a bug you found).",
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 0% of outside PRs merge",
+			"fit": 40
+		},
+		{
+			"id": "OutlineFoundation/outline-apps#969",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 969,
+			"title": "Link in empty client leads to the old website",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/969",
+			"labels": [
+				"bug",
+				"good first issue"
+			],
+			"comments": 1,
+			"created": "2021-02-16",
+			"updated": "2026-12-25",
+			"oracle": "npm run action client/web/test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 1.5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 38
 		},
 		{
 			"id": "invoke-ai/InvokeAI#5606",
@@ -821,22 +870,21 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 37
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 38
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#969",
+			"id": "OutlineFoundation/outline-apps#2659",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 969,
-			"title": "Link in empty client leads to the old website",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/969",
+			"number": 2659,
+			"title": "Dark icon",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2659",
 			"labels": [
-				"bug",
 				"good first issue"
 			],
 			"comments": 1,
-			"created": "2021-02-16",
-			"updated": "2026-12-25",
+			"created": "2025-10-21",
+			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
@@ -846,7 +894,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 33
 		},
 		{
@@ -896,20 +944,22 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 31
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 32
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#2659",
+			"id": "OutlineFoundation/outline-apps#1900",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 2659,
-			"title": "Dark icon",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2659",
+			"number": 1900,
+			"title": "Allow managers to copy/export a server configuration from the Server Manager",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1900",
 			"labels": [
-				"good first issue"
+				"feature request",
+				"good first issue",
+				"manager"
 			],
 			"comments": 1,
-			"created": "2025-10-21",
+			"created": "2021-09-03",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
@@ -919,8 +969,8 @@
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"est_hours": 3.5,
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 28
 		},
 		{
@@ -973,34 +1023,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 26
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#1900",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 1900,
-			"title": "Allow managers to copy/export a server configuration from the Server Manager",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1900",
-			"labels": [
-				"feature request",
-				"good first issue",
-				"manager"
-			],
-			"comments": 1,
-			"created": "2021-09-03",
-			"updated": "2025-12-18",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 23
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 27
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1686",
@@ -1025,7 +1049,32 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 23
+		},
+		{
+			"id": "OutlineFoundation/outline-apps#1093",
+			"repo": "OutlineFoundation/outline-apps",
+			"number": 1093,
+			"title": "Unable to add server to Outline client/app",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1093",
+			"labels": [
+				"bug",
+				"good first issue"
+			],
+			"comments": 1,
+			"created": "2021-11-02",
+			"updated": "2025-12-18",
+			"oracle": "npm run action client/web/test",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 2.5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 18
 		},
 		{
@@ -1057,17 +1106,17 @@
 			"fit": 16
 		},
 		{
-			"id": "OutlineFoundation/outline-apps#1093",
+			"id": "OutlineFoundation/outline-apps#2372",
 			"repo": "OutlineFoundation/outline-apps",
-			"number": 1093,
-			"title": "Unable to add server to Outline client/app",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/1093",
+			"number": 2372,
+			"title": "[Bug]: Investigate possible resource leakage",
+			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2372",
 			"labels": [
 				"bug",
-				"good first issue"
+				"client"
 			],
 			"comments": 1,
-			"created": "2021-11-02",
+			"created": "2025-02-07",
 			"updated": "2025-12-18",
 			"oracle": "npm run action client/web/test",
 			"policy": "accepts-ai-prs",
@@ -1077,8 +1126,8 @@
 			"platform": [],
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
-			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
+			"est_hours": 2,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 13
 		},
 		{
@@ -1106,33 +1155,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 20% of outside PRs merge, median 4.9 days",
-			"fit": 10
-		},
-		{
-			"id": "OutlineFoundation/outline-apps#2372",
-			"repo": "OutlineFoundation/outline-apps",
-			"number": 2372,
-			"title": "[Bug]: Investigate possible resource leakage",
-			"url": "https://github.com/OutlineFoundation/outline-apps/issues/2372",
-			"labels": [
-				"bug",
-				"client"
-			],
-			"comments": 1,
-			"created": "2025-02-07",
-			"updated": "2025-12-18",
-			"oracle": "npm run action client/web/test",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OutlineFoundation/outline-apps/blob/HEAD/CONTRIBUTING.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 8
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 17% of outside PRs merge, median 6.4 days",
+			"fit": 11
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2907",
@@ -1159,8 +1183,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": 2
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 7
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1898",
@@ -1185,8 +1209,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -3
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 2
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2880",
@@ -1215,8 +1239,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -9
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -4
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1056",
@@ -1240,8 +1264,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -14
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -9
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2559",
@@ -1268,8 +1292,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -20
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -15
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2611",
@@ -1292,8 +1316,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -25
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -20
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2314",
@@ -1321,8 +1345,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -32
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -27
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2393",
@@ -1349,8 +1373,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 1.5,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -41
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -36
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1889",
@@ -1376,8 +1400,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -46
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -41
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2416",
@@ -1407,8 +1431,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -51
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -46
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2645",
@@ -1435,8 +1459,8 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 2.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.9 days",
-			"fit": -58
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": -53
 		}
 	]
 }
