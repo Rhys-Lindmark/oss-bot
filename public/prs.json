@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2250,
+			"stars": 2248,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16429,
+			"stars": 16435,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29530,
+			"stars": 29533,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -407,7 +407,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59932,
+			"stars": 59938,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -542,7 +542,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 339,
+			"stars": 340,
 			"importance": {
 				"score": null,
 				"reason": "Not a bug fix."
@@ -556,5 +556,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2026-12-30T19:53:18.637Z"
+	"status_refreshed": "2026-12-31T01:18:00.203Z"
 }
