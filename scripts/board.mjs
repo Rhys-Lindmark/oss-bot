@@ -35,6 +35,8 @@ try {
 } catch (e) {
 	console.error(`could not list claims: ${e.message.split('\n')[0]}`);
 }
+// GitHub search order is not guaranteed to be chronological.
+issues.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt) || a.number - b.number);
 for (const i of issues) {
 	const m = i.title.match(/^\s*claim:\s*([\w.-]+\/[\w.-]+)#(\d+)\s*$/i);
 	if (!m) continue;
