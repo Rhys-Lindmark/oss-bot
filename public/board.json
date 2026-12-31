@@ -1,29 +1,29 @@
 {
-	"refreshed": "2026-12-31T18:06:50.266Z",
-	"queue_generated": "2026-12-30T20:20:54.720Z",
-	"tasks_in_queue": 56,
-	"ready_tasks": 5,
-	"repos_covered": 2,
-	"est_hours_open": 15,
+	"refreshed": "2026-12-31T20:38:43.269Z",
+	"queue_generated": "2026-12-31T20:37:56.034Z",
+	"tasks_in_queue": 51,
+	"ready_tasks": 3,
+	"repos_covered": 1,
+	"est_hours_open": 8,
 	"claimed": 0,
 	"prs_opened": 16,
 	"prs_merged": 13,
 	"tokens_per_pr": 38434282,
 	"usd_per_pr_api_equivalent": 17,
 	"by_platform": {
-		"any": 3,
-		"Linux": 2
+		"Linux": 2,
+		"any": 1
 	},
 	"dropped_by_triage": {
-		"needs a special machine": 15,
-		"waiting on a decision, the reporter or another PR": 12,
+		"needs a special machine": 14,
+		"waiting on a decision, the reporter or another PR": 11,
 		"not a bug (feature)": 10,
 		"belongs in another repo": 2,
 		"someone is on it": 2
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 46
+		"deepseek": 42
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",
@@ -139,36 +139,6 @@
 		"tuning": "Half A was used to try one state fix (adding the repo's description); it did not change Jev's board result. Half B was held out: deepseek 3 of 4 ready found, precision 0.5; Jev 1 of 4, precision 1.0."
 	},
 	"start_here": [
-		{
-			"id": "doobidoo/mcp-memory-service#2552",
-			"repo": "doobidoo/mcp-memory-service",
-			"number": 2552,
-			"title": "tests: test_middleware.py reloads the auth module, so later tests can fail with 401",
-			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2552",
-			"est_hours": 4,
-			"why": "Clear repro steps · test suite · 52% of outside PRs merge in ~0.2 days",
-			"summary": "Test fixture reloads auth module, causing order-dependent 401 failures.",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
-			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
-			"claim": null
-		},
-		{
-			"id": "doobidoo/mcp-memory-service#2548",
-			"repo": "doobidoo/mcp-memory-service",
-			"number": 2548,
-			"title": "[Bug]: Milvus stale-memory reads can count a row twice, three drain helpers lack the duplicate guard",
-			"url": "https://github.com/doobidoo/mcp-memory-service/issues/2548",
-			"est_hours": 3,
-			"why": "Clear repro steps · test suite · 52% of outside PRs merge in ~0.2 days",
-			"summary": "Three Milvus drain helpers lack duplicate guard, causing stale count/page duplicates.",
-			"triaged_by": "deepseek",
-			"platform": [],
-			"upstream_claim": "Claim first: /claim on auto-assign issues, or PR a free issue.",
-			"policy_source": "https://github.com/doobidoo/mcp-memory-service/blob/HEAD/CONTRIBUTING.md#autonomous-agents--ai-generated-prs",
-			"claim": null
-		},
 		{
 			"id": "OutlineFoundation/outline-apps#1132",
 			"repo": "OutlineFoundation/outline-apps",

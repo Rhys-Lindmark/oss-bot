@@ -60,26 +60,6 @@
 			"updated": "2026-11-19T01:02:51Z",
 			"version": "tq-2"
 		},
-		"libgit2/pygit2#832": {
-			"decision": "look",
-			"reason": "unsettled: awaiting_info, awaiting_decision, other_repo",
-			"kind": "bug",
-			"repro": 2.62,
-			"p": {
-				"defect": 0.83,
-				"steps": 0.94,
-				"awaiting_info": 0.6,
-				"awaiting_decision": 0.63,
-				"blocked_by_other": 0.22,
-				"taken": 0.03,
-				"fixed": 0.14,
-				"external_file": 0.04,
-				"other_repo": 0.4,
-				"special_hardware": 0.04
-			},
-			"updated": "2021-10-23T12:29:21Z",
-			"version": "tq-2"
-		},
 		"YishenTu/claudian#2269": {
 			"decision": "out",
 			"reason": "belongs in another repo",
@@ -184,20 +164,20 @@
 			"decision": "out",
 			"reason": "not a defect (reads as feature)",
 			"kind": "feature",
-			"repro": 0.41,
+			"repro": 0.4,
 			"p": {
 				"defect": 0.04,
-				"steps": 0.05,
-				"awaiting_info": 0.06,
-				"awaiting_decision": 0.07,
-				"blocked_by_other": 0.02,
-				"taken": 0.05,
-				"fixed": 0.04,
-				"external_file": 0.05,
-				"other_repo": 0.07,
+				"steps": 0.06,
+				"awaiting_info": 0.02,
+				"awaiting_decision": 0.04,
+				"blocked_by_other": 0.01,
+				"taken": 0.97,
+				"fixed": 0.02,
+				"external_file": 0.04,
+				"other_repo": 0.06,
 				"special_hardware": 0.07
 			},
-			"updated": "2026-01-20T11:33:58Z",
+			"updated": "2026-12-31T15:34:08Z",
 			"version": "tq-2"
 		},
 		"invoke-ai/InvokeAI#10505": {
@@ -218,26 +198,6 @@
 				"special_hardware": 0.82
 			},
 			"updated": "2026-12-25T10:11:37Z",
-			"version": "tq-2"
-		},
-		"libgit2/pygit2#812": {
-			"decision": "look",
-			"reason": "unsettled: steps, other_repo, special_hardware",
-			"kind": "bug",
-			"repro": 2.4,
-			"p": {
-				"defect": 0.96,
-				"steps": 0.54,
-				"awaiting_info": 0.27,
-				"awaiting_decision": 0.2,
-				"blocked_by_other": 0.1,
-				"taken": 0.12,
-				"fixed": 0.1,
-				"external_file": 0.12,
-				"other_repo": 0.45,
-				"special_hardware": 0.34
-			},
-			"updated": "2026-09-14T07:03:40Z",
 			"version": "tq-2"
 		},
 		"caprover/caprover#385": {
@@ -1038,66 +998,6 @@
 				"special_hardware": 0.27
 			},
 			"updated": "2026-12-29T00:33:43Z",
-			"version": "tq-2"
-		},
-		"doobidoo/mcp-memory-service#2548": {
-			"decision": "look",
-			"reason": "unsettled: steps",
-			"kind": "bug",
-			"repro": 2.45,
-			"p": {
-				"defect": 0.93,
-				"steps": 0.6,
-				"awaiting_info": 0.11,
-				"awaiting_decision": 0.07,
-				"blocked_by_other": 0.03,
-				"taken": 0.09,
-				"fixed": 0.05,
-				"external_file": 0.04,
-				"other_repo": 0.04,
-				"special_hardware": 0.04
-			},
-			"updated": "2026-12-30T19:31:23Z",
-			"version": "tq-2"
-		},
-		"doobidoo/mcp-memory-service#2552": {
-			"decision": "ready",
-			"reason": null,
-			"kind": "bug",
-			"repro": 2.96,
-			"p": {
-				"defect": 0.97,
-				"steps": 0.99,
-				"awaiting_info": 0.07,
-				"awaiting_decision": 0.06,
-				"blocked_by_other": 0.02,
-				"taken": 0.06,
-				"fixed": 0.06,
-				"external_file": 0.02,
-				"other_repo": 0.03,
-				"special_hardware": 0.04
-			},
-			"updated": "2026-12-30T20:14:12Z",
-			"version": "tq-2"
-		},
-		"invoke-ai/InvokeAI#10766": {
-			"decision": "out",
-			"reason": "needs a special machine",
-			"kind": "bug",
-			"repro": 2.7,
-			"p": {
-				"defect": 0.89,
-				"steps": 0.98,
-				"awaiting_info": 0.11,
-				"awaiting_decision": 0.25,
-				"blocked_by_other": 0.07,
-				"taken": 0.06,
-				"fixed": 0.04,
-				"external_file": 0.31,
-				"other_repo": 0.31,
-				"special_hardware": 0.93
-			},
-			"updated": "2026-12-30T15:57:49Z",
 			"version": "tq-2"
 		},
 		"OpenSC/OpenSC#4084": {

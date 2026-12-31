@@ -25,18 +25,6 @@
 			"summary": "Add clearer enable/disable or remove control for SDXL refiner model.",
 			"updated": "2024-01-16T20:17:27Z"
 		},
-		"libgit2/pygit2#832": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Trailing slash branch lookup raises ValueError; containment should not throw",
-			"updated": "2021-10-23T12:29:21Z"
-		},
 		"invoke-ai/InvokeAI#10505": {
 			"kind": "bug",
 			"repro": "partial",
@@ -48,18 +36,6 @@
 			"wrong_repo": false,
 			"summary": "Black images, inpainting failures and OOM on Intel Arc 140V XPU, awaiting bf16 VAE PR",
 			"updated": "2026-12-25T10:11:37Z"
-		},
-		"libgit2/pygit2#812": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "big-endian platform (s390x)",
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Big-endian s390x test failures in patch/diff context line counts",
-			"updated": "2026-09-14T07:03:40Z"
 		},
 		"invoke-ai/InvokeAI#10196": {
 			"kind": "bug",
@@ -126,12 +102,12 @@
 			"repro": "none",
 			"needs": null,
 			"awaiting": false,
-			"taken": false,
+			"taken": true,
 			"resolved": false,
 			"external_file": false,
 			"wrong_repo": false,
-			"summary": "Add screenshots to README to help users evaluate Outline before installing.",
-			"updated": "2026-01-20T11:33:58Z"
+			"summary": "Add screenshots of Outline Client to README; contributor volunteered to take it.",
+			"updated": "2026-12-31T15:34:08Z"
 		},
 		"YishenTu/claudian#1275": {
 			"kind": "bug",
@@ -625,30 +601,6 @@
 			"summary": "Request to erase masked content instead of bounding box; reporter says already implemented.",
 			"updated": "2026-10-09T03:44:20Z"
 		},
-		"doobidoo/mcp-memory-service#2548": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Three Milvus drain helpers lack duplicate guard, causing stale count/page duplicates.",
-			"updated": "2026-12-30T19:31:23Z"
-		},
-		"doobidoo/mcp-memory-service#2552": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": null,
-			"awaiting": false,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "Test fixture reloads auth module, causing order-dependent 401 failures.",
-			"updated": "2026-12-30T20:14:12Z"
-		},
 		"OpenSC/OpenSC#4084": {
 			"kind": "bug",
 			"repro": "concrete",
@@ -660,18 +612,6 @@
 			"wrong_repo": false,
 			"summary": "Zero algorithm reference stops iteration; PKCS#15 token info parsing wrong",
 			"updated": "2026-12-30T19:59:43Z"
-		},
-		"invoke-ai/InvokeAI#10766": {
-			"kind": "bug",
-			"repro": "concrete",
-			"needs": "native Windows 11; CUDA GPU for CUDA path",
-			"awaiting": true,
-			"taken": false,
-			"resolved": false,
-			"external_file": false,
-			"wrong_repo": false,
-			"summary": "High host memory retained after model eviction on Windows; allocator retention suspected.",
-			"updated": "2026-12-30T15:57:49Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"
