@@ -1,7 +1,7 @@
 {
-	"refreshed": "2027-01-01T16:54:38.991Z",
-	"queue_generated": "2026-12-31T20:37:56.034Z",
-	"tasks_in_queue": 51,
+	"refreshed": "2027-01-01T20:58:19.324Z",
+	"queue_generated": "2027-01-01T20:57:27.483Z",
+	"tasks_in_queue": 53,
 	"ready_tasks": 3,
 	"repos_covered": 1,
 	"est_hours_open": 8,
@@ -15,15 +15,15 @@
 		"any": 1
 	},
 	"dropped_by_triage": {
+		"someone is on it": 3,
 		"needs a special machine": 14,
 		"waiting on a decision, the reporter or another PR": 11,
 		"not a bug (feature)": 10,
-		"belongs in another repo": 2,
-		"someone is on it": 2
+		"belongs in another repo": 2
 	},
 	"needs_a_look": [],
 	"triaged_by": {
-		"deepseek": 42
+		"deepseek": 43
 	},
 	"triage_model": "deepseek/deepseek-v4.1-flash-1017",
 	"triage_fallback_model": "jev-1.14.0",

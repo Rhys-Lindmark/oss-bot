@@ -1,6 +1,54 @@
 {
-	"generated": "2026-12-31T20:37:56.034Z",
+	"generated": "2027-01-01T20:57:27.483Z",
 	"tasks": [
+		{
+			"id": "skfolio/skfolio#685",
+			"repo": "skfolio/skfolio",
+			"number": 685,
+			"title": "[BUG] Graph.to_dataframe(output_format=\"adjacency\") returns NaN instead of 0 for sparse adjacency matrices",
+			"url": "https://github.com/skfolio/skfolio/issues/685",
+			"labels": [
+				"bug"
+			],
+			"comments": 0,
+			"created": "2027-01-01",
+			"updated": "2027-01-01",
+			"oracle": "pytest, plus closed-form results",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/skfolio/skfolio/blob/main/CONTRIBUTING.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest, plus closed-form results; 70% of outside PRs merge, median 3.6 days",
+			"fit": 94
+		},
+		{
+			"id": "OpenSC/OpenSC#4084",
+			"repo": "OpenSC/OpenSC",
+			"number": 4084,
+			"title": "Zero-valued references in PKCS#15 token info handled incorrectly",
+			"url": "https://github.com/OpenSC/OpenSC/issues/4084",
+			"labels": [
+				"bug"
+			],
+			"comments": 0,
+			"created": "2026-12-30",
+			"updated": "2026-12-30",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: make check; 78% of outside PRs merge, median 6.3 days",
+			"fit": 93
+		},
 		{
 			"id": "OutlineFoundation/outline-apps#2814",
 			"repo": "OutlineFoundation/outline-apps",
@@ -27,30 +75,6 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
 			"fit": 91
-		},
-		{
-			"id": "OpenSC/OpenSC#4084",
-			"repo": "OpenSC/OpenSC",
-			"number": 4084,
-			"title": "Zero-valued references in PKCS#15 token info handled incorrectly",
-			"url": "https://github.com/OpenSC/OpenSC/issues/4084",
-			"labels": [
-				"bug"
-			],
-			"comments": 0,
-			"created": "2026-12-30",
-			"updated": "2026-12-30",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: make check; 76% of outside PRs merge, median 6.2 days",
-			"fit": 88
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2812",
@@ -154,8 +178,32 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 2,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: lit tests; 100% of outside PRs merge, median 0.1 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: lit tests; 100% of outside PRs merge, median 0.2 days",
 			"fit": 77
+		},
+		{
+			"id": "OpenSC/OpenSC#3804",
+			"repo": "OpenSC/OpenSC",
+			"number": 3804,
+			"title": "ACTALIS (ACe 2025) Italian CNS card not working",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3804",
+			"labels": [
+				"bug"
+			],
+			"comments": 24,
+			"created": "2026-08-29",
+			"updated": "2026-12-27",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 78% of outside PRs merge, median 6.3 days",
+			"fit": 74
 		},
 		{
 			"id": "invoke-ai/InvokeAI#10740",
@@ -178,33 +226,8 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
 			"fit": 72
-		},
-		{
-			"id": "OpenSC/OpenSC#3613",
-			"repo": "OpenSC/OpenSC",
-			"number": 3613,
-			"title": "DNIe 4.0: `C_Sign` fails with `CKR_USER_NOT_LOGGED_IN` after successful login",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3613",
-			"labels": [
-				"bug",
-				"Input needed"
-			],
-			"comments": 4,
-			"created": "2026-03-22",
-			"updated": "2026-11-07",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 76% of outside PRs merge, median 6.2 days",
-			"fit": 70
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#2397",
@@ -233,6 +256,31 @@
 			"thin_bot_report": false,
 			"est_hours": 2.5,
 			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: npm run action client/web/test; 95% of outside PRs merge, median 5.2 days",
+			"fit": 69
+		},
+		{
+			"id": "OpenSC/OpenSC#3613",
+			"repo": "OpenSC/OpenSC",
+			"number": 3613,
+			"title": "DNIe 4.0: `C_Sign` fails with `CKR_USER_NOT_LOGGED_IN` after successful login",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3613",
+			"labels": [
+				"bug",
+				"Input needed"
+			],
+			"comments": 4,
+			"created": "2026-03-22",
+			"updated": "2026-11-07",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 78% of outside PRs merge, median 6.3 days",
 			"fit": 69
 		},
 		{
@@ -311,30 +359,6 @@
 			"fit": 64
 		},
 		{
-			"id": "OpenSC/OpenSC#3804",
-			"repo": "OpenSC/OpenSC",
-			"number": 3804,
-			"title": "ACTALIS (ACe 2025) Italian CNS card not working",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3804",
-			"labels": [
-				"bug"
-			],
-			"comments": 24,
-			"created": "2026-08-29",
-			"updated": "2026-12-27",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 76% of outside PRs merge, median 6.2 days",
-			"fit": 64
-		},
-		{
 			"id": "YishenTu/claudian#2269",
 			"repo": "YishenTu/claudian",
 			"number": 2269,
@@ -357,6 +381,33 @@
 			"est_hours": 4,
 			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm run typecheck && npm run lint && npm run test && npm run build; 0% of outside PRs merge",
 			"fit": 63
+		},
+		{
+			"id": "OpenSC/OpenSC#3553",
+			"repo": "OpenSC/OpenSC",
+			"number": 3553,
+			"title": "[macOS] Chrome fails with ERR_SSL_CLIENT_AUTH_SIGNATURE_FAILED using Spanish DNIe (CTK/Tokend issue)",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3553",
+			"labels": [
+				"bug",
+				"Input needed"
+			],
+			"comments": 5,
+			"created": "2026-01-15",
+			"updated": "2026-11-07",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [
+				"macos"
+			],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 78% of outside PRs merge, median 6.3 days",
+			"fit": 61
 		},
 		{
 			"id": "OutlineFoundation/outline-apps#1132",
@@ -387,64 +438,6 @@
 			"fit": 59
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10604",
-			"repo": "invoke-ai/InvokeAI",
-			"number": 10604,
-			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
-			"labels": [
-				"bug",
-				"windows",
-				"backend",
-				"amd"
-			],
-			"comments": 0,
-			"created": "2026-12-17",
-			"updated": "2026-12-17",
-			"oracle": "pytest + frontend tests",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"windows"
-			],
-			"partly_fixed_by": [
-				10344
-			],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
-			"fit": 57
-		},
-		{
-			"id": "OpenSC/OpenSC#3553",
-			"repo": "OpenSC/OpenSC",
-			"number": 3553,
-			"title": "[macOS] Chrome fails with ERR_SSL_CLIENT_AUTH_SIGNATURE_FAILED using Spanish DNIe (CTK/Tokend issue)",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3553",
-			"labels": [
-				"bug",
-				"Input needed"
-			],
-			"comments": 5,
-			"created": "2026-01-15",
-			"updated": "2026-11-07",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [
-				"macos"
-			],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 76% of outside PRs merge, median 6.2 days",
-			"fit": 56
-		},
-		{
 			"id": "YishenTu/claudian#1306",
 			"repo": "YishenTu/claudian",
 			"number": 1306,
@@ -469,6 +462,30 @@
 			"fit": 56
 		},
 		{
+			"id": "invoke-ai/InvokeAI#10505",
+			"repo": "invoke-ai/InvokeAI",
+			"number": 10505,
+			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
+			"labels": [
+				"bug"
+			],
+			"comments": 10,
+			"created": "2026-12-06",
+			"updated": "2026-12-25",
+			"oracle": "pytest + frontend tests",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
+			"fit": 56
+		},
+		{
 			"id": "caprover/caprover#385",
 			"repo": "caprover/caprover",
 			"number": 385,
@@ -490,7 +507,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm test, npm run lint; 18% of outside PRs merge, median 0.2 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: npm test, npm run lint; 20% of outside PRs merge, median 0.1 days",
 			"fit": 56
 		},
 		{
@@ -522,6 +539,30 @@
 			"fit": 54
 		},
 		{
+			"id": "OpenSC/OpenSC#3590",
+			"repo": "OpenSC/OpenSC",
+			"number": 3590,
+			"title": "SafeNet eToken 5300 [eToken 5300] (FFFFFFFFFFFF) 00 00 not working",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3590",
+			"labels": [
+				"bug"
+			],
+			"comments": 10,
+			"created": "2026-03-02",
+			"updated": "2026-08-10",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [],
+			"thin_bot_report": false,
+			"est_hours": 5,
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 78% of outside PRs merge, median 6.3 days",
+			"fit": 53
+		},
+		{
 			"id": "YishenTu/claudian#2054",
 			"repo": "YishenTu/claudian",
 			"number": 2054,
@@ -546,27 +587,34 @@
 			"fit": 51
 		},
 		{
-			"id": "invoke-ai/InvokeAI#10505",
+			"id": "invoke-ai/InvokeAI#10604",
 			"repo": "invoke-ai/InvokeAI",
-			"number": 10505,
-			"title": "[bug]: Intel Arc 140V (XPU) — IP Adapter Generates Black Images, Inpainting Fails and Out-of-Memory Errors Occur",
-			"url": "https://github.com/invoke-ai/InvokeAI/issues/10505",
+			"number": 10604,
+			"title": "[bug]: CPU text encoders are very slow on Windows with ROCm because float32 runs without MKL",
+			"url": "https://github.com/invoke-ai/InvokeAI/issues/10604",
 			"labels": [
-				"bug"
+				"bug",
+				"windows",
+				"backend",
+				"amd"
 			],
-			"comments": 10,
-			"created": "2026-12-06",
-			"updated": "2026-12-25",
+			"comments": 0,
+			"created": "2026-12-17",
+			"updated": "2026-12-17",
 			"oracle": "pytest + frontend tests",
 			"policy": "accepts-ai-prs",
 			"policy_source": "https://github.com/invoke-ai/InvokeAI/blob/main/.github/AGENTS.md",
 			"human_step": null,
 			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
+			"platform": [
+				"windows"
+			],
+			"partly_fixed_by": [
+				10344
+			],
 			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
+			"est_hours": 4,
+			"why": "Maintainers labeled it \"bug\"; no discussion yet; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
 			"fit": 51
 		},
 		{
@@ -599,30 +647,6 @@
 			"fit": 49
 		},
 		{
-			"id": "OpenSC/OpenSC#3590",
-			"repo": "OpenSC/OpenSC",
-			"number": 3590,
-			"title": "SafeNet eToken 5300 [eToken 5300] (FFFFFFFFFFFF) 00 00 not working",
-			"url": "https://github.com/OpenSC/OpenSC/issues/3590",
-			"labels": [
-				"bug"
-			],
-			"comments": 10,
-			"created": "2026-03-02",
-			"updated": "2026-08-10",
-			"oracle": "make check",
-			"policy": "accepts-ai-prs",
-			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
-			"human_step": null,
-			"upstream_claim": null,
-			"platform": [],
-			"partly_fixed_by": [],
-			"thin_bot_report": false,
-			"est_hours": 5,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: make check; 76% of outside PRs merge, median 6.2 days",
-			"fit": 48
-		},
-		{
 			"id": "YishenTu/claudian#1275",
 			"repo": "YishenTu/claudian",
 			"number": 1275,
@@ -647,6 +671,32 @@
 			"fit": 46
 		},
 		{
+			"id": "OpenSC/OpenSC#3463",
+			"repo": "OpenSC/OpenSC",
+			"number": 3463,
+			"title": "Migrate javacard tests using JCardSim to JCardEngine",
+			"url": "https://github.com/OpenSC/OpenSC/issues/3463",
+			"labels": [
+				"help wanted"
+			],
+			"comments": 2,
+			"created": "2025-08-05",
+			"updated": "2026-06-26",
+			"oracle": "make check",
+			"policy": "accepts-ai-prs",
+			"policy_source": "https://github.com/OpenSC/OpenSC/blob/master/AGENTS.md",
+			"human_step": null,
+			"upstream_claim": null,
+			"platform": [],
+			"partly_fixed_by": [
+				4035
+			],
+			"thin_bot_report": false,
+			"est_hours": 3,
+			"why": "Maintainers labeled it \"help wanted\"; repo's machine check: make check; 78% of outside PRs merge, median 6.3 days",
+			"fit": 44
+		},
+		{
 			"id": "invoke-ai/InvokeAI#5606",
 			"repo": "invoke-ai/InvokeAI",
 			"number": 5606,
@@ -669,7 +719,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
 			"fit": 44
 		},
 		{
@@ -769,7 +819,7 @@
 			"partly_fixed_by": [],
 			"thin_bot_report": false,
 			"est_hours": 3.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
 			"fit": 38
 		},
 		{
@@ -846,7 +896,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4,
-			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"bug\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
 			"fit": 33
 		},
 		{
@@ -975,7 +1025,7 @@
 			],
 			"thin_bot_report": false,
 			"est_hours": 4.5,
-			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 25% of outside PRs merge, median 6.6 days",
+			"why": "Maintainers labeled it \"good first issue\"; repo's machine check: pytest + frontend tests; 27% of outside PRs merge, median 6.6 days",
 			"fit": 17
 		},
 		{

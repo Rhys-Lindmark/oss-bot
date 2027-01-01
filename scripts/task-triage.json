@@ -612,6 +612,30 @@
 			"wrong_repo": false,
 			"summary": "Zero algorithm reference stops iteration; PKCS#15 token info parsing wrong",
 			"updated": "2026-12-30T19:59:43Z"
+		},
+		"OpenSC/OpenSC#3463": {
+			"kind": "feature",
+			"repro": "none",
+			"needs": null,
+			"awaiting": false,
+			"taken": false,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "Migrate JavaCard tests from JCardSim to JCardEngine",
+			"updated": "2026-06-26T08:44:39Z"
+		},
+		"skfolio/skfolio#685": {
+			"kind": "bug",
+			"repro": "concrete",
+			"needs": null,
+			"awaiting": true,
+			"taken": true,
+			"resolved": false,
+			"external_file": false,
+			"wrong_repo": false,
+			"summary": "to_dataframe adjacency returns NaN instead of 0 for sparse float matrices",
+			"updated": "2027-01-01T10:05:13Z"
 		}
 	},
 	"model": "deepseek/deepseek-v4.1-flash-1017"

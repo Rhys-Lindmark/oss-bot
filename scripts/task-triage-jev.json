@@ -1019,6 +1019,46 @@
 			},
 			"updated": "2026-12-30T19:59:43Z",
 			"version": "tq-2"
+		},
+		"OpenSC/OpenSC#3463": {
+			"decision": "out",
+			"reason": "not a defect (reads as feature)",
+			"kind": "feature",
+			"repro": 0.19,
+			"p": {
+				"defect": 0.08,
+				"steps": 0.06,
+				"awaiting_info": 0.05,
+				"awaiting_decision": 0.17,
+				"blocked_by_other": 0.04,
+				"taken": 0.04,
+				"fixed": 0.03,
+				"external_file": 0.07,
+				"other_repo": 0.3,
+				"special_hardware": 0.17
+			},
+			"updated": "2026-06-26T08:44:39Z",
+			"version": "tq-2"
+		},
+		"skfolio/skfolio#685": {
+			"decision": "ready",
+			"reason": null,
+			"kind": "bug",
+			"repro": 3,
+			"p": {
+				"defect": 0.98,
+				"steps": 0.99,
+				"awaiting_info": 0.08,
+				"awaiting_decision": 0.2,
+				"blocked_by_other": 0.04,
+				"taken": 0.28,
+				"fixed": 0.07,
+				"external_file": 0.02,
+				"other_repo": 0.05,
+				"special_hardware": 0.05
+			},
+			"updated": "2027-01-01T10:05:13Z",
+			"version": "tq-2"
 		}
 	},
 	"_about": "Per-task triage by jev-1.14.0: typed questions in scripts/triage-questions.mjs (version tq-2), decision in code. decision: ready | look (an answer is unsettled) | out (reason given). p: each yes/no answer's probability. Written by scripts/triage-jev.mjs.",
