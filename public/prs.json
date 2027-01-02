@@ -51,7 +51,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 14,
-			"stars": 2256,
+			"stars": 2257,
 			"importance": {
 				"score": 2,
 				"reason": "Wrong recall window for a common phrasing in a memory server used by Claude Code and Claude Desktop setups."
@@ -118,7 +118,7 @@
 				"Rhys-Lindmark"
 			],
 			"hours_to_merge": 2,
-			"stars": 12303,
+			"stars": 12305,
 			"importance": {
 				"score": 3,
 				"reason": "gix powers status in starship, gitbutler, jj and cargo; lost ignore patterns show spurious untracked files."
@@ -216,7 +216,7 @@
 			"merged_at": "2026-12-17",
 			"reviewers": [],
 			"hours_to_merge": 10,
-			"stars": 16458,
+			"stars": 16460,
 			"importance": {
 				"score": 2,
 				"reason": "A misleading tool card (truncated patch) in the UI; the actual edit is unaffected."
@@ -249,7 +249,7 @@
 				"JPPhoto"
 			],
 			"hours_to_merge": null,
-			"stars": 29544,
+			"stars": 29550,
 			"importance": {
 				"score": 3,
 				"reason": "Out-of-memory risk for FLUX.2 GGUF users with dense LoRA types; part of an open, maintainer-tracked issue."
@@ -347,7 +347,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 986,
+			"stars": 987,
 			"importance": {
 				"score": 2,
 				"reason": "An error-type inconsistency on the older SentencePiece tokenizer: callers get a crash-style exception instead of a clean ValueError."
@@ -407,7 +407,7 @@
 			"review": "approved",
 			"merged_by": "silverwind",
 			"merged_at": "2026-12-18",
-			"stars": 59980,
+			"stars": 59983,
 			"importance": {
 				"score": 3,
 				"reason": "Tools that read a file from its end (curl -r -500, ZIP readers) got an error; full downloads still worked."
@@ -542,7 +542,7 @@
 			"merged_at": null,
 			"reviewers": [],
 			"hours_to_merge": null,
-			"stars": 340,
+			"stars": 342,
 			"importance": {
 				"score": null,
 				"reason": "Not a bug fix."
@@ -556,5 +556,5 @@
 			"found_short": "Read each project's policy pages by hand while scoring repos."
 		}
 	],
-	"status_refreshed": "2027-01-01T16:54:38.314Z"
+	"status_refreshed": "2027-01-02T00:05:22.541Z"
 }
